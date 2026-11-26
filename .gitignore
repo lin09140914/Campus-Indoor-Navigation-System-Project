@@ -30,3 +30,7 @@ site-photos/
 tmp/
 __pycache__/
 *.py[cod]
+
+# AI編輯工具檔
+.agents/
+openspec/
