@@ -37,6 +37,11 @@ def validate_contract(graph, mapping, destinations, floors):
             require(text(doc.get(key)) and doc[key] == graph.get(key), f'跨資料 {key} 缺失或不一致。')
     require(text(graph.get('coordinate_system_id')), 'Graph 缺少 coordinate_system_id。')
     require(floors.get('coordinate_system_id') == graph['coordinate_system_id'], 'Floor 與 Graph 座標系統不同。')
+    if graph.get('draft_transform'):
+        draft = graph['draft_transform']
+        require(all(finite(draft.get(k)) for k in ('origin_u_svg', 'origin_v_svg', 'rotation_deg')), '草稿座標轉換必須使用有限數字。')
+        require(draft.get('unit') == 'svg-unit', '草稿座標轉換不可冒用公尺。')
+        require(graph.get('coordinate_reference') == floors.get('coordinate_reference'), 'Graph 與 Floor 的共用基準不同。')
     nodes = {}
     for node in graph['nodes']:
         require(text(node.get('id')) and node['id'] not in nodes, 'Graph Node ID 缺失或重複。')
@@ -65,6 +70,8 @@ def validate_contract(graph, mapping, destinations, floors):
         require(text(floor.get('label')) and text(floor.get('svg')), 'Floor 缺少 label 或 svg。')
         require(isinstance(floor.get('svg_transform'), dict), 'Floor 缺少 svg_transform。')
         require(floor['svg_transform'] == graph['svg_transform'], 'Floor 與 Graph 使用不同轉換參數。')
+        if graph.get('draft_transform'):
+            require(floor.get('draft_transform') == graph['draft_transform'], 'Floor 與 Graph 草稿轉換不同。')
     require(all(node['floor'] in floor_ids for node in nodes.values()), 'Graph 引用了不存在的 Floor。')
     mapped_nodes, anchors = set(), set()
     for entry in mapping['entries']:
@@ -94,13 +101,16 @@ def formal_pending(graph, floors, wall_width_pending=True):
     transform = graph['svg_transform']
     keys = ('origin_x_m', 'origin_z_m', 'scale_m_per_svg_unit', 'rotation_deg')
     if not all(finite(transform.get(k)) for k in keys) or not (finite(transform.get('scale_m_per_svg_unit')) and transform['scale_m_per_svg_unit'] > 0):
-        pending.append('缺少確認後的比例、原點與旋轉，尚未具備第 2、7 節要求的正式 floors.json。')
+        pending.append('尚缺完整的實測公尺比例與樓層轉換，未具備第 2、7 節要求的正式 floors.json。')
     if any(not finite(f.get('elevation_m')) for f in floors['floors']):
         pending.append('樓層 elevation_m 尚未確認。')
     if graph.get('building_id_status') == 'provisional' or graph['coordinate_system_id'].endswith('PENDING'):
         pending.append('Building ID 與 coordinate_system_id 尚待整合組定案。')
+    if graph.get('coordinate_reference', {}).get('status') == 'origin_defined_scale_pending':
+        pending.append('正式原點依 PR #15 已定案；實測比例、上層圖面現場對齊及 A129 控制點實體對應仍待確認。')
     if wall_width_pending:
         pending.append('封閉牆體的寬度僅由原圖線寬展開，實際牆厚尚未確認。')
     if any(n.get('temporary_id') for n in graph['nodes']):
-        pending.append('A119／A114 的重複房號仍使用 TEMP-* 暫名。')
+        ids = ', '.join(n['id'] for n in graph['nodes'] if n.get('temporary_id'))
+        pending.append('仍有待確認的地點暫名：' + ids + '。')
     return pending

@@ -62,12 +62,18 @@ jobs:
 
       # 環境備妥後，即使前一項檢查失敗仍執行其餘項目，一次看到所有錯誤。
       # 任一步驟失敗，整個 job 就會顯示失敗。
-      - name: '1/4 Draft outputs are in sync (build-floor1-graph --check)'
-        run: node tools/build-floor1-graph.mjs --check
+      - name: '1/4 Floor 1-3 draft outputs are in sync (build-floor1-graph --check)'
+        run: |
+          node tools/build-floor1-graph.mjs --check
+          node tools/build-floor2-graph.mjs --check
+          node tools/build-floor3-graph.mjs --check
 
-      - name: '2/4 SVG and draft data consistency (validate-floor1-svg)'
+      - name: '2/4 Floor 1-3 SVG and draft data consistency (validate-floor1-svg)'
         if: ${{ !cancelled() && steps.setup-python.outcome == 'success' }}
-        run: python3 tools/validate-floor1-svg.py
+        run: |
+          for floor in 1 2 3; do
+            python3 tools/validate-floor1-svg.py --floor "$floor"
+          done
 
       - name: '3/4 Python regression tests (unittest)'
         if: ${{ !cancelled() && steps.setup-python.outcome == 'success' }}
@@ -75,7 +81,7 @@ jobs:
 
       - name: '4/4 Graph and draft route tests (node --test)'
         if: ${{ !cancelled() && steps.setup-python.outcome == 'success' }}
-        run: node --test tools/build-floor1-graph.test.mjs examples/floor1-draft-route.test.mjs
+        run: node --test tools/build-floor1-graph.test.mjs examples/floor1-draft-route.test.mjs tools/floor2-navigation.test.mjs tools/floor3-navigation.test.mjs tools/map-coordinate-transform.test.mjs
 
   # 比對實際解析版本與 Technology_Stack.md、libs.versions.toml。
   # dependencyInsight 只供查看來源；是否相符由 check-android-versions.py 判定。

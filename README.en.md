@@ -58,7 +58,7 @@ Changes to the unified data specification, cross-team Functions, or the technolo
 ## 6. Layered 1F Map and Offline Draft Checks
 
 The 1F SVG contains classified layers, closed wall outlines, separate doors and editable labels, plus a matching navigation draft.
-It covers 41 rooms and 7 entrances with 141 nodes and 140 edges. Physical measurements are deferred by the user; distances remain in SVG units.
+It covers 41 rooms, 7 entrances and 6 candidate stair/elevator access points with 157 nodes and 159 edges. Physical measurements are deferred by the user; distances remain in SVG units. Facility access and cross-floor shaft matching remain unconfirmed; no cross-floor edges are included.
 
 - [SVG structure notes](data/svg/README.md)
 - [Draft data, rebuilding and open questions](data/drafts/floor-1/README.md)
@@ -68,3 +68,23 @@ For offline preview, run `python -m http.server 8080 --bind 127.0.0.1` from the 
 <http://127.0.0.1:8080/examples/floor1-graph-draft.html>.
 The tools use Python / Node built-ins and an isolated preview A*. They add no npm packages and do not implement the Android route team's API.
 Passing draft checks does not establish measured world coordinates or complete APK acceptance.
+
+## 7. Layered 2F Map and Navigation Draft
+
+The 2F vector plan now has a layered SVG and a matching draft with 30 rooms, 3 exterior doors and 5 candidate facility access points: 116 nodes and 119 edges. Metric calibration, the shared building origin and cross-floor facility matching remain pending; no cross-floor edges are included.
+
+- [2F data, rebuilding commands and limitations](data/drafts/floor-2/README.md)
+- [2F validation report](data/drafts/floor-2/validation-report.json)
+- After starting the offline server, open `examples/floor2-graph-draft.html`.
+
+## 8. Layered 3F Map and Navigation Draft
+
+The 3F drawing (29-4) now has a layered SVG and a matching draft with 119 nodes and 121 edges. A306-1 temporarily shares A306's node; A302 remains visible but has no confirmed connection to the graph. Access to A304 through the machine-room vestibule and facility access points require site review. World coordinates and cross-floor connections remain pending.
+
+- [3F data, rebuilding commands and limitations](data/drafts/floor-3/README.md)
+- [3F validation report](data/drafts/floor-3/validation-report.json)
+- After starting the offline server, open `examples/floor3-graph-draft.html`.
+
+## 9. Shared Building Origin and Alignment Control
+
+All floors use batch `2026-12-02-eng5-origin-draft2`. Following merged PR #15, the official origin is the top-left corner of the 1F SVG viewBox (O); the A129 wall corner is retained only as alignment control R. Metric scale and upper-floor heights remain pending. See the [coordinate registration notes](docs/maps/eng5-coordinate-reference.md).

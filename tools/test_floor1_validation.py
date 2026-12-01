@@ -44,7 +44,7 @@ class ContractTests(unittest.TestCase):
                      ['graph.json', 'node_map.json', 'destinations.json', 'floors.pending.json']]
 
     def test_current_draft_structure_passes_but_formal_delivery_remains_pending(self):
-        self.assertEqual(len(validate_contract(*self.docs)), 141)
+        self.assertEqual(len(validate_contract(*self.docs)), 157)
         self.assertTrue(formal_pending(self.docs[0], self.docs[3]))
 
     def test_invalid_weights_and_duplicate_edges_are_rejected(self):

@@ -1,0 +1,601 @@
+{
+  "building_id": "eng5",
+  "map_version": "2026-12-02-eng5-origin-draft2",
+  "entries": [
+    {
+      "node_id": "F3-C-001",
+      "floor": 3,
+      "svg_anchor_id": "anchor-F3-C-001"
+    },
+    {
+      "node_id": "F3-C-002",
+      "floor": 3,
+      "svg_anchor_id": "anchor-F3-C-002"
+    },
+    {
+      "node_id": "F3-C-003",
+      "floor": 3,
+      "svg_anchor_id": "anchor-F3-C-003"
+    },
+    {
+      "node_id": "F3-C-004",
+      "floor": 3,
+      "svg_anchor_id": "anchor-F3-C-004"
+    },
+    {
+      "node_id": "F3-C-005",
+      "floor": 3,
+      "svg_anchor_id": "anchor-F3-C-005"
+    },
+    {
+      "node_id": "F3-C-006",
+      "floor": 3,
+      "svg_anchor_id": "anchor-F3-C-006"
+    },
+    {
+      "node_id": "F3-C-007",
+      "floor": 3,
+      "svg_anchor_id": "anchor-F3-C-007"
+    },
+    {
+      "node_id": "F3-C-008",
+      "floor": 3,
+      "svg_anchor_id": "anchor-F3-C-008"
+    },
+    {
+      "node_id": "F3-C-009",
+      "floor": 3,
+      "svg_anchor_id": "anchor-F3-C-009"
+    },
+    {
+      "node_id": "F3-C-010",
+      "floor": 3,
+      "svg_anchor_id": "anchor-F3-C-010"
+    },
+    {
+      "node_id": "F3-C-011",
+      "floor": 3,
+      "svg_anchor_id": "anchor-F3-C-011"
+    },
+    {
+      "node_id": "F3-C-012",
+      "floor": 3,
+      "svg_anchor_id": "anchor-F3-C-012"
+    },
+    {
+      "node_id": "F3-C-013",
+      "floor": 3,
+      "svg_anchor_id": "anchor-F3-C-013"
+    },
+    {
+      "node_id": "F3-C-014",
+      "floor": 3,
+      "svg_anchor_id": "anchor-F3-C-014"
+    },
+    {
+      "node_id": "F3-C-015",
+      "floor": 3,
+      "svg_anchor_id": "anchor-F3-C-015"
+    },
+    {
+      "node_id": "F3-C-016",
+      "floor": 3,
+      "svg_anchor_id": "anchor-F3-C-016"
+    },
+    {
+      "node_id": "F3-C-017",
+      "floor": 3,
+      "svg_anchor_id": "anchor-F3-C-017"
+    },
+    {
+      "node_id": "F3-C-018",
+      "floor": 3,
+      "svg_anchor_id": "anchor-F3-C-018"
+    },
+    {
+      "node_id": "F3-C-019",
+      "floor": 3,
+      "svg_anchor_id": "anchor-F3-C-019"
+    },
+    {
+      "node_id": "F3-C-020",
+      "floor": 3,
+      "svg_anchor_id": "anchor-F3-C-020"
+    },
+    {
+      "node_id": "F3-C-021",
+      "floor": 3,
+      "svg_anchor_id": "anchor-F3-C-021"
+    },
+    {
+      "node_id": "F3-C-022",
+      "floor": 3,
+      "svg_anchor_id": "anchor-F3-C-022"
+    },
+    {
+      "node_id": "F3-C-023",
+      "floor": 3,
+      "svg_anchor_id": "anchor-F3-C-023"
+    },
+    {
+      "node_id": "F3-C-024",
+      "floor": 3,
+      "svg_anchor_id": "anchor-F3-C-024"
+    },
+    {
+      "node_id": "F3-C-025",
+      "floor": 3,
+      "svg_anchor_id": "anchor-F3-C-025"
+    },
+    {
+      "node_id": "F3-C-026",
+      "floor": 3,
+      "svg_anchor_id": "anchor-F3-C-026"
+    },
+    {
+      "node_id": "F3-C-027",
+      "floor": 3,
+      "svg_anchor_id": "anchor-F3-C-027"
+    },
+    {
+      "node_id": "F3-C-028",
+      "floor": 3,
+      "svg_anchor_id": "anchor-F3-C-028"
+    },
+    {
+      "node_id": "F3-C-029",
+      "floor": 3,
+      "svg_anchor_id": "anchor-F3-C-029"
+    },
+    {
+      "node_id": "F3-C-030",
+      "floor": 3,
+      "svg_anchor_id": "anchor-F3-C-030"
+    },
+    {
+      "node_id": "F3-C-031",
+      "floor": 3,
+      "svg_anchor_id": "anchor-F3-C-031"
+    },
+    {
+      "node_id": "F3-C-032",
+      "floor": 3,
+      "svg_anchor_id": "anchor-F3-C-032"
+    },
+    {
+      "node_id": "F3-C-033",
+      "floor": 3,
+      "svg_anchor_id": "anchor-F3-C-033"
+    },
+    {
+      "node_id": "F3-C-034",
+      "floor": 3,
+      "svg_anchor_id": "anchor-F3-C-034"
+    },
+    {
+      "node_id": "F3-C-035",
+      "floor": 3,
+      "svg_anchor_id": "anchor-F3-C-035"
+    },
+    {
+      "node_id": "F3-C-036",
+      "floor": 3,
+      "svg_anchor_id": "anchor-F3-C-036"
+    },
+    {
+      "node_id": "F3-C-037",
+      "floor": 3,
+      "svg_anchor_id": "anchor-F3-C-037"
+    },
+    {
+      "node_id": "F3-C-038",
+      "floor": 3,
+      "svg_anchor_id": "anchor-F3-C-038"
+    },
+    {
+      "node_id": "F3-C-039",
+      "floor": 3,
+      "svg_anchor_id": "anchor-F3-C-039"
+    },
+    {
+      "node_id": "F3-C-040",
+      "floor": 3,
+      "svg_anchor_id": "anchor-F3-C-040"
+    },
+    {
+      "node_id": "F3-C-041",
+      "floor": 3,
+      "svg_anchor_id": "anchor-F3-C-041"
+    },
+    {
+      "node_id": "F3-C-042",
+      "floor": 3,
+      "svg_anchor_id": "anchor-F3-C-042"
+    },
+    {
+      "node_id": "F3-C-043",
+      "floor": 3,
+      "svg_anchor_id": "anchor-F3-C-043"
+    },
+    {
+      "node_id": "F3-C-044",
+      "floor": 3,
+      "svg_anchor_id": "anchor-F3-C-044"
+    },
+    {
+      "node_id": "F3-C-045",
+      "floor": 3,
+      "svg_anchor_id": "anchor-F3-C-045"
+    },
+    {
+      "node_id": "F3-C-046",
+      "floor": 3,
+      "svg_anchor_id": "anchor-F3-C-046"
+    },
+    {
+      "node_id": "F3-C-047",
+      "floor": 3,
+      "svg_anchor_id": "anchor-F3-C-047"
+    },
+    {
+      "node_id": "F3-C-048",
+      "floor": 3,
+      "svg_anchor_id": "anchor-F3-C-048"
+    },
+    {
+      "node_id": "F3-C-049",
+      "floor": 3,
+      "svg_anchor_id": "anchor-F3-C-049"
+    },
+    {
+      "node_id": "A309",
+      "floor": 3,
+      "svg_anchor_id": "anchor-A309"
+    },
+    {
+      "node_id": "A309#door",
+      "floor": 3,
+      "svg_anchor_id": "anchor-A309-door"
+    },
+    {
+      "node_id": "A307",
+      "floor": 3,
+      "svg_anchor_id": "anchor-A307"
+    },
+    {
+      "node_id": "A307#door",
+      "floor": 3,
+      "svg_anchor_id": "anchor-A307-door"
+    },
+    {
+      "node_id": "A305-1",
+      "floor": 3,
+      "svg_anchor_id": "anchor-A305-1"
+    },
+    {
+      "node_id": "A305-1#door",
+      "floor": 3,
+      "svg_anchor_id": "anchor-A305-1-door"
+    },
+    {
+      "node_id": "A305",
+      "floor": 3,
+      "svg_anchor_id": "anchor-A305"
+    },
+    {
+      "node_id": "A305#door",
+      "floor": 3,
+      "svg_anchor_id": "anchor-A305-door"
+    },
+    {
+      "node_id": "A303-1",
+      "floor": 3,
+      "svg_anchor_id": "anchor-A303-1"
+    },
+    {
+      "node_id": "A303-1#door",
+      "floor": 3,
+      "svg_anchor_id": "anchor-A303-1-door"
+    },
+    {
+      "node_id": "A303",
+      "floor": 3,
+      "svg_anchor_id": "anchor-A303"
+    },
+    {
+      "node_id": "A303#door",
+      "floor": 3,
+      "svg_anchor_id": "anchor-A303-door"
+    },
+    {
+      "node_id": "A301",
+      "floor": 3,
+      "svg_anchor_id": "anchor-A301"
+    },
+    {
+      "node_id": "A301#door",
+      "floor": 3,
+      "svg_anchor_id": "anchor-A301-door"
+    },
+    {
+      "node_id": "A306",
+      "floor": 3,
+      "svg_anchor_id": "anchor-A306"
+    },
+    {
+      "node_id": "A306#door",
+      "floor": 3,
+      "svg_anchor_id": "anchor-A306-door"
+    },
+    {
+      "node_id": "A308",
+      "floor": 3,
+      "svg_anchor_id": "anchor-A308"
+    },
+    {
+      "node_id": "A308#door",
+      "floor": 3,
+      "svg_anchor_id": "anchor-A308-door"
+    },
+    {
+      "node_id": "A310",
+      "floor": 3,
+      "svg_anchor_id": "anchor-A310"
+    },
+    {
+      "node_id": "A310#door",
+      "floor": 3,
+      "svg_anchor_id": "anchor-A310-door"
+    },
+    {
+      "node_id": "A312",
+      "floor": 3,
+      "svg_anchor_id": "anchor-A312"
+    },
+    {
+      "node_id": "A312#door",
+      "floor": 3,
+      "svg_anchor_id": "anchor-A312-door"
+    },
+    {
+      "node_id": "A311",
+      "floor": 3,
+      "svg_anchor_id": "anchor-A311"
+    },
+    {
+      "node_id": "A311#door",
+      "floor": 3,
+      "svg_anchor_id": "anchor-A311-door"
+    },
+    {
+      "node_id": "A313",
+      "floor": 3,
+      "svg_anchor_id": "anchor-A313"
+    },
+    {
+      "node_id": "A313#door",
+      "floor": 3,
+      "svg_anchor_id": "anchor-A313-door"
+    },
+    {
+      "node_id": "F3-MACHINE-A304-ACCESS",
+      "floor": 3,
+      "svg_anchor_id": "anchor-F3-MACHINE-A304-ACCESS"
+    },
+    {
+      "node_id": "F3-MACHINE-A304-ACCESS#door",
+      "floor": 3,
+      "svg_anchor_id": "anchor-F3-MACHINE-A304-ACCESS-door"
+    },
+    {
+      "node_id": "A304",
+      "floor": 3,
+      "svg_anchor_id": "anchor-A304"
+    },
+    {
+      "node_id": "A304#door",
+      "floor": 3,
+      "svg_anchor_id": "anchor-A304-door"
+    },
+    {
+      "node_id": "B315",
+      "floor": 3,
+      "svg_anchor_id": "anchor-B315"
+    },
+    {
+      "node_id": "B315#door",
+      "floor": 3,
+      "svg_anchor_id": "anchor-B315-door"
+    },
+    {
+      "node_id": "B313",
+      "floor": 3,
+      "svg_anchor_id": "anchor-B313"
+    },
+    {
+      "node_id": "B313#door",
+      "floor": 3,
+      "svg_anchor_id": "anchor-B313-door"
+    },
+    {
+      "node_id": "B311",
+      "floor": 3,
+      "svg_anchor_id": "anchor-B311"
+    },
+    {
+      "node_id": "B311#door",
+      "floor": 3,
+      "svg_anchor_id": "anchor-B311-door"
+    },
+    {
+      "node_id": "B309",
+      "floor": 3,
+      "svg_anchor_id": "anchor-B309"
+    },
+    {
+      "node_id": "B309#door",
+      "floor": 3,
+      "svg_anchor_id": "anchor-B309-door"
+    },
+    {
+      "node_id": "B307",
+      "floor": 3,
+      "svg_anchor_id": "anchor-B307"
+    },
+    {
+      "node_id": "B307#door",
+      "floor": 3,
+      "svg_anchor_id": "anchor-B307-door"
+    },
+    {
+      "node_id": "B305",
+      "floor": 3,
+      "svg_anchor_id": "anchor-B305"
+    },
+    {
+      "node_id": "B305#door",
+      "floor": 3,
+      "svg_anchor_id": "anchor-B305-door"
+    },
+    {
+      "node_id": "B303",
+      "floor": 3,
+      "svg_anchor_id": "anchor-B303"
+    },
+    {
+      "node_id": "B303#door",
+      "floor": 3,
+      "svg_anchor_id": "anchor-B303-door"
+    },
+    {
+      "node_id": "B301",
+      "floor": 3,
+      "svg_anchor_id": "anchor-B301"
+    },
+    {
+      "node_id": "B301#door",
+      "floor": 3,
+      "svg_anchor_id": "anchor-B301-door"
+    },
+    {
+      "node_id": "B316",
+      "floor": 3,
+      "svg_anchor_id": "anchor-B316"
+    },
+    {
+      "node_id": "B316#door",
+      "floor": 3,
+      "svg_anchor_id": "anchor-B316-door"
+    },
+    {
+      "node_id": "B314",
+      "floor": 3,
+      "svg_anchor_id": "anchor-B314"
+    },
+    {
+      "node_id": "B314#door",
+      "floor": 3,
+      "svg_anchor_id": "anchor-B314-door"
+    },
+    {
+      "node_id": "B312",
+      "floor": 3,
+      "svg_anchor_id": "anchor-B312"
+    },
+    {
+      "node_id": "B312#door",
+      "floor": 3,
+      "svg_anchor_id": "anchor-B312-door"
+    },
+    {
+      "node_id": "B310",
+      "floor": 3,
+      "svg_anchor_id": "anchor-B310"
+    },
+    {
+      "node_id": "B310#door",
+      "floor": 3,
+      "svg_anchor_id": "anchor-B310-door"
+    },
+    {
+      "node_id": "B308",
+      "floor": 3,
+      "svg_anchor_id": "anchor-B308"
+    },
+    {
+      "node_id": "B308#door",
+      "floor": 3,
+      "svg_anchor_id": "anchor-B308-door"
+    },
+    {
+      "node_id": "B306",
+      "floor": 3,
+      "svg_anchor_id": "anchor-B306"
+    },
+    {
+      "node_id": "B306#door",
+      "floor": 3,
+      "svg_anchor_id": "anchor-B306-door"
+    },
+    {
+      "node_id": "B304",
+      "floor": 3,
+      "svg_anchor_id": "anchor-B304"
+    },
+    {
+      "node_id": "B304#door",
+      "floor": 3,
+      "svg_anchor_id": "anchor-B304-door"
+    },
+    {
+      "node_id": "B302",
+      "floor": 3,
+      "svg_anchor_id": "anchor-B302"
+    },
+    {
+      "node_id": "B302#door",
+      "floor": 3,
+      "svg_anchor_id": "anchor-B302-door"
+    },
+    {
+      "node_id": "F3-EXIT-A-W",
+      "floor": 3,
+      "svg_anchor_id": "anchor-F3-EXIT-A-W"
+    },
+    {
+      "node_id": "F3-EXIT-B-E",
+      "floor": 3,
+      "svg_anchor_id": "anchor-F3-EXIT-B-E"
+    },
+    {
+      "node_id": "F3-EXIT-B-S",
+      "floor": 3,
+      "svg_anchor_id": "anchor-F3-EXIT-B-S"
+    },
+    {
+      "node_id": "F3-STAIR-A-EAST",
+      "floor": 3,
+      "svg_anchor_id": "anchor-F3-STAIR-A-EAST"
+    },
+    {
+      "node_id": "F3-STAIR-A-WEST",
+      "floor": 3,
+      "svg_anchor_id": "anchor-F3-STAIR-A-WEST"
+    },
+    {
+      "node_id": "F3-STAIR-B-WEST",
+      "floor": 3,
+      "svg_anchor_id": "anchor-F3-STAIR-B-WEST"
+    },
+    {
+      "node_id": "F3-ELEV-A-EAST",
+      "floor": 3,
+      "svg_anchor_id": "anchor-F3-ELEV-A-EAST"
+    },
+    {
+      "node_id": "F3-ELEV-A-WEST",
+      "floor": 3,
+      "svg_anchor_id": "anchor-F3-ELEV-A-WEST"
+    }
+  ]
+}

@@ -161,6 +161,8 @@ The building reference direction is established by the Map Team and confirmed by
 - All floors share this building-wide horizontal coordinate system. Each other floor's SVG must be aligned through its own `svg_transform`; its `viewBox` top-left corner must not be treated as another building origin.
 - Different floors are distinguished by the `y` height. No team may adjust the settled origin on its own.
 
+Engineering Building 5 draft registration follows this settled origin. A129 is retained only as a wall-corner alignment control, not as the world origin; see the [coordinate registration notes](../../maps/eng5-coordinate-reference.md).
+
 ## 2.3 Coordinate Usage Rules per Team
 | Team | Coordinate data |
 |---|---|

@@ -9,12 +9,13 @@
   viewBox="0 0 1122.6667 793.62665"
   data-building-id="eng5"
   data-floor="1"
-  data-map-version="2026-11-24-floor1-structured-draft2"
-  data-coordinate-status="unmeasured"
-  aria-labelledby="floor-1-title floor-1-description">
+  data-map-version="2026-12-02-eng5-origin-draft2"
+  data-coordinate-status="origin-defined-scale-pending"
+  aria-labelledby="floor-1-title floor-1-description"
+  data-origin-reference="ENG5_ORIGIN_F1_VIEWBOX_TOP_LEFT">
   <title id="floor-1-title">工程五館 1F：分類後平面圖草稿</title>
-  <desc id="floor-1-description">原圖座標未換算公尺。牆、空間、樓梯、電梯、門、文字及草稿錨點分層；建築 ID 與實際尺寸待整合確認。</desc>
-  <metadata id="floor-1-metadata">{"status":"draft","building_id_status":"provisional","coordinate_space":"svg-viewBox","calibration_status":"unmeasured","source_commit":"392b0d4","source_layer":"Clean_Floorplan","source_sha256":"b63594505390f315afedf742ac6c1271f852be1e77f7fcb71f77a490339d97ce","notes":["保留原圖空間布局與門口缺口，不使用遮色塊製造門口。","Native text replaces outlined labels; geometry is not a site measurement."],"geometry_status":"closed-wall-outlines-draft","wall_width_status":"original-graphic-line-width-not-measured","schema_reference":{"version":"V1.1","git_commit":"89a6ae3fdbabdfc38f989d07330c1d40a63ad304","path":"docs/interfaces/schemas/Data_Specification.md"}}</metadata>
+  <desc id="floor-1-description">原圖座標未換算公尺。分層圖面與本層樓梯／電梯候選接點同步；建築 ID、實際尺寸、設施進出動線及跨層同座關係待確認。</desc>
+  <metadata id="floor-1-metadata">{"status":"draft","building_id_status":"provisional","coordinate_space":"svg-viewBox","calibration_status":"unmeasured","source_commit":"392b0d4","source_layer":"Clean_Floorplan","source_sha256":"b63594505390f315afedf742ac6c1271f852be1e77f7fcb71f77a490339d97ce","notes":["保留原圖空間布局與門口缺口，不使用遮色塊製造門口。","Native text replaces outlined labels; geometry is not a site measurement."],"geometry_status":"closed-wall-outlines-draft","wall_width_status":"original-graphic-line-width-not-measured","schema_reference":{"version":"V1.1","git_commit":"89a6ae3fdbabdfc38f989d07330c1d40a63ad304","path":"docs/interfaces/schemas/Data_Specification.md"},"facility_graph_status":"floor-only-candidate-access-points","cross_floor_status":"same-shaft-unconfirmed-no-cross-floor-edges","coordinate_reference":{"reference_id":"ENG5_ORIGIN_F1_VIEWBOX_TOP_LEFT","status":"origin_defined_scale_pending","registry_path":"data/drafts/eng5-coordinate-reference.json","definition_path":"docs/maps/eng5-coordinate-reference.md"},"draft_transform":{"origin_u_svg":0,"origin_v_svg":0,"rotation_deg":0,"unit":"svg-unit"}}</metadata>
   <!--01 走廊地板-->
   <g id="corridors" inkscape:groupmode="layer" inkscape:label="01 走廊地板" fill="#fff7e7" stroke="none">
     <rect id="corridor-A-main" x="118.48" y="177.14667" width="787.2" height="51.04" />
@@ -25,6 +26,7 @@
     <rect id="corridor-B-main" x="630.88" y="540.26667" width="451.52" height="28.48" />
     <rect id="corridor-B-south" x="862.48" y="568.74667" width="35.84" height="77.52" />
     <rect id="corridor-A-restroom-access" x="614.16" y="228.18667" width="32.4" height="80.48" />
+    <rect id="corridor-A-west-annex-landing" x="36.08" y="326.74667" width="74.56" height="40.8" data-role="outdoor-landing-candidate" data-geometry-status="drawing-derived-unmeasured" />
   </g>
   <!--02 房間與未命名空間-->
   <g id="rooms" inkscape:groupmode="layer" inkscape:label="02 房間與未命名空間" fill="#f4f8fb" stroke="none">
@@ -462,7 +464,7 @@
   </g>
   <!--04 樓梯-->
   <g id="stairs" inkscape:groupmode="layer" inkscape:label="04 樓梯" fill="none" stroke="#536776" stroke-width="0.5" stroke-linecap="round" stroke-linejoin="round">
-    <g id="stair-STAIR-A" data-connector-id="STAIR-A" data-id-status="provisional">
+    <g id="stair-STAIR-A" data-connector-id="STAIR-A" data-id-status="provisional" data-node-id="F1-STAIR-A-EAST" data-connector-status="cross-floor-unconfirmed">
       <rect id="stair-STAIR-A-floor" x="819.36" y="271.86667" width="47.04" height="50.48" fill="#eef2f5" stroke="none" />
       <path id="stair-STAIR-A-detail-001" d="M 842.88,273.307 L 842.88,308.667" data-source-id="path375-7" />
       <path id="stair-STAIR-A-detail-002" d="M 842.88,278.107 L 860.64,278.107" data-source-id="path377-1" />
@@ -487,8 +489,9 @@
       <path id="stair-STAIR-A-detail-021" d="M 842.88,301.467 L 860.64,301.467" data-source-id="path399-3" />
       <path id="stair-STAIR-A-detail-022" d="M 842.88,304.827 L 860.64,304.827" data-source-id="path400-7" />
       <path id="stair-STAIR-A-detail-023" d="M 842.88,308.187 L 860.64,308.187" data-source-id="path401-2" />
+      <title id="title-F1-STAIR-A-EAST">1F A棟東側樓梯（甲梯）：依 1F 圖面建立的本層候選接點；實際平台進出動線、使用權限及跨層同座關係待確認，未建立跨層邊。</title>
     </g>
-    <g id="stair-STAIR-B" data-connector-id="STAIR-B" data-id-status="provisional">
+    <g id="stair-STAIR-B" data-connector-id="STAIR-B" data-id-status="provisional" data-node-id="F1-STAIR-A-WEST" data-connector-status="cross-floor-unconfirmed">
       <rect id="stair-STAIR-B-floor" x="36.08" y="251.70667" width="35.28" height="60.96" fill="#eef2f5" stroke="none" />
       <path id="stair-STAIR-B-detail-001" d="M 71.36,251.707 L 36.08,251.707" data-source-id="path584-8" />
       <path id="stair-STAIR-B-detail-002" d="M 71.36,268.107 L 53.68,268.107 L 53.68,296.267 L 71.36,296.267" data-source-id="path585-1" />
@@ -554,8 +557,10 @@
       <path id="stair-STAIR-B-detail-062" d="M 44.88,273.467 L 44.88,274.507" data-source-id="path659-5" />
       <path id="stair-STAIR-B-detail-063" d="M 44.88,276.107 L 44.88,277.227" data-source-id="path660-7" />
       <path id="stair-STAIR-B-detail-064" d="M 44.88,278.827 L 44.88,280.027" data-source-id="path661-1" />
+      <title id="title-F1-STAIR-A-WEST">1F A棟西側樓梯外側平台（乙梯，入口待確認）：依 1F 圖面建立的本層候選接點；實際平台進出動線、使用權限及跨層同座關係待確認，未建立跨層邊。 原圖缺少明確進出口，僅接至外側平台，保留原牆體。</title>
+      <rect id="stair-STAIR-B-landing" x="71.36" y="251.70667" width="39.28" height="60.96" fill="none" stroke="none" data-role="candidate-landing-access-unconfirmed" />
     </g>
-    <g id="stair-STAIR-C" data-connector-id="STAIR-C" data-id-status="provisional">
+    <g id="stair-STAIR-C" data-connector-id="STAIR-C" data-id-status="provisional" data-node-id="F1-STAIR-B-WEST" data-connector-status="cross-floor-unconfirmed">
       <rect id="stair-STAIR-C-floor" x="819.36" y="492.02667" width="47.04" height="48.24" fill="#eef2f5" stroke="none" />
       <path id="stair-STAIR-C-detail-001" d="M 839.84,540.267 L 842.88,540.267" data-source-id="path335-5" />
       <path id="stair-STAIR-C-detail-002" d="M 860.64,540.267 L 866.4,540.267" data-source-id="path336-2" />
@@ -572,8 +577,9 @@
       <path id="stair-STAIR-C-detail-013" d="M 857.92,506.667 L 860.64,506.667" data-source-id="path360-9" />
       <path id="stair-STAIR-C-detail-014" d="M 860.64,505.627 L 842.88,512.347" data-source-id="path361-8" />
       <path id="stair-STAIR-C-detail-015" d="M 825.2,540.267 L 825.2,492.027 L 860.64,492.027 L 860.64,505.627" data-source-id="path362-1" />
+      <title id="title-F1-STAIR-B-WEST">1F B棟西側樓梯（丙梯）：依 1F 圖面建立的本層候選接點；實際平台進出動線、使用權限及跨層同座關係待確認，未建立跨層邊。</title>
     </g>
-    <g id="stair-STAIR-WEST-ANNEX" data-connector-id="STAIR-WEST-ANNEX" data-id-status="provisional">
+    <g id="stair-STAIR-WEST-ANNEX" data-connector-id="STAIR-WEST-ANNEX" data-id-status="provisional" data-node-id="F1-STAIR-WEST-ANNEX" data-connector-status="cross-floor-unconfirmed">
       <rect id="stair-STAIR-WEST-ANNEX-floor" x="110.64" y="326.74667" width="58.88" height="40.8" fill="#eef2f5" stroke="none" />
       <path id="stair-STAIR-WEST-ANNEX-detail-001" d="M 112.72,344.507 L 148.08,344.507" data-source-id="path540-4" />
       <path id="stair-STAIR-WEST-ANNEX-detail-002" d="M 110.64,326.747 L 169.52,326.747" data-source-id="path541-8" />
@@ -600,11 +606,12 @@
       <path id="stair-STAIR-WEST-ANNEX-detail-023" d="M 144.32,344.507 L 144.32,326.747" data-source-id="path562-2" />
       <path id="stair-STAIR-WEST-ANNEX-detail-024" d="M 147.6,344.507 L 147.6,326.747" data-source-id="path563-9" />
       <path id="stair-STAIR-WEST-ANNEX-detail-025" d="M 110.64,362.187 L 110.64,367.547" data-source-id="path565-7" />
+      <title id="title-F1-STAIR-WEST-ANNEX">1F 西南側附屬樓梯（通行待確認）：依 1F 圖面建立的本層候選接點；實際平台進出動線、使用權限及跨層同座關係待確認，未建立跨層邊。 暫經西南側對外門 ENTRANCE-A-SW 到達，不假定連至 2F 或 3F。</title>
     </g>
   </g>
   <!--05 電梯-->
   <g id="elevators" inkscape:groupmode="layer" inkscape:label="05 電梯" fill="none" stroke="#466970" stroke-width="0.5" stroke-linecap="round" stroke-linejoin="round">
-    <g id="elevator-ELEV-A" data-connector-id="ELEV-A" data-id-status="provisional">
+    <g id="elevator-ELEV-A" data-connector-id="ELEV-A" data-id-status="provisional" data-node-id="F1-ELEV-A-EAST" data-connector-status="cross-floor-unconfirmed">
       <rect id="elevator-ELEV-A-floor" x="829" y="228.18667" width="33.48" height="29.44" fill="#ebf3f4" stroke="none" />
       <path id="elevator-ELEV-A-detail-001" d="M 860.64,228.187 L 860.64,235.707" data-source-id="path443-3" />
       <path id="elevator-ELEV-A-detail-002" d="M 858.64,237.627 L 859.36,237.467 L 860,237.067 L 860.4,236.427 L 860.56,235.707" data-source-id="path444-9" />
@@ -618,8 +625,9 @@
       <path id="elevator-ELEV-A-detail-011" d="M 858.4,237.707 L 858.64,237.707" data-source-id="path457-0" />
       <path id="elevator-ELEV-A-detail-012" d="M 833.04,252.187 L 833.04,233.547 L 830.16,233.547 L 830.16,252.187 Z" data-source-id="path458-1" />
       <path id="elevator-ELEV-A-detail-014" d="M 831.6,255.147 L 831.6,230.587" data-source-id="path460-6" />
+      <title id="title-F1-ELEV-A-EAST">1F A棟東側電梯：依 1F 圖面建立的本層候選接點；實際平台進出動線、使用權限及跨層同座關係待確認，未建立跨層邊。</title>
     </g>
-    <g id="elevator-ELEV-B" data-connector-id="ELEV-B" data-id-status="provisional">
+    <g id="elevator-ELEV-B" data-connector-id="ELEV-B" data-id-status="provisional" data-node-id="F1-ELEV-A-WEST" data-connector-status="cross-floor-unconfirmed">
       <rect id="elevator-ELEV-B-floor" x="36.08" y="222.26667" width="35.28" height="29.44" fill="#ebf3f4" stroke="none" />
       <path id="elevator-ELEV-B-detail-001" d="M 36.08,222.267 L 71.36,222.267 L 71.36,229.867" data-source-id="path534-6" />
       <path id="elevator-ELEV-B-detail-002" d="M 71.36,244.107 L 71.2,243.387 L 70.8,242.747 L 70.16,242.347 L 69.44,242.187" data-source-id="path536-2" />
@@ -631,6 +639,7 @@
       <path id="elevator-ELEV-B-detail-010" d="M 40,249.227 L 40,224.747" data-source-id="path573-5" />
       <path id="elevator-ELEV-B-detail-011" d="M 68.8,231.787 L 69.44,231.787 L 70.16,231.627 L 70.8,231.227 L 71.2,230.587 L 71.36,229.867" data-source-id="path574-9" />
       <path id="elevator-ELEV-B-detail-012" d="M 68.8,242.187 L 69.44,242.187" data-source-id="path575-1" />
+      <title id="title-F1-ELEV-A-WEST">1F A棟西側電梯：依 1F 圖面建立的本層候選接點；實際平台進出動線、使用權限及跨層同座關係待確認，未建立跨層邊。</title>
     </g>
   </g>
   <!--06 門扇與開門方向（不屬於牆體）-->
@@ -1031,150 +1040,178 @@
     <path id="fixture-012" d="M 74.24,304.907 L 74.24,306.747 L 74.08,306.907 L 74.56,306.907 L 74.56,306.827 L 74.4,306.827 L 74.4,306.667 L 74.32,306.667 L 74.32,305.067 L 74.4,305.067" data-source-id="path669-7" fill="#222222" stroke="none" />
     <path id="fixture-013" d="M 74.4,304.667 L 74.08,304.667 L 74.08,304.747 L 74.16,304.747 L 74.16,304.827 L 74.24,304.827 L 74.24,304.907 L 74.4,305.067 L 75.52,306.987 L 75.44,306.427" data-source-id="path670-4" fill="#222222" stroke="none" />
     <path id="fixture-014" d="M 75.68,304.667 L 75.2,304.667 L 75.2,304.747 L 75.28,304.747 L 75.36,304.827 L 75.36,305.067 L 75.44,305.147 L 75.44,306.427 L 75.52,306.987 L 75.52,304.747 L 75.68,304.747" data-source-id="path671-8" fill="#222222" stroke="none" />
+    <g id="reference-A129-NW" data-role="registration-control-point" data-floor="1" data-status="site-correspondence-pending" data-control-point-id="calibration-A129-NW" data-u="36.08" data-v="160.42667">
+      <title id="reference-A129-NW-title-F1">A129／A213／A313 西北牆線對齊控制點；不是世界原點。</title>
+      <circle id="reference-A129-NW-dot-F1" cx="36.08" cy="160.42667" r="2" fill="#c43882" stroke="#ffffff" stroke-width=".5" />
+      <line id="reference-A129-NW-horizontal-F1" x1="31.08" y1="160.42667" x2="41.08" y2="160.42667" stroke="#c43882" stroke-width=".6" />
+      <line id="reference-A129-NW-vertical-F1" x1="36.08" y1="155.42667" x2="36.08" y2="165.42667" stroke="#c43882" stroke-width=".6" />
+    </g>
+    <g id="reference-origin-eng5" data-role="coordinate-reference" data-reference-id="ENG5_ORIGIN_F1_VIEWBOX_TOP_LEFT" data-floor="1" data-origin-u="0" data-origin-v="0" data-status="origin_defined_scale_pending">
+      <title id="reference-origin-eng5-title-F1">正式原點：1F viewBox 左上角的本層水平投影；上層高度待測。</title>
+      <circle id="reference-origin-eng5-dot-F1" cx="0" cy="0" r="1.5" fill="#c43882" stroke="none" />
+      <line id="reference-origin-eng5-x-F1" x1="0" y1="0" x2="8" y2="0" stroke="#c43882" stroke-width=".8" />
+      <line id="reference-origin-eng5-z-F1" x1="0" y1="0" x2="0" y2="8" stroke="#c43882" stroke-width=".8" />
+    </g>
   </g>
   <!--08 導航錨點（graph 草稿對應）-->
-  <g id="nav-anchors" inkscape:groupmode="layer" inkscape:label="08 導航錨點（graph 草稿對應）" display="none" data-coordinate-status="unmeasured" data-graph="../drafts/floor-1/graph.json">
-    <circle id="anchor-F1-C-001" data-node-id="F1-C-001" cx="90" cy="202.5" r=".8" />
-    <circle id="anchor-F1-C-002" data-node-id="F1-C-002" cx="507.5" cy="202.5" r=".8" />
-    <circle id="anchor-F1-C-003" data-node-id="F1-C-003" cx="882.5" cy="202.5" r=".8" />
-    <circle id="anchor-F1-C-004" data-node-id="F1-C-004" cx="935" cy="202.5" r=".8" />
-    <circle id="anchor-F1-C-005" data-node-id="F1-C-005" cx="90" cy="176" r=".8" />
-    <circle id="anchor-F1-C-006" data-node-id="F1-C-006" cx="90" cy="312.5" r=".8" />
-    <circle id="anchor-F1-C-007" data-node-id="F1-C-007" cx="882.5" cy="554" r=".8" />
-    <circle id="anchor-F1-C-008" data-node-id="F1-C-008" cx="882.5" cy="632.5" r=".8" />
-    <circle id="anchor-F1-C-009" data-node-id="F1-C-009" cx="637.5" cy="554" r=".8" />
-    <circle id="anchor-F1-C-010" data-node-id="F1-C-010" cx="1074" cy="554" r=".8" />
-    <circle id="anchor-F1-C-011" data-node-id="F1-C-011" cx="205.68" cy="202.5" r=".8" />
-    <circle id="anchor-F1-C-012" data-node-id="F1-C-012" cx="254.6" cy="202.5" r=".8" />
-    <circle id="anchor-F1-C-013" data-node-id="F1-C-013" cx="284.76" cy="202.5" r=".8" />
-    <circle id="anchor-F1-C-014" data-node-id="F1-C-014" cx="378.96" cy="202.5" r=".8" />
-    <circle id="anchor-F1-C-015" data-node-id="F1-C-015" cx="392" cy="202.5" r=".8" />
-    <circle id="anchor-F1-C-016" data-node-id="F1-C-016" cx="433.28" cy="202.5" r=".8" />
-    <circle id="anchor-F1-C-017" data-node-id="F1-C-017" cx="491.84" cy="202.5" r=".8" />
-    <circle id="anchor-F1-C-018" data-node-id="F1-C-018" cx="524.24" cy="202.5" r=".8" />
-    <circle id="anchor-F1-C-019" data-node-id="F1-C-019" cx="703" cy="164" r=".8" />
-    <circle id="anchor-F1-C-020" data-node-id="F1-C-020" cx="727.5" cy="164" r=".8" />
-    <circle id="anchor-F1-C-021" data-node-id="F1-C-021" cx="727.5" cy="202.5" r=".8" />
-    <circle id="anchor-F1-C-022" data-node-id="F1-C-022" cx="752.5" cy="164" r=".8" />
-    <circle id="anchor-F1-C-023" data-node-id="F1-C-023" cx="717.5" cy="171" r=".8" />
-    <circle id="anchor-F1-C-024" data-node-id="F1-C-024" cx="717.5" cy="202.5" r=".8" />
-    <circle id="anchor-F1-C-025" data-node-id="F1-C-025" cx="755" cy="171" r=".8" />
-    <circle id="anchor-F1-C-026" data-node-id="F1-C-026" cx="755" cy="202.5" r=".8" />
-    <circle id="anchor-F1-C-027" data-node-id="F1-C-027" cx="128.84" cy="202.5" r=".8" />
-    <circle id="anchor-F1-C-028" data-node-id="F1-C-028" cx="156.96" cy="202.5" r=".8" />
-    <circle id="anchor-F1-C-029" data-node-id="F1-C-029" cx="203" cy="202.5" r=".8" />
-    <circle id="anchor-F1-C-030" data-node-id="F1-C-030" cx="301.36" cy="202.5" r=".8" />
-    <circle id="anchor-F1-C-031" data-node-id="F1-C-031" cx="314.48" cy="202.5" r=".8" />
-    <circle id="anchor-F1-C-032" data-node-id="F1-C-032" cx="356.4" cy="202.5" r=".8" />
-    <circle id="anchor-F1-C-033" data-node-id="F1-C-033" cx="396.12" cy="202.5" r=".8" />
-    <circle id="anchor-F1-C-034" data-node-id="F1-C-034" cx="440.92" cy="202.5" r=".8" />
-    <circle id="anchor-F1-C-035" data-node-id="F1-C-035" cx="482.44" cy="202.5" r=".8" />
-    <circle id="anchor-F1-C-036" data-node-id="F1-C-036" cx="565.2" cy="202.5" r=".8" />
-    <circle id="anchor-F1-C-037" data-node-id="F1-C-037" cx="669.96" cy="202.5" r=".8" />
-    <circle id="anchor-F1-C-038" data-node-id="F1-C-038" cx="641.68" cy="554" r=".8" />
-    <circle id="anchor-F1-C-039" data-node-id="F1-C-039" cx="688.8" cy="554" r=".8" />
-    <circle id="anchor-F1-C-040" data-node-id="F1-C-040" cx="735.92" cy="554" r=".8" />
-    <circle id="anchor-F1-C-041" data-node-id="F1-C-041" cx="783.04" cy="554" r=".8" />
-    <circle id="anchor-F1-C-042" data-node-id="F1-C-042" cx="916.56" cy="554" r=".8" />
-    <circle id="anchor-F1-C-043" data-node-id="F1-C-043" cx="1070.8" cy="554" r=".8" />
-    <circle id="anchor-F1-C-044" data-node-id="F1-C-044" cx="667.12" cy="554" r=".8" />
-    <circle id="anchor-F1-C-045" data-node-id="F1-C-045" cx="714.24" cy="554" r=".8" />
-    <circle id="anchor-F1-C-046" data-node-id="F1-C-046" cx="761.36" cy="554" r=".8" />
-    <circle id="anchor-F1-C-047" data-node-id="F1-C-047" cx="808.48" cy="554" r=".8" />
-    <circle id="anchor-F1-C-048" data-node-id="F1-C-048" cx="960.72" cy="554" r=".8" />
-    <circle id="anchor-F1-C-049" data-node-id="F1-C-049" cx="1004.88" cy="554" r=".8" />
-    <circle id="anchor-F1-C-050" data-node-id="F1-C-050" cx="1049.04" cy="554" r=".8" />
-    <circle id="anchor-F1-C-051" data-node-id="F1-C-051" cx="90" cy="203" r=".8" />
-    <circle id="anchor-F1-C-052" data-node-id="F1-C-052" cx="882.5" cy="395.70684" r=".8" />
-    <circle id="anchor-A129" data-node-id="A129" cx="52" cy="172.5" r=".8" />
-    <circle id="anchor-A129-door" data-node-id="A129#door" cx="71.36" cy="176.26684" r=".8" />
-    <circle id="anchor-A125" data-node-id="A125" cx="189" cy="135" r=".8" />
-    <circle id="anchor-A125-door" data-node-id="A125#door" cx="205.68" cy="177.14684" r=".8" />
-    <circle id="anchor-A123" data-node-id="A123" cx="240" cy="135" r=".8" />
-    <circle id="anchor-A123-door" data-node-id="A123#door" cx="254.6" cy="177.14684" r=".8" />
-    <circle id="anchor-A121" data-node-id="A121" cx="295" cy="160" r=".8" />
-    <circle id="anchor-A121-door" data-node-id="A121#door" cx="284.76" cy="177.14684" r=".8" />
-    <circle id="anchor-TEMP-A119-N" data-node-id="TEMP-A119-N" cx="364.5" cy="150" r=".8" />
-    <circle id="anchor-TEMP-A119-N-door" data-node-id="TEMP-A119-N#door" cx="378.96" cy="177.14684" r=".8" />
-    <circle id="anchor-A117" data-node-id="A117" cx="405" cy="135" r=".8" />
-    <circle id="anchor-A117-door" data-node-id="A117#door" cx="392" cy="177.14684" r=".8" />
-    <circle id="anchor-A115-1" data-node-id="A115-1" cx="443" cy="135" r=".8" />
-    <circle id="anchor-A115-1-door" data-node-id="A115-1#door" cx="433.28" cy="177.14684" r=".8" />
-    <circle id="anchor-A115" data-node-id="A115" cx="479" cy="135" r=".8" />
-    <circle id="anchor-A115-door" data-node-id="A115#door" cx="491.84" cy="177.14684" r=".8" />
-    <circle id="anchor-A111" data-node-id="A111" cx="535" cy="135" r=".8" />
-    <circle id="anchor-A111-door" data-node-id="A111#door" cx="524.24" cy="177.14684" r=".8" />
-    <circle id="anchor-A107" data-node-id="A107" cx="680" cy="112.5" r=".8" />
-    <circle id="anchor-A107-door" data-node-id="A107#door" cx="703.84" cy="151.62683" r=".8" />
-    <circle id="anchor-A103" data-node-id="A103" cx="760" cy="112.5" r=".8" />
-    <circle id="anchor-A103-door" data-node-id="A103#door" cx="752.88" cy="151.62683" r=".8" />
-    <circle id="anchor-A109" data-node-id="A109" cx="675" cy="164" r=".8" />
-    <circle id="anchor-A109-door" data-node-id="A109#door" cx="697.92" cy="170.42683" r=".8" />
-    <circle id="anchor-A101" data-node-id="A101" cx="790" cy="164" r=".8" />
-    <circle id="anchor-A101-door" data-node-id="A101#door" cx="771.92" cy="170.42683" r=".8" />
-    <circle id="anchor-A124" data-node-id="A124" cx="131" cy="255" r=".8" />
-    <circle id="anchor-A124-door" data-node-id="A124#door" cx="128.84" cy="228.18684" r=".8" />
-    <circle id="anchor-A122" data-node-id="A122" cx="170" cy="245" r=".8" />
-    <circle id="anchor-A122-door" data-node-id="A122#door" cx="156.96" cy="228.18684" r=".8" />
-    <circle id="anchor-A120" data-node-id="A120" cx="209" cy="245" r=".8" />
-    <circle id="anchor-A120-door" data-node-id="A120#door" cx="203" cy="228.18684" r=".8" />
-    <circle id="anchor-TEMP-A119-S" data-node-id="TEMP-A119-S" cx="248.5" cy="245" r=".8" />
-    <circle id="anchor-TEMP-A119-S-door" data-node-id="TEMP-A119-S#door" cx="229.92" cy="234.66683" r=".8" />
-    <circle id="anchor-A118" data-node-id="A118" cx="288" cy="245" r=".8" />
-    <circle id="anchor-A118-door" data-node-id="A118#door" cx="301.36" cy="228.18684" r=".8" />
-    <circle id="anchor-A116" data-node-id="A116" cx="327" cy="265" r=".8" />
-    <circle id="anchor-A116-door" data-node-id="A116#door" cx="314.48" cy="228.18684" r=".8" />
-    <circle id="anchor-TEMP-A114-W" data-node-id="TEMP-A114-W" cx="365" cy="252.5" r=".8" />
-    <circle id="anchor-TEMP-A114-W-door" data-node-id="TEMP-A114-W#door" cx="356.4" cy="228.18684" r=".8" />
-    <circle id="anchor-A112" data-node-id="A112" cx="404.5" cy="246.5" r=".8" />
-    <circle id="anchor-A112-door" data-node-id="A112#door" cx="396.12" cy="228.18684" r=".8" />
-    <circle id="anchor-TEMP-A114-E" data-node-id="TEMP-A114-E" cx="447" cy="265" r=".8" />
-    <circle id="anchor-TEMP-A114-E-door" data-node-id="TEMP-A114-E#door" cx="440.92" cy="228.18684" r=".8" />
-    <circle id="anchor-A108" data-node-id="A108" cx="485" cy="265" r=".8" />
-    <circle id="anchor-A108-door" data-node-id="A108#door" cx="482.44" cy="228.18684" r=".8" />
-    <circle id="anchor-A106" data-node-id="A106" cx="514.5" cy="265" r=".8" />
-    <circle id="anchor-A106-door" data-node-id="A106#door" cx="524.24" cy="228.18684" r=".8" />
-    <circle id="anchor-A104" data-node-id="A104" cx="553.5" cy="265" r=".8" />
-    <circle id="anchor-A104-door" data-node-id="A104#door" cx="565.2" cy="228.18684" r=".8" />
-    <circle id="anchor-A102" data-node-id="A102" cx="725" cy="272.5" r=".8" />
-    <circle id="anchor-A102-door" data-node-id="A102#door" cx="669.96" cy="228.18684" r=".8" />
-    <circle id="anchor-B113" data-node-id="B113" cx="654" cy="512.5" r=".8" />
-    <circle id="anchor-B113-door" data-node-id="B113#door" cx="641.68" cy="540.26684" r=".8" />
-    <circle id="anchor-B111" data-node-id="B111" cx="701" cy="512.5" r=".8" />
-    <circle id="anchor-B111-door" data-node-id="B111#door" cx="688.8" cy="540.26684" r=".8" />
-    <circle id="anchor-B109" data-node-id="B109" cx="748.5" cy="512.5" r=".8" />
-    <circle id="anchor-B109-door" data-node-id="B109#door" cx="735.92" cy="540.26684" r=".8" />
-    <circle id="anchor-B107" data-node-id="B107" cx="795" cy="512.5" r=".8" />
-    <circle id="anchor-B107-door" data-node-id="B107#door" cx="783.04" cy="540.26684" r=".8" />
-    <circle id="anchor-B105" data-node-id="B105" cx="950" cy="512.5" r=".8" />
-    <circle id="anchor-B105-door" data-node-id="B105#door" cx="916.56" cy="540.26684" r=".8" />
-    <circle id="anchor-B103" data-node-id="B103" cx="1015" cy="512.5" r=".8" />
-    <circle id="anchor-B103-door" data-node-id="B103#door" cx="994" cy="526.50683" r=".8" />
-    <circle id="anchor-B101" data-node-id="B101" cx="1060" cy="512.5" r=".8" />
-    <circle id="anchor-B101-door" data-node-id="B101#door" cx="1070.8" cy="540.26684" r=".8" />
-    <circle id="anchor-B116" data-node-id="B116" cx="654" cy="593.5" r=".8" />
-    <circle id="anchor-B116-door" data-node-id="B116#door" cx="667.12" cy="568.74683" r=".8" />
-    <circle id="anchor-B114" data-node-id="B114" cx="701" cy="593.5" r=".8" />
-    <circle id="anchor-B114-door" data-node-id="B114#door" cx="714.24" cy="568.74683" r=".8" />
-    <circle id="anchor-B112" data-node-id="B112" cx="748.5" cy="593.5" r=".8" />
-    <circle id="anchor-B112-door" data-node-id="B112#door" cx="761.36" cy="568.74683" r=".8" />
-    <circle id="anchor-B110" data-node-id="B110" cx="795" cy="593.5" r=".8" />
-    <circle id="anchor-B110-door" data-node-id="B110#door" cx="808.48" cy="568.74683" r=".8" />
-    <circle id="anchor-B108" data-node-id="B108" cx="927" cy="593.5" r=".8" />
-    <circle id="anchor-B108-door" data-node-id="B108#door" cx="916.56" cy="568.74683" r=".8" />
-    <circle id="anchor-B106" data-node-id="B106" cx="971" cy="593.5" r=".8" />
-    <circle id="anchor-B106-door" data-node-id="B106#door" cx="960.72" cy="568.74683" r=".8" />
-    <circle id="anchor-B104" data-node-id="B104" cx="1015.5" cy="593.5" r=".8" />
-    <circle id="anchor-B104-door" data-node-id="B104#door" cx="1004.88" cy="568.74683" r=".8" />
-    <circle id="anchor-B102" data-node-id="B102" cx="1060" cy="593.5" r=".8" />
-    <circle id="anchor-B102-door" data-node-id="B102#door" cx="1049.04" cy="568.74683" r=".8" />
-    <circle id="anchor-ENTRANCE-A-W" data-node-id="ENTRANCE-A-W" cx="49.76" cy="203.62667" r=".8" />
-    <circle id="anchor-ENTRANCE-A-NW" data-node-id="ENTRANCE-A-NW" cx="91" cy="164.34683" r=".8" />
-    <circle id="anchor-ENTRANCE-A-SW" data-node-id="ENTRANCE-A-SW" cx="91" cy="321.38684" r=".8" />
-    <circle id="anchor-ENTRANCE-A-N" data-node-id="ENTRANCE-A-N" cx="935.16" cy="177.14684" r=".8" />
-    <circle id="anchor-ENTRANCE-LINK-E" data-node-id="ENTRANCE-LINK-E" cx="905.68" cy="395.70684" r=".8" />
-    <circle id="anchor-ENTRANCE-B-E" data-node-id="ENTRANCE-B-E" cx="1082.4" cy="554.50667" r=".8" />
-    <circle id="anchor-ENTRANCE-B-S" data-node-id="ENTRANCE-B-S" cx="878.68" cy="646.26684" r=".8" />
+  <g id="nav-anchors" xmlns:inkscape="http://www.inkscape.org/namespaces/inkscape" inkscape:groupmode="layer" inkscape:label="08 導航錨點（Graph 對應）" display="none" data-graph="../drafts/floor-1/graph.json">
+    <circle id="anchor-F1-C-001" data-node-id="F1-C-001" cx="90" cy="202.5" r="0.8" />
+    <circle id="anchor-F1-C-002" data-node-id="F1-C-002" cx="507.5" cy="202.5" r="0.8" />
+    <circle id="anchor-F1-C-003" data-node-id="F1-C-003" cx="882.5" cy="202.5" r="0.8" />
+    <circle id="anchor-F1-C-004" data-node-id="F1-C-004" cx="935" cy="202.5" r="0.8" />
+    <circle id="anchor-F1-C-005" data-node-id="F1-C-005" cx="90" cy="176" r="0.8" />
+    <circle id="anchor-F1-C-006" data-node-id="F1-C-006" cx="90" cy="312.5" r="0.8" />
+    <circle id="anchor-F1-C-007" data-node-id="F1-C-007" cx="882.5" cy="554" r="0.8" />
+    <circle id="anchor-F1-C-008" data-node-id="F1-C-008" cx="882.5" cy="632.5" r="0.8" />
+    <circle id="anchor-F1-C-009" data-node-id="F1-C-009" cx="637.5" cy="554" r="0.8" />
+    <circle id="anchor-F1-C-010" data-node-id="F1-C-010" cx="1074" cy="554" r="0.8" />
+    <circle id="anchor-F1-C-011" data-node-id="F1-C-011" cx="205.68" cy="202.5" r="0.8" />
+    <circle id="anchor-F1-C-012" data-node-id="F1-C-012" cx="254.6" cy="202.5" r="0.8" />
+    <circle id="anchor-F1-C-013" data-node-id="F1-C-013" cx="284.76" cy="202.5" r="0.8" />
+    <circle id="anchor-F1-C-014" data-node-id="F1-C-014" cx="378.96" cy="202.5" r="0.8" />
+    <circle id="anchor-F1-C-015" data-node-id="F1-C-015" cx="392" cy="202.5" r="0.8" />
+    <circle id="anchor-F1-C-016" data-node-id="F1-C-016" cx="433.28" cy="202.5" r="0.8" />
+    <circle id="anchor-F1-C-017" data-node-id="F1-C-017" cx="491.84" cy="202.5" r="0.8" />
+    <circle id="anchor-F1-C-018" data-node-id="F1-C-018" cx="524.24" cy="202.5" r="0.8" />
+    <circle id="anchor-F1-C-019" data-node-id="F1-C-019" cx="703" cy="164" r="0.8" />
+    <circle id="anchor-F1-C-020" data-node-id="F1-C-020" cx="727.5" cy="164" r="0.8" />
+    <circle id="anchor-F1-C-021" data-node-id="F1-C-021" cx="727.5" cy="202.5" r="0.8" />
+    <circle id="anchor-F1-C-022" data-node-id="F1-C-022" cx="752.5" cy="164" r="0.8" />
+    <circle id="anchor-F1-C-023" data-node-id="F1-C-023" cx="717.5" cy="171" r="0.8" />
+    <circle id="anchor-F1-C-024" data-node-id="F1-C-024" cx="717.5" cy="202.5" r="0.8" />
+    <circle id="anchor-F1-C-025" data-node-id="F1-C-025" cx="755" cy="171" r="0.8" />
+    <circle id="anchor-F1-C-026" data-node-id="F1-C-026" cx="755" cy="202.5" r="0.8" />
+    <circle id="anchor-F1-C-027" data-node-id="F1-C-027" cx="128.84" cy="202.5" r="0.8" />
+    <circle id="anchor-F1-C-028" data-node-id="F1-C-028" cx="156.96" cy="202.5" r="0.8" />
+    <circle id="anchor-F1-C-029" data-node-id="F1-C-029" cx="203" cy="202.5" r="0.8" />
+    <circle id="anchor-F1-C-030" data-node-id="F1-C-030" cx="301.36" cy="202.5" r="0.8" />
+    <circle id="anchor-F1-C-031" data-node-id="F1-C-031" cx="314.48" cy="202.5" r="0.8" />
+    <circle id="anchor-F1-C-032" data-node-id="F1-C-032" cx="356.4" cy="202.5" r="0.8" />
+    <circle id="anchor-F1-C-033" data-node-id="F1-C-033" cx="396.12" cy="202.5" r="0.8" />
+    <circle id="anchor-F1-C-034" data-node-id="F1-C-034" cx="440.92" cy="202.5" r="0.8" />
+    <circle id="anchor-F1-C-035" data-node-id="F1-C-035" cx="482.44" cy="202.5" r="0.8" />
+    <circle id="anchor-F1-C-036" data-node-id="F1-C-036" cx="565.2" cy="202.5" r="0.8" />
+    <circle id="anchor-F1-C-037" data-node-id="F1-C-037" cx="669.96" cy="202.5" r="0.8" />
+    <circle id="anchor-F1-C-038" data-node-id="F1-C-038" cx="641.68" cy="554" r="0.8" />
+    <circle id="anchor-F1-C-039" data-node-id="F1-C-039" cx="688.8" cy="554" r="0.8" />
+    <circle id="anchor-F1-C-040" data-node-id="F1-C-040" cx="735.92" cy="554" r="0.8" />
+    <circle id="anchor-F1-C-041" data-node-id="F1-C-041" cx="783.04" cy="554" r="0.8" />
+    <circle id="anchor-F1-C-042" data-node-id="F1-C-042" cx="916.56" cy="554" r="0.8" />
+    <circle id="anchor-F1-C-043" data-node-id="F1-C-043" cx="1070.8" cy="554" r="0.8" />
+    <circle id="anchor-F1-C-044" data-node-id="F1-C-044" cx="667.12" cy="554" r="0.8" />
+    <circle id="anchor-F1-C-045" data-node-id="F1-C-045" cx="714.24" cy="554" r="0.8" />
+    <circle id="anchor-F1-C-046" data-node-id="F1-C-046" cx="761.36" cy="554" r="0.8" />
+    <circle id="anchor-F1-C-047" data-node-id="F1-C-047" cx="808.48" cy="554" r="0.8" />
+    <circle id="anchor-F1-C-048" data-node-id="F1-C-048" cx="960.72" cy="554" r="0.8" />
+    <circle id="anchor-F1-C-049" data-node-id="F1-C-049" cx="1004.88" cy="554" r="0.8" />
+    <circle id="anchor-F1-C-050" data-node-id="F1-C-050" cx="1049.04" cy="554" r="0.8" />
+    <circle id="anchor-F1-C-051" data-node-id="F1-C-051" cx="90" cy="203" r="0.8" />
+    <circle id="anchor-F1-C-052" data-node-id="F1-C-052" cx="882.5" cy="395.70684" r="0.8" />
+    <circle id="anchor-F1-C-053" data-node-id="F1-C-053" cx="842" cy="265" r="0.8" />
+    <circle id="anchor-F1-C-054" data-node-id="F1-C-054" cx="882.5" cy="265" r="0.8" />
+    <circle id="anchor-F1-C-055" data-node-id="F1-C-055" cx="90" cy="275" r="0.8" />
+    <circle id="anchor-F1-C-056" data-node-id="F1-C-056" cx="833" cy="554" r="0.8" />
+    <circle id="anchor-F1-C-057" data-node-id="F1-C-057" cx="91" cy="347" r="0.8" />
+    <circle id="anchor-F1-C-058" data-node-id="F1-C-058" cx="91" cy="332" r="0.8" />
+    <circle id="anchor-F1-C-059" data-node-id="F1-C-059" cx="867" cy="242.90667" r="0.8" />
+    <circle id="anchor-F1-C-060" data-node-id="F1-C-060" cx="882.5" cy="242.90667" r="0.8" />
+    <circle id="anchor-F1-C-061" data-node-id="F1-C-061" cx="80" cy="236.98667" r="0.8" />
+    <circle id="anchor-F1-C-062" data-node-id="F1-C-062" cx="90" cy="236.98667" r="0.8" />
+    <circle id="anchor-A129" data-node-id="A129" cx="52" cy="172.5" r="0.8" />
+    <circle id="anchor-A129-door" data-node-id="A129#door" cx="71.36" cy="176.26684" r="0.8" />
+    <circle id="anchor-A125" data-node-id="A125" cx="189" cy="135" r="0.8" />
+    <circle id="anchor-A125-door" data-node-id="A125#door" cx="205.68" cy="177.14684" r="0.8" />
+    <circle id="anchor-A123" data-node-id="A123" cx="240" cy="135" r="0.8" />
+    <circle id="anchor-A123-door" data-node-id="A123#door" cx="254.6" cy="177.14684" r="0.8" />
+    <circle id="anchor-A121" data-node-id="A121" cx="295" cy="160" r="0.8" />
+    <circle id="anchor-A121-door" data-node-id="A121#door" cx="284.76" cy="177.14684" r="0.8" />
+    <circle id="anchor-TEMP-A119-N" data-node-id="TEMP-A119-N" cx="364.5" cy="150" r="0.8" />
+    <circle id="anchor-TEMP-A119-N-door" data-node-id="TEMP-A119-N#door" cx="378.96" cy="177.14684" r="0.8" />
+    <circle id="anchor-A117" data-node-id="A117" cx="405" cy="135" r="0.8" />
+    <circle id="anchor-A117-door" data-node-id="A117#door" cx="392" cy="177.14684" r="0.8" />
+    <circle id="anchor-A115-1" data-node-id="A115-1" cx="443" cy="135" r="0.8" />
+    <circle id="anchor-A115-1-door" data-node-id="A115-1#door" cx="433.28" cy="177.14684" r="0.8" />
+    <circle id="anchor-A115" data-node-id="A115" cx="479" cy="135" r="0.8" />
+    <circle id="anchor-A115-door" data-node-id="A115#door" cx="491.84" cy="177.14684" r="0.8" />
+    <circle id="anchor-A111" data-node-id="A111" cx="535" cy="135" r="0.8" />
+    <circle id="anchor-A111-door" data-node-id="A111#door" cx="524.24" cy="177.14684" r="0.8" />
+    <circle id="anchor-A107" data-node-id="A107" cx="680" cy="112.5" r="0.8" />
+    <circle id="anchor-A107-door" data-node-id="A107#door" cx="703.84" cy="151.62683" r="0.8" />
+    <circle id="anchor-A103" data-node-id="A103" cx="760" cy="112.5" r="0.8" />
+    <circle id="anchor-A103-door" data-node-id="A103#door" cx="752.88" cy="151.62683" r="0.8" />
+    <circle id="anchor-A109" data-node-id="A109" cx="675" cy="164" r="0.8" />
+    <circle id="anchor-A109-door" data-node-id="A109#door" cx="697.92" cy="170.42683" r="0.8" />
+    <circle id="anchor-A101" data-node-id="A101" cx="790" cy="164" r="0.8" />
+    <circle id="anchor-A101-door" data-node-id="A101#door" cx="771.92" cy="170.42683" r="0.8" />
+    <circle id="anchor-A124" data-node-id="A124" cx="131" cy="255" r="0.8" />
+    <circle id="anchor-A124-door" data-node-id="A124#door" cx="128.84" cy="228.18684" r="0.8" />
+    <circle id="anchor-A122" data-node-id="A122" cx="170" cy="245" r="0.8" />
+    <circle id="anchor-A122-door" data-node-id="A122#door" cx="156.96" cy="228.18684" r="0.8" />
+    <circle id="anchor-A120" data-node-id="A120" cx="209" cy="245" r="0.8" />
+    <circle id="anchor-A120-door" data-node-id="A120#door" cx="203" cy="228.18684" r="0.8" />
+    <circle id="anchor-TEMP-A119-S" data-node-id="TEMP-A119-S" cx="248.5" cy="245" r="0.8" />
+    <circle id="anchor-TEMP-A119-S-door" data-node-id="TEMP-A119-S#door" cx="229.92" cy="234.66683" r="0.8" />
+    <circle id="anchor-A118" data-node-id="A118" cx="288" cy="245" r="0.8" />
+    <circle id="anchor-A118-door" data-node-id="A118#door" cx="301.36" cy="228.18684" r="0.8" />
+    <circle id="anchor-A116" data-node-id="A116" cx="327" cy="265" r="0.8" />
+    <circle id="anchor-A116-door" data-node-id="A116#door" cx="314.48" cy="228.18684" r="0.8" />
+    <circle id="anchor-TEMP-A114-W" data-node-id="TEMP-A114-W" cx="365" cy="252.5" r="0.8" />
+    <circle id="anchor-TEMP-A114-W-door" data-node-id="TEMP-A114-W#door" cx="356.4" cy="228.18684" r="0.8" />
+    <circle id="anchor-A112" data-node-id="A112" cx="404.5" cy="246.5" r="0.8" />
+    <circle id="anchor-A112-door" data-node-id="A112#door" cx="396.12" cy="228.18684" r="0.8" />
+    <circle id="anchor-TEMP-A114-E" data-node-id="TEMP-A114-E" cx="447" cy="265" r="0.8" />
+    <circle id="anchor-TEMP-A114-E-door" data-node-id="TEMP-A114-E#door" cx="440.92" cy="228.18684" r="0.8" />
+    <circle id="anchor-A108" data-node-id="A108" cx="485" cy="265" r="0.8" />
+    <circle id="anchor-A108-door" data-node-id="A108#door" cx="482.44" cy="228.18684" r="0.8" />
+    <circle id="anchor-A106" data-node-id="A106" cx="514.5" cy="265" r="0.8" />
+    <circle id="anchor-A106-door" data-node-id="A106#door" cx="524.24" cy="228.18684" r="0.8" />
+    <circle id="anchor-A104" data-node-id="A104" cx="553.5" cy="265" r="0.8" />
+    <circle id="anchor-A104-door" data-node-id="A104#door" cx="565.2" cy="228.18684" r="0.8" />
+    <circle id="anchor-A102" data-node-id="A102" cx="725" cy="272.5" r="0.8" />
+    <circle id="anchor-A102-door" data-node-id="A102#door" cx="669.96" cy="228.18684" r="0.8" />
+    <circle id="anchor-B113" data-node-id="B113" cx="654" cy="512.5" r="0.8" />
+    <circle id="anchor-B113-door" data-node-id="B113#door" cx="641.68" cy="540.26684" r="0.8" />
+    <circle id="anchor-B111" data-node-id="B111" cx="701" cy="512.5" r="0.8" />
+    <circle id="anchor-B111-door" data-node-id="B111#door" cx="688.8" cy="540.26684" r="0.8" />
+    <circle id="anchor-B109" data-node-id="B109" cx="748.5" cy="512.5" r="0.8" />
+    <circle id="anchor-B109-door" data-node-id="B109#door" cx="735.92" cy="540.26684" r="0.8" />
+    <circle id="anchor-B107" data-node-id="B107" cx="795" cy="512.5" r="0.8" />
+    <circle id="anchor-B107-door" data-node-id="B107#door" cx="783.04" cy="540.26684" r="0.8" />
+    <circle id="anchor-B105" data-node-id="B105" cx="950" cy="512.5" r="0.8" />
+    <circle id="anchor-B105-door" data-node-id="B105#door" cx="916.56" cy="540.26684" r="0.8" />
+    <circle id="anchor-B103" data-node-id="B103" cx="1015" cy="512.5" r="0.8" />
+    <circle id="anchor-B103-door" data-node-id="B103#door" cx="994" cy="526.50683" r="0.8" />
+    <circle id="anchor-B101" data-node-id="B101" cx="1060" cy="512.5" r="0.8" />
+    <circle id="anchor-B101-door" data-node-id="B101#door" cx="1070.8" cy="540.26684" r="0.8" />
+    <circle id="anchor-B116" data-node-id="B116" cx="654" cy="593.5" r="0.8" />
+    <circle id="anchor-B116-door" data-node-id="B116#door" cx="667.12" cy="568.74683" r="0.8" />
+    <circle id="anchor-B114" data-node-id="B114" cx="701" cy="593.5" r="0.8" />
+    <circle id="anchor-B114-door" data-node-id="B114#door" cx="714.24" cy="568.74683" r="0.8" />
+    <circle id="anchor-B112" data-node-id="B112" cx="748.5" cy="593.5" r="0.8" />
+    <circle id="anchor-B112-door" data-node-id="B112#door" cx="761.36" cy="568.74683" r="0.8" />
+    <circle id="anchor-B110" data-node-id="B110" cx="795" cy="593.5" r="0.8" />
+    <circle id="anchor-B110-door" data-node-id="B110#door" cx="808.48" cy="568.74683" r="0.8" />
+    <circle id="anchor-B108" data-node-id="B108" cx="927" cy="593.5" r="0.8" />
+    <circle id="anchor-B108-door" data-node-id="B108#door" cx="916.56" cy="568.74683" r="0.8" />
+    <circle id="anchor-B106" data-node-id="B106" cx="971" cy="593.5" r="0.8" />
+    <circle id="anchor-B106-door" data-node-id="B106#door" cx="960.72" cy="568.74683" r="0.8" />
+    <circle id="anchor-B104" data-node-id="B104" cx="1015.5" cy="593.5" r="0.8" />
+    <circle id="anchor-B104-door" data-node-id="B104#door" cx="1004.88" cy="568.74683" r="0.8" />
+    <circle id="anchor-B102" data-node-id="B102" cx="1060" cy="593.5" r="0.8" />
+    <circle id="anchor-B102-door" data-node-id="B102#door" cx="1049.04" cy="568.74683" r="0.8" />
+    <circle id="anchor-ENTRANCE-A-W" data-node-id="ENTRANCE-A-W" cx="49.76" cy="203.62667" r="0.8" />
+    <circle id="anchor-ENTRANCE-A-NW" data-node-id="ENTRANCE-A-NW" cx="91" cy="164.34683" r="0.8" />
+    <circle id="anchor-ENTRANCE-A-SW" data-node-id="ENTRANCE-A-SW" cx="91" cy="321.38684" r="0.8" />
+    <circle id="anchor-ENTRANCE-A-N" data-node-id="ENTRANCE-A-N" cx="935.16" cy="177.14684" r="0.8" />
+    <circle id="anchor-ENTRANCE-LINK-E" data-node-id="ENTRANCE-LINK-E" cx="905.68" cy="395.70684" r="0.8" />
+    <circle id="anchor-ENTRANCE-B-E" data-node-id="ENTRANCE-B-E" cx="1082.4" cy="554.50667" r="0.8" />
+    <circle id="anchor-ENTRANCE-B-S" data-node-id="ENTRANCE-B-S" cx="878.68" cy="646.26684" r="0.8" />
+    <circle id="anchor-F1-STAIR-A-EAST" data-node-id="F1-STAIR-A-EAST" cx="842" cy="280" r="0.8" />
+    <circle id="anchor-F1-STAIR-A-WEST" data-node-id="F1-STAIR-A-WEST" cx="90" cy="282" r="0.8" />
+    <circle id="anchor-F1-STAIR-B-WEST" data-node-id="F1-STAIR-B-WEST" cx="833" cy="532" r="0.8" />
+    <circle id="anchor-F1-STAIR-WEST-ANNEX" data-node-id="F1-STAIR-WEST-ANNEX" cx="115" cy="347" r="0.8" />
+    <circle id="anchor-F1-ELEV-A-EAST" data-node-id="F1-ELEV-A-EAST" cx="846.6" cy="242.90667" r="0.8" />
+    <circle id="anchor-F1-ELEV-A-WEST" data-node-id="F1-ELEV-A-WEST" cx="56" cy="236.98667" r="0.8" />
   </g>
   <!--09 房號與文字-->
   <g id="labels" inkscape:groupmode="layer" inkscape:label="09 房號與文字" fill="#202a30" stroke="none" font-family="Microsoft JhengHei, Noto Sans CJK TC, sans-serif" text-anchor="middle" font-size="4">
@@ -1363,5 +1400,7 @@
     <text id="label-stair-C" x="837" y="487" font-size="3">丙梯</text>
     <text id="label-building-A" x="1054" y="311" font-size="13">A 棟</text>
     <text id="label-floor" x="532" y="390" font-size="24">1F</text>
+    <text id="label-reference-A129-NW-F1" x="36.08" y="149" fill="#a42468" font-size="4" text-anchor="middle">R（對齊基準）</text>
+    <text id="label-reference-origin-eng5-F1" x="4" y="12" fill="#a42468" font-size="4" text-anchor="start">O（正式原點）</text>
   </g>
 </svg>
