@@ -2,8 +2,6 @@ package com.example.campusindoornavigation
 
 import android.os.Bundle
 import android.util.Log
-import android.view.ViewGroup
-import android.webkit.WebView
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
 import androidx.compose.foundation.layout.Arrangement
@@ -30,10 +28,8 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.draw.clipToBounds
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.unit.dp
-import androidx.compose.ui.viewinterop.AndroidView
 import kotlinx.serialization.json.Json
 import kotlinx.serialization.json.buildJsonObject
 import kotlinx.serialization.json.int
@@ -159,31 +155,6 @@ fun NavigationScreen(onRequestChange: (NavigationRequest?) -> Unit = {}) {
             request?.toJson() ?: "請先選擇目的地 Please choose a destination"
         )
 
-        MapPlaceholder(Modifier.fillMaxWidth().weight(1f))
+        FloorMap(Modifier.fillMaxWidth().weight(1f))
     }
-}
-
-// Temporary page. Replace it with the 3D team's page and renderMap() later.
-@Composable
-fun MapPlaceholder(modifier: Modifier = Modifier) {
-    AndroidView(
-        // Keeps the WebView inside its own area, below the controls.
-        modifier = modifier.clipToBounds(),
-        factory = { context ->
-            WebView(context).apply {
-                layoutParams = ViewGroup.LayoutParams(
-                    ViewGroup.LayoutParams.MATCH_PARENT,
-                    ViewGroup.LayoutParams.MATCH_PARENT
-                )
-                loadDataWithBaseURL(
-                    null,
-                    "<html><body style='background:#e8eef0;text-align:center;padding-top:40px'>" +
-                            "PLACEHOLDER: waiting for the 3D team's map</body></html>",
-                    "text/html",
-                    "UTF-8",
-                    null
-                )
-            }
-        }
-    )
 }
