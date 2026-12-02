@@ -56,3 +56,7 @@ Android 17（API 37）模擬器以同一份 `viewer.html` 讀取工程五館 1F 
 本次依需求驗收一樓。跨樓層導航另待圖資與跨層連線就緒。
 
 [幾何驗證](tests/floor1-route.mjs) · [主 App 驗收程式](android/verify-main-route.mjs) · [A118 主 App 截圖](android/acceptance/main-route-1f.png)
+
+### 2F、3F 桌面建模
+
+依圖面版本 `2026-12-02-eng5-origin-draft2` 建立 [2F 模型](floor-2.glb)（39 個空間、144 段牆、55 組門）與 [3F 模型](floor-3.glb)（43 個空間、155 段牆、54 組門）。兩層各有 3 處樓梯與 2 座電梯。已於桌面比對房間、牆、走廊、樓梯平台、電梯底板的平面邊界及門扇端點，並重新匯入 GLB 核對模型。垂直尺寸沿用 1F 建模的示意值。

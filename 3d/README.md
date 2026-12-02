@@ -1,4 +1,4 @@
-# 工程五館 1F｜Three.js 單樓層地圖 · Engineering Building 5, First-Floor Map
+# 工程五館 1F–3F｜Three.js 樓層模型 · Engineering Building 5 Floor Models
 
 同一份 `viewer.html` 可從路徑載入獨立的 SVG。Android WebView 的精簡模式只顯示模型與座標軸，可用單指旋轉及雙指縮放。桌面版提供圖層、房間定位、俯視與 GLB 匯出。
 
@@ -13,6 +13,17 @@ One shared `viewer.html` loads separate SVG drawings by path. The minimal Androi
 - **Android**：安裝 `android/app/build/outputs/apk/debug/app-debug.apk`。App 以 WebView 顯示 [工程五館一樓圖面](floor-1.svg)。
 - **Android** — Install `android/app/build/outputs/apk/debug/app-debug.apk`. The WebView opens the [first-floor drawing](floor-1.svg).
 - **模型檔 / Model file** — [floor-1.glb](floor-1.glb)
+
+## 二、三樓模型 · Second- and Third-Floor Models
+
+| 樓層 / Floor | 圖面 / Drawing | 模型 / Model | 預覽 / Preview |
+| --- | --- | --- | --- |
+| 2F | [SVG](floor-2.svg) | [GLB](floor-2.glb) | [PNG](floor-2-preview.png) |
+| 3F | [SVG](floor-3.svg) | [GLB](floor-3.glb) | [PNG](floor-3-preview.png) |
+
+從上述本機 HTTP 伺服器開啟 `viewer.html?map=floor-2.svg` 或 `viewer.html?map=floor-3.svg` 即可旋轉、俯視或比對 SVG。兩層使用圖面版本 `2026-12-02-eng5-origin-draft2`，各自以本層地坪為高度基準，牆、門與踏階高度為示意值。
+
+Using the local HTTP server above, open `viewer.html?map=floor-2.svg` or `viewer.html?map=floor-3.svg` to orbit the model, view it from above, or compare it with the SVG. Both models use drawing revision `2026-12-02-eng5-origin-draft2`. Each uses its own floor plane as the height reference, with illustrative wall, door and tread heights.
 
 ## 從原始碼建置 · Build from Source
 

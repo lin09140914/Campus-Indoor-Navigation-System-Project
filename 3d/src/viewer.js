@@ -261,7 +261,7 @@ function mountFloor({ root, layers, rooms, xml }, renderer, floor, options) {
     ['rooms','房間與空間',layers.rooms.children.length],['corridors','走廊',layers.corridors.children.length],
     ['walls','牆體',xml.querySelectorAll('#walls path,#walls rect,#walls polygon').length],['doors','門扇與開向',layers.doors.children.length],
     ['stairs','樓梯',layers.stairs.children.length],['elevators','電梯',layers.elevators.children.length],
-    ['fixtures','設備符號',xml.querySelector('#fixtures')?.children.length ?? 0],['labels','圖面文字',xml.querySelector('#labels')?.children.length ?? 0],
+    ['fixtures','設備符號',layers.fixtures.children.length],['labels','圖面文字',xml.querySelector('#labels')?.children.length ?? 0],
   ];
   for (const [key,title,count] of settings) {
     const layer = key === 'labels' ? labels : layers[key];
