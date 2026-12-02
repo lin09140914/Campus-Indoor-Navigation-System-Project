@@ -13,6 +13,7 @@ import xml.etree.ElementTree as ET
 import argparse
 from floor1_geometry import segments as path_segments, closed_polygon, area, contains
 from validate_floor1_contract import validate_contract, formal_pending
+from coordinate_reference import validate_reference
 
 ROOT = Path(__file__).resolve().parents[1]
 SVG = '{http://www.w3.org/2000/svg}'
@@ -58,8 +59,8 @@ def region_polygon(el):
     raise ValueError(f'不支援的區域幾何：{name}')
 
 
-def validate(strict=False, report_path=None):
-    draft = ROOT / 'data/drafts/floor-1'
+def validate(strict=False, report_path=None, floor_number=1):
+    draft = ROOT / f'data/drafts/floor-{floor_number}'
     graph = json.loads((draft / 'graph.json').read_text(encoding='utf-8'))
     mapping = json.loads((draft / 'node_map.json').read_text(encoding='utf-8'))
     destinations = json.loads((draft / 'destinations.json').read_text(encoding='utf-8'))
@@ -68,13 +69,13 @@ def validate(strict=False, report_path=None):
     for floor in floors['floors']:
         require((draft / floor['svg']).is_file(), f'Floor 引用的 SVG 檔案不存在：{floor["svg"]}')
     annotations = json.loads((draft / 'annotations.json').read_text(encoding='utf-8'))
-    raw = (ROOT / 'data/svg/floor-1.svg').read_text(encoding='utf-8')
+    raw = (ROOT / f'data/svg/floor-{floor_number}.svg').read_text(encoding='utf-8')
     root = ET.fromstring(raw)
     require(root.tag == SVG + 'svg', '根元素必須是 SVG。')
     layers = {el.get('id'): el for el in root.findall(SVG + 'g')}
     expected = ['corridors', 'rooms', 'walls', 'stairs', 'elevators', 'doors', 'fixtures', 'nav-anchors', 'labels']
     require(list(layers) == expected, '標準圖層缺失、重複或堆疊順序不符。')
-    for attr, value in [('data-building-id', graph['building_id']), ('data-floor', '1'), ('data-map-version', graph['map_version'])]:
+    for attr, value in [('data-building-id', graph['building_id']), ('data-floor', str(floor_number)), ('data-map-version', graph['map_version'])]:
         require(root.get(attr) == value, f'{attr} 與 Graph 不同。')
     ids = [el.get('id') for el in root.iter() if el.get('id')]
     require(len(ids) == len(set(ids)), 'SVG ID 重複。')
@@ -134,7 +135,7 @@ def validate(strict=False, report_path=None):
         filled = [id for id, polygon in wall_polygons if contains(p, polygon)]
         require(not covered and not filled, f'門口 {el.get("id")} 仍被牆體覆蓋：{covered + filled}')
         openings.append(el)
-    require(len(openings) >= 41, '門口幾何資訊不足。')
+    require(len(openings) >= len(annotations['rooms']), '門口幾何資訊不足。')
     nodes = {n['id']: n for n in graph['nodes']}
     require(len(mapping['entries']) == len(nodes), 'Node Mapping 數量不一致。')
     require(mapping['map_version'] == graph['map_version'], 'Mapping 版本不同。')
@@ -159,7 +160,13 @@ def validate(strict=False, report_path=None):
             x = transform['origin_x_m'] + scale * ((u - vb[0]) * math.cos(angle) - (v - vb[1]) * math.sin(angle))
             z = transform['origin_z_m'] + scale * ((u - vb[0]) * math.sin(angle) + (v - vb[1]) * math.cos(angle))
         else:
-            x, z = u, v
+            draft_transform = graph.get('draft_transform')
+            if draft_transform:
+                angle = math.radians(draft_transform['rotation_deg'])
+                du, dv = u - draft_transform['origin_u_svg'], v - draft_transform['origin_v_svg']
+                x, z = du * math.cos(angle) - dv * math.sin(angle), du * math.sin(angle) + dv * math.cos(angle)
+            else:
+                x, z = u, v
         require(math.hypot(x - node['x'], z - node['z']) < 0.0001, f'錨點位置與 Graph 不同：{node["id"]}')
     for room in annotations['rooms']:
         require('room-' + room['id'] in by_id, f'缺少房間地板：{room["id"]}')
@@ -173,14 +180,36 @@ def validate(strict=False, report_path=None):
     # 將全部 Graph 線段投回 SVG；目前路網不應穿越任何實際牆線。
     anchor_positions = {entry['node_id']: (float(by_id[entry['svg_anchor_id']].get('cx')),
                                          float(by_id[entry['svg_anchor_id']].get('cy'))) for entry in mapping['entries']}
+    for facility in annotations.get('facilities', []):
+        node = nodes[facility['id']]
+        require(node['type'] == facility['type'], f'設施 Node 類型錯誤：{facility["id"]}')
+        layer = layers['stairs' if facility['type'] == 'stair' else 'elevators']
+        groups = [group for group in layer.findall(SVG + 'g') if group.get('data-node-id') == node['id']]
+        require(len(groups) == 1, f'設施須有唯一 SVG 群組：{node["id"]}')
+        regions = [region_polygon(el) for el in groups[0] if el.tag == SVG + 'rect']
+        require(any(contains(anchor_positions[node['id']], region) for region in regions), f'設施錨點超出本層設施／平台：{node["id"]}')
+    for alias in annotations.get('roomAliases', []):
+        require(alias['nodeId'] in nodes, f'共用空間目的地引用不存在的 Node：{alias["id"]}')
+        locations = [loc for loc in destinations['locations'] if loc['id'] == 'L_' + alias['id']]
+        require(len(locations) == 1 and locations[0]['node_id'] == alias['nodeId'], f'共用空間目的地對應錯誤：{alias["id"]}')
+        require('label-' + alias['id'] in by_id, f'缺少共用空間房號文字：{alias["id"]}')
+    for room in annotations.get('unroutedRooms', []):
+        require('room-' + room['id'] in by_id and room['id'] not in nodes, f'未確認通路的房間不得冒用已連通節點：{room["id"]}')
     for edge in graph['edges']:
         p, q = anchor_positions[edge['a']], anchor_positions[edge['b']]
         crossed = [id for id, (aa, bb) in walls if crosses(p, q, aa, bb)]
         inside = [id for id, polygon in wall_polygons if contains(p, polygon) or contains(q, polygon) or contains(((p[0]+q[0])/2, (p[1]+q[1])/2), polygon)]
         require(not crossed and not inside, f'Graph 連線穿牆：{edge["a"]} → {edge["b"]}：{crossed + inside}')
     require(hashlib.sha256(raw.encode('utf-8')).hexdigest() == graph['source']['sha256'], 'SVG SHA256 不符。')
+    validate_reference(ROOT, root, graph, floors)
     result = collections.Counter(el.tag.split('}')[-1] for el in root.iter())
     pending = formal_pending(graph, floors, any(el.get('data-width-status') == 'drawing-line-width-not-measured' for el in wall_paths))
+    if any(node.get('connector_status') == 'same-shaft-and-site-access-unconfirmed' for node in nodes.values()):
+        pending.append('樓梯／電梯接點僅為本層候選位置；進出動線及跨層同座關係待確認。')
+    if annotations.get('roomAliases'):
+        pending.append('同一未分隔區域的多個房號暫共用節點，空間分界尚待確認。')
+    if annotations.get('unroutedRooms'):
+        pending.append('部分房間僅保留 SVG，與主走廊的連接未確認，尚未納入 Graph：' + ', '.join(r['id'] for r in annotations['unroutedRooms']) + '。')
     report = {
         'map_version': graph['map_version'], 'building_id': graph['building_id'],
         'schema_version': 'V1.1', 'schema_git_commit': '89a6ae3fdbabdfc38f989d07330c1d40a63ad304',
@@ -191,7 +220,8 @@ def validate(strict=False, report_path=None):
                    'nodes': len(nodes), 'edges': len(graph['edges']), 'anchors': len(anchors)},
         'checks': ['closed_nonzero_wall_geometry', 'closed_space_geometry', 'facility_boundaries',
                    'unique_ids', 'graph_fields_types_weights', 'no_duplicate_edges', 'no_wall_crossing',
-                   'one_to_one_node_mapping', 'destination_references', 'same_map_version', 'source_hash'],
+                   'one_to_one_node_mapping', 'destination_references', 'same_map_version', 'source_hash']
+                  + (['shared_origin_registration', 'drawing_control_point_correspondence'] if graph.get('coordinate_reference') else []),
         'pending': pending,
     }
     if report_path:
@@ -211,9 +241,10 @@ if __name__ == '__main__':
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--strict', action='store_true', help='依正式交付條件驗證；缺少量測資料會失敗。')
     parser.add_argument('--report', type=Path, help='將檢查結果寫成 JSON。')
+    parser.add_argument('--floor', type=int, default=1, choices=[1, 2, 3], help='檢查樓層，預設 1。')
     args = parser.parse_args()
     try:
-        validate(strict=args.strict, report_path=args.report)
+        validate(strict=args.strict, report_path=args.report, floor_number=args.floor)
     except (ValueError, KeyError, ET.ParseError) as error:
         print(f'驗證失敗：{error}', file=sys.stderr)
         sys.exit(1)

@@ -1,0 +1,32 @@
+{
+  "building_id": "eng5",
+  "map_version": "2026-12-02-eng5-origin-draft2",
+  "coordinate_system_id": "eng5_LOCAL_PENDING",
+  "status": "pending-measurement-and-integration",
+  "coordinate_reference": {
+    "reference_id": "ENG5_ORIGIN_F1_VIEWBOX_TOP_LEFT",
+    "status": "origin_defined_scale_pending",
+    "registry_path": "data/drafts/eng5-coordinate-reference.json",
+    "definition_path": "docs/maps/eng5-coordinate-reference.md"
+  },
+  "floors": [
+    {
+      "floor": 2,
+      "label": "2F",
+      "elevation_m": null,
+      "svg": "../../svg/floor-2.svg",
+      "svg_transform": {
+        "origin_x_m": 0,
+        "origin_z_m": 0,
+        "scale_m_per_svg_unit": null,
+        "rotation_deg": 0
+      },
+      "draft_transform": {
+        "origin_u_svg": 0,
+        "origin_v_svg": 0,
+        "rotation_deg": 0,
+        "unit": "svg-unit"
+      }
+    }
+  ]
+}

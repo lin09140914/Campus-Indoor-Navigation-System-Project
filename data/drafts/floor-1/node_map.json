@@ -1,6 +1,6 @@
 {
   "building_id": "eng5",
-  "map_version": "2026-11-24-floor1-structured-draft2",
+  "map_version": "2026-12-02-eng5-origin-draft2",
   "entries": [
     {
       "node_id": "F1-C-001",
@@ -261,6 +261,56 @@
       "node_id": "F1-C-052",
       "floor": 1,
       "svg_anchor_id": "anchor-F1-C-052"
+    },
+    {
+      "node_id": "F1-C-053",
+      "floor": 1,
+      "svg_anchor_id": "anchor-F1-C-053"
+    },
+    {
+      "node_id": "F1-C-054",
+      "floor": 1,
+      "svg_anchor_id": "anchor-F1-C-054"
+    },
+    {
+      "node_id": "F1-C-055",
+      "floor": 1,
+      "svg_anchor_id": "anchor-F1-C-055"
+    },
+    {
+      "node_id": "F1-C-056",
+      "floor": 1,
+      "svg_anchor_id": "anchor-F1-C-056"
+    },
+    {
+      "node_id": "F1-C-057",
+      "floor": 1,
+      "svg_anchor_id": "anchor-F1-C-057"
+    },
+    {
+      "node_id": "F1-C-058",
+      "floor": 1,
+      "svg_anchor_id": "anchor-F1-C-058"
+    },
+    {
+      "node_id": "F1-C-059",
+      "floor": 1,
+      "svg_anchor_id": "anchor-F1-C-059"
+    },
+    {
+      "node_id": "F1-C-060",
+      "floor": 1,
+      "svg_anchor_id": "anchor-F1-C-060"
+    },
+    {
+      "node_id": "F1-C-061",
+      "floor": 1,
+      "svg_anchor_id": "anchor-F1-C-061"
+    },
+    {
+      "node_id": "F1-C-062",
+      "floor": 1,
+      "svg_anchor_id": "anchor-F1-C-062"
     },
     {
       "node_id": "A129",
@@ -706,6 +756,36 @@
       "node_id": "ENTRANCE-B-S",
       "floor": 1,
       "svg_anchor_id": "anchor-ENTRANCE-B-S"
+    },
+    {
+      "node_id": "F1-STAIR-A-EAST",
+      "floor": 1,
+      "svg_anchor_id": "anchor-F1-STAIR-A-EAST"
+    },
+    {
+      "node_id": "F1-STAIR-A-WEST",
+      "floor": 1,
+      "svg_anchor_id": "anchor-F1-STAIR-A-WEST"
+    },
+    {
+      "node_id": "F1-STAIR-B-WEST",
+      "floor": 1,
+      "svg_anchor_id": "anchor-F1-STAIR-B-WEST"
+    },
+    {
+      "node_id": "F1-STAIR-WEST-ANNEX",
+      "floor": 1,
+      "svg_anchor_id": "anchor-F1-STAIR-WEST-ANNEX"
+    },
+    {
+      "node_id": "F1-ELEV-A-EAST",
+      "floor": 1,
+      "svg_anchor_id": "anchor-F1-ELEV-A-EAST"
+    },
+    {
+      "node_id": "F1-ELEV-A-WEST",
+      "floor": 1,
+      "svg_anchor_id": "anchor-F1-ELEV-A-WEST"
     }
   ]
 }

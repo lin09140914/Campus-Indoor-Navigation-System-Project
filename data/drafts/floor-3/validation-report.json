@@ -1,0 +1,56 @@
+{
+  "map_version": "2026-12-02-eng5-origin-draft2",
+  "building_id": "eng5",
+  "schema_version": "V1.1",
+  "schema_git_commit": "89a6ae3fdbabdfc38f989d07330c1d40a63ad304",
+  "draft_consistency": "pass",
+  "formal_delivery": "pending",
+  "current_review_scope": "svg_graph_structure_and_correspondence",
+  "measurement_policy": {
+    "status": "deferred_by_user",
+    "current_scope": "svg_graph_structure_and_correspondence",
+    "distance_unit": "svg-unit",
+    "deferred_items": [
+      "metric_scale",
+      "shared_building_origin",
+      "rotation",
+      "floor_elevation",
+      "actual_wall_thickness"
+    ]
+  },
+  "counts": {
+    "layers": 9,
+    "closed_wall_objects": 155,
+    "door_openings": 54,
+    "nodes": 119,
+    "edges": 121,
+    "anchors": 119
+  },
+  "checks": [
+    "closed_nonzero_wall_geometry",
+    "closed_space_geometry",
+    "facility_boundaries",
+    "unique_ids",
+    "graph_fields_types_weights",
+    "no_duplicate_edges",
+    "no_wall_crossing",
+    "one_to_one_node_mapping",
+    "destination_references",
+    "same_map_version",
+    "source_hash",
+    "shared_origin_registration",
+    "drawing_control_point_correspondence"
+  ],
+  "pending": [
+    "Graph x/z 與 Edge w 仍為 SVG 圖面單位，未符合第 3 節的世界座標／等效公尺。",
+    "尚缺完整的實測公尺比例與樓層轉換，未具備第 2、7 節要求的正式 floors.json。",
+    "樓層 elevation_m 尚未確認。",
+    "Building ID 與 coordinate_system_id 尚待整合組定案。",
+    "正式原點依 PR #15 已定案；實測比例、上層圖面現場對齊及 A129 控制點實體對應仍待確認。",
+    "封閉牆體的寬度僅由原圖線寬展開，實際牆厚尚未確認。",
+    "仍有待確認的地點暫名：F3-MACHINE-A304-ACCESS。",
+    "樓梯／電梯接點僅為本層候選位置；進出動線及跨層同座關係待確認。",
+    "同一未分隔區域的多個房號暫共用節點，空間分界尚待確認。",
+    "部分房間僅保留 SVG，與主走廊的連接未確認，尚未納入 Graph：A302。"
+  ]
+}

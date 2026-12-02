@@ -1,6 +1,6 @@
 {
   "building_id": "eng5",
-  "map_version": "2026-11-24-floor1-structured-draft2",
+  "map_version": "2026-12-02-eng5-origin-draft2",
   "coordinate_system_id": "eng5_LOCAL_PENDING",
   "building_id_status": "provisional",
   "unit": "svg-unit",
@@ -18,17 +18,17 @@
   },
   "source": {
     "path": "data/svg/floor-1.svg",
-    "sha256": "73101d0a844380939934c32ea66d1946bff964689a3a87c22bd684849a4d1c13",
+    "sha256": "9591dd78aad71d3bedee824306db61b8a00d2ebfc3744f955b5cf6fb322330d2",
     "layers": [
-      "walls",
-      "rooms",
       "corridors",
+      "rooms",
+      "walls",
       "stairs",
       "elevators",
-      "nav-anchors",
       "doors",
-      "labels",
-      "fixtures"
+      "fixtures",
+      "nav-anchors",
+      "labels"
     ],
     "view_box": [
       0,
@@ -38,10 +38,22 @@
     ]
   },
   "svg_transform": {
-    "origin_x_m": null,
-    "origin_z_m": null,
+    "origin_x_m": 0,
+    "origin_z_m": 0,
     "scale_m_per_svg_unit": null,
-    "rotation_deg": null
+    "rotation_deg": 0
+  },
+  "draft_transform": {
+    "origin_u_svg": 0,
+    "origin_v_svg": 0,
+    "rotation_deg": 0,
+    "unit": "svg-unit"
+  },
+  "coordinate_reference": {
+    "reference_id": "ENG5_ORIGIN_F1_VIEWBOX_TOP_LEFT",
+    "status": "origin_defined_scale_pending",
+    "registry_path": "data/drafts/eng5-coordinate-reference.json",
+    "definition_path": "docs/maps/eng5-coordinate-reference.md"
   },
   "review": {
     "status": "needs-site-review",
@@ -51,10 +63,13 @@
       "B103 暫經 B105、南側 A119 暫經 A120 進入；需確認內門是否可供導航通行。",
       "A 區中段隔門及 A/B 連接段採人工走廊轉折；房間門口已依原始門扇定位，門禁及淨寬仍待量測。",
       "部分房間有多個門；此草稿只選一個已判讀的門口，距離不代表最短實際步行距離。",
-      "牆體已展開為封閉輪廓，但 0.5 SVG 單位寬度僅來自原圖可見線寬，非實測牆厚。"
+      "牆體已展開為封閉輪廓，但 0.5 SVG 單位寬度僅來自原圖可見線寬，非實測牆厚。",
+      "樓梯與電梯僅新增本層候選接點；實際進出動線、使用權限及與 2F／3F 是否同座尚待確認。",
+      "西南側附屬樓梯暫經 ENTRANCE-A-SW 接入；須確認出入口及附屬樓梯是否可通行，不推定其跨樓層連接。",
+      "正式原點依 master PR #15 為 1F viewBox 左上角；A129 對應牆角只作圖面對齊參考，尚未校正公尺比例與上層高度。"
     ],
     "omitted": [
-      "樓梯、電梯及跨樓層連線：只有 1F 圖面，尚未確認各井的對應 ID 與出入口。",
+      "跨樓層連線尚未建立；樓梯／電梯同座關係、無障礙與門禁條件待確認。",
       "廁所、未標房號的小隔間、A124-1 的分區及院辦旁狹窄區域，待補標記。",
       "室外捷徑、無障礙條件、門禁時段、現場障礙物與出入口開放狀態。"
     ]
@@ -523,6 +538,96 @@
       "id": "F1-C-052",
       "x": 882.5,
       "z": 395.70684,
+      "floor": 1,
+      "type": "walk",
+      "role": "corridor",
+      "label": "走廊轉折／投影點"
+    },
+    {
+      "id": "F1-C-053",
+      "x": 842,
+      "z": 265,
+      "floor": 1,
+      "type": "walk",
+      "role": "corridor",
+      "label": "走廊轉折／投影點"
+    },
+    {
+      "id": "F1-C-054",
+      "x": 882.5,
+      "z": 265,
+      "floor": 1,
+      "type": "walk",
+      "role": "corridor",
+      "label": "走廊轉折／投影點"
+    },
+    {
+      "id": "F1-C-055",
+      "x": 90,
+      "z": 275,
+      "floor": 1,
+      "type": "walk",
+      "role": "corridor",
+      "label": "走廊轉折／投影點"
+    },
+    {
+      "id": "F1-C-056",
+      "x": 833,
+      "z": 554,
+      "floor": 1,
+      "type": "walk",
+      "role": "corridor",
+      "label": "走廊轉折／投影點"
+    },
+    {
+      "id": "F1-C-057",
+      "x": 91,
+      "z": 347,
+      "floor": 1,
+      "type": "walk",
+      "role": "corridor",
+      "label": "走廊轉折／投影點"
+    },
+    {
+      "id": "F1-C-058",
+      "x": 91,
+      "z": 332,
+      "floor": 1,
+      "type": "walk",
+      "role": "corridor",
+      "label": "走廊轉折／投影點"
+    },
+    {
+      "id": "F1-C-059",
+      "x": 867,
+      "z": 242.90667,
+      "floor": 1,
+      "type": "walk",
+      "role": "corridor",
+      "label": "走廊轉折／投影點"
+    },
+    {
+      "id": "F1-C-060",
+      "x": 882.5,
+      "z": 242.90667,
+      "floor": 1,
+      "type": "walk",
+      "role": "corridor",
+      "label": "走廊轉折／投影點"
+    },
+    {
+      "id": "F1-C-061",
+      "x": 80,
+      "z": 236.98667,
+      "floor": 1,
+      "type": "walk",
+      "role": "corridor",
+      "label": "走廊轉折／投影點"
+    },
+    {
+      "id": "F1-C-062",
+      "x": 90,
+      "z": 236.98667,
       "floor": 1,
       "type": "walk",
       "role": "corridor",
@@ -1423,6 +1528,72 @@
       "role": "entrance",
       "label": "B 區南側入口",
       "note": "依圖面門扇判讀的出入口，開放狀態待現勘。"
+    },
+    {
+      "id": "F1-STAIR-A-EAST",
+      "x": 842,
+      "z": 280,
+      "floor": 1,
+      "type": "stair",
+      "role": "stair",
+      "label": "1F A棟東側樓梯（甲梯）",
+      "note": "依 1F 圖面建立的本層候選接點；實際平台進出動線、使用權限及跨層同座關係待確認，未建立跨層邊。",
+      "connector_status": "same-shaft-and-site-access-unconfirmed"
+    },
+    {
+      "id": "F1-STAIR-A-WEST",
+      "x": 90,
+      "z": 282,
+      "floor": 1,
+      "type": "stair",
+      "role": "stair",
+      "label": "1F A棟西側樓梯外側平台（乙梯，入口待確認）",
+      "note": "依 1F 圖面建立的本層候選接點；實際平台進出動線、使用權限及跨層同座關係待確認，未建立跨層邊。 原圖缺少明確進出口，僅接至外側平台，保留原牆體。",
+      "connector_status": "same-shaft-and-site-access-unconfirmed"
+    },
+    {
+      "id": "F1-STAIR-B-WEST",
+      "x": 833,
+      "z": 532,
+      "floor": 1,
+      "type": "stair",
+      "role": "stair",
+      "label": "1F B棟西側樓梯（丙梯）",
+      "note": "依 1F 圖面建立的本層候選接點；實際平台進出動線、使用權限及跨層同座關係待確認，未建立跨層邊。",
+      "connector_status": "same-shaft-and-site-access-unconfirmed"
+    },
+    {
+      "id": "F1-STAIR-WEST-ANNEX",
+      "x": 115,
+      "z": 347,
+      "floor": 1,
+      "type": "stair",
+      "role": "stair",
+      "label": "1F 西南側附屬樓梯（通行待確認）",
+      "note": "依 1F 圖面建立的本層候選接點；實際平台進出動線、使用權限及跨層同座關係待確認，未建立跨層邊。 暫經西南側對外門 ENTRANCE-A-SW 到達，不假定連至 2F 或 3F。",
+      "connector_status": "same-shaft-and-site-access-unconfirmed"
+    },
+    {
+      "id": "F1-ELEV-A-EAST",
+      "x": 846.6,
+      "z": 242.90667,
+      "floor": 1,
+      "type": "elev",
+      "role": "elev",
+      "label": "1F A棟東側電梯",
+      "note": "依 1F 圖面建立的本層候選接點；實際平台進出動線、使用權限及跨層同座關係待確認，未建立跨層邊。",
+      "connector_status": "same-shaft-and-site-access-unconfirmed"
+    },
+    {
+      "id": "F1-ELEV-A-WEST",
+      "x": 56,
+      "z": 236.98667,
+      "floor": 1,
+      "type": "elev",
+      "role": "elev",
+      "label": "1F A棟西側電梯",
+      "note": "依 1F 圖面建立的本層候選接點；實際平台進出動線、使用權限及跨層同座關係待確認，未建立跨層邊。",
+      "connector_status": "same-shaft-and-site-access-unconfirmed"
     }
   ],
   "edges": [
@@ -1590,14 +1761,38 @@
     },
     {
       "a": "F1-C-051",
+      "b": "F1-C-062",
+      "w": 33.986670000000004,
+      "kind": "walk"
+    },
+    {
+      "a": "F1-C-062",
+      "b": "F1-C-055",
+      "w": 38.013329999999996,
+      "kind": "walk"
+    },
+    {
+      "a": "F1-C-055",
       "b": "F1-C-006",
-      "w": 109.5,
+      "w": 37.5,
       "kind": "walk"
     },
     {
       "a": "F1-C-003",
+      "b": "F1-C-060",
+      "w": 40.40666999999999,
+      "kind": "walk"
+    },
+    {
+      "a": "F1-C-060",
+      "b": "F1-C-054",
+      "w": 22.09333000000001,
+      "kind": "walk"
+    },
+    {
+      "a": "F1-C-054",
       "b": "F1-C-052",
-      "w": 193.20684,
+      "w": 130.70684,
       "kind": "walk"
     },
     {
@@ -1662,8 +1857,14 @@
     },
     {
       "a": "F1-C-047",
+      "b": "F1-C-056",
+      "w": 24.519999999999982,
+      "kind": "walk"
+    },
+    {
+      "a": "F1-C-056",
       "b": "F1-C-007",
-      "w": 74.01999999999998,
+      "w": 49.5,
       "kind": "walk"
     },
     {
@@ -2264,6 +2465,90 @@
       "a": "ENTRANCE-B-S",
       "b": "F1-C-008",
       "w": 14.286997010764734,
+      "kind": "walk"
+    },
+    {
+      "a": "F1-STAIR-A-EAST",
+      "b": "F1-C-053",
+      "w": 15,
+      "kind": "walk"
+    },
+    {
+      "a": "F1-C-053",
+      "b": "F1-C-054",
+      "w": 40.5,
+      "kind": "walk"
+    },
+    {
+      "a": "F1-C-054",
+      "b": "F1-C-003",
+      "w": 62.5,
+      "kind": "walk"
+    },
+    {
+      "a": "F1-STAIR-A-WEST",
+      "b": "F1-C-055",
+      "w": 7,
+      "kind": "walk"
+    },
+    {
+      "a": "F1-C-055",
+      "b": "F1-C-001",
+      "w": 72.5,
+      "kind": "walk"
+    },
+    {
+      "a": "F1-STAIR-B-WEST",
+      "b": "F1-C-056",
+      "w": 22,
+      "kind": "walk"
+    },
+    {
+      "a": "F1-STAIR-WEST-ANNEX",
+      "b": "F1-C-057",
+      "w": 24,
+      "kind": "walk"
+    },
+    {
+      "a": "F1-C-057",
+      "b": "F1-C-058",
+      "w": 15,
+      "kind": "walk"
+    },
+    {
+      "a": "F1-C-058",
+      "b": "ENTRANCE-A-SW",
+      "w": 10.613159999999993,
+      "kind": "walk"
+    },
+    {
+      "a": "F1-ELEV-A-EAST",
+      "b": "F1-C-059",
+      "w": 20.399999999999977,
+      "kind": "walk"
+    },
+    {
+      "a": "F1-C-059",
+      "b": "F1-C-060",
+      "w": 15.5,
+      "kind": "walk"
+    },
+    {
+      "a": "F1-ELEV-A-WEST",
+      "b": "F1-C-061",
+      "w": 24,
+      "kind": "walk"
+    },
+    {
+      "a": "F1-C-061",
+      "b": "F1-C-062",
+      "w": 10,
+      "kind": "walk"
+    },
+    {
+      "a": "F1-C-062",
+      "b": "F1-C-001",
+      "w": 34.486670000000004,
       "kind": "walk"
     }
   ]
