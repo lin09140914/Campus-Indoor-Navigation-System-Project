@@ -120,9 +120,34 @@ node android/verify-webview.mjs <裝置序號> <adb執行檔路徑>
 
 [3D screenshot](android/acceptance/android-3d.png) · [Top-down screenshot](android/acceptance/android-top.png) · [Source drawing screenshot](android/acceptance/android-svg.png) · [Full acceptance record](3d-team.md#4-1129-單樓層驗收紀錄)
 
-12/04 里程碑規劃交付 `renderRoute()` 路線疊加與多樓層切換。 [3D 組開發進度表](3d-team.md)
+## 12/04 一樓導航路線 · First-floor navigation route
 
-The December 4 milestone is scheduled to deliver route overlays through `renderRoute()` and floor switching. [3D team development schedule](3d-team.md)
+在[團隊主 App](../app) 選擇目的地或通行模式，會從 1F 西側入口 `ENTRANCE-A-W` 重新算路。綠色是起點、藍色是路線、橘色是目的地。打開目的地選單並點「清除路線」可移除路線。起點為示範用固定位置，圖資使用 SVG 單位。
+
+In the [team Android app](../app), selecting a destination or travel mode calculates a route from the fixed demo start at the 1F west entrance. Green marks the start, blue the path, and orange the destination. Choose **Clear route** from the destination menu to remove the overlay. Coordinates use draft SVG units.
+
+```js
+const map = await window.renderMap('data/svg/floor-1.svg');
+if (map.status === 'success') {
+  // route = RouteJson.encodeRoute() 解析後的物件 / parsed object from RouteJson.encodeRoute()
+  const result = window.renderRoute(route, graph, map.scene, {active_floor: 1});
+  if (result.status === 'error') console.warn(result.error);
+  // 清除時呼叫 / To clear: window.renderRoute(null, null, map.scene);
+}
+```
+
+傳入產生該路線的 [1F Graph](../data/drafts/floor-1/graph.json) 及目前頁面內的 `scene`。更新路線保留底圖和視角，單節點路線只顯示目的地。建物、版本、座標系統或路線驗證失敗時會回傳錯誤；指定其他樓層或傳入跨層路線會回傳 `FLOOR_NOT_LOADED`。1F 草稿的座標系統是 `eng5_LOCAL_PENDING`。
+
+Pass the [1F graph](../data/drafts/floor-1/graph.json) used to compute the route and the current in-page scene. Replacing the overlay preserves the map and camera. A one-node route shows a destination marker. Invalid route data and mismatched identifiers return errors. Other floors and cross-floor routes return `FLOOR_NOT_LOADED`. The 1F draft uses `eng5_LOCAL_PENDING`.
+
+```powershell
+node tests/floor1-route.mjs ../data/drafts/floor-1/graph.json
+node android/verify-main-route.mjs <device-serial> <adb-path>
+```
+
+Android 17（API 37）模擬器實測 A125 → 電梯模式 → A118 → 清除，換線時保留 130% 縮放。 [驗收紀錄](3d-team.md) · [A118 截圖](android/acceptance/main-route-1f.png)
+
+On Android 17 (API 37), switching from A125 to elevator mode and then A118 retained 130% zoom. Clearing the route preserved the floor model and canvas. [Acceptance record](3d-team.md) · [A118 screenshot](android/acceptance/main-route-1f.png)
 
 ## 主要檔案 · Key Files
 

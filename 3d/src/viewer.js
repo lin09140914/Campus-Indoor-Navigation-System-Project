@@ -2,6 +2,7 @@ import * as THREE from 'three';
 import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
 import { GLTFExporter } from 'three/addons/exporters/GLTFExporter.js';
 import { buildFloor, dimensions, palette } from './model.js';
+import { createRouteLayer } from './route.js';
 
 const $ = id => document.getElementById(id);
 const query = new URLSearchParams(location.search);
@@ -286,9 +287,15 @@ function mountFloor({ root, layers, rooms, xml }, renderer, floor, options) {
   });
   observer.observe(wrap);
   $('message').hidden = true;
+  const draft1F = xml.dataset.coordinateStatus === 'unmeasured' && floor.building_id === 'eng5' && floor.floor === 1;
+  const routeLayer = createRouteLayer(scene, {
+    ...floor, coordinate_system_id: floor.coordinate_system_id ?? xml.dataset.coordinateSystemId ??
+      (draft1F && !transform ? 'eng5_LOCAL_PENDING' : undefined),
+  }, schedule);
   return {
-    scene, controls, fullView,
+    scene, controls, fullView, routeLayer,
     dispose() {
+      routeLayer.dispose();
       observer.disconnect();
       events.abort();
       controls.dispose();
@@ -395,6 +402,11 @@ async function renderMap(source = defaultPath, floor, options = {}) {
   }
 }
 window.renderMap = renderMap;
+window.renderRoute = (route, graph, scene, options) => {
+  if (!activeMap || scene !== activeMap.scene)
+    return {status:'error', error:{code:'INVALID_SCENE', message:'請先載入地圖，並使用目前的場景。'}};
+  return activeMap.routeLayer.render(route, graph, options);
+};
 if (!androidHost && location.protocol === 'file:') {
   $('file-picker').hidden = false;
   $('message').textContent = '請選擇本機 SVG 圖面。';

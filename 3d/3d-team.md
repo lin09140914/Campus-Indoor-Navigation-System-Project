@@ -41,3 +41,18 @@
 Android 17（API 37）模擬器以同一份 `viewer.html` 讀取工程五館 1F 與 A118 一樓教室範例。WebView 只顯示模型與座標軸。往返切圖沿用原畫布，連續選圖以最後一次為準。讀取不存在的 SVG 會回報 `SVG_LOAD_FAILED`，之後可正常載回 1F。
 
 1F 以 11 次單指滑動累計旋轉 393.96°。204 段牆、59 個空間、8 個走廊區塊、84 組門、4 個樓梯區及 2 個電梯區的俯視比對通過。本次樓層驗收範圍為 1F。 [精簡模式立體畫面](android/acceptance/minimal-3d.png) · [精簡模式俯視畫面](android/acceptance/minimal-top.png)
+
+## 5. 12/04 路線疊加驗收（本次範圍為 1F）
+
+主 App 以工程五館 1F 的西側入口 `ENTRANCE-A-W` 作為示範起點，使用路徑組的 `RoutePlanner.findRoute()` 計算目前目的地與通行模式的 Route，再由 `renderRoute(route, graph, scene, {active_floor: 1})` 疊加。定位與公尺比例待整合，目前圖資使用 `eng5_LOCAL_PENDING` 的 SVG 單位。
+
+| 項目 | 結果 |
+| --- | --- |
+| 主 App（Android 17 / API 37） | 選擇 A125，將地圖放大到 130%，切換電梯模式後改選 A118。舊路線已替換，縮放維持 130%；清除後確認仍為同一場景、畫布與 1F 牆體。 |
+| 幾何比對 | 西側入口到 A118 的 12 個節點形成 11 段路線。逐段比對 Three.js 路線兩端與原始 1F Graph 節點，全部通過。 |
+| 路線生命週期 | 可替換路線、以單一節點標示起終點重合，以及用 null 清除路線。清除後底圖仍在。 |
+| 錯誤回報 | 驗證版本、座標系統與單位、節點、邊、權重及樓層。指定其他樓層回傳 FLOOR_NOT_LOADED，使用已失效的場景回傳 INVALID_SCENE。 |
+
+本次依需求驗收一樓。跨樓層導航另待圖資與跨層連線就緒。
+
+[幾何驗證](tests/floor1-route.mjs) · [主 App 驗收程式](android/verify-main-route.mjs) · [A118 主 App 截圖](android/acceptance/main-route-1f.png)
