@@ -34,3 +34,6 @@ __pycache__/
 # AI編輯工具檔
 .agents/
 openspec/
+
+# 前期做測試時廢棄的android app獨立模組
+sensor-catalog/
