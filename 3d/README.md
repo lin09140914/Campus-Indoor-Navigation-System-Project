@@ -1,4 +1,4 @@
-# 工程五館 1F｜Three.js 單樓層地圖 · Engineering Building 5, First-Floor Map
+# 工程五館 1F–3F｜Three.js 樓層模型 · Engineering Building 5 Floor Models
 
 同一份 `viewer.html` 可從路徑載入獨立的 SVG。Android WebView 的精簡模式只顯示模型與座標軸，可用單指旋轉及雙指縮放。桌面版提供圖層、房間定位、俯視與 GLB 匯出。
 
@@ -13,6 +13,17 @@ One shared `viewer.html` loads separate SVG drawings by path. The minimal Androi
 - **Android**：安裝 `android/app/build/outputs/apk/debug/app-debug.apk`。App 以 WebView 顯示 [工程五館一樓圖面](floor-1.svg)。
 - **Android** — Install `android/app/build/outputs/apk/debug/app-debug.apk`. The WebView opens the [first-floor drawing](floor-1.svg).
 - **模型檔 / Model file** — [floor-1.glb](floor-1.glb)
+
+## 二、三樓模型 · Second- and Third-Floor Models
+
+| 樓層 / Floor | 圖面 / Drawing | 模型 / Model | 預覽 / Preview |
+| --- | --- | --- | --- |
+| 2F | [SVG](floor-2.svg) | [GLB](floor-2.glb) | [PNG](floor-2-preview.png) |
+| 3F | [SVG](floor-3.svg) | [GLB](floor-3.glb) | [PNG](floor-3-preview.png) |
+
+從上述本機 HTTP 伺服器開啟 `viewer.html?map=floor-2.svg` 或 `viewer.html?map=floor-3.svg` 即可旋轉、俯視或比對 SVG。兩層使用圖面版本 `2026-12-02-eng5-origin-draft2`，各自以本層地坪為高度基準，牆、門與踏階高度為示意值。
+
+Using the local HTTP server above, open `viewer.html?map=floor-2.svg` or `viewer.html?map=floor-3.svg` to orbit the model, view it from above, or compare it with the SVG. Both models use drawing revision `2026-12-02-eng5-origin-draft2`. Each uses its own floor plane as the height reference, with illustrative wall, door and tread heights.
 
 ## 從原始碼建置 · Build from Source
 
@@ -120,9 +131,34 @@ node android/verify-webview.mjs <裝置序號> <adb執行檔路徑>
 
 [3D screenshot](android/acceptance/android-3d.png) · [Top-down screenshot](android/acceptance/android-top.png) · [Source drawing screenshot](android/acceptance/android-svg.png) · [Full acceptance record](3d-team.md#4-1129-單樓層驗收紀錄)
 
-12/04 里程碑規劃交付 `renderRoute()` 路線疊加與多樓層切換。 [3D 組開發進度表](3d-team.md)
+## 12/04 一樓導航路線 · First-floor navigation route
 
-The December 4 milestone is scheduled to deliver route overlays through `renderRoute()` and floor switching. [3D team development schedule](3d-team.md)
+在[團隊主 App](../app) 選擇目的地或通行模式，會從 1F 西側入口 `ENTRANCE-A-W` 重新算路。綠色是起點、藍色是路線、橘色是目的地。打開目的地選單並點「清除路線」可移除路線。起點為示範用固定位置，圖資使用 SVG 單位。
+
+In the [team Android app](../app), selecting a destination or travel mode calculates a route from the fixed demo start at the 1F west entrance. Green marks the start, blue the path, and orange the destination. Choose **Clear route** from the destination menu to remove the overlay. Coordinates use draft SVG units.
+
+```js
+const map = await window.renderMap('data/svg/floor-1.svg');
+if (map.status === 'success') {
+  // route = RouteJson.encodeRoute() 解析後的物件 / parsed object from RouteJson.encodeRoute()
+  const result = window.renderRoute(route, graph, map.scene, {active_floor: 1});
+  if (result.status === 'error') console.warn(result.error);
+  // 清除時呼叫 / To clear: window.renderRoute(null, null, map.scene);
+}
+```
+
+傳入產生該路線的 [1F Graph](../data/drafts/floor-1/graph.json) 及目前頁面內的 `scene`。更新路線保留底圖和視角，單節點路線只顯示目的地。建物、版本、座標系統或路線驗證失敗時會回傳錯誤；指定其他樓層或傳入跨層路線會回傳 `FLOOR_NOT_LOADED`。1F 草稿的座標系統是 `eng5_LOCAL_PENDING`。
+
+Pass the [1F graph](../data/drafts/floor-1/graph.json) used to compute the route and the current in-page scene. Replacing the overlay preserves the map and camera. A one-node route shows a destination marker. Invalid route data and mismatched identifiers return errors. Other floors and cross-floor routes return `FLOOR_NOT_LOADED`. The 1F draft uses `eng5_LOCAL_PENDING`.
+
+```powershell
+node tests/floor1-route.mjs ../data/drafts/floor-1/graph.json
+node android/verify-main-route.mjs <device-serial> <adb-path>
+```
+
+Android 17（API 37）模擬器實測 A125 → 電梯模式 → A118 → 清除，換線時保留 130% 縮放。 [驗收紀錄](3d-team.md) · [A118 截圖](android/acceptance/main-route-1f.png)
+
+On Android 17 (API 37), switching from A125 to elevator mode and then A118 retained 130% zoom. Clearing the route preserved the floor model and canvas. [Acceptance record](3d-team.md) · [A118 screenshot](android/acceptance/main-route-1f.png)
 
 ## 主要檔案 · Key Files
 

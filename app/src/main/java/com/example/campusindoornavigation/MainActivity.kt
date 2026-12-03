@@ -128,6 +128,12 @@ fun NavigationScreen(onRequestChange: (NavigationRequest?) -> Unit = {}) {
                 onDismissRequest = { menuOpen = false },
                 modifier = Modifier.heightIn(max = 360.dp)
             ) {
+                if (selected != null) {
+                    DropdownMenuItem(text = { Text("清除路線 Clear route") }, onClick = {
+                        selectedId = null
+                        menuOpen = false
+                    })
+                }
                 destinations.forEach { place ->
                     DropdownMenuItem(
                         text = { Text("${place.floor}F  ${place.name}") },
@@ -155,6 +161,6 @@ fun NavigationScreen(onRequestChange: (NavigationRequest?) -> Unit = {}) {
             request?.toJson() ?: "請先選擇目的地 Please choose a destination"
         )
 
-        FloorMap(Modifier.fillMaxWidth().weight(1f))
+        FloorMap(Modifier.fillMaxWidth().weight(1f), request)
     }
 }
