@@ -1,0 +1,62 @@
+{
+  "building_id": "eng5",
+  "map_version": "2026-12-03-eng5-floors4-5-draft2",
+  "locations": [
+    {
+      "id": "L_F5-RF-A-WEST-ROOM",
+      "name": "RF 西側未命名房間（暫編）",
+      "floor": 5,
+      "node_id": "F5-RF-A-WEST-ROOM",
+      "category": "room"
+    },
+    {
+      "id": "L_F5-RF-MACHINE",
+      "name": "RF 電梯機房（通行待確認）",
+      "floor": 5,
+      "node_id": "F5-RF-MACHINE",
+      "category": "room"
+    },
+    {
+      "id": "L_F5-RF-EXIT-A-W",
+      "name": "RF 西側屋頂門（用途待確認）",
+      "floor": 5,
+      "node_id": "F5-RF-EXIT-A-W",
+      "category": "entrance"
+    },
+    {
+      "id": "L_F5-RF-EXIT-A-E",
+      "name": "RF 東側樓梯旁屋頂門（用途待確認）",
+      "floor": 5,
+      "node_id": "F5-RF-EXIT-A-E",
+      "category": "entrance"
+    },
+    {
+      "id": "L_F5-RF-EXIT-B-W",
+      "name": "RF B棟屋頂門（用途待確認）",
+      "floor": 5,
+      "node_id": "F5-RF-EXIT-B-W",
+      "category": "entrance"
+    },
+    {
+      "id": "L_F5-STAIR-A-EAST",
+      "name": "RF A棟東側樓梯（候選）",
+      "floor": 5,
+      "node_id": "F5-STAIR-A-EAST",
+      "category": "stair"
+    },
+    {
+      "id": "L_F5-STAIR-A-WEST",
+      "name": "RF A棟西側樓梯外側平台（入口待確認）",
+      "floor": 5,
+      "node_id": "F5-STAIR-A-WEST",
+      "category": "stair"
+    },
+    {
+      "id": "L_F5-STAIR-B-WEST",
+      "name": "RF B棟西側樓梯（候選）",
+      "floor": 5,
+      "node_id": "F5-STAIR-B-WEST",
+      "category": "stair"
+    }
+  ]
+}

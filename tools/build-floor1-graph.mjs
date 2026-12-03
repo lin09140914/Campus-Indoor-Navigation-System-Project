@@ -140,13 +140,34 @@ export function buildGraph(input, sourceText) {
     for (const at of facility.via) { const next = corridor(at); edge(prev, next); prev = next; }
     if (facility.viaNode) edge(prev, facility.viaNode);
   }
-  // 所有輸出節點都必須連通；發現漏接立即停止產生。
+  // 預設要求連通；原圖分離的屋頂區域須明列目的地分區，不能為通過檢查而補造通道。
   const adjacency = new Map(graph.nodes.map(n => [n.id, []]));
   for (const e of graph.edges) { adjacency.get(e.a).push(e.b); adjacency.get(e.b).push(e.a); }
-  const seen = new Set([graph.nodes[0].id]), queue = [...seen];
-  for (let i = 0; i < queue.length; i++) for (const id of adjacency.get(queue[i])) if (!seen.has(id)) { seen.add(id); queue.push(id); }
-  const missing = graph.nodes.filter(n => !seen.has(n.id));
-  if (missing.length) throw new Error(`不連通的節點：${missing.map(n => n.id).join(', ')}`);
+  const remaining = new Set(nodes.keys()), components = [];
+  while (remaining.size) {
+    const queue = [remaining.values().next().value]; remaining.delete(queue[0]);
+    for (let i = 0; i < queue.length; i++) for (const id of adjacency.get(queue[i])) if (remaining.delete(id)) queue.push(id);
+    components.push(queue.sort());
+  }
+  if (input.navigationComponents) {
+    const expected = input.navigationComponents;
+    const terminals = [...input.rooms, ...input.entrances, ...(input.facilities ?? [])].map(n => n.id).sort();
+    const listed = expected.groups.flatMap(g => g.terminalIds).sort();
+    if (!expected.reason?.trim() || new Set(expected.groups.map(g => g.id)).size !== expected.groups.length ||
+        JSON.stringify(listed) !== JSON.stringify(terminals) || components.length !== expected.groups.length) {
+      throw new Error('導航分區必須完整且不重複地列出所有目的地，並符合實際連通區數。');
+    }
+    const matched = new Set();
+    const groups = expected.groups.map(group => {
+      const index = components.findIndex(ids => group.terminalIds.every(id => ids.includes(id)));
+      if (index < 0 || matched.has(index)) throw new Error(`導航分區連通關係已改變：${group.id}`);
+      matched.add(index);
+      return { id: group.id, terminal_ids: group.terminalIds, node_ids: components[index] };
+    });
+    graph.navigation_components = { status: 'drawing-separated-access-unconfirmed', reason: expected.reason, groups };
+  } else if (components.length !== 1) {
+    throw new Error(`不連通的節點：${components.slice(1).flat().join(', ')}`);
+  }
   return graph;
 }
 
@@ -167,7 +188,7 @@ export function renderOutputs(input, graph) {
   // 未測量／未定案的 Floor 只能作為 pending 模板，不冒充正式 floors.json。
   const floors = { ...common, coordinate_system_id: graph.coordinate_system_id, status: 'pending-measurement-and-integration',
     ...(graph.coordinate_reference ? { coordinate_reference: graph.coordinate_reference } : {}),
-    floors: [{ floor, label: `${floor}F`, elevation_m: input.elevationDatumM ?? null, svg: `../../svg/floor-${floor}.svg`, svg_transform: graph.svg_transform,
+    floors: [{ floor, label: input.floorLabel ?? `${floor}F`, elevation_m: input.elevationDatumM ?? null, svg: `../../svg/floor-${floor}.svg`, svg_transform: graph.svg_transform,
       ...(graph.draft_transform ? { draft_transform: graph.draft_transform } : {}) }] };
   const json = obj => JSON.stringify(obj, null, 2) + '\n';
   return { 'graph.json': json(graph), 'rooms.csv': renderRoomsCsv(input), 'node_map.json': json(nodeMap),

@@ -1,0 +1,523 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:inkscape="http://www.inkscape.org/namespaces/inkscape" version="1.1" id="floor-5" width="1122.6667" height="793.62665" viewBox="0 0 1122.6667 793.62665" data-building-id="eng5" data-floor="5" data-map-version="2026-12-03-eng5-floors4-5-draft2" data-coordinate-status="unmeasured" data-origin-reference="ENG5_ORIGIN_F1_VIEWBOX_TOP_LEFT" data-floor-label="RF（5F）">
+  <title id="floor-5-title">工程五館 RF（5F） 分層導航草稿</title>
+  <desc id="floor-5-description">世界原點依 1F viewBox 左上角；本層僅圖面對齊，比例、樓高、通行與同座關係待確認。</desc>
+  <metadata id="floor-5-metadata">{"status":"draft","source_file":"Engineering5_5F_working.svg","source_sha256":"a89df8b502b9d9279bf09f35b0c0f3361f07ec7c85130046d69bd8e4e7cc57ab","source_pdf_page":6,"source_drawing":"29-6 / RF","schema_reference":"docs/interfaces/schemas/Data_Specification.md V1.1","normalization":"Original PDF page SVG coordinates; per-object transforms flattened. Draft registration stored separately; no metric scale assumed."}</metadata>
+  <!--01 走廊與平台地板-->
+  <g id="corridors" inkscape:groupmode="layer" inkscape:label="01 走廊與平台地板" fill="#fff7e7" stroke="none">
+    <rect id="corridor-RF-west-platform" x="102.4" y="222.027" width="19.28" height="93.12" />
+    <rect id="corridor-RF-east-stair-landing" x="810.72" y="257.387" width="95.2" height="13.6" />
+    <rect id="corridor-RF-east-link" x="810.72" y="322.187" width="95.2" height="166.8" />
+    <rect id="corridor-RF-B-east-platform" x="866.64" y="488.987" width="39.28" height="79.52" />
+    <rect id="corridor-RF-B-south-platform" x="810.72" y="540.027" width="55.92" height="28.48" />
+  </g>
+  <!--02 房間與獨立空間-->
+  <g id="rooms" inkscape:groupmode="layer" inkscape:label="02 房間與獨立空間" fill="#f4f8fb" stroke="none">
+    <g id="room-F5-RF-A-WEST-ROOM" data-room-id="F5-RF-A-WEST-ROOM" data-geometry-status="traced-not-measured">
+      <polygon id="room-F5-RF-A-WEST-ROOM-floor" points="50,165.387 121.68,165.387 121.68,222.027 50,222.027" />
+    </g>
+    <g id="room-F5-RF-MACHINE" data-room-id="F5-RF-MACHINE" data-geometry-status="traced-not-measured">
+      <polygon id="room-F5-RF-MACHINE-floor" points="810.72,176.907 905.92,176.907 905.92,257.387 860.8,257.387 860.8,227.947 810.72,227.947" />
+    </g>
+    <g id="space-RF-east-north-unlabelled" data-id-status="provisional" data-navigation-status="not-a-confirmed-destination">
+      <rect id="space-RF-east-north-unlabelled-floor" x="810.72" y="137.627" width="95.2" height="39.28" />
+    </g>
+    <g id="space-RF-west-inner-unlabelled" data-id-status="provisional" data-navigation-status="not-a-confirmed-destination">
+      <rect id="space-RF-west-inner-unlabelled-floor" x="71.6" y="222.027" width="30.8" height="45.92" />
+    </g>
+  </g>
+  <!--03 封閉牆體（保留門口）-->
+  <g id="walls" inkscape:groupmode="layer" inkscape:label="03 封閉牆體（保留門口）" fill="#222222" stroke="none">
+    <path id="wall-F5-001" d="M 810.72,137.877 L 905.92,137.877 L 905.9847,137.86848 L 906.045,137.84351 L 906.09678,137.80378 L 906.13651,137.752 L 906.16148,137.6917 L 906.17,137.627 L 906.16148,137.5623 L 906.13651,137.502 L 906.09678,137.45022 L 906.045,137.41049 L 905.9847,137.38552 L 905.92,137.377 L 810.72,137.377 L 810.6553,137.38552 L 810.595,137.41049 L 810.54322,137.45022 L 810.50349,137.502 L 810.47852,137.5623 L 810.47,137.627 L 810.47852,137.6917 L 810.50349,137.752 L 810.54322,137.80378 L 810.595,137.84351 L 810.6553,137.86848 Z" data-source-id="path57" data-source-centerline="M 810.72,137.627 L 905.92,137.627" data-outline-width-svg=".5" data-width-status="drawing-line-width-not-measured" />
+    <path id="wall-F5-002" d="M 50,165.637 L 121.68,165.637 L 121.7447,165.62848 L 121.805,165.60351 L 121.85678,165.56378 L 121.89651,165.512 L 121.92148,165.4517 L 121.93,165.387 L 121.92148,165.3223 L 121.89651,165.262 L 121.85678,165.21022 L 121.805,165.17049 L 121.7447,165.14552 L 121.68,165.137 L 50,165.137 L 49.9353,165.14552 L 49.875,165.17049 L 49.82322,165.21022 L 49.78349,165.262 L 49.75852,165.3223 L 49.75,165.387 L 49.75852,165.4517 L 49.78349,165.512 L 49.82322,165.56378 L 49.875,165.60351 L 49.9353,165.62848 Z" data-source-id="path371" data-source-centerline="M 50,165.387 L 121.68,165.387" data-outline-width-svg=".5" data-width-status="drawing-line-width-not-measured" />
+    <path id="wall-F5-003" d="M 810.72,177.157 L 905.92,177.157 L 905.9847,177.14848 L 906.045,177.12351 L 906.09678,177.08378 L 906.13651,177.032 L 906.16148,176.9717 L 906.17,176.907 L 906.16148,176.8423 L 906.13651,176.782 L 906.09678,176.73022 L 906.045,176.69049 L 905.9847,176.66552 L 905.92,176.657 L 810.72,176.657 L 810.6553,176.66552 L 810.595,176.69049 L 810.54322,176.73022 L 810.50349,176.782 L 810.47852,176.8423 L 810.47,176.907 L 810.47852,176.9717 L 810.50349,177.032 L 810.54322,177.08378 L 810.595,177.12351 L 810.6553,177.14848 Z" data-source-id="path56" data-source-centerline="M 810.72,176.907 L 905.92,176.907" data-outline-width-svg=".5" data-width-status="drawing-line-width-not-measured" />
+    <path id="wall-F5-004" d="M 36.32,222.277 L 105.92,222.277 L 105.9847,222.26848 L 106.045,222.24351 L 106.09678,222.20378 L 106.13651,222.152 L 106.16148,222.0917 L 106.17,222.027 L 106.16148,221.9623 L 106.13651,221.902 L 106.09678,221.85022 L 106.045,221.81049 L 105.9847,221.78552 L 105.92,221.777 L 36.32,221.777 L 36.2553,221.78552 L 36.195,221.81049 L 36.14322,221.85022 L 36.10349,221.902 L 36.07852,221.9623 L 36.07,222.027 L 36.07852,222.0917 L 36.10349,222.152 L 36.14322,222.20378 L 36.195,222.24351 L 36.2553,222.26848 Z" data-source-id="path180 path372" data-source-centerline="M 36.32,222.027 L 105.92,222.027" data-outline-width-svg=".5" data-width-status="drawing-line-width-not-measured" />
+    <path id="wall-F5-005" d="M 114.72,222.277 L 121.68,222.277 L 121.7447,222.26848 L 121.805,222.24351 L 121.85678,222.20378 L 121.89651,222.152 L 121.92148,222.0917 L 121.93,222.027 L 121.92148,221.9623 L 121.89651,221.902 L 121.85678,221.85022 L 121.805,221.81049 L 121.7447,221.78552 L 121.68,221.777 L 114.72,221.777 L 114.6553,221.78552 L 114.595,221.81049 L 114.54322,221.85022 L 114.50349,221.902 L 114.47852,221.9623 L 114.47,222.027 L 114.47852,222.0917 L 114.50349,222.152 L 114.54322,222.20378 L 114.595,222.24351 L 114.6553,222.26848 Z" data-source-id="path180 path372" data-source-centerline="M 114.72,222.027 L 121.68,222.027" data-outline-width-svg=".5" data-width-status="drawing-line-width-not-measured" />
+    <path id="wall-F5-006" d="M 810.72,228.197 L 860.8,228.197 L 860.8647,228.18848 L 860.925,228.16351 L 860.97678,228.12378 L 861.01651,228.072 L 861.04148,228.0117 L 861.05,227.947 L 861.04148,227.8823 L 861.01651,227.822 L 860.97678,227.77022 L 860.925,227.73049 L 860.8647,227.70552 L 860.8,227.697 L 810.72,227.697 L 810.6553,227.70552 L 810.595,227.73049 L 810.54322,227.77022 L 810.50349,227.822 L 810.47852,227.8823 L 810.47,227.947 L 810.47852,228.0117 L 810.50349,228.072 L 810.54322,228.12378 L 810.595,228.16351 L 810.6553,228.18848 Z" data-source-id="path84" data-source-centerline="M 810.72,227.947 L 860.8,227.947" data-outline-width-svg=".5" data-width-status="drawing-line-width-not-measured" />
+    <path id="wall-F5-007" d="M 810.72,257.637 L 888.32,257.637 L 888.3847,257.62848 L 888.445,257.60351 L 888.49678,257.56378 L 888.53651,257.512 L 888.56148,257.4517 L 888.57,257.387 L 888.56148,257.3223 L 888.53651,257.262 L 888.49678,257.21022 L 888.445,257.17049 L 888.3847,257.14552 L 888.32,257.137 L 810.72,257.137 L 810.6553,257.14552 L 810.595,257.17049 L 810.54322,257.21022 L 810.50349,257.262 L 810.47852,257.3223 L 810.47,257.387 L 810.47852,257.4517 L 810.50349,257.512 L 810.54322,257.56378 L 810.595,257.60351 L 810.6553,257.62848 Z" data-source-id="path85" data-source-centerline="M 810.72,257.387 L 888.32,257.387" data-outline-width-svg=".5" data-width-status="drawing-line-width-not-measured" />
+    <path id="wall-F5-008" d="M 897.12,257.637 L 905.92,257.637 L 905.9847,257.62848 L 906.045,257.60351 L 906.09678,257.56378 L 906.13651,257.512 L 906.16148,257.4517 L 906.17,257.387 L 906.16148,257.3223 L 906.13651,257.262 L 906.09678,257.21022 L 906.045,257.17049 L 905.9847,257.14552 L 905.92,257.137 L 897.12,257.137 L 897.0553,257.14552 L 896.995,257.17049 L 896.94322,257.21022 L 896.90349,257.262 L 896.87852,257.3223 L 896.87,257.387 L 896.87852,257.4517 L 896.90349,257.512 L 896.94322,257.56378 L 896.995,257.60351 L 897.0553,257.62848 Z" data-source-id="path85" data-source-centerline="M 897.12,257.387 L 905.92,257.387" data-outline-width-svg=".5" data-width-status="drawing-line-width-not-measured" />
+    <path id="wall-F5-009" d="M 71.6,268.197 L 91.52,268.197 L 91.5847,268.18848 L 91.645,268.16351 L 91.69678,268.12378 L 91.73651,268.072 L 91.76148,268.0117 L 91.77,267.947 L 91.76148,267.8823 L 91.73651,267.822 L 91.69678,267.77022 L 91.645,267.73049 L 91.5847,267.70552 L 91.52,267.697 L 71.6,267.697 L 71.5353,267.70552 L 71.475,267.73049 L 71.42322,267.77022 L 71.38349,267.822 L 71.35852,267.8823 L 71.35,267.947 L 71.35852,268.0117 L 71.38349,268.072 L 71.42322,268.12378 L 71.475,268.16351 L 71.5353,268.18848 Z" data-source-id="path373" data-source-centerline="M 71.6,267.947 L 91.52,267.947" data-outline-width-svg=".5" data-width-status="drawing-line-width-not-measured" />
+    <path id="wall-F5-010" d="M 100.32,268.197 L 102.4,268.197 L 102.4647,268.18848 L 102.525,268.16351 L 102.57678,268.12378 L 102.61651,268.072 L 102.64148,268.0117 L 102.65,267.947 L 102.64148,267.8823 L 102.61651,267.822 L 102.57678,267.77022 L 102.525,267.73049 L 102.4647,267.70552 L 102.4,267.697 L 100.32,267.697 L 100.2553,267.70552 L 100.195,267.73049 L 100.14322,267.77022 L 100.10349,267.822 L 100.07852,267.8823 L 100.07,267.947 L 100.07852,268.0117 L 100.10349,268.072 L 100.14322,268.12378 L 100.195,268.16351 L 100.2553,268.18848 Z" data-source-id="path373" data-source-centerline="M 100.32,267.947 L 102.4,267.947" data-outline-width-svg=".5" data-width-status="drawing-line-width-not-measured" />
+    <path id="wall-F5-011" d="M 81.76,279.397 L 102.4,279.397 L 102.4647,279.38848 L 102.525,279.36351 L 102.57678,279.32378 L 102.61651,279.272 L 102.64148,279.2117 L 102.65,279.147 L 102.64148,279.0823 L 102.61651,279.022 L 102.57678,278.97022 L 102.525,278.93049 L 102.4647,278.90552 L 102.4,278.897 L 81.76,278.897 L 81.6953,278.90552 L 81.635,278.93049 L 81.58322,278.97022 L 81.54349,279.022 L 81.51852,279.0823 L 81.51,279.147 L 81.51852,279.2117 L 81.54349,279.272 L 81.58322,279.32378 L 81.635,279.36351 L 81.6953,279.38848 Z" data-source-id="path377" data-source-centerline="M 81.76,279.147 L 102.4,279.147" data-outline-width-svg=".5" data-width-status="drawing-line-width-not-measured" />
+    <path id="wall-F5-012" d="M 71.6,315.397 L 121.68,315.397 L 121.7447,315.38848 L 121.805,315.36351 L 121.85678,315.32378 L 121.89651,315.272 L 121.92148,315.2117 L 121.93,315.147 L 121.92148,315.0823 L 121.89651,315.022 L 121.85678,314.97022 L 121.805,314.93049 L 121.7447,314.90552 L 121.68,314.897 L 71.6,314.897 L 71.5353,314.90552 L 71.475,314.93049 L 71.42322,314.97022 L 71.38349,315.022 L 71.35852,315.0823 L 71.35,315.147 L 71.35852,315.2117 L 71.38349,315.272 L 71.42322,315.32378 L 71.475,315.36351 L 71.5353,315.38848 Z" data-source-id="path183" data-source-centerline="M 71.6,315.147 L 121.68,315.147" data-outline-width-svg=".5" data-width-status="drawing-line-width-not-measured" />
+    <path id="wall-F5-013" d="M 810.72,322.437 L 888.32,322.437 L 888.3847,322.42848 L 888.445,322.40351 L 888.49678,322.36378 L 888.53651,322.312 L 888.56148,322.2517 L 888.57,322.187 L 888.56148,322.1223 L 888.53651,322.062 L 888.49678,322.01022 L 888.445,321.97049 L 888.3847,321.94552 L 888.32,321.937 L 810.72,321.937 L 810.6553,321.94552 L 810.595,321.97049 L 810.54322,322.01022 L 810.50349,322.062 L 810.47852,322.1223 L 810.47,322.187 L 810.47852,322.2517 L 810.50349,322.312 L 810.54322,322.36378 L 810.595,322.40351 L 810.6553,322.42848 Z" data-source-id="path3" data-source-centerline="M 810.72,322.187 L 888.32,322.187" data-outline-width-svg=".5" data-width-status="drawing-line-width-not-measured" />
+    <path id="wall-F5-014" d="M 897.12,322.437 L 905.92,322.437 L 905.9847,322.42848 L 906.045,322.40351 L 906.09678,322.36378 L 906.13651,322.312 L 906.16148,322.2517 L 906.17,322.187 L 906.16148,322.1223 L 906.13651,322.062 L 906.09678,322.01022 L 906.045,321.97049 L 905.9847,321.94552 L 905.92,321.937 L 897.12,321.937 L 897.0553,321.94552 L 896.995,321.97049 L 896.94322,322.01022 L 896.90349,322.062 L 896.87852,322.1223 L 896.87,322.187 L 896.87852,322.2517 L 896.90349,322.312 L 896.94322,322.36378 L 896.995,322.40351 L 897.0553,322.42848 Z" data-source-id="path3" data-source-centerline="M 897.12,322.187 L 905.92,322.187" data-outline-width-svg=".5" data-width-status="drawing-line-width-not-measured" />
+    <path id="wall-F5-015" d="M 810.72,489.237 L 890.64,489.237 L 890.7047,489.22848 L 890.765,489.20351 L 890.81678,489.16378 L 890.85651,489.112 L 890.88148,489.0517 L 890.89,488.987 L 890.88148,488.9223 L 890.85651,488.862 L 890.81678,488.81022 L 890.765,488.77049 L 890.7047,488.74552 L 890.64,488.737 L 810.72,488.737 L 810.6553,488.74552 L 810.595,488.77049 L 810.54322,488.81022 L 810.50349,488.862 L 810.47852,488.9223 L 810.47,488.987 L 810.47852,489.0517 L 810.50349,489.112 L 810.54322,489.16378 L 810.595,489.20351 L 810.6553,489.22848 Z" data-source-id="path6" data-source-centerline="M 810.72,488.987 L 890.64,488.987" data-outline-width-svg=".5" data-width-status="drawing-line-width-not-measured" />
+    <path id="wall-F5-016" d="M 899.52,489.237 L 905.92,489.237 L 905.9847,489.22848 L 906.045,489.20351 L 906.09678,489.16378 L 906.13651,489.112 L 906.16148,489.0517 L 906.17,488.987 L 906.16148,488.9223 L 906.13651,488.862 L 906.09678,488.81022 L 906.045,488.77049 L 905.9847,488.74552 L 905.92,488.737 L 899.52,488.737 L 899.4553,488.74552 L 899.395,488.77049 L 899.34322,488.81022 L 899.30349,488.862 L 899.27852,488.9223 L 899.27,488.987 L 899.27852,489.0517 L 899.30349,489.112 L 899.34322,489.16378 L 899.395,489.20351 L 899.4553,489.22848 Z" data-source-id="path5" data-source-centerline="M 899.52,488.987 L 905.92,488.987" data-outline-width-svg=".5" data-width-status="drawing-line-width-not-measured" />
+    <path id="wall-F5-017" d="M 810.72,540.277 L 825.36,540.277 L 825.4247,540.26848 L 825.485,540.24351 L 825.53678,540.20378 L 825.57651,540.152 L 825.60148,540.0917 L 825.61,540.027 L 825.60148,539.9623 L 825.57651,539.902 L 825.53678,539.85022 L 825.485,539.81049 L 825.4247,539.78552 L 825.36,539.777 L 810.72,539.777 L 810.6553,539.78552 L 810.595,539.81049 L 810.54322,539.85022 L 810.50349,539.902 L 810.47852,539.9623 L 810.47,540.027 L 810.47852,540.0917 L 810.50349,540.152 L 810.54322,540.20378 L 810.595,540.24351 L 810.6553,540.26848 Z" data-source-id="path7" data-source-centerline="M 810.72,540.027 L 825.36,540.027" data-outline-width-svg=".5" data-width-status="drawing-line-width-not-measured" />
+    <path id="wall-F5-018" d="M 810.72,568.757 L 905.92,568.757 L 905.9847,568.74848 L 906.045,568.72351 L 906.09678,568.68378 L 906.13651,568.632 L 906.16148,568.5717 L 906.17,568.507 L 906.16148,568.4423 L 906.13651,568.382 L 906.09678,568.33022 L 906.045,568.29049 L 905.9847,568.26552 L 905.92,568.257 L 810.72,568.257 L 810.6553,568.26552 L 810.595,568.29049 L 810.54322,568.33022 L 810.50349,568.382 L 810.47852,568.4423 L 810.47,568.507 L 810.47852,568.5717 L 810.50349,568.632 L 810.54322,568.68378 L 810.595,568.72351 L 810.6553,568.74848 Z" data-source-id="path9" data-source-centerline="M 810.72,568.507 L 905.92,568.507" data-outline-width-svg=".5" data-width-status="drawing-line-width-not-measured" />
+    <path id="wall-F5-019" d="M 36.07,222.027 L 36.07,312.427 L 36.07852,312.4917 L 36.10349,312.552 L 36.14322,312.60378 L 36.195,312.64351 L 36.2553,312.66848 L 36.32,312.677 L 36.3847,312.66848 L 36.445,312.64351 L 36.49678,312.60378 L 36.53651,312.552 L 36.56148,312.4917 L 36.57,312.427 L 36.57,222.027 L 36.56148,221.9623 L 36.53651,221.902 L 36.49678,221.85022 L 36.445,221.81049 L 36.3847,221.78552 L 36.32,221.777 L 36.2553,221.78552 L 36.195,221.81049 L 36.14322,221.85022 L 36.10349,221.902 L 36.07852,221.9623 Z" data-source-id="path182" data-source-centerline="M 36.32,222.027 L 36.32,312.427" data-outline-width-svg=".5" data-width-status="drawing-line-width-not-measured" />
+    <path id="wall-F5-020" d="M 49.75,165.387 L 49.75,222.027 L 49.75852,222.0917 L 49.78349,222.152 L 49.82322,222.20378 L 49.875,222.24351 L 49.9353,222.26848 L 50,222.277 L 50.0647,222.26848 L 50.125,222.24351 L 50.17678,222.20378 L 50.21651,222.152 L 50.24148,222.0917 L 50.25,222.027 L 50.25,165.387 L 50.24148,165.3223 L 50.21651,165.262 L 50.17678,165.21022 L 50.125,165.17049 L 50.0647,165.14552 L 50,165.137 L 49.9353,165.14552 L 49.875,165.17049 L 49.82322,165.21022 L 49.78349,165.262 L 49.75852,165.3223 Z" data-source-id="path371" data-source-centerline="M 50,165.387 L 50,222.027" data-outline-width-svg=".5" data-width-status="drawing-line-width-not-measured" />
+    <path id="wall-F5-021" d="M 71.35,251.467 L 71.35,315.147 L 71.35852,315.2117 L 71.38349,315.272 L 71.42322,315.32378 L 71.475,315.36351 L 71.5353,315.38848 L 71.6,315.397 L 71.6647,315.38848 L 71.725,315.36351 L 71.77678,315.32378 L 71.81651,315.272 L 71.84148,315.2117 L 71.85,315.147 L 71.85,251.467 L 71.84148,251.4023 L 71.81651,251.342 L 71.77678,251.29022 L 71.725,251.25049 L 71.6647,251.22552 L 71.6,251.217 L 71.5353,251.22552 L 71.475,251.25049 L 71.42322,251.29022 L 71.38349,251.342 L 71.35852,251.4023 Z" data-source-id="path181" data-source-centerline="M 71.6,251.467 L 71.6,315.147" data-outline-width-svg=".5" data-width-status="drawing-line-width-not-measured" />
+    <path id="wall-F5-022" d="M 102.15,222.027 L 102.15,279.147 L 102.15852,279.2117 L 102.18349,279.272 L 102.22322,279.32378 L 102.275,279.36351 L 102.3353,279.38848 L 102.4,279.397 L 102.4647,279.38848 L 102.525,279.36351 L 102.57678,279.32378 L 102.61651,279.272 L 102.64148,279.2117 L 102.65,279.147 L 102.65,222.027 L 102.64148,221.9623 L 102.61651,221.902 L 102.57678,221.85022 L 102.525,221.81049 L 102.4647,221.78552 L 102.4,221.777 L 102.3353,221.78552 L 102.275,221.81049 L 102.22322,221.85022 L 102.18349,221.902 L 102.15852,221.9623 Z" data-source-id="path374" data-source-centerline="M 102.4,222.027 L 102.4,279.147" data-outline-width-svg=".5" data-width-status="drawing-line-width-not-measured" />
+    <path id="wall-F5-023" d="M 121.43,165.387 L 121.43,300.267 L 121.43852,300.3317 L 121.46349,300.392 L 121.50322,300.44378 L 121.555,300.48351 L 121.6153,300.50848 L 121.68,300.517 L 121.7447,300.50848 L 121.805,300.48351 L 121.85678,300.44378 L 121.89651,300.392 L 121.92148,300.3317 L 121.93,300.267 L 121.93,165.387 L 121.92148,165.3223 L 121.89651,165.262 L 121.85678,165.21022 L 121.805,165.17049 L 121.7447,165.14552 L 121.68,165.137 L 121.6153,165.14552 L 121.555,165.17049 L 121.50322,165.21022 L 121.46349,165.262 L 121.43852,165.3223 Z" data-source-id="path179" data-source-centerline="M 121.68,165.387 L 121.68,300.267" data-outline-width-svg=".5" data-width-status="drawing-line-width-not-measured" />
+    <path id="wall-F5-024" d="M 121.43,309.067 L 121.43,315.147 L 121.43852,315.2117 L 121.46349,315.272 L 121.50322,315.32378 L 121.555,315.36351 L 121.6153,315.38848 L 121.68,315.397 L 121.7447,315.38848 L 121.805,315.36351 L 121.85678,315.32378 L 121.89651,315.272 L 121.92148,315.2117 L 121.93,315.147 L 121.93,309.067 L 121.92148,309.0023 L 121.89651,308.942 L 121.85678,308.89022 L 121.805,308.85049 L 121.7447,308.82552 L 121.68,308.817 L 121.6153,308.82552 L 121.555,308.85049 L 121.50322,308.89022 L 121.46349,308.942 L 121.43852,309.0023 Z" data-source-id="path179" data-source-centerline="M 121.68,309.067 L 121.68,315.147" data-outline-width-svg=".5" data-width-status="drawing-line-width-not-measured" />
+    <path id="wall-F5-025" d="M 810.47,137.627 L 810.47,259.707 L 810.47852,259.7717 L 810.50349,259.832 L 810.54322,259.88378 L 810.595,259.92351 L 810.6553,259.94848 L 810.72,259.957 L 810.7847,259.94848 L 810.845,259.92351 L 810.89678,259.88378 L 810.93651,259.832 L 810.96148,259.7717 L 810.97,259.707 L 810.97,137.627 L 810.96148,137.5623 L 810.93651,137.502 L 810.89678,137.45022 L 810.845,137.41049 L 810.7847,137.38552 L 810.72,137.377 L 810.6553,137.38552 L 810.595,137.41049 L 810.54322,137.45022 L 810.50349,137.502 L 810.47852,137.5623 Z" data-source-id="path55 path3" data-source-centerline="M 810.72,137.627 L 810.72,259.707" data-outline-width-svg=".5" data-width-status="drawing-line-width-not-measured" />
+    <path id="wall-F5-026" d="M 810.47,268.507 L 810.47,550.507 L 810.47852,550.5717 L 810.50349,550.632 L 810.54322,550.68378 L 810.595,550.72351 L 810.6553,550.74848 L 810.72,550.757 L 810.7847,550.74848 L 810.845,550.72351 L 810.89678,550.68378 L 810.93651,550.632 L 810.96148,550.5717 L 810.97,550.507 L 810.97,268.507 L 810.96148,268.4423 L 810.93651,268.382 L 810.89678,268.33022 L 810.845,268.29049 L 810.7847,268.26552 L 810.72,268.257 L 810.6553,268.26552 L 810.595,268.29049 L 810.54322,268.33022 L 810.50349,268.382 L 810.47852,268.4423 Z" data-source-id="path55 path3" data-source-centerline="M 810.72,268.507 L 810.72,550.507" data-outline-width-svg=".5" data-width-status="drawing-line-width-not-measured" />
+    <path id="wall-F5-027" d="M 810.47,559.307 L 810.47,568.507 L 810.47852,568.5717 L 810.50349,568.632 L 810.54322,568.68378 L 810.595,568.72351 L 810.6553,568.74848 L 810.72,568.757 L 810.7847,568.74848 L 810.845,568.72351 L 810.89678,568.68378 L 810.93651,568.632 L 810.96148,568.5717 L 810.97,568.507 L 810.97,559.307 L 810.96148,559.2423 L 810.93651,559.182 L 810.89678,559.13022 L 810.845,559.09049 L 810.7847,559.06552 L 810.72,559.057 L 810.6553,559.06552 L 810.595,559.09049 L 810.54322,559.13022 L 810.50349,559.182 L 810.47852,559.2423 Z" data-source-id="path4" data-source-centerline="M 810.72,559.307 L 810.72,568.507" data-outline-width-svg=".5" data-width-status="drawing-line-width-not-measured" />
+    <path id="wall-F5-028" d="M 821.67,227.947 L 821.67,257.387 L 821.67852,257.4517 L 821.70349,257.512 L 821.74322,257.56378 L 821.795,257.60351 L 821.8553,257.62848 L 821.92,257.637 L 821.9847,257.62848 L 822.045,257.60351 L 822.09678,257.56378 L 822.13651,257.512 L 822.16148,257.4517 L 822.17,257.387 L 822.17,227.947 L 822.16148,227.8823 L 822.13651,227.822 L 822.09678,227.77022 L 822.045,227.73049 L 821.9847,227.70552 L 821.92,227.697 L 821.8553,227.70552 L 821.795,227.73049 L 821.74322,227.77022 L 821.70349,227.822 L 821.67852,227.8823 Z" data-source-id="path122" data-source-centerline="M 821.92,227.947 L 821.92,257.387" data-outline-width-svg=".5" data-width-status="drawing-line-width-not-measured" />
+    <path id="wall-F5-029" d="M 827.59,227.947 L 827.59,257.387 L 827.59852,257.4517 L 827.62349,257.512 L 827.66322,257.56378 L 827.715,257.60351 L 827.7753,257.62848 L 827.84,257.637 L 827.9047,257.62848 L 827.965,257.60351 L 828.01678,257.56378 L 828.05651,257.512 L 828.08148,257.4517 L 828.09,257.387 L 828.09,227.947 L 828.08148,227.8823 L 828.05651,227.822 L 828.01678,227.77022 L 827.965,227.73049 L 827.9047,227.70552 L 827.84,227.697 L 827.7753,227.70552 L 827.715,227.73049 L 827.66322,227.77022 L 827.62349,227.822 L 827.59852,227.8823 Z" data-source-id="path121" data-source-centerline="M 827.84,227.947 L 827.84,257.387" data-outline-width-svg=".5" data-width-status="drawing-line-width-not-measured" />
+    <path id="wall-F5-030" d="M 866.39,257.387 L 866.39,259.707 L 866.39852,259.7717 L 866.42349,259.832 L 866.46322,259.88378 L 866.515,259.92351 L 866.5753,259.94848 L 866.64,259.957 L 866.7047,259.94848 L 866.765,259.92351 L 866.81678,259.88378 L 866.85651,259.832 L 866.88148,259.7717 L 866.89,259.707 L 866.89,257.387 L 866.88148,257.3223 L 866.85651,257.262 L 866.81678,257.21022 L 866.765,257.17049 L 866.7047,257.14552 L 866.64,257.137 L 866.5753,257.14552 L 866.515,257.17049 L 866.46322,257.21022 L 866.42349,257.262 L 866.39852,257.3223 Z" data-source-id="path69" data-source-centerline="M 866.64,257.387 L 866.64,259.707" data-outline-width-svg=".5" data-width-status="drawing-line-width-not-measured" />
+    <path id="wall-F5-031" d="M 866.39,268.507 L 866.39,322.187 L 866.39852,322.2517 L 866.42349,322.312 L 866.46322,322.36378 L 866.515,322.40351 L 866.5753,322.42848 L 866.64,322.437 L 866.7047,322.42848 L 866.765,322.40351 L 866.81678,322.36378 L 866.85651,322.312 L 866.88148,322.2517 L 866.89,322.187 L 866.89,268.507 L 866.88148,268.4423 L 866.85651,268.382 L 866.81678,268.33022 L 866.765,268.29049 L 866.7047,268.26552 L 866.64,268.257 L 866.5753,268.26552 L 866.515,268.29049 L 866.46322,268.33022 L 866.42349,268.382 L 866.39852,268.4423 Z" data-source-id="path69" data-source-centerline="M 866.64,268.507 L 866.64,322.187" data-outline-width-svg=".5" data-width-status="drawing-line-width-not-measured" />
+    <path id="wall-F5-032" d="M 866.39,488.987 L 866.39,557.787 L 866.39852,557.8517 L 866.42349,557.912 L 866.46322,557.96378 L 866.515,558.00351 L 866.5753,558.02848 L 866.64,558.037 L 866.7047,558.02848 L 866.765,558.00351 L 866.81678,557.96378 L 866.85651,557.912 L 866.88148,557.8517 L 866.89,557.787 L 866.89,488.987 L 866.88148,488.9223 L 866.85651,488.862 L 866.81678,488.81022 L 866.765,488.77049 L 866.7047,488.74552 L 866.64,488.737 L 866.5753,488.74552 L 866.515,488.77049 L 866.46322,488.81022 L 866.42349,488.862 L 866.39852,488.9223 Z" data-source-id="path10" data-source-centerline="M 866.64,488.987 L 866.64,557.787" data-outline-width-svg=".5" data-width-status="drawing-line-width-not-measured" />
+    <path id="wall-F5-033" d="M 866.39,566.587 L 866.39,568.507 L 866.39852,568.5717 L 866.42349,568.632 L 866.46322,568.68378 L 866.515,568.72351 L 866.5753,568.74848 L 866.64,568.757 L 866.7047,568.74848 L 866.765,568.72351 L 866.81678,568.68378 L 866.85651,568.632 L 866.88148,568.5717 L 866.89,568.507 L 866.89,566.587 L 866.88148,566.5223 L 866.85651,566.462 L 866.81678,566.41022 L 866.765,566.37049 L 866.7047,566.34552 L 866.64,566.337 L 866.5753,566.34552 L 866.515,566.37049 L 866.46322,566.41022 L 866.42349,566.462 L 866.39852,566.5223 Z" data-source-id="path11" data-source-centerline="M 866.64,566.587 L 866.64,568.507" data-outline-width-svg=".5" data-width-status="drawing-line-width-not-measured" />
+    <path id="wall-F5-034" d="M 905.67,137.627 L 905.67,568.507 L 905.67852,568.5717 L 905.70349,568.632 L 905.74322,568.68378 L 905.795,568.72351 L 905.8553,568.74848 L 905.92,568.757 L 905.9847,568.74848 L 906.045,568.72351 L 906.09678,568.68378 L 906.13651,568.632 L 906.16148,568.5717 L 906.17,568.507 L 906.17,137.627 L 906.16148,137.5623 L 906.13651,137.502 L 906.09678,137.45022 L 906.045,137.41049 L 905.9847,137.38552 L 905.92,137.377 L 905.8553,137.38552 L 905.795,137.41049 L 905.74322,137.45022 L 905.70349,137.502 L 905.67852,137.5623 Z" data-source-id="path2" data-source-centerline="M 905.92,137.627 L 905.92,568.507" data-outline-width-svg=".5" data-width-status="drawing-line-width-not-measured" />
+  </g>
+  <!--04 樓梯-->
+  <g id="stairs" inkscape:groupmode="layer" inkscape:label="04 樓梯" fill="none" stroke="#536776" stroke-width=".5">
+    <g id="stair-F5-STAIR-A-EAST" data-node-id="F5-STAIR-A-EAST" data-connector-status="cross-floor-unconfirmed">
+      <rect id="F5-STAIR-A-EAST-floor" x="819.52" y="270.987" width="47.12" height="51.2" fill="#e9f1f3" stroke="none" />
+      <path id="detail-path58" d="M 843.12,273.067 L 843.12,308.427" data-source-id="path58" />
+      <path id="detail-path59" d="M 860.8,270.987 L 860.8,319.227" data-source-id="path59" />
+      <path id="detail-path60" d="M 843.12,277.947 L 860.8,277.947" data-source-id="path60" />
+      <path id="detail-path61" d="M 843.12,281.227 L 860.8,281.227" data-source-id="path61" />
+      <path id="detail-path62" d="M 843.12,284.587 L 860.8,284.587" data-source-id="path62" />
+      <path id="detail-path63" d="M 843.12,287.947 L 860.8,287.947" data-source-id="path63" />
+      <path id="detail-path64" d="M 843.12,291.227 L 860.8,291.227" data-source-id="path64" />
+      <path id="detail-path65" d="M 843.12,294.587 L 860.8,294.587" data-source-id="path65" />
+      <path id="detail-path66" d="M 843.12,297.947 L 860.8,297.947" data-source-id="path66" />
+      <path id="detail-path67" d="M 860.8,305.627 L 843.12,298.907" data-source-id="path67" />
+      <path id="detail-path68" d="M 825.36,270.987 L 825.36,319.227 L 860.8,319.227" data-source-id="path68" />
+      <path id="detail-path71" d="M 825.36,277.947 L 843.12,277.947" data-source-id="path71" />
+      <path id="detail-path72" d="M 825.36,281.227 L 843.12,281.227" data-source-id="path72" />
+      <path id="detail-path73" d="M 825.36,284.587 L 843.12,284.587" data-source-id="path73" />
+      <path id="detail-path74" d="M 825.36,287.947 L 843.12,287.947" data-source-id="path74" />
+      <path id="detail-path75" d="M 825.36,291.227 L 843.12,291.227" data-source-id="path75" />
+      <path id="detail-path76" d="M 825.36,294.587 L 843.12,294.587" data-source-id="path76" />
+      <path id="detail-path77" d="M 825.36,297.947 L 843.12,297.947" data-source-id="path77" />
+      <path id="detail-path78" d="M 825.36,301.307 L 843.12,301.307" data-source-id="path78" />
+      <path id="detail-path79" d="M 825.36,304.587 L 843.12,304.587" data-source-id="path79" />
+      <path id="detail-path80" d="M 860.8,274.587 L 825.36,274.587" data-source-id="path80" />
+      <path id="detail-path81" d="M 843.12,301.307 L 860.8,301.307" data-source-id="path81" />
+      <path id="detail-path82" d="M 843.12,304.587 L 860.8,304.587" data-source-id="path82" />
+      <path id="facility-boundary-2" d="M 819.52,322.187 L 819.52,270.987" data-source-id="path70" />
+      <path id="facility-boundary-3" d="M 819.52,270.987 L 825.36,270.987" data-source-id="path70" />
+      <path id="facility-boundary-4" d="M 866.64,270.987 L 860.8,270.987" data-source-id="path83" />
+    </g>
+    <g id="stair-F5-STAIR-A-WEST" data-node-id="F5-STAIR-A-WEST" data-connector-status="cross-floor-unconfirmed">
+      <rect id="F5-STAIR-A-WEST-floor" x="36.32" y="251.467" width="35.28" height="60.96" fill="#e9f1f3" stroke="none" />
+      <rect id="F5-STAIR-A-WEST-landing" x="71.6" y="279.147" width="50.08" height="36" fill="none" stroke="none" data-role="candidate-landing-access-unconfirmed" />
+      <path id="detail-path281" d="M 70.64,267.947 L 70.64,251.467" data-source-id="path281" />
+      <path id="detail-path282" d="M 67.68,267.947 L 67.68,251.467" data-source-id="path282" />
+      <path id="detail-path283" d="M 64.72,267.947 L 64.72,251.467" data-source-id="path283" />
+      <path id="detail-path284" d="M 61.76,267.947 L 61.76,251.467" data-source-id="path284" />
+      <path id="detail-path285" d="M 58.88,267.947 L 58.88,251.467" data-source-id="path285" />
+      <path id="detail-path286" d="M 55.92,267.947 L 55.92,251.467" data-source-id="path286" />
+      <path id="detail-path287" d="M 53.92,268.667 L 36.32,268.667" data-source-id="path287" />
+      <path id="detail-path288" d="M 53.92,271.627 L 36.32,271.627" data-source-id="path288" />
+      <path id="detail-path289" d="M 53.92,274.587 L 36.32,274.587" data-source-id="path289" />
+      <path id="detail-path290" d="M 53.92,277.467 L 36.32,277.467" data-source-id="path290" />
+      <path id="detail-path291" d="M 53.92,280.427 L 36.32,280.427" data-source-id="path291" />
+      <path id="detail-path292" d="M 53.92,283.387 L 46.96,283.387" data-source-id="path292" />
+      <path id="detail-path293" d="M 43.28,283.387 L 36.32,283.387" data-source-id="path293" />
+      <path id="detail-path294" d="M 53.92,286.347 L 36.32,286.347" data-source-id="path294" />
+      <path id="detail-path295" d="M 53.92,289.307 L 36.32,289.307" data-source-id="path295" />
+      <path id="detail-path296" d="M 53.92,292.187 L 36.32,292.187" data-source-id="path296" />
+      <path id="detail-path297" d="M 53.92,295.147 L 36.32,295.147" data-source-id="path297" />
+      <path id="detail-path298" d="M 70.64,296.027 L 70.64,312.427" data-source-id="path298" />
+      <path id="detail-path299" d="M 67.68,296.027 L 67.68,312.427" data-source-id="path299" />
+      <path id="detail-path300" d="M 64.72,296.027 L 64.72,312.427" data-source-id="path300" />
+      <path id="detail-path301" d="M 61.76,296.027 L 61.76,312.427" data-source-id="path301" />
+      <path id="detail-path302" d="M 58.88,296.027 L 58.88,312.427" data-source-id="path302" />
+      <path id="detail-path303" d="M 55.92,296.027 L 55.92,312.427" data-source-id="path303" />
+      <path id="detail-path304" d="M 70.64,259.707 L 69.36,259.707" data-source-id="path304" />
+      <path id="detail-path305" d="M 67.76,259.707 L 66.72,259.707" data-source-id="path305" />
+      <path id="detail-path306" d="M 65.12,259.707 L 64,259.707" data-source-id="path306" />
+      <path id="detail-path307" d="M 62.4,259.707 L 61.36,259.707" data-source-id="path307" />
+      <path id="detail-path308" d="M 59.76,259.707 L 58.64,259.707" data-source-id="path308" />
+      <path id="detail-path309" d="M 57.04,259.707 L 56,259.707" data-source-id="path309" />
+      <path id="detail-path310" d="M 54.4,259.707 L 53.36,259.707" data-source-id="path310" />
+      <path id="detail-path311" d="M 51.68,259.707 L 50.64,259.707" data-source-id="path311" />
+      <path id="detail-path312" d="M 49.04,259.707 L 48,259.707" data-source-id="path312" />
+      <path id="detail-path313" d="M 46.32,259.707 L 45.12,259.707" data-source-id="path313" />
+      <path id="detail-path314" d="M 70.64,304.187 L 69.36,304.187" data-source-id="path314" />
+      <path id="detail-path315" d="M 67.76,304.187 L 66.72,304.187" data-source-id="path315" />
+      <path id="detail-path316" d="M 65.12,304.187 L 64,304.187" data-source-id="path316" />
+      <path id="detail-path317" d="M 62.4,304.187 L 61.36,304.187" data-source-id="path317" />
+      <path id="detail-path318" d="M 59.76,304.187 L 58.64,304.187" data-source-id="path318" />
+      <path id="detail-path319" d="M 57.04,304.187 L 56,304.187" data-source-id="path319" />
+      <path id="detail-path320" d="M 54.4,304.187 L 53.36,304.187" data-source-id="path320" />
+      <path id="detail-path321" d="M 51.68,304.187 L 50.64,304.187" data-source-id="path321" />
+      <path id="detail-path322" d="M 49.04,304.187 L 48,304.187" data-source-id="path322" />
+      <path id="detail-path323" d="M 46.32,304.187 L 45.12,304.187" data-source-id="path323" />
+      <path id="detail-path324" d="M 45.12,286.987 L 45.12,288.107" data-source-id="path324" />
+      <path id="detail-path325" d="M 45.12,289.707 L 45.12,290.827" data-source-id="path325" />
+      <path id="detail-path326" d="M 45.12,292.427 L 45.12,293.467" data-source-id="path326" />
+      <path id="detail-path327" d="M 45.12,295.067 L 45.12,296.187" data-source-id="path327" />
+      <path id="detail-path328" d="M 45.12,297.787 L 45.12,298.827" data-source-id="path328" />
+      <path id="detail-path329" d="M 45.12,300.427 L 45.12,301.547" data-source-id="path329" />
+      <path id="detail-path330" d="M 45.12,303.147 L 45.12,304.187" data-source-id="path330" />
+      <path id="detail-path331" d="M 45.28,285.067 L 44.88,285.067 L 45.92,288.747" data-source-id="path331" />
+      <path id="detail-path332" d="M 44.88,285.067 L 45.92,288.747 L 44.32,288.747" data-source-id="path332" />
+      <path id="detail-path333" d="M 44.88,281.707 L 45.28,281.707 L 44.32,278.027" data-source-id="path333" />
+      <path id="detail-path334" d="M 45.28,281.707 L 44.32,278.027 L 45.92,278.027" data-source-id="path334" />
+      <path id="detail-path335" d="M 43.36,284.187 L 43.2,282.907" data-source-id="path335" />
+      <path id="detail-path336" d="M 46.88,282.587 L 47.04,283.867 L 45.92,283.627" data-source-id="path336" />
+      <path id="detail-path337" d="M 44.32,283.227 L 43.2,282.907" data-source-id="path337" />
+      <path id="detail-path338" d="M 45.12,259.707 L 45.12,260.907" data-source-id="path338" />
+      <path id="detail-path339" d="M 45.12,262.507 L 45.12,263.547" data-source-id="path339" />
+      <path id="detail-path340" d="M 45.12,265.147 L 45.12,266.267" data-source-id="path340" />
+      <path id="detail-path341" d="M 45.12,267.867 L 45.12,268.907" data-source-id="path341" />
+      <path id="detail-path342" d="M 45.12,270.507 L 45.12,271.627" data-source-id="path342" />
+      <path id="detail-path343" d="M 45.12,273.227 L 45.12,274.267" data-source-id="path343" />
+      <path id="detail-path344" d="M 45.12,275.867 L 45.12,276.987" data-source-id="path344" />
+      <path id="detail-path345" d="M 45.12,278.587 L 45.12,279.787" data-source-id="path345" />
+      <path id="facility-boundary-5" d="M 71.6,251.467 L 36.32,251.467" data-source-id="path278" />
+      <path id="facility-boundary-6" d="M 71.6,312.427 L 36.32,312.427" data-source-id="path280" />
+    </g>
+    <g id="stair-F5-STAIR-B-WEST" data-node-id="F5-STAIR-B-WEST" data-connector-status="cross-floor-unconfirmed">
+      <rect id="F5-STAIR-B-WEST-floor" x="819.52" y="488.987" width="47.12" height="51.04" fill="#e9f1f3" stroke="none" />
+      <path id="detail-path12" d="M 843.12,540.027 L 843.12,502.587" data-source-id="path12" />
+      <path id="detail-path13" d="M 860.8,540.027 L 860.8,491.787" data-source-id="path13" />
+      <path id="detail-path14" d="M 843.12,533.147 L 860.8,533.147" data-source-id="path14" />
+      <path id="detail-path15" d="M 843.12,529.787 L 860.8,529.787" data-source-id="path15" />
+      <path id="detail-path16" d="M 843.12,526.427 L 860.8,526.427" data-source-id="path16" />
+      <path id="detail-path17" d="M 843.12,523.067 L 860.8,523.067" data-source-id="path17" />
+      <path id="detail-path18" d="M 843.12,519.787 L 860.8,519.787" data-source-id="path18" />
+      <path id="detail-path19" d="M 843.12,516.427 L 860.8,516.427" data-source-id="path19" />
+      <path id="detail-path20" d="M 843.12,513.067 L 860.8,513.067" data-source-id="path20" />
+      <path id="detail-path21" d="M 843.12,509.787 L 860.8,509.787" data-source-id="path21" />
+      <path id="detail-path22" d="M 843.12,506.427 L 860.8,506.427" data-source-id="path22" />
+      <path id="detail-path23" d="M 825.36,540.027 L 825.36,539.467" data-source-id="path23" />
+      <path id="detail-path24" d="M 825.36,537.867 L 825.36,536.827" data-source-id="path24" />
+      <path id="detail-path25" d="M 825.36,535.147 L 825.36,534.107" data-source-id="path25" />
+      <path id="detail-path26" d="M 825.36,532.507 L 825.36,531.467" data-source-id="path26" />
+      <path id="detail-path27" d="M 825.36,529.867 L 825.36,528.747" data-source-id="path27" />
+      <path id="detail-path28" d="M 825.36,527.147 L 825.36,526.107" data-source-id="path28" />
+      <path id="detail-path29" d="M 825.36,524.507 L 825.36,523.387" data-source-id="path29" />
+      <path id="detail-path30" d="M 825.36,521.787 L 825.36,520.747" data-source-id="path30" />
+      <path id="detail-path31" d="M 825.36,519.147 L 825.36,518.027" data-source-id="path31" />
+      <path id="detail-path32" d="M 825.36,516.427 L 825.36,515.387" data-source-id="path32" />
+      <path id="detail-path33" d="M 825.36,513.787 L 825.36,512.667" data-source-id="path33" />
+      <path id="detail-path34" d="M 825.36,511.067 L 825.36,510.027" data-source-id="path34" />
+      <path id="detail-path35" d="M 825.36,508.427 L 825.36,507.307" data-source-id="path35" />
+      <path id="detail-path36" d="M 825.36,505.707 L 825.36,504.667" data-source-id="path36" />
+      <path id="detail-path37" d="M 825.36,503.067 L 825.36,502.027" data-source-id="path37" />
+      <path id="detail-path38" d="M 825.36,500.427 L 825.36,499.307" data-source-id="path38" />
+      <path id="detail-path39" d="M 825.36,497.707 L 825.36,496.667" data-source-id="path39" />
+      <path id="detail-path40" d="M 825.36,495.067 L 825.36,493.947" data-source-id="path40" />
+      <path id="detail-path41" d="M 825.36,492.347 L 825.36,491.787 L 826.24,491.787" data-source-id="path41" />
+      <path id="detail-path42" d="M 827.84,491.787 L 828.96,491.787" data-source-id="path42" />
+      <path id="detail-path43" d="M 830.56,491.787 L 831.6,491.787" data-source-id="path43" />
+      <path id="detail-path44" d="M 833.2,491.787 L 834.32,491.787" data-source-id="path44" />
+      <path id="detail-path45" d="M 835.92,491.787 L 836.96,491.787" data-source-id="path45" />
+      <path id="detail-path46" d="M 838.56,491.787 L 839.6,491.787" data-source-id="path46" />
+      <path id="detail-path47" d="M 841.28,491.787 L 842.32,491.787" data-source-id="path47" />
+      <path id="detail-path48" d="M 843.92,491.787 L 844.96,491.787" data-source-id="path48" />
+      <path id="detail-path49" d="M 846.56,491.787 L 847.68,491.787" data-source-id="path49" />
+      <path id="detail-path50" d="M 849.28,491.787 L 850.32,491.787" data-source-id="path50" />
+      <path id="detail-path51" d="M 851.92,491.787 L 853.04,491.787" data-source-id="path51" />
+      <path id="detail-path52" d="M 854.64,491.787 L 855.68,491.787" data-source-id="path52" />
+      <path id="detail-path53" d="M 857.28,491.787 L 858.4,491.787" data-source-id="path53" />
+      <path id="detail-path54" d="M 860,491.787 L 860.8,491.787" data-source-id="path54" />
+      <path id="detail-path389" d="M 825.36,533.147 L 843.12,533.147" data-source-id="path389" />
+      <path id="detail-path390" d="M 825.36,529.787 L 843.12,529.787" data-source-id="path390" />
+      <path id="detail-path391" d="M 825.36,526.427 L 843.12,526.427" data-source-id="path391" />
+      <path id="detail-path392" d="M 825.36,523.067 L 843.12,523.067" data-source-id="path392" />
+      <path id="detail-path393" d="M 825.36,519.787 L 843.12,519.787" data-source-id="path393" />
+      <path id="detail-path394" d="M 825.36,516.427 L 843.12,516.427" data-source-id="path394" />
+      <path id="detail-path395" d="M 825.36,513.067 L 843.12,513.067" data-source-id="path395" />
+      <path id="detail-path396" d="M 825.36,509.787 L 843.12,509.787" data-source-id="path396" />
+      <path id="detail-path397" d="M 825.36,506.427 L 843.12,506.427" data-source-id="path397" />
+      <path id="facility-boundary-1" d="M 860.8,540.027 L 866.64,540.027" data-source-id="path8" />
+      <path id="facility-boundary-7" d="M 819.52,488.987 L 819.52,540.027" data-source-id="path387" />
+    </g>
+  </g>
+  <!--05 電梯-->
+  <g id="elevators" inkscape:groupmode="layer" inkscape:label="05 電梯" fill="none" stroke="#466970" stroke-width=".5" />
+  <!--06 門扇與開門方向-->
+  <g id="doors" inkscape:groupmode="layer" inkscape:label="06 門扇與開門方向" fill="none" stroke="#a56b25" stroke-width=".5">
+    <g id="door-F5-001" data-opening-axis="0" data-opening-fixed="222.027" data-opening-min="105.92" data-opening-max="114.72" data-room-id="F5-RF-A-WEST-ROOM">
+      <path id="door-path375-leaf" d="M 114.72,213.227 L 113.36,213.307" data-role="leaf" data-source-id="path375" />
+      <path id="door-path375-swing" d="M 113.36,213.307 C 109.553,213.931 106.624,216.86 106,220.667 L 105.92,222.027" data-role="swing" data-source-id="path375" />
+      <path id="door-path376" d="M 114.72,222.027 L 114.72,213.227" data-role="leaf" data-source-id="path376" />
+    </g>
+    <g id="door-F5-002" data-opening-axis="0" data-opening-fixed="257.387" data-opening-min="888.32" data-opening-max="897.12" data-room-id="F5-RF-MACHINE">
+      <path id="door-path402-leaf" d="M 897.12,248.587 L 895.76,248.667" data-role="leaf" data-source-id="path402" />
+      <path id="door-path402-swing" d="M 895.76,248.667 C 891.953,249.291 889.024,252.22 888.4,256.027 L 888.32,257.387" data-role="swing" data-source-id="path402" />
+      <path id="door-path403" d="M 897.12,257.387 L 897.12,248.587" data-role="leaf" data-source-id="path403" />
+    </g>
+    <g id="door-F5-003" data-opening-axis="0" data-opening-fixed="267.947" data-opening-min="91.52" data-opening-max="100.32">
+      <path id="door-path378-leaf" d="M 100.32,259.147 L 98.96,259.227" data-role="leaf" data-source-id="path378" />
+      <path id="door-path378-swing" d="M 98.96,259.227 C 95.1533,259.851 92.224,262.78 91.6,266.587 L 91.52,267.947" data-role="swing" data-source-id="path378" />
+      <path id="door-path379" d="M 100.32,267.947 L 100.32,259.067" data-role="leaf" data-source-id="path379" />
+    </g>
+    <g id="door-F5-004" data-opening-axis="0" data-opening-fixed="322.187" data-opening-min="888.32" data-opening-max="897.12">
+      <path id="door-path404-leaf" d="M 897.12,313.387 L 895.76,313.467" data-role="leaf" data-source-id="path404" />
+      <path id="door-path404-swing" d="M 895.76,313.467 C 891.953,314.091 889.024,317.02 888.4,320.827 L 888.32,322.187" data-role="swing" data-source-id="path404" />
+      <path id="door-path405" d="M 897.12,322.187 L 897.12,313.307" data-role="leaf" data-source-id="path405" />
+    </g>
+    <g id="door-F5-005" data-opening-axis="0" data-opening-fixed="488.987" data-opening-min="890.72" data-opening-max="899.52">
+      <path id="door-path385-leaf" d="M 890.72,488.987 L 890.8,490.347" data-role="leaf" data-source-id="path385" />
+      <path id="door-path385-swing" d="M 890.8,490.347 C 891.424,494.153 894.353,497.083 898.16,497.707 L 899.52,497.787" data-role="swing" data-source-id="path385" />
+      <path id="door-path386" d="M 899.52,488.987 L 899.52,497.867" data-role="leaf" data-source-id="path386" />
+    </g>
+    <g id="door-F5-006" data-opening-axis="1" data-opening-fixed="121.68" data-opening-min="300.267" data-opening-max="309.067">
+      <path id="door-path891-leaf" d="M 130.48,309.067 L 130.4,307.707" data-role="leaf" data-source-id="path891" />
+      <path id="door-path891-swing" d="M 130.4,307.707 C 129.776,303.9 126.847,300.971 123.04,300.347 L 121.68,300.267" data-role="swing" data-source-id="path891" />
+      <path id="door-path892" d="M 121.68,309.067 L 130.48,309.067" data-role="leaf" data-source-id="path892" />
+    </g>
+    <g id="door-F5-007" data-opening-axis="1" data-opening-fixed="810.72" data-opening-min="259.707" data-opening-max="268.507">
+      <path id="door-path398-leaf" d="M 801.92,259.707 L 802,261.067" data-role="leaf" data-source-id="path398" />
+      <path id="door-path398-swing" d="M 802,261.067 C 802.624,264.873 805.553,267.803 809.36,268.427 L 810.72,268.507" data-role="swing" data-source-id="path398" />
+      <path id="door-path399" d="M 810.72,259.707 L 801.92,259.707" data-role="leaf" data-source-id="path399" />
+    </g>
+    <g id="door-F5-008" data-opening-axis="1" data-opening-fixed="810.72" data-opening-min="550.507" data-opening-max="559.307">
+      <path id="door-path356-leaf" d="M 801.92,550.507 L 802,551.867" data-role="leaf" data-source-id="path356" />
+      <path id="door-path356-swing" d="M 802,551.867 C 802.624,555.673 805.553,558.603 809.36,559.227 L 810.72,559.307" data-role="swing" data-source-id="path356" />
+      <path id="door-path357" d="M 810.72,550.507 L 801.92,550.507" data-role="leaf" data-source-id="path357" />
+    </g>
+    <g id="door-F5-009" data-opening-axis="1" data-opening-fixed="866.64" data-opening-min="259.707" data-opening-max="268.507">
+      <path id="door-path400-leaf" d="M 866.64,268.507 L 868,268.427" data-role="leaf" data-source-id="path400" />
+      <path id="door-path400-swing" d="M 868,268.427 C 871.807,267.803 874.736,264.873 875.36,261.067 L 875.44,259.707" data-role="swing" data-source-id="path400" />
+      <path id="door-path401" d="M 866.64,259.707 L 875.52,259.707" data-role="leaf" data-source-id="path401" />
+    </g>
+    <g id="door-F5-010" data-opening-axis="1" data-opening-fixed="866.64" data-opening-min="557.787" data-opening-max="566.587">
+      <path id="door-path383-leaf" d="M 875.44,566.587 L 875.36,565.227" data-role="leaf" data-source-id="path383" />
+      <path id="door-path383-swing" d="M 875.36,565.227 C 874.736,561.42 871.807,558.491 868,557.867 L 866.64,557.787" data-role="swing" data-source-id="path383" />
+      <path id="door-path384" d="M 866.64,566.587 L 875.52,566.587" data-role="leaf" data-source-id="path384" />
+    </g>
+  </g>
+  <!--07 井道／原點／圖面控制點-->
+  <g id="fixtures" inkscape:groupmode="layer" inkscape:label="07 井道／原點／圖面控制點" fill="none" stroke="#85929a" stroke-width=".4" data-role="reference-only">
+    <path id="reference-path122" d="M 821.92,257.387 L 810.72,227.947" data-source-id="path122" data-role="non-solid-reference" />
+    <path id="reference-path123" d="M 821.92,227.947 L 810.72,257.387" data-source-id="path123" data-role="non-solid-reference" />
+    <path id="reference-path387" d="M 819.52,540.027 L 810.72,488.987" data-source-id="path387" data-role="non-solid-reference" />
+    <path id="reference-path388" d="M 819.52,488.987 L 810.72,540.027" data-source-id="path388" data-role="non-solid-reference" />
+    <path id="reference-path86" d="M 858.64,230.427 L 858.64,231.147" data-source-id="path86" data-role="non-solid-reference" />
+    <path id="reference-path87" d="M 858.64,232.747 L 858.64,233.787" data-source-id="path87" data-role="non-solid-reference" />
+    <path id="reference-path88" d="M 858.64,235.467 L 858.64,236.507" data-source-id="path88" data-role="non-solid-reference" />
+    <path id="reference-path89" d="M 858.64,238.107 L 858.64,239.147" data-source-id="path89" data-role="non-solid-reference" />
+    <path id="reference-path90" d="M 858.64,240.747 L 858.64,241.867" data-source-id="path90" data-role="non-solid-reference" />
+    <path id="reference-path91" d="M 858.64,243.467 L 858.64,244.507" data-source-id="path91" data-role="non-solid-reference" />
+    <path id="reference-path92" d="M 858.64,246.107 L 858.64,247.227" data-source-id="path92" data-role="non-solid-reference" />
+    <path id="reference-path93" d="M 858.64,248.827 L 858.64,249.867" data-source-id="path93" data-role="non-solid-reference" />
+    <path id="reference-path94" d="M 858.64,251.467 L 858.64,252.587" data-source-id="path94" data-role="non-solid-reference" />
+    <path id="reference-path95" d="M 858.64,254.187 L 858.64,254.907 L 857.04,254.907" data-source-id="path95" data-role="non-solid-reference" />
+    <path id="reference-path96" d="M 855.44,254.907 L 854.32,254.907" data-source-id="path96" data-role="non-solid-reference" />
+    <path id="reference-path97" d="M 852.72,254.907 L 851.68,254.907" data-source-id="path97" data-role="non-solid-reference" />
+    <path id="reference-path98" d="M 850.08,254.907 L 848.96,254.907" data-source-id="path98" data-role="non-solid-reference" />
+    <path id="reference-path99" d="M 847.36,254.907 L 846.32,254.907" data-source-id="path99" data-role="non-solid-reference" />
+    <path id="reference-path100" d="M 844.72,254.907 L 843.6,254.907" data-source-id="path100" data-role="non-solid-reference" />
+    <path id="reference-path101" d="M 842,254.907 L 840.96,254.907" data-source-id="path101" data-role="non-solid-reference" />
+    <path id="reference-path102" d="M 839.36,254.907 L 838.32,254.907" data-source-id="path102" data-role="non-solid-reference" />
+    <path id="reference-path103" d="M 836.64,254.907 L 835.04,254.907 L 835.04,254.187" data-source-id="path103" data-role="non-solid-reference" />
+    <path id="reference-path104" d="M 835.04,252.587 L 835.04,251.467" data-source-id="path104" data-role="non-solid-reference" />
+    <path id="reference-path105" d="M 835.04,249.867 L 835.04,248.827" data-source-id="path105" data-role="non-solid-reference" />
+    <path id="reference-path106" d="M 835.04,247.227 L 835.04,246.107" data-source-id="path106" data-role="non-solid-reference" />
+    <path id="reference-path107" d="M 835.04,244.507 L 835.04,243.467" data-source-id="path107" data-role="non-solid-reference" />
+    <path id="reference-path108" d="M 835.04,241.867 L 835.04,240.747" data-source-id="path108" data-role="non-solid-reference" />
+    <path id="reference-path109" d="M 835.04,239.147 L 835.04,238.107" data-source-id="path109" data-role="non-solid-reference" />
+    <path id="reference-path110" d="M 835.04,236.507 L 835.04,235.467" data-source-id="path110" data-role="non-solid-reference" />
+    <path id="reference-path111" d="M 835.04,233.787 L 835.04,232.747" data-source-id="path111" data-role="non-solid-reference" />
+    <path id="reference-path112" d="M 835.04,231.147 L 835.04,230.427 L 836.64,230.427" data-source-id="path112" data-role="non-solid-reference" />
+    <path id="reference-path113" d="M 838.32,230.427 L 839.36,230.427" data-source-id="path113" data-role="non-solid-reference" />
+    <path id="reference-path114" d="M 840.96,230.427 L 842,230.427" data-source-id="path114" data-role="non-solid-reference" />
+    <path id="reference-path115" d="M 843.6,230.427 L 844.72,230.427" data-source-id="path115" data-role="non-solid-reference" />
+    <path id="reference-path116" d="M 846.32,230.427 L 847.36,230.427" data-source-id="path116" data-role="non-solid-reference" />
+    <path id="reference-path117" d="M 848.96,230.427 L 850.08,230.427" data-source-id="path117" data-role="non-solid-reference" />
+    <path id="reference-path118" d="M 851.68,230.427 L 852.72,230.427" data-source-id="path118" data-role="non-solid-reference" />
+    <path id="reference-path119" d="M 854.32,230.427 L 855.44,230.427" data-source-id="path119" data-role="non-solid-reference" />
+    <path id="reference-path120" d="M 857.04,230.427 L 858.64,230.427" data-source-id="path120" data-role="non-solid-reference" />
+    <path id="reference-path124" d="M 857.44,231.627 L 857.44,232.507" data-source-id="path124" data-role="non-solid-reference" />
+    <path id="reference-path125" d="M 857.44,234.107 L 857.44,235.147" data-source-id="path125" data-role="non-solid-reference" />
+    <path id="reference-path126" d="M 857.44,236.747 L 857.44,237.867" data-source-id="path126" data-role="non-solid-reference" />
+    <path id="reference-path127" d="M 857.44,239.467 L 857.44,240.507" data-source-id="path127" data-role="non-solid-reference" />
+    <path id="reference-path128" d="M 857.44,242.107 L 857.44,243.227" data-source-id="path128" data-role="non-solid-reference" />
+    <path id="reference-path129" d="M 857.44,244.827 L 857.44,245.867" data-source-id="path129" data-role="non-solid-reference" />
+    <path id="reference-path130" d="M 857.44,247.467 L 857.44,248.587" data-source-id="path130" data-role="non-solid-reference" />
+    <path id="reference-path131" d="M 857.44,250.187 L 857.44,251.227" data-source-id="path131" data-role="non-solid-reference" />
+    <path id="reference-path132" d="M 857.44,252.827 L 857.44,253.707 L 855.68,253.707" data-source-id="path132" data-role="non-solid-reference" />
+    <path id="reference-path133" d="M 854.08,253.707 L 853.04,253.707" data-source-id="path133" data-role="non-solid-reference" />
+    <path id="reference-path134" d="M 851.44,253.707 L 850.32,253.707" data-source-id="path134" data-role="non-solid-reference" />
+    <path id="reference-path135" d="M 848.72,253.707 L 847.68,253.707" data-source-id="path135" data-role="non-solid-reference" />
+    <path id="reference-path136" d="M 846.08,253.707 L 844.96,253.707" data-source-id="path136" data-role="non-solid-reference" />
+    <path id="reference-path137" d="M 843.36,253.707 L 842.32,253.707" data-source-id="path137" data-role="non-solid-reference" />
+    <path id="reference-path138" d="M 840.72,253.707 L 839.6,253.707" data-source-id="path138" data-role="non-solid-reference" />
+    <path id="reference-path139" d="M 838,253.707 L 836.24,253.707 L 836.24,252.827" data-source-id="path139" data-role="non-solid-reference" />
+    <path id="reference-path140" d="M 836.24,251.227 L 836.24,250.187" data-source-id="path140" data-role="non-solid-reference" />
+    <path id="reference-path141" d="M 836.24,248.587 L 836.24,247.467" data-source-id="path141" data-role="non-solid-reference" />
+    <path id="reference-path142" d="M 836.24,245.867 L 836.24,244.827" data-source-id="path142" data-role="non-solid-reference" />
+    <path id="reference-path143" d="M 836.24,243.227 L 836.24,242.107" data-source-id="path143" data-role="non-solid-reference" />
+    <path id="reference-path144" d="M 836.24,240.507 L 836.24,239.467" data-source-id="path144" data-role="non-solid-reference" />
+    <path id="reference-path145" d="M 836.24,237.867 L 836.24,236.747" data-source-id="path145" data-role="non-solid-reference" />
+    <path id="reference-path146" d="M 836.24,235.147 L 836.24,234.107" data-source-id="path146" data-role="non-solid-reference" />
+    <path id="reference-path147" d="M 836.24,232.507 L 836.24,231.627 L 838,231.627" data-source-id="path147" data-role="non-solid-reference" />
+    <path id="reference-path148" d="M 839.6,231.627 L 840.72,231.627" data-source-id="path148" data-role="non-solid-reference" />
+    <path id="reference-path149" d="M 842.32,231.627 L 843.36,231.627" data-source-id="path149" data-role="non-solid-reference" />
+    <path id="reference-path150" d="M 844.96,231.627 L 846.08,231.627" data-source-id="path150" data-role="non-solid-reference" />
+    <path id="reference-path151" d="M 847.68,231.627 L 848.72,231.627" data-source-id="path151" data-role="non-solid-reference" />
+    <path id="reference-path152" d="M 850.32,231.627 L 851.44,231.627" data-source-id="path152" data-role="non-solid-reference" />
+    <path id="reference-path153" d="M 853.04,231.627 L 854.08,231.627" data-source-id="path153" data-role="non-solid-reference" />
+    <path id="reference-path154" d="M 855.68,231.627 L 857.44,231.627" data-source-id="path154" data-role="non-solid-reference" />
+    <path id="reference-path155" d="M 836.24,231.627 L 837.04,232.427" data-source-id="path155" data-role="non-solid-reference" />
+    <path id="reference-path156" d="M 838.16,233.547 L 838.88,234.347" data-source-id="path156" data-role="non-solid-reference" />
+    <path id="reference-path157" d="M 840,235.547 L 840.72,236.267" data-source-id="path157" data-role="non-solid-reference" />
+    <path id="reference-path158" d="M 841.84,237.467 L 842.56,238.187" data-source-id="path158" data-role="non-solid-reference" />
+    <path id="reference-path159" d="M 843.68,239.387 L 844.4,240.187" data-source-id="path159" data-role="non-solid-reference" />
+    <path id="reference-path160" d="M 845.52,241.307 L 846.32,242.107" data-source-id="path160" data-role="non-solid-reference" />
+    <path id="reference-path161" d="M 847.44,243.227 L 848.16,244.027" data-source-id="path161" data-role="non-solid-reference" />
+    <path id="reference-path162" d="M 849.28,245.147 L 850,245.947" data-source-id="path162" data-role="non-solid-reference" />
+    <path id="reference-path163" d="M 851.12,247.067 L 851.84,247.867" data-source-id="path163" data-role="non-solid-reference" />
+    <path id="reference-path164" d="M 852.96,249.067 L 853.68,249.787" data-source-id="path164" data-role="non-solid-reference" />
+    <path id="reference-path165" d="M 854.8,250.987 L 855.6,251.707" data-source-id="path165" data-role="non-solid-reference" />
+    <path id="reference-path166" d="M 856.64,252.907 L 857.44,253.707" data-source-id="path166" data-role="non-solid-reference" />
+    <path id="reference-path167" d="M 857.44,231.627 L 856.64,232.427" data-source-id="path167" data-role="non-solid-reference" />
+    <path id="reference-path168" d="M 855.6,233.547 L 854.8,234.347" data-source-id="path168" data-role="non-solid-reference" />
+    <path id="reference-path169" d="M 853.68,235.547 L 852.96,236.267" data-source-id="path169" data-role="non-solid-reference" />
+    <path id="reference-path170" d="M 851.84,237.467 L 851.12,238.187" data-source-id="path170" data-role="non-solid-reference" />
+    <path id="reference-path171" d="M 850,239.387 L 849.28,240.187" data-source-id="path171" data-role="non-solid-reference" />
+    <path id="reference-path172" d="M 848.16,241.307 L 847.44,242.107" data-source-id="path172" data-role="non-solid-reference" />
+    <path id="reference-path173" d="M 846.32,243.227 L 845.52,244.027" data-source-id="path173" data-role="non-solid-reference" />
+    <path id="reference-path174" d="M 844.4,245.147 L 843.68,245.947" data-source-id="path174" data-role="non-solid-reference" />
+    <path id="reference-path175" d="M 842.56,247.067 L 841.84,247.867" data-source-id="path175" data-role="non-solid-reference" />
+    <path id="reference-path176" d="M 840.72,249.067 L 840,249.787" data-source-id="path176" data-role="non-solid-reference" />
+    <path id="reference-path177" d="M 838.88,250.987 L 838.16,251.707" data-source-id="path177" data-role="non-solid-reference" />
+    <path id="reference-path178" d="M 837.04,252.907 L 836.24,253.707" data-source-id="path178" data-role="non-solid-reference" />
+    <path id="reference-path184" d="M 69.04,224.507 L 69.04,225.227" data-source-id="path184" data-role="non-solid-reference" />
+    <path id="reference-path185" d="M 69.04,226.827 L 69.04,227.947" data-source-id="path185" data-role="non-solid-reference" />
+    <path id="reference-path186" d="M 69.04,229.547 L 69.04,230.587" data-source-id="path186" data-role="non-solid-reference" />
+    <path id="reference-path187" d="M 69.04,232.187 L 69.04,233.307" data-source-id="path187" data-role="non-solid-reference" />
+    <path id="reference-path188" d="M 69.04,234.907 L 69.04,235.947" data-source-id="path188" data-role="non-solid-reference" />
+    <path id="reference-path189" d="M 69.04,237.547 L 69.04,238.667" data-source-id="path189" data-role="non-solid-reference" />
+    <path id="reference-path190" d="M 69.04,240.267 L 69.04,241.307" data-source-id="path190" data-role="non-solid-reference" />
+    <path id="reference-path191" d="M 69.04,242.907 L 69.04,244.027" data-source-id="path191" data-role="non-solid-reference" />
+    <path id="reference-path192" d="M 69.04,245.627 L 69.04,246.667" data-source-id="path192" data-role="non-solid-reference" />
+    <path id="reference-path193" d="M 69.04,248.267 L 69.04,249.067 L 67.76,249.067" data-source-id="path193" data-role="non-solid-reference" />
+    <path id="reference-path194" d="M 66.16,249.067 L 65.12,249.067" data-source-id="path194" data-role="non-solid-reference" />
+    <path id="reference-path195" d="M 63.52,249.067 L 62.4,249.067" data-source-id="path195" data-role="non-solid-reference" />
+    <path id="reference-path196" d="M 60.8,249.067 L 59.76,249.067" data-source-id="path196" data-role="non-solid-reference" />
+    <path id="reference-path197" d="M 58.16,249.067 L 57.04,249.067" data-source-id="path197" data-role="non-solid-reference" />
+    <path id="reference-path198" d="M 55.44,249.067 L 54.4,249.067" data-source-id="path198" data-role="non-solid-reference" />
+    <path id="reference-path199" d="M 52.8,249.067 L 51.68,249.067" data-source-id="path199" data-role="non-solid-reference" />
+    <path id="reference-path200" d="M 50.08,249.067 L 49.04,249.067" data-source-id="path200" data-role="non-solid-reference" />
+    <path id="reference-path201" d="M 47.44,249.067 L 46.32,249.067" data-source-id="path201" data-role="non-solid-reference" />
+    <path id="reference-path202" d="M 44.72,249.067 L 43.52,249.067 L 43.52,248.267" data-source-id="path202" data-role="non-solid-reference" />
+    <path id="reference-path203" d="M 43.52,246.667 L 43.52,245.627" data-source-id="path203" data-role="non-solid-reference" />
+    <path id="reference-path204" d="M 43.52,244.027 L 43.52,242.907" data-source-id="path204" data-role="non-solid-reference" />
+    <path id="reference-path205" d="M 43.52,241.307 L 43.52,240.267" data-source-id="path205" data-role="non-solid-reference" />
+    <path id="reference-path206" d="M 43.52,238.667 L 43.52,237.547" data-source-id="path206" data-role="non-solid-reference" />
+    <path id="reference-path207" d="M 43.52,235.947 L 43.52,234.907" data-source-id="path207" data-role="non-solid-reference" />
+    <path id="reference-path208" d="M 43.52,233.307 L 43.52,232.187" data-source-id="path208" data-role="non-solid-reference" />
+    <path id="reference-path209" d="M 43.52,230.587 L 43.52,229.547" data-source-id="path209" data-role="non-solid-reference" />
+    <path id="reference-path210" d="M 43.52,227.947 L 43.52,226.827" data-source-id="path210" data-role="non-solid-reference" />
+    <path id="reference-path211" d="M 43.52,225.227 L 43.52,224.507 L 44.72,224.507" data-source-id="path211" data-role="non-solid-reference" />
+    <path id="reference-path212" d="M 46.32,224.507 L 47.44,224.507" data-source-id="path212" data-role="non-solid-reference" />
+    <path id="reference-path213" d="M 49.04,224.507 L 50.08,224.507" data-source-id="path213" data-role="non-solid-reference" />
+    <path id="reference-path214" d="M 51.68,224.507 L 52.8,224.507" data-source-id="path214" data-role="non-solid-reference" />
+    <path id="reference-path215" d="M 54.4,224.507 L 55.44,224.507" data-source-id="path215" data-role="non-solid-reference" />
+    <path id="reference-path216" d="M 57.04,224.507 L 58.16,224.507" data-source-id="path216" data-role="non-solid-reference" />
+    <path id="reference-path217" d="M 59.76,224.507 L 60.8,224.507" data-source-id="path217" data-role="non-solid-reference" />
+    <path id="reference-path218" d="M 62.4,224.507 L 63.52,224.507" data-source-id="path218" data-role="non-solid-reference" />
+    <path id="reference-path219" d="M 65.12,224.507 L 66.16,224.507" data-source-id="path219" data-role="non-solid-reference" />
+    <path id="reference-path220" d="M 67.76,224.507 L 69.04,224.507" data-source-id="path220" data-role="non-solid-reference" />
+    <path id="reference-path221" d="M 67.84,225.707 L 67.84,226.587" data-source-id="path221" data-role="non-solid-reference" />
+    <path id="reference-path222" d="M 67.84,228.187 L 67.84,229.307" data-source-id="path222" data-role="non-solid-reference" />
+    <path id="reference-path223" d="M 67.84,230.907 L 67.84,231.947" data-source-id="path223" data-role="non-solid-reference" />
+    <path id="reference-path224" d="M 67.84,233.547 L 67.84,234.667" data-source-id="path224" data-role="non-solid-reference" />
+    <path id="reference-path225" d="M 67.84,236.267 L 67.84,237.307" data-source-id="path225" data-role="non-solid-reference" />
+    <path id="reference-path226" d="M 67.84,238.907 L 67.84,239.947" data-source-id="path226" data-role="non-solid-reference" />
+    <path id="reference-path227" d="M 67.84,241.627 L 67.84,242.667" data-source-id="path227" data-role="non-solid-reference" />
+    <path id="reference-path228" d="M 67.84,244.267 L 67.84,245.307" data-source-id="path228" data-role="non-solid-reference" />
+    <path id="reference-path229" d="M 67.84,246.907 L 67.84,247.787 L 66.4,247.787" data-source-id="path229" data-role="non-solid-reference" />
+    <path id="reference-path230" d="M 64.8,247.787 L 63.76,247.787" data-source-id="path230" data-role="non-solid-reference" />
+    <path id="reference-path231" d="M 62.16,247.787 L 61.04,247.787" data-source-id="path231" data-role="non-solid-reference" />
+    <path id="reference-path232" d="M 59.44,247.787 L 58.4,247.787" data-source-id="path232" data-role="non-solid-reference" />
+    <path id="reference-path233" d="M 56.8,247.787 L 55.68,247.787" data-source-id="path233" data-role="non-solid-reference" />
+    <path id="reference-path234" d="M 54.08,247.787 L 53.04,247.787" data-source-id="path234" data-role="non-solid-reference" />
+    <path id="reference-path235" d="M 51.44,247.787 L 50.4,247.787" data-source-id="path235" data-role="non-solid-reference" />
+    <path id="reference-path236" d="M 48.72,247.787 L 47.68,247.787" data-source-id="path236" data-role="non-solid-reference" />
+    <path id="reference-path237" d="M 46.08,247.787 L 44.64,247.787 L 44.64,246.907" data-source-id="path237" data-role="non-solid-reference" />
+    <path id="reference-path238" d="M 44.64,245.307 L 44.64,244.267" data-source-id="path238" data-role="non-solid-reference" />
+    <path id="reference-path239" d="M 44.64,242.667 L 44.64,241.627" data-source-id="path239" data-role="non-solid-reference" />
+    <path id="reference-path240" d="M 44.64,239.947 L 44.64,238.907" data-source-id="path240" data-role="non-solid-reference" />
+    <path id="reference-path241" d="M 44.64,237.307 L 44.64,236.267" data-source-id="path241" data-role="non-solid-reference" />
+    <path id="reference-path242" d="M 44.64,234.667 L 44.64,233.547" data-source-id="path242" data-role="non-solid-reference" />
+    <path id="reference-path243" d="M 44.64,231.947 L 44.64,230.907" data-source-id="path243" data-role="non-solid-reference" />
+    <path id="reference-path244" d="M 44.64,229.307 L 44.64,228.187" data-source-id="path244" data-role="non-solid-reference" />
+    <path id="reference-path245" d="M 44.64,226.587 L 44.64,225.707 L 46.08,225.707" data-source-id="path245" data-role="non-solid-reference" />
+    <path id="reference-path246" d="M 47.68,225.707 L 48.72,225.707" data-source-id="path246" data-role="non-solid-reference" />
+    <path id="reference-path247" d="M 50.4,225.707 L 51.44,225.707" data-source-id="path247" data-role="non-solid-reference" />
+    <path id="reference-path248" d="M 53.04,225.707 L 54.08,225.707" data-source-id="path248" data-role="non-solid-reference" />
+    <path id="reference-path249" d="M 55.68,225.707 L 56.8,225.707" data-source-id="path249" data-role="non-solid-reference" />
+    <path id="reference-path250" d="M 58.4,225.707 L 59.44,225.707" data-source-id="path250" data-role="non-solid-reference" />
+    <path id="reference-path251" d="M 61.04,225.707 L 62.16,225.707" data-source-id="path251" data-role="non-solid-reference" />
+    <path id="reference-path252" d="M 63.76,225.707 L 64.8,225.707" data-source-id="path252" data-role="non-solid-reference" />
+    <path id="reference-path253" d="M 66.4,225.707 L 67.84,225.707" data-source-id="path253" data-role="non-solid-reference" />
+    <path id="reference-path254" d="M 44.64,225.707 L 46,226.987" data-source-id="path254" data-role="non-solid-reference" />
+    <path id="reference-path255" d="M 47.12,228.107 L 47.92,228.827" data-source-id="path255" data-role="non-solid-reference" />
+    <path id="reference-path256" d="M 49.12,229.947 L 49.84,230.667" data-source-id="path256" data-role="non-solid-reference" />
+    <path id="reference-path257" d="M 51.04,231.787 L 51.76,232.507" data-source-id="path257" data-role="non-solid-reference" />
+    <path id="reference-path258" d="M 52.96,233.627 L 53.76,234.347" data-source-id="path258" data-role="non-solid-reference" />
+    <path id="reference-path259" d="M 54.88,235.467 L 55.68,236.187" data-source-id="path259" data-role="non-solid-reference" />
+    <path id="reference-path260" d="M 56.8,237.307 L 57.6,238.027" data-source-id="path260" data-role="non-solid-reference" />
+    <path id="reference-path261" d="M 58.8,239.147 L 59.52,239.947" data-source-id="path261" data-role="non-solid-reference" />
+    <path id="reference-path262" d="M 60.72,240.987 L 61.52,241.787" data-source-id="path262" data-role="non-solid-reference" />
+    <path id="reference-path263" d="M 62.64,242.827 L 63.44,243.627" data-source-id="path263" data-role="non-solid-reference" />
+    <path id="reference-path264" d="M 64.56,244.747 L 65.36,245.467" data-source-id="path264" data-role="non-solid-reference" />
+    <path id="reference-path265" d="M 66.56,246.587 L 67.84,247.787" data-source-id="path265" data-role="non-solid-reference" />
+    <path id="reference-path266" d="M 67.84,225.707 L 66.56,226.987" data-source-id="path266" data-role="non-solid-reference" />
+    <path id="reference-path267" d="M 65.36,228.107 L 64.56,228.827" data-source-id="path267" data-role="non-solid-reference" />
+    <path id="reference-path268" d="M 63.44,229.947 L 62.64,230.667" data-source-id="path268" data-role="non-solid-reference" />
+    <path id="reference-path269" d="M 61.52,231.787 L 60.72,232.507" data-source-id="path269" data-role="non-solid-reference" />
+    <path id="reference-path270" d="M 59.52,233.627 L 58.8,234.347" data-source-id="path270" data-role="non-solid-reference" />
+    <path id="reference-path271" d="M 57.6,235.467 L 56.8,236.187" data-source-id="path271" data-role="non-solid-reference" />
+    <path id="reference-path272" d="M 55.68,237.307 L 54.88,238.027" data-source-id="path272" data-role="non-solid-reference" />
+    <path id="reference-path273" d="M 53.76,239.147 L 52.96,239.947" data-source-id="path273" data-role="non-solid-reference" />
+    <path id="reference-path274" d="M 51.76,240.987 L 51.04,241.787" data-source-id="path274" data-role="non-solid-reference" />
+    <path id="reference-path275" d="M 49.84,242.827 L 49.12,243.627" data-source-id="path275" data-role="non-solid-reference" />
+    <path id="reference-path276" d="M 47.92,244.747 L 47.12,245.467" data-source-id="path276" data-role="non-solid-reference" />
+    <path id="reference-path277" d="M 46,246.587 L 44.64,247.787" data-source-id="path277" data-role="non-solid-reference" />
+    <g id="reference-registration-F5" data-role="registration-control-point" data-status="site-correspondence-pending" data-u="810.72" data-v="227.94667">
+      <circle id="registration-dot-F5" cx="810.72" cy="227.94667" r="1.8" fill="#c43882" stroke="none" />
+    </g>
+    <g id="reference-origin-eng5" data-role="coordinate-reference" data-reference-id="ENG5_ORIGIN_F1_VIEWBOX_TOP_LEFT" data-floor="5" data-origin-u="0.24" data-origin-v="-0.24" data-status="origin_defined_scale_pending">
+      <title id="origin-title-F5">1F viewBox 左上原點的本層水平投影；本層標高未測。</title>
+      <circle id="origin-dot-F5" cx="0.24" cy="-0.24" r="1.5" fill="#c43882" stroke="none" />
+    </g>
+  </g>
+  <!--08 導航錨點（Graph 對應）-->
+  <g id="nav-anchors" xmlns:inkscape="http://www.inkscape.org/namespaces/inkscape" inkscape:groupmode="layer" inkscape:label="08 導航錨點（Graph 對應）" display="none" data-graph="../drafts/floor-5/graph.json">
+    <circle id="anchor-F5-C-001" data-node-id="F5-C-001" cx="112" cy="235" r="0.8" />
+    <circle id="anchor-F5-C-002" data-node-id="F5-C-002" cx="112" cy="304.667" r="0.8" />
+    <circle id="anchor-F5-C-003" data-node-id="F5-C-003" cx="892.72" cy="264.107" r="0.8" />
+    <circle id="anchor-F5-C-004" data-node-id="F5-C-004" cx="892.72" cy="322.187" r="0.8" />
+    <circle id="anchor-F5-C-005" data-node-id="F5-C-005" cx="892.72" cy="480" r="0.8" />
+    <circle id="anchor-F5-C-006" data-node-id="F5-C-006" cx="895.12" cy="480" r="0.8" />
+    <circle id="anchor-F5-C-007" data-node-id="F5-C-007" cx="895.12" cy="500" r="0.8" />
+    <circle id="anchor-F5-C-008" data-node-id="F5-C-008" cx="882" cy="500" r="0.8" />
+    <circle id="anchor-F5-C-009" data-node-id="F5-C-009" cx="882" cy="562.187" r="0.8" />
+    <circle id="anchor-F5-C-010" data-node-id="F5-C-010" cx="110.32" cy="235" r="0.8" />
+    <circle id="anchor-F5-C-011" data-node-id="F5-C-011" cx="833" cy="264.107" r="0.8" />
+    <circle id="anchor-F5-C-012" data-node-id="F5-C-012" cx="833" cy="554.907" r="0.8" />
+    <circle id="anchor-F5-C-013" data-node-id="F5-C-013" cx="866.64" cy="264.107" r="0.8" />
+    <circle id="anchor-F5-C-014" data-node-id="F5-C-014" cx="112" cy="282" r="0.8" />
+    <circle id="anchor-F5-C-015" data-node-id="F5-C-015" cx="112" cy="290" r="0.8" />
+    <circle id="anchor-F5-C-016" data-node-id="F5-C-016" cx="855" cy="554.907" r="0.8" />
+    <circle id="anchor-F5-C-017" data-node-id="F5-C-017" cx="855" cy="562.187" r="0.8" />
+    <circle id="anchor-F5-C-018" data-node-id="F5-C-018" cx="866.64" cy="562.187" r="0.8" />
+    <circle id="anchor-F5-RF-A-WEST-ROOM" data-node-id="F5-RF-A-WEST-ROOM" cx="85.84" cy="193.707" r="0.8" />
+    <circle id="anchor-F5-RF-A-WEST-ROOM-door" data-node-id="F5-RF-A-WEST-ROOM#door" cx="110.32" cy="222.027" r="0.8" />
+    <circle id="anchor-F5-RF-MACHINE" data-node-id="F5-RF-MACHINE" cx="890" cy="210" r="0.8" />
+    <circle id="anchor-F5-RF-MACHINE-door" data-node-id="F5-RF-MACHINE#door" cx="892.72" cy="257.387" r="0.8" />
+    <circle id="anchor-F5-RF-EXIT-A-W" data-node-id="F5-RF-EXIT-A-W" cx="121.68" cy="304.667" r="0.8" />
+    <circle id="anchor-F5-RF-EXIT-A-E" data-node-id="F5-RF-EXIT-A-E" cx="810.72" cy="264.107" r="0.8" />
+    <circle id="anchor-F5-RF-EXIT-B-W" data-node-id="F5-RF-EXIT-B-W" cx="810.72" cy="554.907" r="0.8" />
+    <circle id="anchor-F5-STAIR-A-EAST" data-node-id="F5-STAIR-A-EAST" cx="833" cy="280" r="0.8" />
+    <circle id="anchor-F5-STAIR-A-WEST" data-node-id="F5-STAIR-A-WEST" cx="90" cy="282" r="0.8" />
+    <circle id="anchor-F5-STAIR-B-WEST" data-node-id="F5-STAIR-B-WEST" cx="833" cy="532" r="0.8" />
+  </g>
+  <!--09 可編輯文字-->
+  <g id="labels" inkscape:groupmode="layer" inkscape:label="09 可編輯文字" fill="#203246" stroke="none" font-family="Microsoft JhengHei, sans-serif" text-anchor="middle" font-size="6">
+    <text id="label-F5-RF-A-WEST-ROOM" x="85" y="190" font-size="4">未命名房間</text>
+    <text id="label-F5-RF-MACHINE" x="883" y="195" font-size="4">電梯機房</text>
+    <text id="label-F5-STAIR-A-EAST" x="843.08" y="296.587" font-size="4">樓梯</text>
+    <text id="label-F5-STAIR-A-WEST" x="53.96" y="281.947" font-size="4">樓梯</text>
+    <text id="label-F5-STAIR-B-WEST" x="843.08" y="514.507" font-size="4">樓梯</text>
+    <text id="label-floor-5" x="532" y="390" font-size="24">RF（5F）</text>
+    <text id="label-origin-F5" x="4" y="12" font-size="4" text-anchor="start" fill="#a42468">O：1F 原點水平投影（高度未測）</text>
+    <text id="label-registration-F5" x="814.72" y="221.94667" font-size="4" text-anchor="start" fill="#a42468">R：圖面對齊控制點</text>
+    <text id="label-RF-disconnected" x="532" y="410" font-size="7" fill="#956000">西側／東側通路未確認，兩區分開導航</text>
+    <text id="label-RF-shaft" x="845" y="244" font-size="3.5">井道（無入口）</text>
+  </g>
+</svg>

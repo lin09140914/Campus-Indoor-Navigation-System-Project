@@ -62,6 +62,32 @@ def validate_contract(graph, mapping, destinations, floors):
         straight = math.hypot(nodes[a]['x'] - nodes[b]['x'], nodes[a]['z'] - nodes[b]['z'])
         require(edge['w'] + 1e-8 >= straight, f'Edge 權重小於 XZ 直線距離：{pair}')
         require(nodes[a]['floor'] == nodes[b]['floor'] or edge['kind'] in ('stair', 'elev'), '跨層 Edge 不能是 walk。')
+    if graph.get('navigation_components'):
+        declaration = graph['navigation_components']
+        require(graph.get('status') == 'draft' and declaration.get('status') == 'drawing-separated-access-unconfirmed' and text(declaration.get('reason')), '導航分區須明列草稿狀態與原因。')
+        groups = declaration.get('groups', [])
+        require(len(groups) >= 2, '分離導航分區至少須有兩區。')
+        declared, group_ids = set(), set()
+        adjacency = {id: set() for id in nodes}
+        for edge in graph['edges']:
+            adjacency[edge['a']].add(edge['b'])
+            adjacency[edge['b']].add(edge['a'])
+        for group in groups:
+            require(text(group.get('id')) and group['id'] not in group_ids, '導航分區 ID 缺失或重複。')
+            group_ids.add(group['id'])
+            ids = group.get('node_ids', [])
+            require(ids and len(ids) == len(set(ids)) and set(ids) <= nodes.keys() and not declared.intersection(ids), '導航分區節點缺失、重複或無效。')
+            declared.update(ids)
+            reached, queue = {ids[0]}, [ids[0]]
+            for id in queue:
+                for other in adjacency[id] - reached:
+                    reached.add(other)
+                    queue.append(other)
+            require(reached == set(ids), '導航分區與實際連通關係不同。')
+            terminals = group.get('terminal_ids', [])
+            expected = {id for id in ids if nodes[id].get('role') in ('room', 'entrance', 'stair', 'elev')}
+            require(len(terminals) == len(set(terminals)) and set(terminals) == expected, '導航分區目的地不完整或重複。')
+        require(declared == nodes.keys(), '導航分區未涵蓋全部節點。')
     floor_ids = set()
     for floor in floors['floors']:
         number = floor.get('floor')
@@ -113,4 +139,6 @@ def formal_pending(graph, floors, wall_width_pending=True):
     if any(n.get('temporary_id') for n in graph['nodes']):
         ids = ', '.join(n['id'] for n in graph['nodes'] if n.get('temporary_id'))
         pending.append('仍有待確認的地點暫名：' + ids + '。')
+    if graph.get('navigation_components'):
+        pending.append('本層存在分離導航區域，兩區間通路尚未確認：' + graph['navigation_components']['reason'])
     return pending

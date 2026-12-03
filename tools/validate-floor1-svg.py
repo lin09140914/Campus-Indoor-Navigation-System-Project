@@ -224,6 +224,11 @@ def validate(strict=False, report_path=None, floor_number=1):
                   + (['shared_origin_registration', 'drawing_control_point_correspondence'] if graph.get('coordinate_reference') else []),
         'pending': pending,
     }
+    if graph.get('navigation_components'):
+        declaration = graph['navigation_components']
+        report['navigation_components'] = {'status': declaration['status'], 'reason': declaration['reason'],
+                                           'groups': [{'id': g['id'], 'node_count': len(g['node_ids']), 'terminal_ids': g['terminal_ids']} for g in declaration['groups']]}
+        report['checks'].append('declared_navigation_components')
     if report_path:
         Path(report_path).write_text(json.dumps(report, ensure_ascii=False, indent=2) + '\n', encoding='utf-8')
     print(f'草稿一致性通過：{len(layers)} 圖層、{len(wall_paths)} 封閉牆體、{len(openings)} 門口、{len(anchors)} 錨點。')
@@ -241,7 +246,7 @@ if __name__ == '__main__':
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--strict', action='store_true', help='依正式交付條件驗證；缺少量測資料會失敗。')
     parser.add_argument('--report', type=Path, help='將檢查結果寫成 JSON。')
-    parser.add_argument('--floor', type=int, default=1, choices=[1, 2, 3], help='檢查樓層，預設 1。')
+    parser.add_argument('--floor', type=int, default=1, choices=[1, 2, 3, 4, 5], help='檢查樓層，預設 1；5 為 RF 屋頂層草稿。')
     args = parser.parse_args()
     try:
         validate(strict=args.strict, report_path=args.report, floor_number=args.floor)
