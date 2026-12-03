@@ -1,0 +1,11 @@
+Source: user-provided terminal transcript, 2026-12-03; local paths removed. Not an original log file.
+
+Command: .\gradlew.bat :app:assembleDebug
+Starting a Gradle Daemon (subsequent builds will be faster)
+
+> Task :app:stripDebugDebugSymbols
+Unable to strip the following libraries, packaging them as they are: libandroidx.graphics.path.so. Run with --info option to learn more.
+
+BUILD SUCCESSFUL in 51s
+36 actionable tasks: 36 executed
+Consider enabling configuration cache to speed up this build: https://docs.gradle.org/9.5.0/userguide/configuration_cache_enabling.html

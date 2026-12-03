@@ -37,7 +37,7 @@ val result = RouteJson.encodeRoute(route)
 - 通行區根據 SVG 分層幾何推定；未建模的障礙、門禁、人體淨寬、定位誤差、設施實際通行與地圖現勘不是本輪已驗證項目。
 - Route 只含 Graph 原有節點，length 僅是圖邊權重總和。定位點至匹配節點的接入線段已檢查，但不塞入虛構節點；若 UI/3D 要畫此線段，應另以 Localization Result 和 route.path.first() 呈現，避免破壞共同資料契約。
 - PR #24 已合併；跨樓層設施配對、公尺比例、正式樓高未確認。正式跨樓層路徑不能驗收。
-- 目前第二階段採純 JVM 編譯與測試；Android APK / UI / WebView 尚未重新編譯或實機驗收。應驗證 Android XML parser 及資產載入方式。
+- 12/03 Windows Android APK 編譯已通過；Android 執行期 XML parser、資產載入、UI / WebView 及實機串接仍未驗證。
 
 ## 測試
 
@@ -51,7 +51,7 @@ python tools/routing/run_milestone2_checks.py --floors 1 2 3
 .\gradlew.bat :app:assembleDebug
 ```
 
-12/02 初版 35 項具名測試通過，見 [JVM 紀錄](route-validation/2026-12-02/milestone2-jvm-check.txt)。12/03 重新驗證：36 項具名測試（含獨立矩形線段裁切 oracle 的 625 點比對，574 合法匹配、51 拒絕），以及既有 147 組 A* / Dijkstra 自建圖回歸測試均通過，見 [最新 JVM 紀錄](route-validation/2026-12-03/milestone2-jvm-check.txt)。完整三層圖資的 Kotlin 測試、正式 JSON 端到端及 Android 編譯尚待本地執行，不宣稱已通過。測試涵蓋隔牆最近點、牆角、門口、非通行區、跨層模式、版本錯誤、座標轉換、實際 SVG 大廳曲線片段、Route 驗證。另以 JavaScript 獨立讀取 PR #24 `3ad7e7ab8fc4af9dc5be7ebe83d1edab2f38b988` 全三層 SVG / Graph / Destination，核對 392 節點、399 邊、132 目的地及 503 牆體輪廓，沒有重複跨層 ID、邊端點、目的地對應或版本錯誤；所有節點與邊均未碰牆。此獨立比對不是完整 Kotlin 圖資測試，也不是 APK 驗收。
+12/02 初版 35 項具名測試通過，見 [JVM 紀錄](route-validation/2026-12-02/milestone2-jvm-check.txt)。12/03 重新驗證：36 項具名測試（含獨立矩形線段裁切 oracle 的 625 點比對，574 合法匹配、51 拒絕），以及既有 147 組 A* / Dijkstra 自建圖回歸測試均通過，見 [最新 JVM 紀錄](route-validation/2026-12-03/milestone2-jvm-check.txt)。12/03 本人於 Windows 重新執行完整三層選定圖資測試、既有 JSON smoke test 及 Android APK 編譯，均通過。詳見 [本機驗證紀錄](Route_Milestone2_Validation_2026-12-03.md)。測試涵蓋隔牆最近點、牆角、門口、非通行區、跨層模式、版本錯誤、座標轉換、實際 SVG 大廳曲線片段、Route 驗證。另以 JavaScript 獨立讀取 PR #24 `3ad7e7ab8fc4af9dc5be7ebe83d1edab2f38b988` 全三層 SVG / Graph / Destination，核對 392 節點、399 邊、132 目的地及 503 牆體輪廓，沒有重複跨層 ID、邊端點、目的地對應或版本錯誤；所有節點與邊均未碰牆。此獨立比對不是完整 Kotlin 圖資測試，也不是 APK 驗收。
 
 ## 實際圖資測試及已知限制
 
@@ -61,4 +61,4 @@ python tools/routing/run_milestone2_checks.py --floors 1 2 3
 
 ## GitHub 提交狀態
 
-建立 `feature/route/milestone2-map-matching` 時 GitHub 回傳 HTTP 403（Resource not accessible by integration）。本輪提供本機 patch 和原始碼 ZIP，未修改 master、未建立成功分支、未開 PR。使用有權限的帳號套用後提交審查。
+先前 AI 整合工具建立分支時收到 HTTP 403；本人已使用 GitHub Desktop 建立 `feature/route/milestone2-map-matching` 並推送 [commit 1040640](https://github.com/lin09140914/Campus-Indoor-Navigation-System-Project/commit/104064000676a1471db4a1607a2a3e0a49a5d7ec)。原始提交的 11 個檔案已與交付 ZIP 核對一致。12/03 Windows 測試使用該分支下載版本。PR 待提交審查。
