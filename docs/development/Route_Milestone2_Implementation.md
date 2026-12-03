@@ -1,20 +1,27 @@
-# Route milestone 2 — implementation and verification
+# 路徑組 V0.1 — 第二階段開發說明
 
-初始開發基準：master `03360826eab16e15a351518be3edc76a779f5004`。2026-12-03 確認最新 master 為 `7b1e503d6187d15da14bec300aa25158826cf675`，PR #24 已合併；兩份既有修改檔案 blob 未變。
-原始 RoutePlanner.kt / run_core_checks.py 的 Git blob SHA 已分別核對為 `11ad2bf89c59f59ac92c633d48fa15f42dd6bde4` / `4a9bdeeaaade9844ca3457bf91c44263da3b9aba`。
+## 1. 完成內容
 
-## 功能
+- 起點不必剛好位於 Graph 節點，可自動匹配同樓層最近的合法節點。
+- 檢查定位點接入路線及 Graph 邊是否碰到牆壁。
+- 支援多樓層路徑搜尋與樓梯、電梯模式，並驗證輸出路徑。
 
-- 保留 `findRoute(graph, start, destinationId, mode)`、原本的 RouteJson 及 A* 核心。
-- `RouteGeometry.fromSvg` 讀取各樓層 SVG 的牆體、房間、走廊及設施地板，檢查 SVG 建築／樓層／地圖版本與 Graph 相符。公尺圖資須由呼叫端提供與 floors.json 相符的正式座標轉換。
-- 先以同樓層節點的 XZ 距離排序，逐一檢查定位點到節點是否穿越、接觸牆體，且整條線段均在已知通行區域內；找不到合法節點回傳 null。等距節點按 ID 決定順序。重複的精確座標維持拒絕。
-- 已有 Graph 邊若碰牆，在 A* 前排除；無合法路線回傳 null。跨樓層邊的實際設施配對由地圖組負責。
-- `RouteDataset.merge` 合併各樓層獨立 Graph / Destination；核對 building_id、map_version、coordinate_system_id、單位、ID、端點、權重。跨樓層邊只接收呼叫端明確提供且已確認的邊，絕不依名稱或距離自動建立。
-- `RouteValidator` 獨立驗證 path、length、floors、transitions、mode 與圖資料。
+沿用原本的 A*、`findRoute()` 介面與 JSON 格式。
 
-## 呼叫範例
+## 2. 各組如何串接
 
-同樓層草稿（在 Android 中，graphText、destinationsText、svgText 應讀取同一版本的資產）：
+| 組別 | 提供或接收的資料 |
+| --- | --- |
+| 地圖組 | 提供 Graph、Destination、各樓層 SVG，正式圖資另需 floors.json |
+| 定位組 | 提供使用者座標、樓層及其他 Localization Result 欄位 |
+| UI 組 | 提供目的地 ID 與移動模式，接收 Route 或失敗結果 |
+| 3D 組 | 使用 Route 中的節點座標與樓層繪製路線 |
+
+資料流程：定位結果與目的地 → 合法節點匹配 → A* 搜尋 → Route 驗證 → UI／3D 顯示。
+
+### 呼叫範例（目前 1F 草稿）
+
+先載入同版本的 Graph、Destination、SVG 與定位 JSON，再呼叫：
 
 ```kotlin
 val graph = RouteJson.decodeGraph(graphText)
@@ -22,43 +29,76 @@ val destinations = RouteJson.decodeDestinations(destinationsText)
 val geometry = RouteGeometry.fromSvg(graph, listOf(RouteFloorSvg(1, svgText)))
 val planner = RoutePlanner(destinations, allowDraftSvgUnits = true, geometry = geometry)
 val start = RouteJson.decodeStart(startText)
-val route = planner.findRoute(graph, start, "L_A125", "any")
+val route = planner.findRoute(graph, start, "L_A118", "any")
 val result = RouteJson.encodeRoute(route)
 ```
 
-多樓層草稿：先用各樓層相符的 graph.json 與 destinations.json 建立 `RouteDataset`，再執行 `RouteDataset.merge(parts)`。如果地圖組確認跨層邊，傳入 `verifiedCrossFloorEdges`；未提供時各層不連通是正常結果。`RouteGeometry.fromSvg(merged.graph, floorSvgs)` 必須取得每層 SVG。若地圖組直接交付整棟 Graph，就不需要 merge。
+移動模式：`any` 不限制樓梯／電梯；`stair` 排除電梯邊；`elev` 排除樓梯邊。
 
-正式資料不開啟 `allowDraftSvgUnits`；每個 `RouteFloorSvg` 提供由 floors.json 讀取的 `RouteSvgTransform(originX, originZ, scale, rotationDeg)`。不得將 SVG 單位當成公尺。不得將草稿定位座標假裝成感測器正式輸出。
+找不到合法匹配或路徑時回傳 `null`；輸入資料不合法時拋出 `IllegalArgumentException`。UI 需處理這兩種情況。
 
-## 保守限制及整合待辦
+### 如何顯示結果
 
-- 未載入 geometry 時只允許原本的精確節點定位，並信任原 Graph 邊；完整 milestone 2 使用情境必須載入 geometry。
-- 目前實作針對已交付 SVG 的絕對 M/L/H/V/Z、rect、polygon；牆體不支援曲線或未套用的 transform，讀取時拒絕。已確認的 1F 大廳 C 曲線通行區採可驗證的內接弦多邊形，可能拒絕部分曲線邊緣合法位置；無法保守近似的曲線區會略過，不會以外接矩形假設可通行。完整通用 SVG 解析並非此次範圍。
-- 通行區根據 SVG 分層幾何推定；未建模的障礙、門禁、人體淨寬、定位誤差、設施實際通行與地圖現勘不是本輪已驗證項目。
-- Route 只含 Graph 原有節點，length 僅是圖邊權重總和。定位點至匹配節點的接入線段已檢查，但不塞入虛構節點；若 UI/3D 要畫此線段，應另以 Localization Result 和 route.path.first() 呈現，避免破壞共同資料契約。
-- PR #24 已合併；跨樓層設施配對、公尺比例、正式樓高未確認。正式跨樓層路徑不能驗收。
-- 12/03 Windows Android APK 編譯已通過；Android 執行期 XML parser、資產載入、UI / WebView 及實機串接仍未驗證。
+- `path`：依序排列的 Graph 節點，包含座標與樓層。
+- `length`：Graph 路徑的邊權重總和，不含定位點至首節點的接入距離。
+- `floors`、`transitions`：經過的樓層及跨層設施紀錄。
 
-## 測試
+定位點到第一個節點的接入線已檢查，但不包含在 `path` 內。若需要顯示，請另外以原定位點與首節點繪製。
+
+## 3. 目前限制及待整合事項
+
+| 項目 | 目前狀態 |
+| --- | --- |
+| 跨樓層 | 演算法已通過模擬測試，待地圖組提供正式樓梯／電梯連接 |
+| 座標 | 草稿仍使用 SVG 單位，待確認公尺比例、樓高及轉換 |
+| 節點資料 | 2F、3F 各有三組重疊座標，精確匹配不唯一時回傳 `null` |
+| 特殊位置 | 定位誤差修正及無法直線接入節點的區域，留待後續討論 |
+| 跨組整合 | 本機測試及 APK 編譯已通過，Android 執行期及實機串接待測 |
+
+詳細驗證結果見[測試報告](Route_Milestone2_Validation_2026-12-03.md)。
+
+## 附錄：實作及開發細節
+
+<details>
+<summary>多樓層圖資與正式座標</summary>
+
+- 每層建立 `RouteDataset(graph, destinations)`，以 `RouteDataset.merge(parts, verifiedCrossFloorEdges)` 合併。若已取得整棟 Graph，則不必合併。
+- `verifiedCrossFloorEdges` 預設為空，須由地圖組確認實際樓梯／電梯配對及權重後才提供。
+- 以 `RouteGeometry.fromSvg(merged.graph, floorSvgs)` 讀取每層 SVG。
+- 正式公尺圖資不可開啟 `allowDraftSvgUnits`。每個 `RouteFloorSvg` 需提供依 floors.json 建立的 `RouteSvgTransform(originX, originZ, scale, rotationDeg)`。
+- 草稿 SVG 單位不是公尺，也不是正式感測器座標。
+
+</details>
+
+<details>
+<summary>程式檔案與匹配規則</summary>
+
+| 檔案（routing/） | 功能 |
+| --- | --- |
+| RoutePlanner.kt | 主介面、資料模型、A* 與流程控制 |
+| RouteJson.kt | 原有 JSON 讀取及輸出（不變） |
+| RouteGeometry.kt | SVG 解析、牆壁與通行區判斷、節點匹配 |
+| RouteDataset.kt | 合併多樓層資料並檢查一致性 |
+| RouteValidator.kt | 驗證節點、邊、成本、樓層、模式及跨層紀錄 |
+
+候選節點依同樓層 XZ 直線距離排序，等距按 ID。接入線須全段位於通行區且不碰牆；已知碰牆的同層 Graph 邊也會被排除。精確座標不唯一時拒絕匹配。精確 Graph 錨點仍須不在已知牆體內；未載入 geometry 時只保留舊版精確節點行為。RouteValidator 檢查輸出一致性，不取代最短路徑及幾何獨立驗證。
+
+SVG 解析限於已交付圖資的絕對 M/L/H/V/Z、rect、polygon；不支援的牆體曲線或未套用 transform 會拒絕。1F 大廳 C 曲線通行區使用保守內接弦近似，可能拒絕部分合法邊緣；無法安全近似的曲線區略過。未建模障礙、門禁、人體淨寬及現勘不在本次驗證範圍。
+
+</details>
+
+<details>
+<summary>如何重跑測試</summary>
+
+核心測試需要 Python、JDK 及 kotlinc。從專案根目錄執行：
 
 ```powershell
 python tools/routing/run_milestone2_checks.py
 python tools/routing/run_core_checks.py --synthetic-only
-# 在包含對應圖資的 checkout 執行
-python tools/routing/run_milestone2_checks.py --floors 1
-# 僅在三層同版草稿齊全時執行
 python tools/routing/run_milestone2_checks.py --floors 1 2 3
 .\gradlew.bat :app:assembleDebug
 ```
 
-12/02 初版 35 項具名測試通過，見 [JVM 紀錄](route-validation/2026-12-02/milestone2-jvm-check.txt)。12/03 重新驗證：36 項具名測試（含獨立矩形線段裁切 oracle 的 625 點比對，574 合法匹配、51 拒絕），以及既有 147 組 A* / Dijkstra 自建圖回歸測試均通過，見 [最新 JVM 紀錄](route-validation/2026-12-03/milestone2-jvm-check.txt)。12/03 本人於 Windows 重新執行完整三層選定圖資測試、既有 JSON smoke test 及 Android APK 編譯，均通過。詳見 [本機驗證紀錄](Route_Milestone2_Validation_2026-12-03.md)。測試涵蓋隔牆最近點、牆角、門口、非通行區、跨層模式、版本錯誤、座標轉換、實際 SVG 大廳曲線片段、Route 驗證。另以 JavaScript 獨立讀取 PR #24 `3ad7e7ab8fc4af9dc5be7ebe83d1edab2f38b988` 全三層 SVG / Graph / Destination，核對 392 節點、399 邊、132 目的地及 503 牆體輪廓，沒有重複跨層 ID、邊端點、目的地對應或版本錯誤；所有節點與邊均未碰牆。此獨立比對不是完整 Kotlin 圖資測試，也不是 APK 驗收。
+三層測試需使用同版本圖資；單層可用 `--floors 1`。JSON 回歸沿用[第一階段重現方式](Route_Milestone1_Validation_2026-11-25.md)，暫時 JVM 專案須複製 routing/ 內全部 Kotlin 檔案及 RouteJsonCheck.kt。
 
-## 實際圖資測試及已知限制
-
-- 最新 master 三層圖資共 392 節點、399 邊、132 目的地，版本 `2026-12-02-eng5-origin-draft2`。2F、3F 各有三組同座標不同 ID：C-004/STAIR-A-WEST、C-008/EXIT-B-E、C-010/EXIT-B-S（各自帶樓層前綴）。保留精確座標不唯一時回傳 null 的規則；測試個別列出這類拒絕，不當作圖不連通。
-- `--floors 1 2 3` 會先檢查所有原圖邊及節點不碰牆，再以獨立 Dijkstra 比對每層所有精確節點對一個目的地的三種模式；預期可達但回傳 null 必須失敗。偏移 0.1 SVG 單位的取樣只作診斷，因沒有獨立的真實位置標記，不宣稱匹配率就是定位正確率。三層間沒有正式連線，因此跨樓層路徑須回傳 null。
-- 定位誤差校正、凹入區域局部尋路、虛擬節點及真實跨層連接暫不納入本次 PR。
-
-## GitHub 提交狀態
-
-先前 AI 整合工具建立分支時收到 HTTP 403；本人已使用 GitHub Desktop 建立 `feature/route/milestone2-map-matching` 並推送 [commit 1040640](https://github.com/lin09140914/Campus-Indoor-Navigation-System-Project/commit/104064000676a1471db4a1607a2a3e0a49a5d7ec)。原始提交的 11 個檔案已與交付 ZIP 核對一致。12/03 Windows 測試使用該分支下載版本。PR 待提交審查。
+</details>
