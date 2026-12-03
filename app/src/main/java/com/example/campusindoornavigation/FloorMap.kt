@@ -41,9 +41,6 @@ private const val HOST = "appassets.androidplatform.net"
 private const val ORIGIN = "https://$HOST"
 private const val PAGE = "$ORIGIN/assets/viewer.html?host=android"
 
-// Path relative to viewer.html. The file is app/src/main/assets/data/svg/floor-1.svg
-private const val MAP_PATH = "data/svg/floor-1.svg"
-
 private sealed interface MapState {
     data object Loading : MapState
     data object Ready : MapState
@@ -52,17 +49,20 @@ private sealed interface MapState {
 
 // Shows the 3D team's viewer and calls their renderMap().
 @Composable
-fun FloorMap(modifier: Modifier = Modifier, request: NavigationRequest? = null) {
+fun FloorMap(modifier: Modifier = Modifier, request: NavigationRequest? = null, floor: Int = 1) {
+    require(floor in 1..3)
     var attempt by remember { mutableIntStateOf(0) }
-    var state by remember { mutableStateOf<MapState>(MapState.Loading) }
+    var state by remember(floor, attempt) { mutableStateOf<MapState>(MapState.Loading) }
     val assets = LocalContext.current.assets
     val routing = remember(assets) { lazy { Floor1Routing(assets) } }
-    var routeStatus by remember(request, attempt) { mutableStateOf("") }
+    var routeStatus by remember(request, floor, attempt) { mutableStateOf("") }
+    val mapHint = if (floor == 1) "1F 草稿地圖 Draft map（單指旋轉，雙指縮放）"
+        else "${floor}F 草稿地圖 Draft map（路線目前僅支援 1F）"
 
     Column(modifier) {
         when (val current = state) {
             MapState.Loading -> Text("地圖載入中 Loading map…")
-            MapState.Ready -> Text(routeStatus.ifEmpty { "1F 草稿地圖 Draft map（單指旋轉，雙指縮放）" })
+            MapState.Ready -> Text(routeStatus.ifEmpty { mapHint })
             is MapState.Failed -> {
                 Text(
                     "地圖無法顯示，請按重試。\nThe map could not be shown. Please retry. (${current.code})",
@@ -75,12 +75,13 @@ fun FloorMap(modifier: Modifier = Modifier, request: NavigationRequest? = null) 
             }
         }
 
-        // A new key creates a new WebView when the user retries.
-        key(attempt) {
+        // Each floor loads its own SVG; retry also creates a fresh WebView.
+        key(floor, attempt) {
             var webView by remember { mutableStateOf<WebView?>(null) }
-            LaunchedEffect(webView, state, request) {
+            LaunchedEffect(webView, state, request, floor) {
                 val view = webView ?: return@LaunchedEffect
                 if (state != MapState.Ready) return@LaunchedEffect
+                if (floor != 1) return@LaunchedEffect
                 try {
                     view.showRoute("null", "null")
                     if (request == null) return@LaunchedEffect
@@ -98,7 +99,7 @@ fun FloorMap(modifier: Modifier = Modifier, request: NavigationRequest? = null) 
             }
             AndroidView(
                 modifier = Modifier.fillMaxWidth().weight(1f).clipToBounds(),
-                factory = { context -> createMapWebView(WebView(context)) { state = it }.also { webView = it } },
+                factory = { context -> createMapWebView(WebView(context), floor) { state = it }.also { webView = it } },
                 onRelease = { it.destroy() }
             )
         }
@@ -130,7 +131,7 @@ private suspend fun WebView.showRoute(route: String, graph: String) {
 }
 
 @SuppressLint("SetJavaScriptEnabled", "RequiresFeature")
-private fun createMapWebView(webView: WebView, onState: (MapState) -> Unit): WebView {
+private fun createMapWebView(webView: WebView, floor: Int, onState: (MapState) -> Unit): WebView {
     webView.layoutParams = ViewGroup.LayoutParams(
         ViewGroup.LayoutParams.MATCH_PARENT,
         ViewGroup.LayoutParams.MATCH_PARENT
@@ -180,7 +181,7 @@ private fun createMapWebView(webView: WebView, onState: (MapState) -> Unit): Web
 
         override fun onPageFinished(view: WebView, url: String) {
             if (url != PAGE) return
-            val path = JSONObject.quote(MAP_PATH)
+            val path = JSONObject.quote("data/svg/floor-$floor.svg")
             val script = """
                 (function () {
                   function send(status, code) {
