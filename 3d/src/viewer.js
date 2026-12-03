@@ -287,7 +287,9 @@ function mountFloor({ root, layers, rooms, xml }, renderer, floor, options) {
   });
   observer.observe(wrap);
   $('message').hidden = true;
-  const draft1F = xml.dataset.coordinateStatus === 'unmeasured' && floor.building_id === 'eng5' && floor.floor === 1;
+  // Both draft labels use SVG units until the 1F scale is measured.
+  const draft1F = ['unmeasured', 'origin-defined-scale-pending'].includes(xml.dataset.coordinateStatus) &&
+    floor.building_id === 'eng5' && floor.floor === 1;
   const routeLayer = createRouteLayer(scene, {
     ...floor, coordinate_system_id: floor.coordinate_system_id ?? xml.dataset.coordinateSystemId ??
       (draft1F && !transform ? 'eng5_LOCAL_PENDING' : undefined),
