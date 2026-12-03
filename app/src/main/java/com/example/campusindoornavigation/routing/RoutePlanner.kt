@@ -33,17 +33,17 @@ private fun permits(mode: String, kind: String) =
     !(mode == "stair" && kind == "elev" || mode == "elev" && kind == "stair")
 private fun distance(a: RouteNode, b: RouteNode) = hypot(a.x - b.x, a.z - b.z)
 
-/** V0.1 milestone 1: only unambiguous, exact on-node positions are accepted.
- * Off-node matching and physical wall checks are deliberately not implemented yet.
+/** Off-node starts require matching geometry. Without geometry, keep legacy exact-node behavior.
  * Invalid input throws IllegalArgumentException; no safe route returns null.
  */
-class RoutePlanner(private val destinations: RouteDestinations, private val allowDraftSvgUnits: Boolean = false) {
+class RoutePlanner(private val destinations: RouteDestinations, private val allowDraftSvgUnits: Boolean = false,
+                   private val geometry: RouteGeometry? = null) {
     fun findRoute(graph: RouteGraph, start: RouteStart, destinationId: String, mode: String): Route? {
         require(mode in modes) { "Invalid mode: $mode" }
-        val index = GraphIndex(graph)
+        geometry?.requireMatches(graph)
+        val index = GraphIndex(graph, geometry)
         val draft = graph.status == "draft" || graph.unit == "svg-unit" || graph.coordinateSystemId.endsWith("_PENDING")
-        require(!draft || (allowDraftSvgUnits && graph.unit == "svg-unit" && graph.status == "draft" &&
-            graph.nodes.all { it.floor == 1 })) { "Uncalibrated graph: explicit 1F draft mode required" }
+        require(!draft || (allowDraftSvgUnits && graph.unit == "svg-unit" && graph.status == "draft")) { "Uncalibrated graph: explicit draft mode required" }
         require(draft || graph.unit == null || graph.unit == "m") { "Unsupported graph unit" }
         require(start.buildingId == graph.buildingId && start.mapVersion == graph.mapVersion &&
             start.coordinateSystemId == graph.coordinateSystemId) { "Start / Graph metadata mismatch" }
@@ -61,14 +61,20 @@ class RoutePlanner(private val destinations: RouteDestinations, private val allo
         }
         val goal = requireNotNull(locations[destinationId]) { "Unknown destination: $destinationId" }
         val p = start.position
-        // Exact coordinate equality prevents a fabricated connection across a wall.
-        val source = index.nodes.values.singleOrNull { it.floor == p.floor && it.x == p.x && it.z == p.z }
-            ?: return null
-        return index.search(graph, source.id, goal.nodeId, mode)
+        val exact = index.nodes.values.filter { it.floor == p.floor && it.x == p.x && it.z == p.z }
+        if (exact.size > 1) return null
+        val source = exact.singleOrNull() ?: geometry?.match(p,index.nodes.values) ?: return null
+        // Exact on-node starts are trusted Graph anchors, but known walls are never ignored.
+        if (geometry != null && !geometry.clear(source,source)) return null
+        val route = index.search(graph, source.id, goal.nodeId, mode) ?: return null
+        check(RouteValidator.isValid(graph,route,source.id,goal.nodeId,mode)) { "Invalid reconstructed Route" }
+        return route
     }
 }
 
-private class GraphIndex(graph: RouteGraph) {
+internal fun validateRouteGraph(graph:RouteGraph) { GraphIndex(graph) }
+
+private class GraphIndex(graph: RouteGraph, geometry: RouteGeometry? = null) {
     val nodes = graph.nodes.associateBy { it.id }
     private data class Arc(val to: String, val weight: Double, val kind: String)
     private val adjacency = nodes.keys.associateWith { mutableListOf<Arc>() }
@@ -93,6 +99,9 @@ private class GraphIndex(graph: RouteGraph) {
             // Allow only floating-point roundoff, not a materially underweighted edge.
             require(d.isFinite() && (e.w >= d || d - e.w <= 8 * Math.ulp(d))) { "Edge weight below XZ distance: $e" }
             if (d > 0 && e.w < d) heuristicScale = minOf(heuristicScale, Math.nextDown(e.w / d))
+            // Exclude known wall-crossing edges before search, so a safe alternative can still win.
+            if (geometry != null && a.floor == b.floor && !geometry.clear(a,b)) continue
+            if (geometry != null && (!geometry.clear(a,a) || !geometry.clear(b,b))) continue
             adjacency.getValue(e.a).add(Arc(e.b, e.w, e.kind))
             adjacency.getValue(e.b).add(Arc(e.a, e.w, e.kind))
         }
