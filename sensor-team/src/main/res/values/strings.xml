@@ -1,6 +1,15 @@
 <resources>
     <string name="app_name">Sensor Team</string>
-    <string name="locate">Simulate location</string>
+    <string name="locate">Locate</string>
+    <string name="position_failed">Position unavailable</string>
+    <string name="position_permission">Allow precise location to scan for nearby Wi-Fi access points.</string>
+    <string name="position_wifi_disabled">Turn on Wi-Fi and try again.</string>
+    <string name="position_location_disabled">Turn on device location and try again.</string>
+    <string name="position_scan_rejected">Android could not start a Wi-Fi scan. Wait before trying again.</string>
+    <string name="position_scan_timeout">The Wi-Fi scan timed out. Try again.</string>
+    <string name="position_scan_unavailable">The scan did not return fresh Wi-Fi results. Try again.</string>
+    <string name="position_dataset">The first-floor fingerprint data is missing or unusable.</string>
+    <string name="position_insufficient">Too few Wi-Fi signals matched the first-floor fingerprints.</string>
     <string name="map_loading">Loading first-floor map…</string>
     <string name="map_error">Unable to load the first-floor map.</string>
 </resources>

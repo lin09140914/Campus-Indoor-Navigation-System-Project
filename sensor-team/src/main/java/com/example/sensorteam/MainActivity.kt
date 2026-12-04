@@ -1,6 +1,9 @@
 package com.example.sensorteam
 
+import android.Manifest
 import android.app.Activity
+import android.app.AlertDialog
+import android.content.pm.PackageManager
 import android.os.Bundle
 import android.os.SystemClock
 import android.view.View
@@ -16,13 +19,23 @@ import android.widget.TextView
 import androidx.core.view.ViewCompat
 import androidx.core.view.WindowInsetsCompat
 import androidx.webkit.WebViewAssetLoader
+import kotlinx.coroutines.CoroutineScope
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.cancel
+import kotlinx.coroutines.launch
 
 class MainActivity : Activity() {
-    private val positionProvider = PositionProvider()
+    private val positionScope = CoroutineScope(Dispatchers.Main.immediate)
+    private val positionProvider by lazy {
+        PositionProvider(WifiFingerprintScanner(applicationContext)::capture) {
+            assets.open(FINGERPRINT_ASSET).bufferedReader().use { parseFingerprints(it.readText()) }
+        }
+    }
     private lateinit var mapView: WebView
     private lateinit var locateButton: Button
     private lateinit var mapStatus: TextView
     private var waitingForMap = true
+    private var locating = false
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -31,7 +44,7 @@ class MainActivity : Activity() {
         locateButton = Button(this).apply {
             setText(R.string.locate)
             isEnabled = false
-            setOnClickListener { drawPosition() }
+            setOnClickListener { requestPosition() }
         }
         val screen = LinearLayout(this).apply {
             orientation = LinearLayout.VERTICAL
@@ -90,8 +103,7 @@ class MainActivity : Activity() {
                 state == "\"ready\"" -> {
                     waitingForMap = false
                     mapStatus.visibility = View.GONE
-                    drawPosition()
-                    locateButton.isEnabled = true
+                    requestPosition()
                 }
                 state == "\"error\"" || SystemClock.elapsedRealtime() >= deadline -> showMapError()
                 else -> mapView.postDelayed({ checkMapReadiness(deadline) }, 100)
@@ -99,9 +111,65 @@ class MainActivity : Activity() {
         }
     }
 
-    private fun drawPosition() {
-        val position = positionProvider.getCurrentPosition()
-        mapView.evaluateJavascript("window.drawPosition(${position.u}, ${position.v})", null)
+    private fun requestPosition() {
+        if (locating || isDestroyed || isFinishing) return
+        locating = true
+        locateButton.isEnabled = false
+        if (hasFineLocation()) {
+            locate()
+        } else {
+            requestPermissions(
+                arrayOf(Manifest.permission.ACCESS_FINE_LOCATION, Manifest.permission.ACCESS_COARSE_LOCATION),
+                LOCATION_PERMISSION_REQUEST,
+            )
+        }
+    }
+
+    private fun hasFineLocation(): Boolean =
+        checkSelfPermission(Manifest.permission.ACCESS_FINE_LOCATION) == PackageManager.PERMISSION_GRANTED
+
+    override fun onRequestPermissionsResult(
+        requestCode: Int,
+        permissions: Array<out String>,
+        grantResults: IntArray,
+    ) {
+        super.onRequestPermissionsResult(requestCode, permissions, grantResults)
+        if (requestCode != LOCATION_PERMISSION_REQUEST || isDestroyed || isFinishing) return
+        if (hasFineLocation()) locate()
+        else finishPosition(PositionResult.Failure(PositionError.PERMISSION))
+    }
+
+    private fun locate() {
+        positionScope.launch { finishPosition(positionProvider.getCurrentPosition()) }
+    }
+
+    private fun finishPosition(result: PositionResult) {
+        if (isDestroyed || isFinishing) return
+        locating = false
+        locateButton.isEnabled = true
+        when (result) {
+            is PositionResult.Success -> {
+                val (u, v) = result.position
+                mapView.evaluateJavascript("window.drawPosition($u, $v)", null)
+            }
+            is PositionResult.Failure -> {
+                val message = when (result.reason) {
+                    PositionError.PERMISSION -> R.string.position_permission
+                    PositionError.WIFI_DISABLED -> R.string.position_wifi_disabled
+                    PositionError.LOCATION_DISABLED -> R.string.position_location_disabled
+                    PositionError.SCAN_REJECTED -> R.string.position_scan_rejected
+                    PositionError.SCAN_TIMEOUT -> R.string.position_scan_timeout
+                    PositionError.SCAN_UNAVAILABLE -> R.string.position_scan_unavailable
+                    PositionError.DATASET -> R.string.position_dataset
+                    PositionError.INSUFFICIENT_SIGNALS -> R.string.position_insufficient
+                }
+                AlertDialog.Builder(this)
+                    .setTitle(R.string.position_failed)
+                    .setMessage(message)
+                    .setPositiveButton(android.R.string.ok, null)
+                    .show()
+            }
+        }
     }
 
     private fun showMapError() {
@@ -112,6 +180,7 @@ class MainActivity : Activity() {
     }
 
     override fun onDestroy() {
+        positionScope.cancel()
         waitingForMap = false
         (mapView.parent as LinearLayout).removeView(mapView)
         mapView.destroy()
@@ -119,6 +188,7 @@ class MainActivity : Activity() {
     }
 
     private companion object {
+        const val LOCATION_PERMISSION_REQUEST = 1
         const val MAP_URL = "https://appassets.androidplatform.net/assets/position-map.html"
     }
 }
