@@ -3,9 +3,12 @@ package com.example.sensorteam
 import android.Manifest
 import android.app.Activity
 import android.app.AlertDialog
+import android.content.ActivityNotFoundException
+import android.content.Intent
 import android.content.pm.PackageManager
 import android.os.Bundle
 import android.os.SystemClock
+import android.util.Log
 import android.view.View
 import android.view.ViewGroup.LayoutParams.MATCH_PARENT
 import android.view.ViewGroup.LayoutParams.WRAP_CONTENT
@@ -19,15 +22,22 @@ import android.widget.TextView
 import androidx.core.view.ViewCompat
 import androidx.core.view.WindowInsetsCompat
 import androidx.webkit.WebViewAssetLoader
+import java.io.File
+import java.io.IOException
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.cancel
 import kotlinx.coroutines.launch
+import kotlinx.coroutines.withContext
 
 class MainActivity : Activity() {
     private val positionScope = CoroutineScope(Dispatchers.Main.immediate)
     private val positionProvider by lazy {
-        PositionProvider(WifiFingerprintScanner(applicationContext)::capture) {
+        PositionProvider(
+            WifiFingerprintScanner(applicationContext)::capture,
+            File(filesDir, "position-traces"),
+            { Log.e("SensorTeam", "Could not save positioning CSV", it) },
+        ) {
             assets.open(FINGERPRINT_ASSET).bufferedReader().use { parseFingerprints(it.readText()) }
         }
     }
@@ -36,15 +46,23 @@ class MainActivity : Activity() {
     private lateinit var mapStatus: TextView
     private var waitingForMap = true
     private var locating = false
+    private var manualRequest = false
+    private var permissionPending = false
+    private var pendingExport: File? = null
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
+        pendingExport = savedInstanceState?.getString("export_filename")
+            ?.let { File(File(filesDir, "position-traces"), it) }
+        permissionPending = savedInstanceState?.getBoolean("permission_pending") == true
+        locating = permissionPending
+        manualRequest = savedInstanceState?.getBoolean("manual_request") == true
         mapView = WebView(this)
         mapStatus = TextView(this).apply { setText(R.string.map_loading) }
         locateButton = Button(this).apply {
             setText(R.string.locate)
             isEnabled = false
-            setOnClickListener { requestPosition() }
+            setOnClickListener { requestPosition(manual = true) }
         }
         val screen = LinearLayout(this).apply {
             orientation = LinearLayout.VERTICAL
@@ -103,7 +121,7 @@ class MainActivity : Activity() {
                 state == "\"ready\"" -> {
                     waitingForMap = false
                     mapStatus.visibility = View.GONE
-                    requestPosition()
+                    if (pendingExport == null) requestPosition()
                 }
                 state == "\"error\"" || SystemClock.elapsedRealtime() >= deadline -> showMapError()
                 else -> mapView.postDelayed({ checkMapReadiness(deadline) }, 100)
@@ -111,13 +129,15 @@ class MainActivity : Activity() {
         }
     }
 
-    private fun requestPosition() {
-        if (locating || isDestroyed || isFinishing) return
+    private fun requestPosition(manual: Boolean = false) {
+        if (locating || pendingExport != null || isDestroyed || isFinishing) return
         locating = true
+        manualRequest = manual
         locateButton.isEnabled = false
         if (hasFineLocation()) {
             locate()
         } else {
+            permissionPending = true
             requestPermissions(
                 arrayOf(Manifest.permission.ACCESS_FINE_LOCATION, Manifest.permission.ACCESS_COARSE_LOCATION),
                 LOCATION_PERMISSION_REQUEST,
@@ -135,6 +155,7 @@ class MainActivity : Activity() {
     ) {
         super.onRequestPermissionsResult(requestCode, permissions, grantResults)
         if (requestCode != LOCATION_PERMISSION_REQUEST || isDestroyed || isFinishing) return
+        permissionPending = false
         if (hasFineLocation()) locate()
         else finishPosition(PositionResult.Failure(PositionError.PERMISSION))
     }
@@ -146,11 +167,14 @@ class MainActivity : Activity() {
     private fun finishPosition(result: PositionResult) {
         if (isDestroyed || isFinishing) return
         locating = false
-        locateButton.isEnabled = true
+        val export = result.trace.takeIf { manualRequest }
+        manualRequest = false
+        locateButton.isEnabled = !waitingForMap && export == null
         when (result) {
             is PositionResult.Success -> {
                 val (u, v) = result.position
                 mapView.evaluateJavascript("window.drawPosition($u, $v)", null)
+                export?.let(::offerExport)
             }
             is PositionResult.Failure -> {
                 val message = when (result.reason) {
@@ -167,9 +191,72 @@ class MainActivity : Activity() {
                     .setTitle(R.string.position_failed)
                     .setMessage(message)
                     .setPositiveButton(android.R.string.ok, null)
+                    .setOnDismissListener { export?.let(::offerExport) }
                     .show()
             }
         }
+    }
+
+    private fun offerExport(file: File) {
+        if (isFinishing || isDestroyed) return
+        AlertDialog.Builder(this)
+            .setMessage(R.string.position_export_prompt)
+            .setPositiveButton(R.string.position_export) { _, _ ->
+                pendingExport = file
+                try {
+                    startActivityForResult(Intent(Intent.ACTION_CREATE_DOCUMENT).apply {
+                        addCategory(Intent.CATEGORY_OPENABLE)
+                        type = "text/csv"
+                        putExtra(Intent.EXTRA_TITLE, file.name)
+                    }, EXPORT_REQUEST)
+                } catch (_: ActivityNotFoundException) {
+                    pendingExport = null
+                    showExportError()
+                }
+            }
+            .setNegativeButton(android.R.string.cancel, null)
+            .setOnDismissListener {
+                if (pendingExport == null && !waitingForMap) locateButton.isEnabled = true
+            }
+            .show()
+    }
+
+    override fun onActivityResult(requestCode: Int, resultCode: Int, data: Intent?) {
+        super.onActivityResult(requestCode, resultCode, data)
+        if (requestCode != EXPORT_REQUEST) return
+        val file = pendingExport
+        pendingExport = null
+        if (!waitingForMap && !locating) locateButton.isEnabled = true
+        val destination = data?.data
+        if (resultCode != RESULT_OK || destination == null || file == null) return
+        positionScope.launch {
+            try {
+                withContext(Dispatchers.IO) {
+                    val output = contentResolver.openOutputStream(destination, "wt")
+                        ?: throw IOException("Could not open export destination")
+                    output.use { target -> file.inputStream().use { it.copyTo(target) } }
+                }
+            } catch (_: IOException) {
+                showExportError()
+            } catch (_: SecurityException) {
+                showExportError()
+            }
+        }
+    }
+
+    private fun showExportError() {
+        if (isFinishing || isDestroyed) return
+        AlertDialog.Builder(this)
+            .setMessage(R.string.position_export_error)
+            .setPositiveButton(android.R.string.ok, null)
+            .show()
+    }
+
+    override fun onSaveInstanceState(outState: Bundle) {
+        super.onSaveInstanceState(outState)
+        outState.putString("export_filename", pendingExport?.name)
+        outState.putBoolean("permission_pending", permissionPending)
+        outState.putBoolean("manual_request", manualRequest)
     }
 
     private fun showMapError() {
@@ -189,6 +276,7 @@ class MainActivity : Activity() {
 
     private companion object {
         const val LOCATION_PERMISSION_REQUEST = 1
+        const val EXPORT_REQUEST = 2
         const val MAP_URL = "https://appassets.androidplatform.net/assets/position-map.html"
     }
 }

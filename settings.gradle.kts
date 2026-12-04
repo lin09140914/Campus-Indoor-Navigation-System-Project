@@ -16,5 +16,4 @@ dependencyResolutionManagement {
 
 rootProject.name = "CampusIndoorNavigation"
 include(":app")
-include(":sensor-catalog")
 include(":sensor-team")

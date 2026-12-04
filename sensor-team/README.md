@@ -18,6 +18,19 @@ The APK is at `sensor-team/build/outputs/apk/debug/sensor-team-debug.apk`. The m
 - `settings.gradle.kts` registers the independent `:sensor-team` module.
 - `openspec/changes/add-position-view/tasks.md` tracks implementation and verification progress.
 
-## Fingerprint localization verification
+## Positioning CSV traces
+
+Each completed provider call writes a UTF-8 CSV to the app's private `files/position-traces/` directory. The `result` row records the final SVG coordinates or failure stage and reason. The `raw`, `normalized`, and `neighbor` rows contain the live RSSI readings, the Z-scores used for matching, and the ranked references with scores and weights.
+
+After a manual **Locate** request, choose **Export CSV** to save a copy using the Android document picker. Failed requests with saved traces offer export after the positioning error dialog closes. Declining or cancelling leaves the internal CSV in place.
+
+For a debug build, list the private traces and copy a selected file to your computer:
+
+```sh
+adb shell run-as com.example.sensorteam ls files/position-traces
+adb exec-out run-as com.example.sensorteam cat files/position-traces/position-REQUEST_ID.csv > position.csv
+```
+
+## Verification
 
 The debug APK builds and all five JVM tests pass. The packaged SVG and fingerprint JSON match their source files. The Windows verification used a writable Gradle cache and the locally installed SDK AAPT2 executable. Device checks are pending for live scanning, permission and stale-result errors, and marker updates on site.

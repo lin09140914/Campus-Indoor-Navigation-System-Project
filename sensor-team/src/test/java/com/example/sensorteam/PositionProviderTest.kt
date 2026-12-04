@@ -9,8 +9,69 @@ import org.junit.Assert.assertNull
 import org.junit.Assert.assertTrue
 import org.junit.Assume.assumeTrue
 import org.junit.Test
+import org.junit.Rule
+import org.junit.rules.TemporaryFolder
 
 class PositionProviderTest {
+    @get:Rule val temporary = TemporaryFolder()
+
+    @Test
+    fun writesExactMatchDiagnosticsAndSeparateCsvFiles() = runBlocking {
+        val directory = temporary.newFolder()
+        val special = WifiObservation("a,\"b", -85)
+        val observations = scan + scan.first() + special
+        val provider = PositionProvider({ WifiScan.Success(observations) }, directory) { references }
+        val first = provider.getCurrentPosition() as PositionResult.Success
+        val second = provider.getCurrentPosition() as PositionResult.Success
+        assertNotEquals(first.trace, second.trace)
+        assertEquals(2, directory.listFiles()!!.size)
+        val rows = first.trace!!.readLines()
+        val header = rows.first().split(',')
+        fun row(type: String) = rows.drop(1).map { it.split(',') }.filter { it[2] == type }
+        fun value(row: List<String>, column: String) = row[header.indexOf(column)]
+        assertEquals(scan.size + 2, row("raw").size)
+        assertEquals(2, row("raw").count { value(it, "bssid") == scan.first().bssid })
+        assertTrue(rows.any { it.contains("\"a,\"\"b\"") })
+        assertEquals(standardize(observations), row("normalized").associate {
+            value(it, "bssid") to value(it, "z_score").toDouble()
+        })
+        assertEquals(listOf("0.0", "0.0", "0.0"), row("neighbor").map { value(it, "score") })
+        assertEquals(listOf("10.0", "10.0", "10.0"), row("neighbor").map { value(it, "weight") })
+        assertEquals(first.position.u, value(row("result").single(), "u").toDouble(), 0.0)
+        assertEquals(first.position.v, value(row("result").single(), "v").toDouble(), 0.0)
+    }
+
+    @Test
+    fun recordsFailureStageAndKeepsPositionResultOnStorageError() = runBlocking {
+        val dir = temporary.newFolder()
+        val zeroVariance = scan.map { it.copy(rssi = -70) }
+        val cases = listOf(
+            Triple(WifiScan.Failure(PositionError.SCAN_TIMEOUT), references, "scan,SCAN_TIMEOUT"),
+            Triple(WifiScan.Success(scan), emptyList(), "dataset,DATASET"),
+            Triple(WifiScan.Success(zeroVariance), references, "normalization,ZERO_VARIANCE"),
+            Triple(WifiScan.Success(emptyList()), references, "normalization,NO_VALID_OBSERVATIONS"),
+            Triple(WifiScan.Success(scan.take(3)), references, "matching,INSUFFICIENT_REFERENCE_OVERLAP"),
+        )
+        for ((wifi, data, expected) in cases) {
+            val provider = PositionProvider({ wifi }, dir) { data }
+            val result = provider.getCurrentPosition() as PositionResult.Failure
+            val rows = result.trace!!.readLines()
+            assertTrue(rows[1].contains(",failure,$expected,"))
+            assertTrue(rows[1].endsWith(",,"))
+            if (expected.startsWith("matching")) {
+                assertEquals(3, rows.count { it.contains(",raw,") })
+                assertEquals(3, rows.count { it.contains(",normalized,") })
+            }
+        }
+        val unusableDirectory = temporary.newFile()
+        var reported = false
+        val provider = PositionProvider({ WifiScan.Success(scan) }, unusableDirectory, { reported = true }) {
+            references
+        }
+        val expected = PositionProvider({ WifiScan.Success(scan) }) { references }.getCurrentPosition()
+        assertEquals(expected, provider.getCurrentPosition())
+        assertTrue(reported)
+    }
     private val scan = listOf(-60, -70, -80, -90).mapIndexed { index, rssi ->
         WifiObservation("aa:00:00:00:00:0$index", rssi)
     }
