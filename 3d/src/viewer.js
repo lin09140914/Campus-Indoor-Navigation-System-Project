@@ -2,6 +2,7 @@ import * as THREE from 'three';
 import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
 import { GLTFExporter } from 'three/addons/exporters/GLTFExporter.js';
 import { buildFloor, dimensions, palette } from './model.js';
+import { createRouteLayer } from './route.js';
 
 const $ = id => document.getElementById(id);
 const query = new URLSearchParams(location.search);
@@ -260,7 +261,7 @@ function mountFloor({ root, layers, rooms, xml }, renderer, floor, options) {
     ['rooms','房間與空間',layers.rooms.children.length],['corridors','走廊',layers.corridors.children.length],
     ['walls','牆體',xml.querySelectorAll('#walls path,#walls rect,#walls polygon').length],['doors','門扇與開向',layers.doors.children.length],
     ['stairs','樓梯',layers.stairs.children.length],['elevators','電梯',layers.elevators.children.length],
-    ['fixtures','設備符號',xml.querySelector('#fixtures')?.children.length ?? 0],['labels','圖面文字',xml.querySelector('#labels')?.children.length ?? 0],
+    ['fixtures','設備符號',layers.fixtures.children.length],['labels','圖面文字',xml.querySelector('#labels')?.children.length ?? 0],
   ];
   for (const [key,title,count] of settings) {
     const layer = key === 'labels' ? labels : layers[key];
@@ -286,9 +287,17 @@ function mountFloor({ root, layers, rooms, xml }, renderer, floor, options) {
   });
   observer.observe(wrap);
   $('message').hidden = true;
+  // Both draft labels use SVG units until the 1F scale is measured.
+  const draft1F = ['unmeasured', 'origin-defined-scale-pending'].includes(xml.dataset.coordinateStatus) &&
+    floor.building_id === 'eng5' && floor.floor === 1;
+  const routeLayer = createRouteLayer(scene, {
+    ...floor, coordinate_system_id: floor.coordinate_system_id ?? xml.dataset.coordinateSystemId ??
+      (draft1F && !transform ? 'eng5_LOCAL_PENDING' : undefined),
+  }, schedule);
   return {
-    scene, controls, fullView,
+    scene, controls, fullView, routeLayer,
     dispose() {
+      routeLayer.dispose();
       observer.disconnect();
       events.abort();
       controls.dispose();
@@ -395,6 +404,11 @@ async function renderMap(source = defaultPath, floor, options = {}) {
   }
 }
 window.renderMap = renderMap;
+window.renderRoute = (route, graph, scene, options) => {
+  if (!activeMap || scene !== activeMap.scene)
+    return {status:'error', error:{code:'INVALID_SCENE', message:'請先載入地圖，並使用目前的場景。'}};
+  return activeMap.routeLayer.render(route, graph, options);
+};
 if (!androidHost && location.protocol === 'file:') {
   $('file-picker').hidden = false;
   $('message').textContent = '請選擇本機 SVG 圖面。';

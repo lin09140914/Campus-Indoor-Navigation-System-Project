@@ -23,6 +23,7 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.saveable.rememberSaveable
@@ -95,6 +96,7 @@ fun NavigationScreen(onRequestChange: (NavigationRequest?) -> Unit = {}) {
     }
 
     var selectedId by rememberSaveable { mutableStateOf<String?>(null) }
+    var selectedFloor by rememberSaveable { mutableIntStateOf(1) }
     var mode by rememberSaveable { mutableStateOf("any") }
     var menuOpen by remember { mutableStateOf(false) }
     val selected = destinations.find { it.id == selectedId }
@@ -107,6 +109,17 @@ fun NavigationScreen(onRequestChange: (NavigationRequest?) -> Unit = {}) {
         verticalArrangement = Arrangement.spacedBy(12.dp)
     ) {
         Text("校園室內導航", style = MaterialTheme.typography.headlineSmall)
+
+        Text("顯示樓層 Floor")
+        Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+            for (floor in 1..3) {
+                FilterChip(
+                    selected = selectedFloor == floor,
+                    onClick = { selectedFloor = floor },
+                    label = { Text("${floor}F") }
+                )
+            }
+        }
 
         if (destinations.isEmpty()) {
             Text(
@@ -128,6 +141,12 @@ fun NavigationScreen(onRequestChange: (NavigationRequest?) -> Unit = {}) {
                 onDismissRequest = { menuOpen = false },
                 modifier = Modifier.heightIn(max = 360.dp)
             ) {
+                if (selected != null) {
+                    DropdownMenuItem(text = { Text("清除路線 Clear route") }, onClick = {
+                        selectedId = null
+                        menuOpen = false
+                    })
+                }
                 destinations.forEach { place ->
                     DropdownMenuItem(
                         text = { Text("${place.floor}F  ${place.name}") },
@@ -155,6 +174,6 @@ fun NavigationScreen(onRequestChange: (NavigationRequest?) -> Unit = {}) {
             request?.toJson() ?: "請先選擇目的地 Please choose a destination"
         )
 
-        FloorMap(Modifier.fillMaxWidth().weight(1f))
+        FloorMap(Modifier.fillMaxWidth().weight(1f), request, selectedFloor)
     }
 }
