@@ -13,10 +13,13 @@ Gradle packages `data/svg/floor-1.svg` and `sensor-data/wifi-fingerprint/raw/eng
 
 The APK is at `sensor-team/build/outputs/apk/debug/sensor-team-debug.apk`. The matcher standardizes each scan across all its valid APs, then uses shared BSSIDs for weighted KNN. Positions use SVG viewBox coordinates.
 
+## PositionProvider integration
+
+See how to connect the Wi-Fi positioning provider to the main Android app in the [中文整合指南](../docs/development/PositionProvider_Integration.md) or the [English integration guide](../docs/development/PositionProvider_Integration.en.md).
+
 ## Existing files edited
 
 - `settings.gradle.kts` registers the independent `:sensor-team` module.
-- `openspec/changes/add-position-view/tasks.md` tracks implementation and verification progress.
 
 ## Positioning CSV traces
 
