@@ -4,7 +4,7 @@
 
 較早的討論曾提出選取 A129 附近牆角；本批在同步最新 `master` 後依已合併規格修正。A129 牆角保留為圖面對齊控制點 R，不移動正式原點。
 
-資料登記檔：[eng5-coordinate-reference.json](../../data/drafts/eng5-coordinate-reference.json)。三層批次版本為 `2026-12-02-eng5-origin-draft2`，Building ID 暫用 `eng5`，座標系統仍為 `eng5_LOCAL_PENDING`，因公尺比例與整合尚未完成。
+資料登記檔：[eng5-coordinate-reference.json](../../data/drafts/eng5-coordinate-reference.json)。本登記涵蓋 1F～3F；與 4F／RF 共用批次版本為 `2026-12-05-eng5-node-dedup-draft1`，Building ID 暫用 `eng5`，座標系統仍為 `eng5_LOCAL_PENDING`，因公尺比例與整合尚未完成。
 
 ## 正式原點 O
 
@@ -57,3 +57,5 @@ R 在 1F 的世界水平座標會是 `(36.08*s_1,160.42667*s_1)`。不得將偏�
 ## 驗證與待完成事項
 
 `python tools/validate-floor1-svg.py --floor 1`（或 `2`、`3`）會檢查原點 O、控制點 R、控制牆角、版本與圖面／Graph 對應。正式驗收 `--strict` 仍應失敗，因實測比例、2F／3F 樓高、現場對齊、設施配對、門禁與既有房間疑義尚未完成。
+
+本次 PR #26 的節點合併與 RF 停靠待確認處理，詳見[審查修正紀錄](pr26-graph-review-fixes.md)。

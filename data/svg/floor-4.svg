@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<svg xmlns="http://www.w3.org/2000/svg" xmlns:inkscape="http://www.inkscape.org/namespaces/inkscape" version="1.1" id="floor-4" width="1122.6667" height="793.62665" viewBox="0 0 1122.6667 793.62665" data-building-id="eng5" data-floor="4" data-map-version="2026-12-03-eng5-floors4-5-draft2" data-coordinate-status="unmeasured" data-origin-reference="ENG5_ORIGIN_F1_VIEWBOX_TOP_LEFT" data-floor-label="4F">
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:inkscape="http://www.inkscape.org/namespaces/inkscape" version="1.1" id="floor-4" width="1122.6667" height="793.62665" viewBox="0 0 1122.6667 793.62665" data-building-id="eng5" data-floor="4" data-map-version="2026-12-05-eng5-node-dedup-draft1" data-coordinate-status="unmeasured" data-origin-reference="ENG5_ORIGIN_F1_VIEWBOX_TOP_LEFT" data-floor-label="4F">
   <title id="floor-4-title">工程五館 4F 分層導航草稿</title>
   <desc id="floor-4-description">世界原點依 1F viewBox 左上角；本層僅圖面對齊，比例、樓高、通行與同座關係待確認。</desc>
   <metadata id="floor-4-metadata">{"status":"draft","source_file":"Engineering5_4F_working.svg","source_sha256":"2ccc4194a38cdfba4eb5d64e134a0aab59639e07dfe3d0c20552772eb8d3e16c","source_pdf_page":5,"source_drawing":"29-5 / 4F","schema_reference":"docs/interfaces/schemas/Data_Specification.md V1.1","normalization":"Original PDF page SVG coordinates; per-object transforms flattened. Draft registration stored separately; no metric scale assumed."}</metadata>
@@ -857,11 +857,9 @@
     <circle id="anchor-F4-C-001" data-node-id="F4-C-001" cx="90" cy="203" r="0.8" />
     <circle id="anchor-F4-C-002" data-node-id="F4-C-002" cx="950" cy="203" r="0.8" />
     <circle id="anchor-F4-C-003" data-node-id="F4-C-003" cx="90" cy="176" r="0.8" />
-    <circle id="anchor-F4-C-004" data-node-id="F4-C-004" cx="90" cy="282" r="0.8" />
     <circle id="anchor-F4-C-005" data-node-id="F4-C-005" cx="881" cy="203" r="0.8" />
     <circle id="anchor-F4-C-006" data-node-id="F4-C-006" cx="881" cy="554.507" r="0.8" />
     <circle id="anchor-F4-C-007" data-node-id="F4-C-007" cx="640" cy="554.507" r="0.8" />
-    <circle id="anchor-F4-C-008" data-node-id="F4-C-008" cx="1082.4" cy="554.507" r="0.8" />
     <circle id="anchor-F4-C-009" data-node-id="F4-C-009" cx="207.04" cy="203" r="0.8" />
     <circle id="anchor-F4-C-010" data-node-id="F4-C-010" cx="272.96000000000004" cy="203" r="0.8" />
     <circle id="anchor-F4-C-011" data-node-id="F4-C-011" cx="413.52" cy="203" r="0.8" />

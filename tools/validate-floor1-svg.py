@@ -120,6 +120,9 @@ def validate(strict=False, report_path=None, floor_number=1):
             for el in boundaries:
                 region_polygon(el)
     require(layers['labels'].findall(SVG + 'text'), 'labels 必須保留可編輯的 text。')
+    if graph.get('vertical_access'):
+        require(root.get('data-elevator-reachability') == 'unknown' and root.get('data-cross-floor-enabled') == 'false', 'SVG 未標示 RF 停靠待確認及禁止跨層接入。')
+        require(not list(layers['elevators']), 'RF 停靠待確認時不得冒填可用電梯物件。')
     require(not layers['labels'].findall('.//' + SVG + 'path'), 'labels 不應殘留文字描邊。')
     # 依封閉牆體的邊界與內部檢查開口，不能只檢查原中心線。
     walls = [(el.get('id'), seg) for el in wall_paths for seg in path_segments(el.get('d'))]
@@ -219,7 +222,7 @@ def validate(strict=False, report_path=None, floor_number=1):
         'counts': {'layers': len(layers), 'closed_wall_objects': len(wall_paths), 'door_openings': len(openings),
                    'nodes': len(nodes), 'edges': len(graph['edges']), 'anchors': len(anchors)},
         'checks': ['closed_nonzero_wall_geometry', 'closed_space_geometry', 'facility_boundaries',
-                   'unique_ids', 'graph_fields_types_weights', 'no_duplicate_edges', 'no_wall_crossing',
+                   'unique_ids', 'unique_floor_node_coordinates', 'graph_fields_types_weights', 'no_duplicate_edges', 'no_wall_crossing',
                    'one_to_one_node_mapping', 'destination_references', 'same_map_version', 'source_hash']
                   + (['shared_origin_registration', 'drawing_control_point_correspondence'] if graph.get('coordinate_reference') else []),
         'pending': pending,
@@ -229,6 +232,9 @@ def validate(strict=False, report_path=None, floor_number=1):
         report['navigation_components'] = {'status': declaration['status'], 'reason': declaration['reason'],
                                            'groups': [{'id': g['id'], 'node_count': len(g['node_ids']), 'terminal_ids': g['terminal_ids']} for g in declaration['groups']]}
         report['checks'].append('declared_navigation_components')
+    if graph.get('vertical_access'):
+        report['vertical_access'] = graph['vertical_access']
+        report['checks'].append('rf_cross_floor_access_blocked_pending_site_confirmation')
     if report_path:
         Path(report_path).write_text(json.dumps(report, ensure_ascii=False, indent=2) + '\n', encoding='utf-8')
     print(f'草稿一致性通過：{len(layers)} 圖層、{len(wall_paths)} 封閉牆體、{len(openings)} 門口、{len(anchors)} 錨點。')

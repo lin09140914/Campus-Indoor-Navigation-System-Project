@@ -1,6 +1,6 @@
 {
   "building_id": "eng5",
-  "map_version": "2026-12-03-eng5-floors4-5-draft2",
+  "map_version": "2026-12-05-eng5-node-dedup-draft1",
   "locations": [
     {
       "id": "L_F5-RF-A-WEST-ROOM",

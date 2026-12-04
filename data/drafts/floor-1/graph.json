@@ -1,6 +1,6 @@
 {
   "building_id": "eng5",
-  "map_version": "2026-12-02-eng5-origin-draft2",
+  "map_version": "2026-12-05-eng5-node-dedup-draft1",
   "coordinate_system_id": "eng5_LOCAL_PENDING",
   "building_id_status": "provisional",
   "unit": "svg-unit",
@@ -18,7 +18,7 @@
   },
   "source": {
     "path": "data/svg/floor-1.svg",
-    "sha256": "9591dd78aad71d3bedee824306db61b8a00d2ebfc3744f955b5cf6fb322330d2",
+    "sha256": "97e837f9e98abfab1d5aed0b95c3e3c559da15c18ff30ce3b225f3bf22f89a91",
     "layers": [
       "corridors",
       "rooms",

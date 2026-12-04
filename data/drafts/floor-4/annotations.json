@@ -3,7 +3,7 @@
   "floor": 4,
   "floorLabel": "4F",
   "buildingId": "eng5",
-  "mapVersion": "2026-12-03-eng5-floors4-5-draft2",
+  "mapVersion": "2026-12-05-eng5-node-dedup-draft1",
   "coordinateSystemId": "eng5_LOCAL_PENDING",
   "measurementPolicy": {
     "status": "deferred_by_user",
@@ -18,7 +18,7 @@
   },
   "source": {
     "path": "data/svg/floor-4.svg",
-    "sha256": "ce3c01e2415ea6048ef37b6ffab8043b56e7d32e488688534f0588454d05a444",
+    "sha256": "38b021c0d6f9d64609a8305d79a00986d4097aec1004caa27d872d698fb67fe7",
     "viewBox": [
       0,
       0,

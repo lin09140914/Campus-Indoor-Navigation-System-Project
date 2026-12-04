@@ -83,7 +83,7 @@ jobs:
 
       - name: '4/4 Graph and draft route tests (node --test)'
         if: ${{ !cancelled() && steps.setup-python.outcome == 'success' }}
-        run: node --test tools/build-floor1-graph.test.mjs examples/floor1-draft-route.test.mjs tools/floor2-navigation.test.mjs tools/floor3-navigation.test.mjs tools/upper-floors-navigation.test.mjs tools/map-coordinate-transform.test.mjs
+        run: node --test tools/build-floor1-graph.test.mjs examples/floor1-draft-route.test.mjs tools/floor2-navigation.test.mjs tools/floor3-navigation.test.mjs tools/upper-floors-navigation.test.mjs tools/node-coordinate-uniqueness.test.mjs tools/map-coordinate-transform.test.mjs
 
   # 比對實際解析版本與 Technology_Stack.md、libs.versions.toml。
   # dependencyInsight 只供查看來源；是否相符由 check-android-versions.py 判定。

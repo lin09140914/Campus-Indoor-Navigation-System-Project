@@ -1,6 +1,6 @@
 {
   "building_id": "eng5",
-  "map_version": "2026-12-03-eng5-floors4-5-draft2",
+  "map_version": "2026-12-05-eng5-node-dedup-draft1",
   "coordinate_system_id": "eng5_LOCAL_PENDING",
   "reference_id": "ENG5_ORIGIN_F1_VIEWBOX_TOP_LEFT",
   "status": "origin_defined_scale_pending",
@@ -56,7 +56,7 @@
     }
   ],
   "notes": [
-    "4F／RF 為獨立草稿批次；1F 列只作唯讀對齊參考，不改動 1～3F 已合併圖資。",
+    "本次統一圖資版本以修正 2F／3F／4F 重複節點；本登記 1F 列只作唯讀對齊參考，所有樓層幾何與控制點不變。",
     "4F 共同牆角原座標一致；RF 原圖約向右 .24、向上 .24 SVG 單位，另有 .08 單位製圖差異。",
     "RF 控制點使用 .1 SVG 單位圖面容差，不代表公尺精度或已確認現場同座。"
   ],

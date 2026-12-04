@@ -1,6 +1,6 @@
 {
   "building_id": "eng5",
-  "map_version": "2026-12-03-eng5-floors4-5-draft2",
+  "map_version": "2026-12-05-eng5-node-dedup-draft1",
   "coordinate_system_id": "eng5_LOCAL_PENDING",
   "building_id_status": "provisional",
   "unit": "svg-unit",
@@ -19,7 +19,7 @@
   },
   "source": {
     "path": "data/svg/floor-5.svg",
-    "sha256": "733ef78182b3a60f05c9f69e99a81d4a8e2efc8a2e7ed625ea0d77d7ccf3ab48",
+    "sha256": "49c78c20d1d5d0536a07c99795d42fa112899cb6087d4324fb6860f69942ca0e",
     "layers": [
       "corridors",
       "rooms",
@@ -56,12 +56,29 @@
     "registry_path": "data/drafts/eng5-upper-floors-coordinate-reference.json",
     "definition_path": "docs/maps/eng5-floors4-5-draft.md"
   },
+  "vertical_access": {
+    "floor": 5,
+    "status": "pending_site_confirmation",
+    "elevator_reachability": "unknown",
+    "cross_floor_enabled": false,
+    "reason": "RF 圖號 29-6 僅見虛線井道與電梯機房，無法判定實際停靠樓層；使用者於 2026-12-05 確認尚未現勘，暫停跨層接入 RF。",
+    "evidence": [
+      "原始 PDF 第 6 頁／圖號 29-6（RF）",
+      "2026-12-05 使用者回覆：尚未確認，先標記待現勘並禁止跨層接入 RF"
+    ],
+    "required_confirmation": [
+      "東／西側各座電梯實際可停靠樓層",
+      "RF 乘客門與候梯平台位置",
+      "可用入口及門禁狀態",
+      "各樓層是否為同一座電梯"
+    ]
+  },
   "review": {
     "status": "needs-site-review",
     "issues": [
       "使用者確認 floor=5 對應 PDF RF 屋頂層，保留 RF 名稱；不是一般 5F 教室平面。",
       "西側與東側為兩個分離的圖面區域，沒有依據可補造橫向通道。",
-      "虛線電梯井只作參考物件；無本層入口依據，不產生電梯導航節點。",
+      "RF 電梯實際停靠能力未知；底圖未能確認入口，待現勘前不建立電梯節點或任何跨層接入 RF。",
       "圖面相對 1F 約右移 .24、上移 .24 SVG 單位；控制牆角另有 .08 單位製圖差異，以 .1 單位容差記錄，現場仍待核對。",
       "比例、樓高及實際牆厚未測；ID eng5 暫用。",
       "樓梯／電梯皆未配對同座，不建跨樓層邊。"

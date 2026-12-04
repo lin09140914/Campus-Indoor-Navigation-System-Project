@@ -34,6 +34,7 @@ export function synchronizeAnchors(input, sourceText) {
 export function buildGraph(input, sourceText) {
   const floor = input.floor ?? 1;
   if (!Number.isInteger(floor)) throw new Error('floor 必須是整數。');
+  if (floor === 5 && input.floorLabel?.startsWith('RF') && !input.verticalAccess) throw new Error('RF 必須保留停靠待現勘與跨層通行狀態。');
   const hash = crypto.createHash('sha256').update(normalizeText(sourceText)).digest('hex');
   if (hash !== input.source.sha256) throw new Error('SVG 已改變，請重新核對 annotations.json 的座標與連通關係，再更新來源 SHA256。');
   const transform = input.svgTransform;
@@ -60,10 +61,11 @@ export function buildGraph(input, sourceText) {
     svg_transform: transform,
     ...(input.draftTransform ? { draft_transform: input.draftTransform } : {}),
     ...(input.coordinateReference ? { coordinate_reference: input.coordinateReference } : {}),
+    ...(input.verticalAccess ? { vertical_access: structuredClone(input.verticalAccess) } : {}),
     review: { status: 'needs-site-review', issues: input.issues, omitted: input.omitted },
     nodes: [], edges: [],
   };
-  const nodes = new Map(), points = new Map(), pairs = new Set();
+  const nodes = new Map(), points = new Map(), pairs = new Set(), svgPositions = new Map();
   function addNode(id, at, type, label, extra = {}) {
     if (nodes.has(id)) throw new Error(`重複節點：${id}`);
     if (!Array.isArray(at) || at.length !== 2 || !at.every(Number.isFinite)) throw new Error(`無效座標：${id}`);
@@ -72,7 +74,7 @@ export function buildGraph(input, sourceText) {
     const [x, z] = toCoordinates(at);
     const standardType = type === 'room' || type === 'corridor' ? 'walk' : type === 'entrance' ? 'door' : type;
     const node = { id, x, z, floor, type: standardType, role: type, label, ...extra };
-    graph.nodes.push(node); nodes.set(id, node);
+    graph.nodes.push(node); nodes.set(id, node); svgPositions.set(id, at);
     return id;
   }
   function corridor(at) {
@@ -89,6 +91,8 @@ export function buildGraph(input, sourceText) {
     const na = nodes.get(a), nb = nodes.get(b);
     if (!na || !nb) throw new Error(`找不到連線端點：${a} / ${b}`);
     const w = Math.hypot(na.x - nb.x, na.z - nb.z);
+    // 同一 SVG 接點稍後會合併；不先建立零長度邊，也不因重合的 via 而失敗。
+    if (w === 0 && key(svgPositions.get(a)) === key(svgPositions.get(b))) return;
     if (!(w > 0)) throw new Error(`零長度邊：${a} / ${b}`);
     graph.edges.push({ a, b, w, kind: 'walk' }); pairs.add(pair);
   }
@@ -140,10 +144,45 @@ export function buildGraph(input, sourceText) {
     for (const at of facility.via) { const next = corridor(at); edge(prev, next); prev = next; }
     if (facility.viaNode) edge(prev, facility.viaNode);
   }
+  // 合併同一原始 SVG 位置的走廊／語意接點，不移動座標或任意保留一般 walk。
+  // 兩個不同語意物件重合時停止，避免默默刪掉房號、門或不同設施。
+  const positions = new Map(), canonical = new Map();
+  for (const node of graph.nodes) {
+    const position = JSON.stringify([node.floor, ...svgPositions.get(node.id)]);
+    if (!positions.has(position)) positions.set(position, []);
+    positions.get(position).push(node);
+  }
+  for (const group of positions.values()) {
+    const semantic = group.filter(n => n.role !== 'corridor');
+    if (semantic.length > 1) throw new Error(`語意節點座標重複，需人工確認：${semantic.map(n => n.id).join(', ')}`);
+    const kept = semantic[0] ?? group[0];
+    for (const node of group) canonical.set(node.id, kept.id);
+  }
+  graph.nodes = graph.nodes.filter(n => canonical.get(n.id) === n.id);
+  const uniqueEdges = new Map();
+  for (const original of graph.edges) {
+    const a = canonical.get(original.a), b = canonical.get(original.b);
+    if (a === b) continue;
+    const pair = [a, b].sort().join('|'), previous = uniqueEdges.get(pair);
+    if (previous && (previous.kind !== original.kind || Math.abs(previous.w - original.w) > 1e-8)) throw new Error(`合併後連線成本／類型衝突：${pair}`);
+    if (!previous) uniqueEdges.set(pair, { ...original, a, b });
+  }
+  graph.edges = [...uniqueEdges.values()];
+  const outputPositions = new Set();
+  for (const n of graph.nodes) {
+    const position = JSON.stringify([n.floor, n.x, n.z]);
+    if (outputPositions.has(position)) throw new Error(`轉換後同樓層節點座標重複：${n.id}`);
+    outputPositions.add(position);
+  }
+  if (graph.vertical_access) {
+    const access = graph.vertical_access;
+    if (floor !== 5 || access.floor !== floor || access.cross_floor_enabled !== false || access.status !== 'pending_site_confirmation' || access.elevator_reachability !== 'unknown') throw new Error('待確認跨層通行狀態無效；須經現勘審查才能啟用。');
+    if (graph.nodes.some(n => n.type === 'elev')) throw new Error('RF 電梯停靠尚未確認，不得建立電梯導航節點。');
+  }
   // 預設要求連通；原圖分離的屋頂區域須明列目的地分區，不能為通過檢查而補造通道。
   const adjacency = new Map(graph.nodes.map(n => [n.id, []]));
   for (const e of graph.edges) { adjacency.get(e.a).push(e.b); adjacency.get(e.b).push(e.a); }
-  const remaining = new Set(nodes.keys()), components = [];
+  const remaining = new Set(graph.nodes.map(n => n.id)), components = [];
   while (remaining.size) {
     const queue = [remaining.values().next().value]; remaining.delete(queue[0]);
     for (let i = 0; i < queue.length; i++) for (const id of adjacency.get(queue[i])) if (remaining.delete(id)) queue.push(id);
@@ -189,6 +228,7 @@ export function renderOutputs(input, graph) {
   const floors = { ...common, coordinate_system_id: graph.coordinate_system_id, status: 'pending-measurement-and-integration',
     ...(graph.coordinate_reference ? { coordinate_reference: graph.coordinate_reference } : {}),
     floors: [{ floor, label: input.floorLabel ?? `${floor}F`, elevation_m: input.elevationDatumM ?? null, svg: `../../svg/floor-${floor}.svg`, svg_transform: graph.svg_transform,
+      ...(graph.vertical_access ? { vertical_access: graph.vertical_access } : {}),
       ...(graph.draft_transform ? { draft_transform: graph.draft_transform } : {}) }] };
   const json = obj => JSON.stringify(obj, null, 2) + '\n';
   return { 'graph.json': json(graph), 'rooms.csv': renderRoomsCsv(input), 'node_map.json': json(nodeMap),

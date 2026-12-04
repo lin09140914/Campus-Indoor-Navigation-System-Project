@@ -1,6 +1,6 @@
 {
   "building_id": "eng5",
-  "map_version": "2026-12-03-eng5-floors4-5-draft2",
+  "map_version": "2026-12-05-eng5-node-dedup-draft1",
   "coordinate_system_id": "eng5_LOCAL_PENDING",
   "building_id_status": "provisional",
   "unit": "svg-unit",
@@ -19,7 +19,7 @@
   },
   "source": {
     "path": "data/svg/floor-4.svg",
-    "sha256": "ce3c01e2415ea6048ef37b6ffab8043b56e7d32e488688534f0588454d05a444",
+    "sha256": "38b021c0d6f9d64609a8305d79a00986d4097aec1004caa27d872d698fb67fe7",
     "layers": [
       "corridors",
       "rooms",
@@ -99,15 +99,6 @@
       "label": "走廊轉折／投影點"
     },
     {
-      "id": "F4-C-004",
-      "x": 90,
-      "z": 282,
-      "floor": 4,
-      "type": "walk",
-      "role": "corridor",
-      "label": "走廊轉折／投影點"
-    },
-    {
       "id": "F4-C-005",
       "x": 881,
       "z": 203,
@@ -128,15 +119,6 @@
     {
       "id": "F4-C-007",
       "x": 640,
-      "z": 554.507,
-      "floor": 4,
-      "type": "walk",
-      "role": "corridor",
-      "label": "走廊轉折／投影點"
-    },
-    {
-      "id": "F4-C-008",
-      "x": 1082.4,
       "z": 554.507,
       "floor": 4,
       "type": "walk",
@@ -1431,7 +1413,7 @@
     },
     {
       "a": "F4-C-044",
-      "b": "F4-C-004",
+      "b": "F4-STAIR-A-WEST",
       "w": 7,
       "kind": "walk"
     },
@@ -1569,7 +1551,7 @@
     },
     {
       "a": "F4-C-031",
-      "b": "F4-C-008",
+      "b": "F4-EXIT-B-E",
       "w": 11.599999999999909,
       "kind": "walk"
     },
@@ -2039,12 +2021,6 @@
       "a": "F4-C-043",
       "b": "F4-C-005",
       "w": 62,
-      "kind": "walk"
-    },
-    {
-      "a": "F4-STAIR-A-WEST",
-      "b": "F4-C-044",
-      "w": 7,
       "kind": "walk"
     },
     {
