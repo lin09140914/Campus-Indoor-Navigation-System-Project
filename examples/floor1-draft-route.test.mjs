@@ -9,7 +9,7 @@ const graph = JSON.parse(fs.readFileSync(new URL('../data/drafts/floor-1/graph.j
 test('1F preview A* agrees with Dijkstra for every destination pair', () => {
   const adj = new Map(graph.nodes.map(n => [n.id, []]));
   for (const e of graph.edges) { adj.get(e.a).push([e.b, e.w]); adj.get(e.b).push([e.a, e.w]); }
-  const destinations = graph.nodes.filter(n => n.role === 'room' || n.role === 'entrance');
+  const destinations = graph.nodes.filter(n => ['room', 'entrance', 'stair', 'elev'].includes(n.role));
   for (const from of destinations) {
     const distances = new Map([[from.id, 0]]), visited = new Set();
     while (true) {

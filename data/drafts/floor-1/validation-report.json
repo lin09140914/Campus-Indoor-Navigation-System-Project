@@ -1,5 +1,5 @@
 {
-  "map_version": "2026-11-24-floor1-structured-draft2",
+  "map_version": "2026-12-05-eng5-node-dedup-draft1",
   "building_id": "eng5",
   "schema_version": "V1.1",
   "schema_git_commit": "89a6ae3fdbabdfc38f989d07330c1d40a63ad304",
@@ -20,29 +20,33 @@
     "layers": 9,
     "closed_wall_objects": 204,
     "door_openings": 82,
-    "nodes": 141,
-    "edges": 140,
-    "anchors": 141
+    "nodes": 157,
+    "edges": 159,
+    "anchors": 157
   },
   "checks": [
     "closed_nonzero_wall_geometry",
     "closed_space_geometry",
     "facility_boundaries",
     "unique_ids",
+    "unique_floor_node_coordinates",
     "graph_fields_types_weights",
     "no_duplicate_edges",
     "no_wall_crossing",
     "one_to_one_node_mapping",
     "destination_references",
     "same_map_version",
-    "source_hash"
+    "source_hash",
+    "shared_origin_registration",
+    "drawing_control_point_correspondence"
   ],
   "pending": [
     "Graph x/z 與 Edge w 仍為 SVG 圖面單位，未符合第 3 節的世界座標／等效公尺。",
-    "缺少確認後的比例、原點與旋轉，尚未具備第 2、7 節要求的正式 floors.json。",
-    "樓層 elevation_m 尚未確認。",
+    "尚缺完整的實測公尺比例與樓層轉換，未具備第 2、7 節要求的正式 floors.json。",
     "Building ID 與 coordinate_system_id 尚待整合組定案。",
+    "正式原點依 PR #15 已定案；實測比例、上層圖面現場對齊及 A129 控制點實體對應仍待確認。",
     "封閉牆體的寬度僅由原圖線寬展開，實際牆厚尚未確認。",
-    "A119／A114 的重複房號仍使用 TEMP-* 暫名。"
+    "仍有待確認的地點暫名：TEMP-A119-N, TEMP-A119-S, TEMP-A114-W, TEMP-A114-E。",
+    "樓梯／電梯接點僅為本層候選位置；進出動線及跨層同座關係待確認。"
   ]
 }

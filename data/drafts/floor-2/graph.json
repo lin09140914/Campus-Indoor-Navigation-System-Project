@@ -1,0 +1,1870 @@
+{
+  "building_id": "eng5",
+  "map_version": "2026-12-05-eng5-node-dedup-draft1",
+  "coordinate_system_id": "eng5_LOCAL_PENDING",
+  "building_id_status": "provisional",
+  "unit": "svg-unit",
+  "status": "draft",
+  "floor": 2,
+  "measurement_policy": {
+    "status": "deferred_by_user",
+    "current_scope": "svg_graph_structure_and_correspondence",
+    "distance_unit": "svg-unit",
+    "deferred_items": [
+      "metric_scale",
+      "shared_building_origin",
+      "rotation",
+      "floor_elevation",
+      "actual_wall_thickness"
+    ]
+  },
+  "source": {
+    "path": "data/svg/floor-2.svg",
+    "sha256": "697ec55ac8bfd421376bf9ed433f655993e8b1e5773e11e9e2fc7733a6acfd8c",
+    "layers": [
+      "corridors",
+      "rooms",
+      "walls",
+      "stairs",
+      "elevators",
+      "doors",
+      "fixtures",
+      "nav-anchors",
+      "labels"
+    ],
+    "view_box": [
+      0,
+      0,
+      1122.6667,
+      793.62665
+    ]
+  },
+  "svg_transform": {
+    "origin_x_m": 0,
+    "origin_z_m": 0,
+    "scale_m_per_svg_unit": null,
+    "rotation_deg": 0
+  },
+  "draft_transform": {
+    "origin_u_svg": 0,
+    "origin_v_svg": 0,
+    "rotation_deg": 0,
+    "unit": "svg-unit"
+  },
+  "coordinate_reference": {
+    "reference_id": "ENG5_ORIGIN_F1_VIEWBOX_TOP_LEFT",
+    "status": "origin_defined_scale_pending",
+    "registry_path": "data/drafts/eng5-coordinate-reference.json",
+    "definition_path": "docs/maps/eng5-coordinate-reference.md"
+  },
+  "review": {
+    "status": "needs-site-review",
+    "issues": [
+      "本層為未實測草稿；圖上房號依 A/B 棟加前綴，房間用途尚未核實。",
+      "樓梯、電梯平台接入依圖面推定，需現場確認通行方式及與其他樓層同座關係。",
+      "西側、B棟東側與南側對外門不是地面出入口，開放狀態與用途待確認。",
+      "牆體寬度為原圖可視線寬草稿，不是實際牆厚。",
+      "正式原點依 master PR #15 為 1F viewBox 左上角；A129 對應牆角只作圖面對齊參考，尚未校正公尺比例與上層高度。"
+    ],
+    "omitted": [
+      "未建立跨樓層邊；未推定樓高。",
+      "未命名空間、廁所內部隔間及北側室外平台未納入目的地路網。"
+    ]
+  },
+  "nodes": [
+    {
+      "id": "F2-C-001",
+      "x": 90,
+      "z": 203,
+      "floor": 2,
+      "type": "walk",
+      "role": "corridor",
+      "label": "走廊轉折／投影點"
+    },
+    {
+      "id": "F2-C-002",
+      "x": 950,
+      "z": 203,
+      "floor": 2,
+      "type": "walk",
+      "role": "corridor",
+      "label": "走廊轉折／投影點"
+    },
+    {
+      "id": "F2-C-003",
+      "x": 90,
+      "z": 176.267,
+      "floor": 2,
+      "type": "walk",
+      "role": "corridor",
+      "label": "走廊轉折／投影點"
+    },
+    {
+      "id": "F2-C-005",
+      "x": 881,
+      "z": 203,
+      "floor": 2,
+      "type": "walk",
+      "role": "corridor",
+      "label": "走廊轉折／投影點"
+    },
+    {
+      "id": "F2-C-006",
+      "x": 881,
+      "z": 554.507,
+      "floor": 2,
+      "type": "walk",
+      "role": "corridor",
+      "label": "走廊轉折／投影點"
+    },
+    {
+      "id": "F2-C-007",
+      "x": 640,
+      "z": 554.507,
+      "floor": 2,
+      "type": "walk",
+      "role": "corridor",
+      "label": "走廊轉折／投影點"
+    },
+    {
+      "id": "F2-C-009",
+      "x": 878.68,
+      "z": 554.507,
+      "floor": 2,
+      "type": "walk",
+      "role": "corridor",
+      "label": "走廊轉折／投影點"
+    },
+    {
+      "id": "F2-C-011",
+      "x": 233.07999999999998,
+      "z": 203,
+      "floor": 2,
+      "type": "walk",
+      "role": "corridor",
+      "label": "走廊轉折／投影點"
+    },
+    {
+      "id": "F2-C-012",
+      "x": 367.96000000000004,
+      "z": 203,
+      "floor": 2,
+      "type": "walk",
+      "role": "corridor",
+      "label": "走廊轉折／投影點"
+    },
+    {
+      "id": "F2-C-013",
+      "x": 560.76,
+      "z": 203,
+      "floor": 2,
+      "type": "walk",
+      "role": "corridor",
+      "label": "走廊轉折／投影點"
+    },
+    {
+      "id": "F2-C-014",
+      "x": 665.9200000000001,
+      "z": 203,
+      "floor": 2,
+      "type": "walk",
+      "role": "corridor",
+      "label": "走廊轉折／投影點"
+    },
+    {
+      "id": "F2-C-015",
+      "x": 748.4,
+      "z": 203,
+      "floor": 2,
+      "type": "walk",
+      "role": "corridor",
+      "label": "走廊轉折／投影點"
+    },
+    {
+      "id": "F2-C-016",
+      "x": 912.6,
+      "z": 203,
+      "floor": 2,
+      "type": "walk",
+      "role": "corridor",
+      "label": "走廊轉折／投影點"
+    },
+    {
+      "id": "F2-C-017",
+      "x": 950,
+      "z": 201.827,
+      "floor": 2,
+      "type": "walk",
+      "role": "corridor",
+      "label": "走廊轉折／投影點"
+    },
+    {
+      "id": "F2-C-018",
+      "x": 669.96,
+      "z": 203,
+      "floor": 2,
+      "type": "walk",
+      "role": "corridor",
+      "label": "走廊轉折／投影點"
+    },
+    {
+      "id": "F2-C-019",
+      "x": 432.76,
+      "z": 203,
+      "floor": 2,
+      "type": "walk",
+      "role": "corridor",
+      "label": "走廊轉折／投影點"
+    },
+    {
+      "id": "F2-C-020",
+      "x": 277.36,
+      "z": 203,
+      "floor": 2,
+      "type": "walk",
+      "role": "corridor",
+      "label": "走廊轉折／投影點"
+    },
+    {
+      "id": "F2-C-021",
+      "x": 197.6,
+      "z": 203,
+      "floor": 2,
+      "type": "walk",
+      "role": "corridor",
+      "label": "走廊轉折／投影點"
+    },
+    {
+      "id": "F2-C-022",
+      "x": 119.91999999999999,
+      "z": 203,
+      "floor": 2,
+      "type": "walk",
+      "role": "corridor",
+      "label": "走廊轉折／投影點"
+    },
+    {
+      "id": "F2-C-023",
+      "x": 641.6800000000001,
+      "z": 554.507,
+      "floor": 2,
+      "type": "walk",
+      "role": "corridor",
+      "label": "走廊轉折／投影點"
+    },
+    {
+      "id": "F2-C-024",
+      "x": 688.8,
+      "z": 554.507,
+      "floor": 2,
+      "type": "walk",
+      "role": "corridor",
+      "label": "走廊轉折／投影點"
+    },
+    {
+      "id": "F2-C-025",
+      "x": 735.9200000000001,
+      "z": 554.507,
+      "floor": 2,
+      "type": "walk",
+      "role": "corridor",
+      "label": "走廊轉折／投影點"
+    },
+    {
+      "id": "F2-C-026",
+      "x": 783.04,
+      "z": 554.507,
+      "floor": 2,
+      "type": "walk",
+      "role": "corridor",
+      "label": "走廊轉折／投影點"
+    },
+    {
+      "id": "F2-C-027",
+      "x": 939.04,
+      "z": 554.507,
+      "floor": 2,
+      "type": "walk",
+      "role": "corridor",
+      "label": "走廊轉折／投影點"
+    },
+    {
+      "id": "F2-C-028",
+      "x": 983.2,
+      "z": 554.507,
+      "floor": 2,
+      "type": "walk",
+      "role": "corridor",
+      "label": "走廊轉折／投影點"
+    },
+    {
+      "id": "F2-C-029",
+      "x": 1027.3600000000001,
+      "z": 554.507,
+      "floor": 2,
+      "type": "walk",
+      "role": "corridor",
+      "label": "走廊轉折／投影點"
+    },
+    {
+      "id": "F2-C-030",
+      "x": 1070.8000000000002,
+      "z": 554.507,
+      "floor": 2,
+      "type": "walk",
+      "role": "corridor",
+      "label": "走廊轉折／投影點"
+    },
+    {
+      "id": "F2-C-031",
+      "x": 667.12,
+      "z": 554.507,
+      "floor": 2,
+      "type": "walk",
+      "role": "corridor",
+      "label": "走廊轉折／投影點"
+    },
+    {
+      "id": "F2-C-032",
+      "x": 714.24,
+      "z": 554.507,
+      "floor": 2,
+      "type": "walk",
+      "role": "corridor",
+      "label": "走廊轉折／投影點"
+    },
+    {
+      "id": "F2-C-033",
+      "x": 761.36,
+      "z": 554.507,
+      "floor": 2,
+      "type": "walk",
+      "role": "corridor",
+      "label": "走廊轉折／投影點"
+    },
+    {
+      "id": "F2-C-034",
+      "x": 808.48,
+      "z": 554.507,
+      "floor": 2,
+      "type": "walk",
+      "role": "corridor",
+      "label": "走廊轉折／投影點"
+    },
+    {
+      "id": "F2-C-035",
+      "x": 916.56,
+      "z": 554.507,
+      "floor": 2,
+      "type": "walk",
+      "role": "corridor",
+      "label": "走廊轉折／投影點"
+    },
+    {
+      "id": "F2-C-036",
+      "x": 960.72,
+      "z": 554.507,
+      "floor": 2,
+      "type": "walk",
+      "role": "corridor",
+      "label": "走廊轉折／投影點"
+    },
+    {
+      "id": "F2-C-037",
+      "x": 1004.88,
+      "z": 554.507,
+      "floor": 2,
+      "type": "walk",
+      "role": "corridor",
+      "label": "走廊轉折／投影點"
+    },
+    {
+      "id": "F2-C-038",
+      "x": 1049.04,
+      "z": 554.507,
+      "floor": 2,
+      "type": "walk",
+      "role": "corridor",
+      "label": "走廊轉折／投影點"
+    },
+    {
+      "id": "F2-C-039",
+      "x": 90,
+      "z": 203.627,
+      "floor": 2,
+      "type": "walk",
+      "role": "corridor",
+      "label": "走廊轉折／投影點"
+    },
+    {
+      "id": "F2-C-040",
+      "x": 1065,
+      "z": 554.507,
+      "floor": 2,
+      "type": "walk",
+      "role": "corridor",
+      "label": "走廊轉折／投影點"
+    },
+    {
+      "id": "F2-C-041",
+      "x": 842,
+      "z": 265,
+      "floor": 2,
+      "type": "walk",
+      "role": "corridor",
+      "label": "走廊轉折／投影點"
+    },
+    {
+      "id": "F2-C-042",
+      "x": 881,
+      "z": 265,
+      "floor": 2,
+      "type": "walk",
+      "role": "corridor",
+      "label": "走廊轉折／投影點"
+    },
+    {
+      "id": "F2-C-043",
+      "x": 90,
+      "z": 275,
+      "floor": 2,
+      "type": "walk",
+      "role": "corridor",
+      "label": "走廊轉折／投影點"
+    },
+    {
+      "id": "F2-C-044",
+      "x": 833,
+      "z": 554.507,
+      "floor": 2,
+      "type": "walk",
+      "role": "corridor",
+      "label": "走廊轉折／投影點"
+    },
+    {
+      "id": "F2-C-045",
+      "x": 865,
+      "z": 242.867,
+      "floor": 2,
+      "type": "walk",
+      "role": "corridor",
+      "label": "走廊轉折／投影點"
+    },
+    {
+      "id": "F2-C-046",
+      "x": 881,
+      "z": 242.867,
+      "floor": 2,
+      "type": "walk",
+      "role": "corridor",
+      "label": "走廊轉折／投影點"
+    },
+    {
+      "id": "F2-C-047",
+      "x": 80,
+      "z": 236.987,
+      "floor": 2,
+      "type": "walk",
+      "role": "corridor",
+      "label": "走廊轉折／投影點"
+    },
+    {
+      "id": "F2-C-048",
+      "x": 90,
+      "z": 236.987,
+      "floor": 2,
+      "type": "walk",
+      "role": "corridor",
+      "label": "走廊轉折／投影點"
+    },
+    {
+      "id": "A211",
+      "x": 178.08,
+      "z": 136.90699999999998,
+      "floor": 2,
+      "type": "walk",
+      "role": "room",
+      "label": "A211",
+      "source_label": "A211",
+      "temporary_id": false
+    },
+    {
+      "id": "A211#door",
+      "x": 233.07999999999998,
+      "z": 177.147,
+      "floor": 2,
+      "type": "door",
+      "role": "door",
+      "label": "A211 門口"
+    },
+    {
+      "id": "A209",
+      "x": 312.92,
+      "z": 136.90699999999998,
+      "floor": 2,
+      "type": "walk",
+      "role": "room",
+      "label": "A209",
+      "source_label": "A209",
+      "temporary_id": false
+    },
+    {
+      "id": "A209#door",
+      "x": 367.96000000000004,
+      "z": 177.147,
+      "floor": 2,
+      "type": "door",
+      "role": "door",
+      "label": "A209 門口"
+    },
+    {
+      "id": "A207",
+      "x": 478.6,
+      "z": 136.90699999999998,
+      "floor": 2,
+      "type": "walk",
+      "role": "room",
+      "label": "A207",
+      "source_label": "A207",
+      "temporary_id": false
+    },
+    {
+      "id": "A207#door",
+      "x": 560.76,
+      "z": 177.147,
+      "floor": 2,
+      "type": "door",
+      "role": "door",
+      "label": "A207 門口"
+    },
+    {
+      "id": "A205",
+      "x": 697.12,
+      "z": 130.027,
+      "floor": 2,
+      "type": "walk",
+      "role": "room",
+      "label": "A205",
+      "source_label": "A205",
+      "temporary_id": false
+    },
+    {
+      "id": "A205#door",
+      "x": 665.9200000000001,
+      "z": 177.147,
+      "floor": 2,
+      "type": "door",
+      "role": "door",
+      "label": "A205 門口"
+    },
+    {
+      "id": "A203",
+      "x": 772.6800000000001,
+      "z": 130.027,
+      "floor": 2,
+      "type": "walk",
+      "role": "room",
+      "label": "A203",
+      "source_label": "A203",
+      "temporary_id": false
+    },
+    {
+      "id": "A203#door",
+      "x": 748.4,
+      "z": 177.147,
+      "floor": 2,
+      "type": "door",
+      "role": "door",
+      "label": "A203 門口"
+    },
+    {
+      "id": "A201",
+      "x": 935.12,
+      "z": 144.667,
+      "floor": 2,
+      "type": "walk",
+      "role": "room",
+      "label": "A201",
+      "source_label": "A201",
+      "temporary_id": false
+    },
+    {
+      "id": "A201#door",
+      "x": 912.6,
+      "z": 177.147,
+      "floor": 2,
+      "type": "door",
+      "role": "door",
+      "label": "A201 門口"
+    },
+    {
+      "id": "A200",
+      "x": 1005.8,
+      "z": 208.507,
+      "floor": 2,
+      "type": "walk",
+      "role": "room",
+      "label": "A200",
+      "source_label": "A200",
+      "temporary_id": false
+    },
+    {
+      "id": "A200#door",
+      "x": 974.4,
+      "z": 201.827,
+      "floor": 2,
+      "type": "door",
+      "role": "door",
+      "label": "A200 門口"
+    },
+    {
+      "id": "A202",
+      "x": 935.12,
+      "z": 275.267,
+      "floor": 2,
+      "type": "walk",
+      "role": "room",
+      "label": "A202",
+      "source_label": "A202",
+      "temporary_id": false
+    },
+    {
+      "id": "A202#door",
+      "x": 912.6,
+      "z": 228.187,
+      "floor": 2,
+      "type": "door",
+      "role": "door",
+      "label": "A202 門口"
+    },
+    {
+      "id": "A204",
+      "x": 734.9200000000001,
+      "z": 275.267,
+      "floor": 2,
+      "type": "walk",
+      "role": "room",
+      "label": "A204",
+      "source_label": "A204",
+      "temporary_id": false
+    },
+    {
+      "id": "A204#door",
+      "x": 669.96,
+      "z": 228.187,
+      "floor": 2,
+      "type": "door",
+      "role": "door",
+      "label": "A204 門口"
+    },
+    {
+      "id": "A206",
+      "x": 499.2,
+      "z": 268.427,
+      "floor": 2,
+      "type": "walk",
+      "role": "room",
+      "label": "A206",
+      "source_label": "A206",
+      "temporary_id": false
+    },
+    {
+      "id": "A206#door",
+      "x": 432.76,
+      "z": 228.187,
+      "floor": 2,
+      "type": "door",
+      "role": "door",
+      "label": "A206 門口"
+    },
+    {
+      "id": "A208",
+      "x": 343.79999999999995,
+      "z": 268.427,
+      "floor": 2,
+      "type": "walk",
+      "role": "room",
+      "label": "A208",
+      "source_label": "A208",
+      "temporary_id": false
+    },
+    {
+      "id": "A208#door",
+      "x": 277.36,
+      "z": 228.187,
+      "floor": 2,
+      "type": "door",
+      "role": "door",
+      "label": "A208 門口"
+    },
+    {
+      "id": "A210",
+      "x": 227.2,
+      "z": 268.427,
+      "floor": 2,
+      "type": "walk",
+      "role": "room",
+      "label": "A210",
+      "source_label": "A210",
+      "temporary_id": false
+    },
+    {
+      "id": "A210#door",
+      "x": 197.6,
+      "z": 228.187,
+      "floor": 2,
+      "type": "door",
+      "role": "door",
+      "label": "A210 門口"
+    },
+    {
+      "id": "A212",
+      "x": 149.48,
+      "z": 268.427,
+      "floor": 2,
+      "type": "walk",
+      "role": "room",
+      "label": "A212",
+      "source_label": "A212",
+      "temporary_id": false
+    },
+    {
+      "id": "A212#door",
+      "x": 119.91999999999999,
+      "z": 228.187,
+      "floor": 2,
+      "type": "door",
+      "role": "door",
+      "label": "A212 門口"
+    },
+    {
+      "id": "A213",
+      "x": 53.72,
+      "z": 172.707,
+      "floor": 2,
+      "type": "walk",
+      "role": "room",
+      "label": "A213",
+      "source_label": "A213",
+      "temporary_id": false
+    },
+    {
+      "id": "A213#door",
+      "x": 71.36,
+      "z": 176.267,
+      "floor": 2,
+      "type": "door",
+      "role": "door",
+      "label": "A213 門口"
+    },
+    {
+      "id": "B215",
+      "x": 654.44,
+      "z": 514.7470000000001,
+      "floor": 2,
+      "type": "walk",
+      "role": "room",
+      "label": "B215",
+      "source_label": "B215",
+      "temporary_id": false
+    },
+    {
+      "id": "B215#door",
+      "x": 641.6800000000001,
+      "z": 540.267,
+      "floor": 2,
+      "type": "door",
+      "role": "door",
+      "label": "B215 門口"
+    },
+    {
+      "id": "B213",
+      "x": 701.56,
+      "z": 514.7470000000001,
+      "floor": 2,
+      "type": "walk",
+      "role": "room",
+      "label": "B213",
+      "source_label": "B213",
+      "temporary_id": false
+    },
+    {
+      "id": "B213#door",
+      "x": 688.8,
+      "z": 540.267,
+      "floor": 2,
+      "type": "door",
+      "role": "door",
+      "label": "B213 門口"
+    },
+    {
+      "id": "B211",
+      "x": 748.6800000000001,
+      "z": 514.7470000000001,
+      "floor": 2,
+      "type": "walk",
+      "role": "room",
+      "label": "B211",
+      "source_label": "B211",
+      "temporary_id": false
+    },
+    {
+      "id": "B211#door",
+      "x": 735.9200000000001,
+      "z": 540.267,
+      "floor": 2,
+      "type": "door",
+      "role": "door",
+      "label": "B211 門口"
+    },
+    {
+      "id": "B209",
+      "x": 795.8,
+      "z": 514.7470000000001,
+      "floor": 2,
+      "type": "walk",
+      "role": "room",
+      "label": "B209",
+      "source_label": "B209",
+      "temporary_id": false
+    },
+    {
+      "id": "B209#door",
+      "x": 783.04,
+      "z": 540.267,
+      "floor": 2,
+      "type": "door",
+      "role": "door",
+      "label": "B209 門口"
+    },
+    {
+      "id": "B207",
+      "x": 927.76,
+      "z": 514.7470000000001,
+      "floor": 2,
+      "type": "walk",
+      "role": "room",
+      "label": "B207",
+      "source_label": "B207",
+      "temporary_id": false
+    },
+    {
+      "id": "B207#door",
+      "x": 939.04,
+      "z": 540.267,
+      "floor": 2,
+      "type": "door",
+      "role": "door",
+      "label": "B207 門口"
+    },
+    {
+      "id": "B205",
+      "x": 971.9200000000001,
+      "z": 514.7470000000001,
+      "floor": 2,
+      "type": "walk",
+      "role": "room",
+      "label": "B205",
+      "source_label": "B205",
+      "temporary_id": false
+    },
+    {
+      "id": "B205#door",
+      "x": 983.2,
+      "z": 540.267,
+      "floor": 2,
+      "type": "door",
+      "role": "door",
+      "label": "B205 門口"
+    },
+    {
+      "id": "B203",
+      "x": 1016.12,
+      "z": 514.7470000000001,
+      "floor": 2,
+      "type": "walk",
+      "role": "room",
+      "label": "B203",
+      "source_label": "B203",
+      "temporary_id": false
+    },
+    {
+      "id": "B203#door",
+      "x": 1027.3600000000001,
+      "z": 540.267,
+      "floor": 2,
+      "type": "door",
+      "role": "door",
+      "label": "B203 門口"
+    },
+    {
+      "id": "B201",
+      "x": 1060.3200000000002,
+      "z": 514.7470000000001,
+      "floor": 2,
+      "type": "walk",
+      "role": "room",
+      "label": "B201",
+      "source_label": "B201",
+      "temporary_id": false
+    },
+    {
+      "id": "B201#door",
+      "x": 1070.8000000000002,
+      "z": 540.267,
+      "floor": 2,
+      "type": "door",
+      "role": "door",
+      "label": "B201 門口"
+    },
+    {
+      "id": "B216",
+      "x": 654.44,
+      "z": 594.267,
+      "floor": 2,
+      "type": "walk",
+      "role": "room",
+      "label": "B216",
+      "source_label": "B216",
+      "temporary_id": false
+    },
+    {
+      "id": "B216#door",
+      "x": 667.12,
+      "z": 568.747,
+      "floor": 2,
+      "type": "door",
+      "role": "door",
+      "label": "B216 門口"
+    },
+    {
+      "id": "B214",
+      "x": 701.56,
+      "z": 594.267,
+      "floor": 2,
+      "type": "walk",
+      "role": "room",
+      "label": "B214",
+      "source_label": "B214",
+      "temporary_id": false
+    },
+    {
+      "id": "B214#door",
+      "x": 714.24,
+      "z": 568.747,
+      "floor": 2,
+      "type": "door",
+      "role": "door",
+      "label": "B214 門口"
+    },
+    {
+      "id": "B212",
+      "x": 748.6800000000001,
+      "z": 594.267,
+      "floor": 2,
+      "type": "walk",
+      "role": "room",
+      "label": "B212",
+      "source_label": "B212",
+      "temporary_id": false
+    },
+    {
+      "id": "B212#door",
+      "x": 761.36,
+      "z": 568.747,
+      "floor": 2,
+      "type": "door",
+      "role": "door",
+      "label": "B212 門口"
+    },
+    {
+      "id": "B210",
+      "x": 795.8,
+      "z": 594.267,
+      "floor": 2,
+      "type": "walk",
+      "role": "room",
+      "label": "B210",
+      "source_label": "B210",
+      "temporary_id": false
+    },
+    {
+      "id": "B210#door",
+      "x": 808.48,
+      "z": 568.747,
+      "floor": 2,
+      "type": "door",
+      "role": "door",
+      "label": "B210 門口"
+    },
+    {
+      "id": "B208",
+      "x": 927.76,
+      "z": 594.267,
+      "floor": 2,
+      "type": "walk",
+      "role": "room",
+      "label": "B208",
+      "source_label": "B208",
+      "temporary_id": false
+    },
+    {
+      "id": "B208#door",
+      "x": 916.56,
+      "z": 568.747,
+      "floor": 2,
+      "type": "door",
+      "role": "door",
+      "label": "B208 門口"
+    },
+    {
+      "id": "B206",
+      "x": 971.9200000000001,
+      "z": 594.267,
+      "floor": 2,
+      "type": "walk",
+      "role": "room",
+      "label": "B206",
+      "source_label": "B206",
+      "temporary_id": false
+    },
+    {
+      "id": "B206#door",
+      "x": 960.72,
+      "z": 568.747,
+      "floor": 2,
+      "type": "door",
+      "role": "door",
+      "label": "B206 門口"
+    },
+    {
+      "id": "B204",
+      "x": 1016.12,
+      "z": 594.267,
+      "floor": 2,
+      "type": "walk",
+      "role": "room",
+      "label": "B204",
+      "source_label": "B204",
+      "temporary_id": false
+    },
+    {
+      "id": "B204#door",
+      "x": 1004.88,
+      "z": 568.747,
+      "floor": 2,
+      "type": "door",
+      "role": "door",
+      "label": "B204 門口"
+    },
+    {
+      "id": "B202",
+      "x": 1060.3200000000002,
+      "z": 594.267,
+      "floor": 2,
+      "type": "walk",
+      "role": "room",
+      "label": "B202",
+      "source_label": "B202",
+      "temporary_id": false
+    },
+    {
+      "id": "B202#door",
+      "x": 1049.04,
+      "z": 568.747,
+      "floor": 2,
+      "type": "door",
+      "role": "door",
+      "label": "B202 門口"
+    },
+    {
+      "id": "F2-EXIT-A-W",
+      "x": 49.76,
+      "z": 203.627,
+      "floor": 2,
+      "type": "door",
+      "role": "entrance",
+      "label": "2F A棟西側對外門（用途待確認）",
+      "note": "依圖面門扇判讀的出入口，開放狀態待現勘。"
+    },
+    {
+      "id": "F2-EXIT-B-E",
+      "x": 1082.4,
+      "z": 554.507,
+      "floor": 2,
+      "type": "door",
+      "role": "entrance",
+      "label": "2F B棟東側對外門（用途待確認）",
+      "note": "依圖面門扇判讀的出入口，開放狀態待現勘。"
+    },
+    {
+      "id": "F2-EXIT-B-S",
+      "x": 878.68,
+      "z": 646.267,
+      "floor": 2,
+      "type": "door",
+      "role": "entrance",
+      "label": "2F B棟南側對外門（用途待確認）",
+      "note": "依圖面門扇判讀的出入口，開放狀態待現勘。"
+    },
+    {
+      "id": "F2-STAIR-A-EAST",
+      "x": 842,
+      "z": 280,
+      "floor": 2,
+      "type": "stair",
+      "role": "stair",
+      "label": "2F A棟東側樓梯（甲梯）",
+      "note": "依本層圖面建立的設施候選接點；平台進出動線及與其他樓層是否同座待確認，未建立跨層邊。",
+      "connector_status": "same-shaft-and-site-access-unconfirmed"
+    },
+    {
+      "id": "F2-STAIR-A-WEST",
+      "x": 90,
+      "z": 282,
+      "floor": 2,
+      "type": "stair",
+      "role": "stair",
+      "label": "2F A棟西側樓梯外側平台（乙梯，入口待確認）",
+      "note": "依本層圖面建立的設施候選接點；平台進出動線及與其他樓層是否同座待確認，未建立跨層邊。",
+      "connector_status": "same-shaft-and-site-access-unconfirmed"
+    },
+    {
+      "id": "F2-STAIR-B-WEST",
+      "x": 833,
+      "z": 532,
+      "floor": 2,
+      "type": "stair",
+      "role": "stair",
+      "label": "2F B棟西側樓梯（丙梯）",
+      "note": "依本層圖面建立的設施候選接點；平台進出動線及與其他樓層是否同座待確認，未建立跨層邊。",
+      "connector_status": "same-shaft-and-site-access-unconfirmed"
+    },
+    {
+      "id": "F2-ELEV-A-EAST",
+      "x": 846.6,
+      "z": 242.867,
+      "floor": 2,
+      "type": "elev",
+      "role": "elev",
+      "label": "2F A棟東側電梯",
+      "note": "依本層圖面建立的設施候選接點；平台進出動線及與其他樓層是否同座待確認，未建立跨層邊。",
+      "connector_status": "same-shaft-and-site-access-unconfirmed"
+    },
+    {
+      "id": "F2-ELEV-A-WEST",
+      "x": 56,
+      "z": 236.987,
+      "floor": 2,
+      "type": "elev",
+      "role": "elev",
+      "label": "2F A棟西側電梯",
+      "note": "依本層圖面建立的設施候選接點；平台進出動線及與其他樓層是否同座待確認，未建立跨層邊。",
+      "connector_status": "same-shaft-and-site-access-unconfirmed"
+    }
+  ],
+  "edges": [
+    {
+      "a": "F2-C-001",
+      "b": "F2-C-022",
+      "w": 29.919999999999987,
+      "kind": "walk"
+    },
+    {
+      "a": "F2-C-022",
+      "b": "F2-C-021",
+      "w": 77.68,
+      "kind": "walk"
+    },
+    {
+      "a": "F2-C-021",
+      "b": "F2-C-011",
+      "w": 35.47999999999999,
+      "kind": "walk"
+    },
+    {
+      "a": "F2-C-011",
+      "b": "F2-C-020",
+      "w": 44.28000000000003,
+      "kind": "walk"
+    },
+    {
+      "a": "F2-C-020",
+      "b": "F2-C-012",
+      "w": 90.60000000000002,
+      "kind": "walk"
+    },
+    {
+      "a": "F2-C-012",
+      "b": "F2-C-019",
+      "w": 64.79999999999995,
+      "kind": "walk"
+    },
+    {
+      "a": "F2-C-019",
+      "b": "F2-C-013",
+      "w": 128,
+      "kind": "walk"
+    },
+    {
+      "a": "F2-C-013",
+      "b": "F2-C-014",
+      "w": 105.16000000000008,
+      "kind": "walk"
+    },
+    {
+      "a": "F2-C-014",
+      "b": "F2-C-018",
+      "w": 4.039999999999964,
+      "kind": "walk"
+    },
+    {
+      "a": "F2-C-018",
+      "b": "F2-C-015",
+      "w": 78.43999999999994,
+      "kind": "walk"
+    },
+    {
+      "a": "F2-C-015",
+      "b": "F2-C-005",
+      "w": 132.60000000000002,
+      "kind": "walk"
+    },
+    {
+      "a": "F2-C-005",
+      "b": "F2-C-016",
+      "w": 31.600000000000023,
+      "kind": "walk"
+    },
+    {
+      "a": "F2-C-016",
+      "b": "F2-C-002",
+      "w": 37.39999999999998,
+      "kind": "walk"
+    },
+    {
+      "a": "F2-C-003",
+      "b": "F2-C-001",
+      "w": 26.733000000000004,
+      "kind": "walk"
+    },
+    {
+      "a": "F2-C-001",
+      "b": "F2-C-039",
+      "w": 0.6270000000000095,
+      "kind": "walk"
+    },
+    {
+      "a": "F2-C-039",
+      "b": "F2-C-048",
+      "w": 33.359999999999985,
+      "kind": "walk"
+    },
+    {
+      "a": "F2-C-048",
+      "b": "F2-C-043",
+      "w": 38.013000000000005,
+      "kind": "walk"
+    },
+    {
+      "a": "F2-C-043",
+      "b": "F2-STAIR-A-WEST",
+      "w": 7,
+      "kind": "walk"
+    },
+    {
+      "a": "F2-C-005",
+      "b": "F2-C-046",
+      "w": 39.86699999999999,
+      "kind": "walk"
+    },
+    {
+      "a": "F2-C-046",
+      "b": "F2-C-042",
+      "w": 22.13300000000001,
+      "kind": "walk"
+    },
+    {
+      "a": "F2-C-042",
+      "b": "F2-C-006",
+      "w": 289.50699999999995,
+      "kind": "walk"
+    },
+    {
+      "a": "F2-C-007",
+      "b": "F2-C-023",
+      "w": 1.6800000000000637,
+      "kind": "walk"
+    },
+    {
+      "a": "F2-C-023",
+      "b": "F2-C-031",
+      "w": 25.43999999999994,
+      "kind": "walk"
+    },
+    {
+      "a": "F2-C-031",
+      "b": "F2-C-024",
+      "w": 21.67999999999995,
+      "kind": "walk"
+    },
+    {
+      "a": "F2-C-024",
+      "b": "F2-C-032",
+      "w": 25.440000000000055,
+      "kind": "walk"
+    },
+    {
+      "a": "F2-C-032",
+      "b": "F2-C-025",
+      "w": 21.680000000000064,
+      "kind": "walk"
+    },
+    {
+      "a": "F2-C-025",
+      "b": "F2-C-033",
+      "w": 25.43999999999994,
+      "kind": "walk"
+    },
+    {
+      "a": "F2-C-033",
+      "b": "F2-C-026",
+      "w": 21.67999999999995,
+      "kind": "walk"
+    },
+    {
+      "a": "F2-C-026",
+      "b": "F2-C-034",
+      "w": 25.440000000000055,
+      "kind": "walk"
+    },
+    {
+      "a": "F2-C-034",
+      "b": "F2-C-044",
+      "w": 24.519999999999982,
+      "kind": "walk"
+    },
+    {
+      "a": "F2-C-044",
+      "b": "F2-C-009",
+      "w": 45.67999999999995,
+      "kind": "walk"
+    },
+    {
+      "a": "F2-C-009",
+      "b": "F2-C-006",
+      "w": 2.32000000000005,
+      "kind": "walk"
+    },
+    {
+      "a": "F2-C-006",
+      "b": "F2-C-035",
+      "w": 35.559999999999945,
+      "kind": "walk"
+    },
+    {
+      "a": "F2-C-035",
+      "b": "F2-C-027",
+      "w": 22.480000000000018,
+      "kind": "walk"
+    },
+    {
+      "a": "F2-C-027",
+      "b": "F2-C-036",
+      "w": 21.680000000000064,
+      "kind": "walk"
+    },
+    {
+      "a": "F2-C-036",
+      "b": "F2-C-028",
+      "w": 22.480000000000018,
+      "kind": "walk"
+    },
+    {
+      "a": "F2-C-028",
+      "b": "F2-C-037",
+      "w": 21.67999999999995,
+      "kind": "walk"
+    },
+    {
+      "a": "F2-C-037",
+      "b": "F2-C-029",
+      "w": 22.480000000000132,
+      "kind": "walk"
+    },
+    {
+      "a": "F2-C-029",
+      "b": "F2-C-038",
+      "w": 21.679999999999836,
+      "kind": "walk"
+    },
+    {
+      "a": "F2-C-038",
+      "b": "F2-C-040",
+      "w": 15.960000000000036,
+      "kind": "walk"
+    },
+    {
+      "a": "F2-C-040",
+      "b": "F2-C-030",
+      "w": 5.800000000000182,
+      "kind": "walk"
+    },
+    {
+      "a": "F2-C-030",
+      "b": "F2-EXIT-B-E",
+      "w": 11.599999999999909,
+      "kind": "walk"
+    },
+    {
+      "a": "F2-C-009",
+      "b": "F2-EXIT-B-S",
+      "w": 91.7600000000001,
+      "kind": "walk"
+    },
+    {
+      "a": "A211",
+      "b": "A211#door",
+      "w": 68.14879015800645,
+      "kind": "walk"
+    },
+    {
+      "a": "A209",
+      "b": "A209#door",
+      "w": 68.18107655354235,
+      "kind": "walk"
+    },
+    {
+      "a": "A207",
+      "b": "A207#door",
+      "w": 91.48509824009588,
+      "kind": "walk"
+    },
+    {
+      "a": "A205",
+      "b": "A205#door",
+      "w": 56.51313475644398,
+      "kind": "walk"
+    },
+    {
+      "a": "A203",
+      "b": "A203#door",
+      "w": 53.007667369919275,
+      "kind": "walk"
+    },
+    {
+      "a": "A201",
+      "b": "A201#door",
+      "w": 39.523420904572504,
+      "kind": "walk"
+    },
+    {
+      "a": "A200",
+      "b": "A200#door",
+      "w": 32.102685245941636,
+      "kind": "walk"
+    },
+    {
+      "a": "A202",
+      "b": "A202#door",
+      "w": 52.188857048224364,
+      "kind": "walk"
+    },
+    {
+      "a": "A204",
+      "b": "A204#door",
+      "w": 80.22672871306672,
+      "kind": "walk"
+    },
+    {
+      "a": "A206",
+      "b": "A206#door",
+      "w": 77.67580833180946,
+      "kind": "walk"
+    },
+    {
+      "a": "A208",
+      "b": "A208#door",
+      "w": 77.6758083318094,
+      "kind": "walk"
+    },
+    {
+      "a": "A210",
+      "b": "A210#door",
+      "w": 49.95415498234357,
+      "kind": "walk"
+    },
+    {
+      "a": "A212",
+      "b": "A212#door",
+      "w": 49.93046364695606,
+      "kind": "walk"
+    },
+    {
+      "a": "A213",
+      "b": "A213#door",
+      "w": 17.995643917348442,
+      "kind": "walk"
+    },
+    {
+      "a": "B215",
+      "b": "B215#door",
+      "w": 28.532227392897298,
+      "kind": "walk"
+    },
+    {
+      "a": "B213",
+      "b": "B213#door",
+      "w": 28.532227392897298,
+      "kind": "walk"
+    },
+    {
+      "a": "B211",
+      "b": "B211#door",
+      "w": 28.532227392897298,
+      "kind": "walk"
+    },
+    {
+      "a": "B209",
+      "b": "B209#door",
+      "w": 28.532227392897298,
+      "kind": "walk"
+    },
+    {
+      "a": "B207",
+      "b": "B207#door",
+      "w": 27.901770553138707,
+      "kind": "walk"
+    },
+    {
+      "a": "B205",
+      "b": "B205#door",
+      "w": 27.901770553138707,
+      "kind": "walk"
+    },
+    {
+      "a": "B203",
+      "b": "B203#door",
+      "w": 27.885623536152135,
+      "kind": "walk"
+    },
+    {
+      "a": "B201",
+      "b": "B201#door",
+      "w": 27.588055386344276,
+      "kind": "walk"
+    },
+    {
+      "a": "B216",
+      "b": "B216#door",
+      "w": 28.49654014086629,
+      "kind": "walk"
+    },
+    {
+      "a": "B214",
+      "b": "B214#door",
+      "w": 28.496540140866333,
+      "kind": "walk"
+    },
+    {
+      "a": "B212",
+      "b": "B212#door",
+      "w": 28.49654014086629,
+      "kind": "walk"
+    },
+    {
+      "a": "B210",
+      "b": "B210#door",
+      "w": 28.496540140866333,
+      "kind": "walk"
+    },
+    {
+      "a": "B208",
+      "b": "B208#door",
+      "w": 27.869524574344748,
+      "kind": "walk"
+    },
+    {
+      "a": "B206",
+      "b": "B206#door",
+      "w": 27.869524574344748,
+      "kind": "walk"
+    },
+    {
+      "a": "B204",
+      "b": "B204#door",
+      "w": 27.88562353615219,
+      "kind": "walk"
+    },
+    {
+      "a": "B202",
+      "b": "B202#door",
+      "w": 27.901770553138906,
+      "kind": "walk"
+    },
+    {
+      "a": "A211#door",
+      "b": "F2-C-011",
+      "w": 25.85300000000001,
+      "kind": "walk"
+    },
+    {
+      "a": "A209#door",
+      "b": "F2-C-012",
+      "w": 25.85300000000001,
+      "kind": "walk"
+    },
+    {
+      "a": "A207#door",
+      "b": "F2-C-013",
+      "w": 25.85300000000001,
+      "kind": "walk"
+    },
+    {
+      "a": "A205#door",
+      "b": "F2-C-014",
+      "w": 25.85300000000001,
+      "kind": "walk"
+    },
+    {
+      "a": "A203#door",
+      "b": "F2-C-015",
+      "w": 25.85300000000001,
+      "kind": "walk"
+    },
+    {
+      "a": "A201#door",
+      "b": "F2-C-016",
+      "w": 25.85300000000001,
+      "kind": "walk"
+    },
+    {
+      "a": "A200#door",
+      "b": "F2-C-017",
+      "w": 24.399999999999977,
+      "kind": "walk"
+    },
+    {
+      "a": "F2-C-017",
+      "b": "F2-C-002",
+      "w": 1.1730000000000018,
+      "kind": "walk"
+    },
+    {
+      "a": "F2-C-002",
+      "b": "F2-C-005",
+      "w": 69,
+      "kind": "walk"
+    },
+    {
+      "a": "A202#door",
+      "b": "F2-C-016",
+      "w": 25.187000000000012,
+      "kind": "walk"
+    },
+    {
+      "a": "A204#door",
+      "b": "F2-C-018",
+      "w": 25.187000000000012,
+      "kind": "walk"
+    },
+    {
+      "a": "A206#door",
+      "b": "F2-C-019",
+      "w": 25.187000000000012,
+      "kind": "walk"
+    },
+    {
+      "a": "A208#door",
+      "b": "F2-C-020",
+      "w": 25.187000000000012,
+      "kind": "walk"
+    },
+    {
+      "a": "A210#door",
+      "b": "F2-C-021",
+      "w": 25.187000000000012,
+      "kind": "walk"
+    },
+    {
+      "a": "A212#door",
+      "b": "F2-C-022",
+      "w": 25.187000000000012,
+      "kind": "walk"
+    },
+    {
+      "a": "A213#door",
+      "b": "F2-C-003",
+      "w": 18.64,
+      "kind": "walk"
+    },
+    {
+      "a": "B215#door",
+      "b": "F2-C-023",
+      "w": 14.239999999999895,
+      "kind": "walk"
+    },
+    {
+      "a": "B213#door",
+      "b": "F2-C-024",
+      "w": 14.239999999999895,
+      "kind": "walk"
+    },
+    {
+      "a": "B211#door",
+      "b": "F2-C-025",
+      "w": 14.239999999999895,
+      "kind": "walk"
+    },
+    {
+      "a": "B209#door",
+      "b": "F2-C-026",
+      "w": 14.239999999999895,
+      "kind": "walk"
+    },
+    {
+      "a": "B207#door",
+      "b": "F2-C-027",
+      "w": 14.239999999999895,
+      "kind": "walk"
+    },
+    {
+      "a": "B205#door",
+      "b": "F2-C-028",
+      "w": 14.239999999999895,
+      "kind": "walk"
+    },
+    {
+      "a": "B203#door",
+      "b": "F2-C-029",
+      "w": 14.239999999999895,
+      "kind": "walk"
+    },
+    {
+      "a": "B201#door",
+      "b": "F2-C-030",
+      "w": 14.239999999999895,
+      "kind": "walk"
+    },
+    {
+      "a": "B216#door",
+      "b": "F2-C-031",
+      "w": 14.240000000000009,
+      "kind": "walk"
+    },
+    {
+      "a": "B214#door",
+      "b": "F2-C-032",
+      "w": 14.240000000000009,
+      "kind": "walk"
+    },
+    {
+      "a": "B212#door",
+      "b": "F2-C-033",
+      "w": 14.240000000000009,
+      "kind": "walk"
+    },
+    {
+      "a": "B210#door",
+      "b": "F2-C-034",
+      "w": 14.240000000000009,
+      "kind": "walk"
+    },
+    {
+      "a": "B208#door",
+      "b": "F2-C-035",
+      "w": 14.240000000000009,
+      "kind": "walk"
+    },
+    {
+      "a": "B206#door",
+      "b": "F2-C-036",
+      "w": 14.240000000000009,
+      "kind": "walk"
+    },
+    {
+      "a": "B204#door",
+      "b": "F2-C-037",
+      "w": 14.240000000000009,
+      "kind": "walk"
+    },
+    {
+      "a": "B202#door",
+      "b": "F2-C-038",
+      "w": 14.240000000000009,
+      "kind": "walk"
+    },
+    {
+      "a": "F2-EXIT-A-W",
+      "b": "F2-C-039",
+      "w": 40.24,
+      "kind": "walk"
+    },
+    {
+      "a": "F2-EXIT-B-E",
+      "b": "F2-C-040",
+      "w": 17.40000000000009,
+      "kind": "walk"
+    },
+    {
+      "a": "F2-STAIR-A-EAST",
+      "b": "F2-C-041",
+      "w": 15,
+      "kind": "walk"
+    },
+    {
+      "a": "F2-C-041",
+      "b": "F2-C-042",
+      "w": 39,
+      "kind": "walk"
+    },
+    {
+      "a": "F2-C-042",
+      "b": "F2-C-005",
+      "w": 62,
+      "kind": "walk"
+    },
+    {
+      "a": "F2-C-043",
+      "b": "F2-C-001",
+      "w": 72,
+      "kind": "walk"
+    },
+    {
+      "a": "F2-STAIR-B-WEST",
+      "b": "F2-C-044",
+      "w": 22.506999999999948,
+      "kind": "walk"
+    },
+    {
+      "a": "F2-ELEV-A-EAST",
+      "b": "F2-C-045",
+      "w": 18.399999999999977,
+      "kind": "walk"
+    },
+    {
+      "a": "F2-C-045",
+      "b": "F2-C-046",
+      "w": 16,
+      "kind": "walk"
+    },
+    {
+      "a": "F2-ELEV-A-WEST",
+      "b": "F2-C-047",
+      "w": 24,
+      "kind": "walk"
+    },
+    {
+      "a": "F2-C-047",
+      "b": "F2-C-048",
+      "w": 10,
+      "kind": "walk"
+    },
+    {
+      "a": "F2-C-048",
+      "b": "F2-C-001",
+      "w": 33.986999999999995,
+      "kind": "walk"
+    }
+  ]
+}

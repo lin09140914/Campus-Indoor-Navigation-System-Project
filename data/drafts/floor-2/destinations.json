@@ -1,0 +1,272 @@
+{
+  "building_id": "eng5",
+  "map_version": "2026-12-05-eng5-node-dedup-draft1",
+  "locations": [
+    {
+      "id": "L_A211",
+      "name": "A211",
+      "floor": 2,
+      "node_id": "A211",
+      "category": "room"
+    },
+    {
+      "id": "L_A209",
+      "name": "A209",
+      "floor": 2,
+      "node_id": "A209",
+      "category": "room"
+    },
+    {
+      "id": "L_A207",
+      "name": "A207",
+      "floor": 2,
+      "node_id": "A207",
+      "category": "room"
+    },
+    {
+      "id": "L_A205",
+      "name": "A205",
+      "floor": 2,
+      "node_id": "A205",
+      "category": "room"
+    },
+    {
+      "id": "L_A203",
+      "name": "A203",
+      "floor": 2,
+      "node_id": "A203",
+      "category": "room"
+    },
+    {
+      "id": "L_A201",
+      "name": "A201",
+      "floor": 2,
+      "node_id": "A201",
+      "category": "room"
+    },
+    {
+      "id": "L_A200",
+      "name": "A200",
+      "floor": 2,
+      "node_id": "A200",
+      "category": "room"
+    },
+    {
+      "id": "L_A202",
+      "name": "A202",
+      "floor": 2,
+      "node_id": "A202",
+      "category": "room"
+    },
+    {
+      "id": "L_A204",
+      "name": "A204",
+      "floor": 2,
+      "node_id": "A204",
+      "category": "room"
+    },
+    {
+      "id": "L_A206",
+      "name": "A206",
+      "floor": 2,
+      "node_id": "A206",
+      "category": "room"
+    },
+    {
+      "id": "L_A208",
+      "name": "A208",
+      "floor": 2,
+      "node_id": "A208",
+      "category": "room"
+    },
+    {
+      "id": "L_A210",
+      "name": "A210",
+      "floor": 2,
+      "node_id": "A210",
+      "category": "room"
+    },
+    {
+      "id": "L_A212",
+      "name": "A212",
+      "floor": 2,
+      "node_id": "A212",
+      "category": "room"
+    },
+    {
+      "id": "L_A213",
+      "name": "A213",
+      "floor": 2,
+      "node_id": "A213",
+      "category": "room"
+    },
+    {
+      "id": "L_B215",
+      "name": "B215",
+      "floor": 2,
+      "node_id": "B215",
+      "category": "room"
+    },
+    {
+      "id": "L_B213",
+      "name": "B213",
+      "floor": 2,
+      "node_id": "B213",
+      "category": "room"
+    },
+    {
+      "id": "L_B211",
+      "name": "B211",
+      "floor": 2,
+      "node_id": "B211",
+      "category": "room"
+    },
+    {
+      "id": "L_B209",
+      "name": "B209",
+      "floor": 2,
+      "node_id": "B209",
+      "category": "room"
+    },
+    {
+      "id": "L_B207",
+      "name": "B207",
+      "floor": 2,
+      "node_id": "B207",
+      "category": "room"
+    },
+    {
+      "id": "L_B205",
+      "name": "B205",
+      "floor": 2,
+      "node_id": "B205",
+      "category": "room"
+    },
+    {
+      "id": "L_B203",
+      "name": "B203",
+      "floor": 2,
+      "node_id": "B203",
+      "category": "room"
+    },
+    {
+      "id": "L_B201",
+      "name": "B201",
+      "floor": 2,
+      "node_id": "B201",
+      "category": "room"
+    },
+    {
+      "id": "L_B216",
+      "name": "B216",
+      "floor": 2,
+      "node_id": "B216",
+      "category": "room"
+    },
+    {
+      "id": "L_B214",
+      "name": "B214",
+      "floor": 2,
+      "node_id": "B214",
+      "category": "room"
+    },
+    {
+      "id": "L_B212",
+      "name": "B212",
+      "floor": 2,
+      "node_id": "B212",
+      "category": "room"
+    },
+    {
+      "id": "L_B210",
+      "name": "B210",
+      "floor": 2,
+      "node_id": "B210",
+      "category": "room"
+    },
+    {
+      "id": "L_B208",
+      "name": "B208",
+      "floor": 2,
+      "node_id": "B208",
+      "category": "room"
+    },
+    {
+      "id": "L_B206",
+      "name": "B206",
+      "floor": 2,
+      "node_id": "B206",
+      "category": "room"
+    },
+    {
+      "id": "L_B204",
+      "name": "B204",
+      "floor": 2,
+      "node_id": "B204",
+      "category": "room"
+    },
+    {
+      "id": "L_B202",
+      "name": "B202",
+      "floor": 2,
+      "node_id": "B202",
+      "category": "room"
+    },
+    {
+      "id": "L_F2-EXIT-A-W",
+      "name": "2F A棟西側對外門（用途待確認）",
+      "floor": 2,
+      "node_id": "F2-EXIT-A-W",
+      "category": "entrance"
+    },
+    {
+      "id": "L_F2-EXIT-B-E",
+      "name": "2F B棟東側對外門（用途待確認）",
+      "floor": 2,
+      "node_id": "F2-EXIT-B-E",
+      "category": "entrance"
+    },
+    {
+      "id": "L_F2-EXIT-B-S",
+      "name": "2F B棟南側對外門（用途待確認）",
+      "floor": 2,
+      "node_id": "F2-EXIT-B-S",
+      "category": "entrance"
+    },
+    {
+      "id": "L_F2-STAIR-A-EAST",
+      "name": "2F A棟東側樓梯（甲梯）",
+      "floor": 2,
+      "node_id": "F2-STAIR-A-EAST",
+      "category": "stair"
+    },
+    {
+      "id": "L_F2-STAIR-A-WEST",
+      "name": "2F A棟西側樓梯外側平台（乙梯，入口待確認）",
+      "floor": 2,
+      "node_id": "F2-STAIR-A-WEST",
+      "category": "stair"
+    },
+    {
+      "id": "L_F2-STAIR-B-WEST",
+      "name": "2F B棟西側樓梯（丙梯）",
+      "floor": 2,
+      "node_id": "F2-STAIR-B-WEST",
+      "category": "stair"
+    },
+    {
+      "id": "L_F2-ELEV-A-EAST",
+      "name": "2F A棟東側電梯",
+      "floor": 2,
+      "node_id": "F2-ELEV-A-EAST",
+      "category": "elev"
+    },
+    {
+      "id": "L_F2-ELEV-A-WEST",
+      "name": "2F A棟西側電梯",
+      "floor": 2,
+      "node_id": "F2-ELEV-A-WEST",
+      "category": "elev"
+    }
+  ]
+}

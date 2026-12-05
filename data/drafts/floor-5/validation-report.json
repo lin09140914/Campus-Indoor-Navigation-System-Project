@@ -1,0 +1,101 @@
+{
+  "map_version": "2026-12-05-eng5-node-dedup-draft1",
+  "building_id": "eng5",
+  "schema_version": "V1.1",
+  "schema_git_commit": "89a6ae3fdbabdfc38f989d07330c1d40a63ad304",
+  "draft_consistency": "pass",
+  "formal_delivery": "pending",
+  "current_review_scope": "svg_graph_structure_and_correspondence",
+  "measurement_policy": {
+    "status": "deferred_by_user",
+    "current_scope": "svg_graph_structure_and_correspondence",
+    "distance_unit": "svg-unit",
+    "deferred_items": [
+      "metric_scale",
+      "site_registration",
+      "floor_elevation",
+      "actual_wall_thickness"
+    ]
+  },
+  "counts": {
+    "layers": 9,
+    "closed_wall_objects": 34,
+    "door_openings": 10,
+    "nodes": 28,
+    "edges": 26,
+    "anchors": 28
+  },
+  "checks": [
+    "closed_nonzero_wall_geometry",
+    "closed_space_geometry",
+    "facility_boundaries",
+    "unique_ids",
+    "unique_floor_node_coordinates",
+    "graph_fields_types_weights",
+    "no_duplicate_edges",
+    "no_wall_crossing",
+    "one_to_one_node_mapping",
+    "destination_references",
+    "same_map_version",
+    "source_hash",
+    "shared_origin_registration",
+    "drawing_control_point_correspondence",
+    "declared_navigation_components",
+    "rf_cross_floor_access_blocked_pending_site_confirmation"
+  ],
+  "pending": [
+    "Graph x/z 與 Edge w 仍為 SVG 圖面單位，未符合第 3 節的世界座標／等效公尺。",
+    "尚缺完整的實測公尺比例與樓層轉換，未具備第 2、7 節要求的正式 floors.json。",
+    "樓層 elevation_m 尚未確認。",
+    "Building ID 與 coordinate_system_id 尚待整合組定案。",
+    "正式原點依 PR #15 已定案；實測比例、上層圖面現場對齊及 A129 控制點實體對應仍待確認。",
+    "封閉牆體的寬度僅由原圖線寬展開，實際牆厚尚未確認。",
+    "仍有待確認的地點暫名：F5-RF-A-WEST-ROOM, F5-RF-MACHINE。",
+    "本層存在分離導航區域，兩區間通路尚未確認：RF 原圖西側與東側區域分離，兩區之間屋頂通路未確認。",
+    "RF 電梯是否停靠仍待現勘；目前禁止跨層接入 RF，不能將未確認解讀為無法抵達。",
+    "樓梯／電梯接點僅為本層候選位置；進出動線及跨層同座關係待確認。"
+  ],
+  "navigation_components": {
+    "status": "drawing-separated-access-unconfirmed",
+    "reason": "RF 原圖西側與東側區域分離，兩區之間屋頂通路未確認。",
+    "groups": [
+      {
+        "id": "RF-west",
+        "node_count": 9,
+        "terminal_ids": [
+          "F5-RF-A-WEST-ROOM",
+          "F5-STAIR-A-WEST",
+          "F5-RF-EXIT-A-W"
+        ]
+      },
+      {
+        "id": "RF-east",
+        "node_count": 19,
+        "terminal_ids": [
+          "F5-RF-MACHINE",
+          "F5-STAIR-A-EAST",
+          "F5-STAIR-B-WEST",
+          "F5-RF-EXIT-A-E",
+          "F5-RF-EXIT-B-W"
+        ]
+      }
+    ]
+  },
+  "vertical_access": {
+    "floor": 5,
+    "status": "pending_site_confirmation",
+    "elevator_reachability": "unknown",
+    "cross_floor_enabled": false,
+    "reason": "RF 圖號 29-6 僅見虛線井道與電梯機房，無法判定實際停靠樓層；使用者於 2026-12-05 確認尚未現勘，暫停跨層接入 RF。",
+    "evidence": [
+      "原始 PDF 第 6 頁／圖號 29-6（RF）",
+      "2026-12-05 使用者回覆：尚未確認，先標記待現勘並禁止跨層接入 RF"
+    ],
+    "required_confirmation": [
+      "東／西側各座電梯實際可停靠樓層",
+      "RF 乘客門與候梯平台位置",
+      "可用入口及門禁狀態",
+      "各樓層是否為同一座電梯"
+    ]
+  }
+}

@@ -1,7 +1,9 @@
 import { findDraftRoute } from './floor1-draft-route.mjs';
+import { draftToSvg } from '../tools/map-coordinate-transform.mjs';
 
 const $ = id => document.getElementById(id);
 const svgNS = 'http://www.w3.org/2000/svg';
+const floor = ['2', '3'].includes(document.body.dataset.floor) ? Number(document.body.dataset.floor) : 1;
 function svg(tag, attrs, parent) {
   const el = document.createElementNS(svgNS, tag);
   for (const [k, v] of Object.entries(attrs)) el.setAttribute(k, v);
@@ -15,14 +17,14 @@ async function fetchOk(url, format) {
 
 try {
   const [graph, source] = await Promise.all([
-    fetchOk('../data/drafts/floor-1/graph.json', 'json'),
-    fetchOk('../data/svg/floor-1.svg', 'arrayBuffer'),
+    fetchOk(`../data/drafts/floor-${floor}/graph.json`, 'json'),
+    fetchOk(`../data/svg/floor-${floor}.svg`, 'arrayBuffer'),
   ]);
   const normalized = new TextEncoder().encode(new TextDecoder().decode(source).replace(/\r\n?/g, '\n'));
   const hash = [...new Uint8Array(await crypto.subtle.digest('SHA-256', normalized))].map(x => x.toString(16).padStart(2, '0')).join('');
   if (hash !== graph.source.sha256) throw new Error('SVG 已更新，草稿座標尚未重新核對。請重新核對標記並產生 graph。');
   const xy = n => {
-    if (graph.unit !== 'm') return [n.x, n.z];
+    if (graph.unit !== 'm') return graph.draft_transform ? draftToSvg([n.x, n.z], graph.draft_transform) : [n.x, n.z];
     const t = graph.svg_transform, angle = t.rotation_deg * Math.PI / 180;
     const dx = n.x - t.origin_x_m, dz = n.z - t.origin_z_m;
     return [graph.source.view_box[0] + (dx * Math.cos(angle) + dz * Math.sin(angle)) / t.scale_m_per_svg_unit,
@@ -39,7 +41,17 @@ try {
     const [x1, y1] = xy(nodes.get(e.a)), [x2, y2] = xy(nodes.get(e.b));
     svg('line', { x1, y1, x2, y2, stroke: '#1b8ca5', 'stroke-width': 0.75, opacity: 0.65 }, $('graph-edges'));
   }
-  const destinations = graph.nodes.filter(n => n.role === 'room' || n.role === 'entrance');
+  const destinations = graph.nodes.filter(n => ['room', 'entrance', 'stair', 'elev'].includes(n.role));
+  // Multiple source room numbers may reference one explicitly shared physical space.
+  // Keep the destination ID for selection while routing to its shared node ID.
+  const choices = destinations.map(n => ({ id: n.id, nodeId: n.id, label: n.label }));
+  if (floor === 3) {
+    const data = await fetchOk('../data/drafts/floor-3/destinations.json', 'json');
+    const nodeIds = new Set(destinations.map(n => n.id));
+    for (const location of data.locations) {
+      if (location.category === 'room' && nodeIds.has(location.node_id) && location.id !== `L_${location.node_id}`) choices.push({ id: location.id, nodeId: location.node_id, label: location.name });
+    }
+  }
   for (const n of graph.nodes) {
     const [cx, cy] = xy(n);
     const isDestination = destinations.includes(n);
@@ -56,14 +68,16 @@ try {
     }
   }
   for (const select of [$('from'), $('to')]) {
-    for (const n of destinations) { const opt = document.createElement('option'); opt.value = n.id; opt.textContent = n.label; select.append(opt); }
+    for (const n of choices) { const opt = document.createElement('option'); opt.value = n.id; opt.textContent = n.label; select.append(opt); }
     select.disabled = false; select.addEventListener('change', route);
   }
   const params = new URLSearchParams(location.search);
-  $('from').value = destinations.some(n => n.id === params.get('from')) ? params.get('from') : 'A125';
-  $('to').value = destinations.some(n => n.id === params.get('to')) ? params.get('to') : 'B103';
+  $('from').value = choices.some(n => n.id === params.get('from')) ? params.get('from') : floor === 3 ? 'A309' : floor === 2 ? 'A211' : 'A125';
+  $('to').value = choices.some(n => n.id === params.get('to')) ? params.get('to') : floor === 3 ? 'B301' : floor === 2 ? 'B201' : 'B103';
   function route() {
-    const result = findDraftRoute(graph, $('from').value, $('to').value);
+    const from = choices.find(n => n.id === $('from').value)?.nodeId;
+    const to = choices.find(n => n.id === $('to').value)?.nodeId;
+    const result = findDraftRoute(graph, from, to);
     $('route').replaceChildren(); $('route-list').replaceChildren();
     $('route-notes').hidden = true;
     document.body.dataset.routeFound = String(Boolean(result));

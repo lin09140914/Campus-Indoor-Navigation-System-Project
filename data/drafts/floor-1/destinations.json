@@ -1,6 +1,6 @@
 {
   "building_id": "eng5",
-  "map_version": "2026-11-24-floor1-structured-draft2",
+  "map_version": "2026-12-05-eng5-node-dedup-draft1",
   "locations": [
     {
       "id": "L_A129",
@@ -337,6 +337,48 @@
       "floor": 1,
       "node_id": "ENTRANCE-B-S",
       "category": "entrance"
+    },
+    {
+      "id": "L_F1-STAIR-A-EAST",
+      "name": "1F A棟東側樓梯（甲梯）",
+      "floor": 1,
+      "node_id": "F1-STAIR-A-EAST",
+      "category": "stair"
+    },
+    {
+      "id": "L_F1-STAIR-A-WEST",
+      "name": "1F A棟西側樓梯外側平台（乙梯，入口待確認）",
+      "floor": 1,
+      "node_id": "F1-STAIR-A-WEST",
+      "category": "stair"
+    },
+    {
+      "id": "L_F1-STAIR-B-WEST",
+      "name": "1F B棟西側樓梯（丙梯）",
+      "floor": 1,
+      "node_id": "F1-STAIR-B-WEST",
+      "category": "stair"
+    },
+    {
+      "id": "L_F1-STAIR-WEST-ANNEX",
+      "name": "1F 西南側附屬樓梯（通行待確認）",
+      "floor": 1,
+      "node_id": "F1-STAIR-WEST-ANNEX",
+      "category": "stair"
+    },
+    {
+      "id": "L_F1-ELEV-A-EAST",
+      "name": "1F A棟東側電梯",
+      "floor": 1,
+      "node_id": "F1-ELEV-A-EAST",
+      "category": "elev"
+    },
+    {
+      "id": "L_F1-ELEV-A-WEST",
+      "name": "1F A棟西側電梯",
+      "floor": 1,
+      "node_id": "F1-ELEV-A-WEST",
+      "category": "elev"
     }
   ]
 }

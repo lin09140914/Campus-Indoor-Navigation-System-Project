@@ -1,12 +1,18 @@
 # 1F SVG 物件與圖層
 
 `floor-1.svg` 依 [V1.1 統一資料規格](https://github.com/lin09140914/Campus-Indoor-Navigation-System-Project/blob/master/docs/interfaces/schemas/Data_Specification.md)
-與 PR #13 的補充要求整理。2F／3F 仍是舊版開工包樣板。
+與 PR #13 的補充要求整理。`floor-2.svg`、`floor-3.svg` 均已改為依各樓層原始向量圖整理的草稿。
+
+本文的數量與 A118 範例描述 1F。2F 有相同九個圖層、144 個封閉牆物件、55 處門口、30 間房間與 116 個導航錨點；另有 3 處樓梯、2 座電梯的本層候選接點。詳見 [2F 草稿說明](../drafts/floor-2/README.md)，檢查命令為 `python tools/validate-floor1-svg.py --floor 2`。兩層目前均未校正成正式建築世界座標，設施跨層關係尚未確認。
+
+3F 使用相同九個圖層，有 155 個封閉牆物件、54 處門口與 119 個導航錨點。A306／A306-1 暫共用未分隔空間，A302 僅保留圖面且入口待確認；詳見 [3F 草稿說明](../drafts/floor-3/README.md)，檢查命令為 `python tools/validate-floor1-svg.py --floor 3`。3F 的世界座標與跨層連接也尚未確認。
 
 此 SVG 的座標沿用原始 `viewBox="0 0 1122.6667 793.62665"`，未實測、未縮放成公尺。
 Building ID 暫用使用者指定的 `eng5`，待整合組定案。
 依使用者安排，實際尺寸量測延後；本輪先檢查分層幾何與導航資料對應。
 比例、原點、旋轉及樓層高度必須來自日後完成的 `floors.json`，不可從頁面寬高推算公尺。
+
+三層依 PR #15 登記正式原點 `ENG5_ORIGIN_F1_VIEWBOX_TOP_LEFT`：1F viewBox 左上角 O，世界 `(0,0,0)`；A129 牆角另標為對齊控制點 R。2F／3F 透過四個牆角控制點核對圖面，現場對齊與尺度仍待確認。兩種標記均不作為通行節點，詳見[座標登記說明](../../docs/maps/eng5-coordinate-reference.md)。
 
 ## 圖層堆疊順序
 
@@ -19,7 +25,7 @@ Building ID 暫用使用者指定的 `eng5`，待整合組定案。
 | `elevators` | 兩個圖面電梯區，櫃體／門框線與地板保留子物件；井 ID 暫定 |
 | `doors` | 按開口群組整理門扇 `data-role="leaf"` 與開門方向 `data-role="swing"` |
 | `fixtures` | 參考設備／符號，`data-role="reference-only"`，不作為牆體拉高 |
-| `nav-anchors` | 唯一有用途的隱藏層，141 個草稿節點的位置 |
+| `nav-anchors` | 唯一有用途的隱藏層，157 個草稿節點的位置，包含 4 個樓梯與 2 個電梯候選接點 |
 | `labels` | 房號、用途及設施標示，保留可編輯的 `<text>` / `<tspan>` |
 
 六個標準圖層維持固定 ID 與意義；其餘為輔助分類。
