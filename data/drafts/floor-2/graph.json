@@ -1,6 +1,6 @@
 {
   "building_id": "eng5",
-  "map_version": "2026-12-02-eng5-origin-draft2",
+  "map_version": "2026-12-05-eng5-node-dedup-draft1",
   "coordinate_system_id": "eng5_LOCAL_PENDING",
   "building_id_status": "provisional",
   "unit": "svg-unit",
@@ -20,7 +20,7 @@
   },
   "source": {
     "path": "data/svg/floor-2.svg",
-    "sha256": "5f9cfe38999aa925af8f8fc37a91473af828afd48d5e66274199380611f99864",
+    "sha256": "697ec55ac8bfd421376bf9ed433f655993e8b1e5773e11e9e2fc7733a6acfd8c",
     "layers": [
       "corridors",
       "rooms",
@@ -100,15 +100,6 @@
       "label": "走廊轉折／投影點"
     },
     {
-      "id": "F2-C-004",
-      "x": 90,
-      "z": 282,
-      "floor": 2,
-      "type": "walk",
-      "role": "corridor",
-      "label": "走廊轉折／投影點"
-    },
-    {
       "id": "F2-C-005",
       "x": 881,
       "z": 203,
@@ -136,27 +127,9 @@
       "label": "走廊轉折／投影點"
     },
     {
-      "id": "F2-C-008",
-      "x": 1082.4,
-      "z": 554.507,
-      "floor": 2,
-      "type": "walk",
-      "role": "corridor",
-      "label": "走廊轉折／投影點"
-    },
-    {
       "id": "F2-C-009",
       "x": 878.68,
       "z": 554.507,
-      "floor": 2,
-      "type": "walk",
-      "role": "corridor",
-      "label": "走廊轉折／投影點"
-    },
-    {
-      "id": "F2-C-010",
-      "x": 878.68,
-      "z": 646.267,
       "floor": 2,
       "type": "walk",
       "role": "corridor",
@@ -1295,7 +1268,7 @@
     },
     {
       "a": "F2-C-043",
-      "b": "F2-C-004",
+      "b": "F2-STAIR-A-WEST",
       "w": 7,
       "kind": "walk"
     },
@@ -1439,13 +1412,13 @@
     },
     {
       "a": "F2-C-030",
-      "b": "F2-C-008",
+      "b": "F2-EXIT-B-E",
       "w": 11.599999999999909,
       "kind": "walk"
     },
     {
       "a": "F2-C-009",
-      "b": "F2-C-010",
+      "b": "F2-EXIT-B-S",
       "w": 91.7600000000001,
       "kind": "walk"
     },
@@ -1834,12 +1807,6 @@
       "kind": "walk"
     },
     {
-      "a": "F2-EXIT-B-S",
-      "b": "F2-C-009",
-      "w": 91.7600000000001,
-      "kind": "walk"
-    },
-    {
       "a": "F2-STAIR-A-EAST",
       "b": "F2-C-041",
       "w": 15,
@@ -1855,12 +1822,6 @@
       "a": "F2-C-042",
       "b": "F2-C-005",
       "w": 62,
-      "kind": "walk"
-    },
-    {
-      "a": "F2-STAIR-A-WEST",
-      "b": "F2-C-043",
-      "w": 7,
       "kind": "walk"
     },
     {

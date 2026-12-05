@@ -4,7 +4,7 @@
 包含 A、B 兩區的 41 個房間目的地、7 個圖面出入口、6 個樓梯／電梯候選接點，共 157 個節點與 159 條無向邊。
 所有節點可連通；資料仍是待現勘、待校正的草稿。
 
-三層現共用批次版本 `2026-12-02-eng5-origin-draft2`。正式原點依 master PR #15 為 1F viewBox 左上角 O；A129 牆角另標為對齊控制點 R。詳見[工程五館座標登記](../../../docs/maps/eng5-coordinate-reference.md)。
+1F～RF 草稿現共用批次版本 `2026-12-05-eng5-node-dedup-draft1`。正式原點依 master PR #15 為 1F viewBox 左上角 O；A129 牆角另標為對齊控制點 R。詳見[工程五館座標登記](../../../docs/maps/eng5-coordinate-reference.md)。
 
 ![1F 設施候選接點與西南側附屬樓梯路線](../../../docs/reviews/floor1-navigation-preview.png)
 
@@ -43,7 +43,7 @@
 ## 分層與本次修正
 
 SVG 根元素包含 `data-building-id="eng5"`、`data-floor="1"`、
-`data-map-version="2026-12-02-eng5-origin-draft2"`。
+`data-map-version="2026-12-05-eng5-node-dedup-draft1"`。
 使用者確認 Building ID 尚未定案，暫沿用 `eng5`；跨資料版本相同。
 
 繪製順序為 `corridors`、`rooms`、`walls`、`stairs`、`elevators`、`doors`、
@@ -139,3 +139,5 @@ python tools/validate-floor1-svg.py --report data/drafts/floor-1/validation-repo
 全部 SVG 錨點、`source.sha256` 與關聯 JSON，並執行上述檢查。此參數是明確的寫入操作，不能代替人工確認通行。
 不加參數只重建 JSON；來源 SHA256 不符時仍會拒絕產生。
 Graph / Room 與正式 `floors.json` 完成後，仍需按新版契約完成跨資料驗收；本版尚未申請重新審查。
+
+本次 PR #26 的節點合併與 RF 停靠待確認處理，詳見[審查修正紀錄](../../../docs/maps/pr26-graph-review-fixes.md)。

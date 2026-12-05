@@ -1,6 +1,6 @@
 {
   "building_id": "eng5",
-  "map_version": "2026-12-02-eng5-origin-draft2",
+  "map_version": "2026-12-05-eng5-node-dedup-draft1",
   "coordinate_system_id": "eng5_LOCAL_PENDING",
   "status": "pending-measurement-and-integration",
   "coordinate_reference": {

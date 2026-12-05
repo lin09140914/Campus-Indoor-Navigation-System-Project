@@ -1,6 +1,6 @@
 # 工程五館 2F SVG／Graph 草稿
 
-本批版本 `2026-12-02-eng5-origin-draft2`，與 1F／3F 共用批次版本，Building ID 暫用 `eng5`。依使用者安排，實際尺寸延後量測；本輪檢查 SVG 結構、圖面路網與資料對應，不代表已完成正式世界座標交付。
+本批版本 `2026-12-05-eng5-node-dedup-draft1`，與 1F～RF 共用批次版本，Building ID 暫用 `eng5`。依使用者安排，實際尺寸延後量測；本輪檢查 SVG 結構、圖面路網與資料對應，不代表已完成正式世界座標交付。
 
 ![2F 分層圖面與 A211 至 B201 路線預覽](../../../docs/reviews/floor2-navigation-preview.png)
 
@@ -8,7 +8,7 @@
 
 - `../../svg/floor-2.svg`：依匯入的工五館 A、B 棟 2F 向量圖（圖號 29-3，匯入頁標籤 3）整理，取代舊的假資料樣板。
 - `annotations.json`：人工對照圖面的房間輪廓、門口、走廊及設施候選點；供編輯工具使用，並非對外資料契約。
-- `graph.json`：116 節點、119 條無向邊；30 個房間、3 個對外門與 5 個設施候選接點。
+- `graph.json`：113 節點、117 條無向邊；30 個房間、3 個對外門與 5 個設施候選接點。
 - `node_map.json`：全部節點與 SVG 錨點一對一對應。
 - `destinations.json`、`rooms.csv`：目的地及相容房間表。圖上僅有數字的房號依 A/B 棟加前綴；用途未核實，房間類型保留 `other`。
 - `floors.pending.json`：登記圖面偏移／旋轉為 0，比例與樓高仍為 `null` 的待填模板，不是正式 `floors.json`。
@@ -46,3 +46,5 @@ python -m http.server 8080 --bind 127.0.0.1
 ```
 
 開啟 `http://127.0.0.1:8080/examples/floor2-graph-draft.html`，可選起終點、查看完整圖網及設施候選接點。距離會明確標示為圖面單位。`--strict` 驗證目前應失敗，避免將未校正資料當作正式交付。
+
+本次 PR #26 的節點合併與 RF 停靠待確認處理，詳見[審查修正紀錄](../../../docs/maps/pr26-graph-review-fixes.md)。

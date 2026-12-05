@@ -1,5 +1,5 @@
 {
-  "map_version": "2026-12-02-eng5-origin-draft2",
+  "map_version": "2026-12-05-eng5-node-dedup-draft1",
   "building_id": "eng5",
   "schema_version": "V1.1",
   "schema_git_commit": "89a6ae3fdbabdfc38f989d07330c1d40a63ad304",
@@ -22,15 +22,16 @@
     "layers": 9,
     "closed_wall_objects": 144,
     "door_openings": 55,
-    "nodes": 116,
-    "edges": 119,
-    "anchors": 116
+    "nodes": 113,
+    "edges": 117,
+    "anchors": 113
   },
   "checks": [
     "closed_nonzero_wall_geometry",
     "closed_space_geometry",
     "facility_boundaries",
     "unique_ids",
+    "unique_floor_node_coordinates",
     "graph_fields_types_weights",
     "no_duplicate_edges",
     "no_wall_crossing",

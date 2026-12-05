@@ -1,6 +1,6 @@
 {
   "building_id": "eng5",
-  "map_version": "2026-12-02-eng5-origin-draft2",
+  "map_version": "2026-12-05-eng5-node-dedup-draft1",
   "entries": [
     {
       "node_id": "F2-C-001",
@@ -18,11 +18,6 @@
       "svg_anchor_id": "anchor-F2-C-003"
     },
     {
-      "node_id": "F2-C-004",
-      "floor": 2,
-      "svg_anchor_id": "anchor-F2-C-004"
-    },
-    {
       "node_id": "F2-C-005",
       "floor": 2,
       "svg_anchor_id": "anchor-F2-C-005"
@@ -38,19 +33,9 @@
       "svg_anchor_id": "anchor-F2-C-007"
     },
     {
-      "node_id": "F2-C-008",
-      "floor": 2,
-      "svg_anchor_id": "anchor-F2-C-008"
-    },
-    {
       "node_id": "F2-C-009",
       "floor": 2,
       "svg_anchor_id": "anchor-F2-C-009"
-    },
-    {
-      "node_id": "F2-C-010",
-      "floor": 2,
-      "svg_anchor_id": "anchor-F2-C-010"
     },
     {
       "node_id": "F2-C-011",

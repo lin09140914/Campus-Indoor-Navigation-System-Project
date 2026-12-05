@@ -1,6 +1,7 @@
 """Validate the settled world datum and separate architectural registration controls."""
 import json
 import math
+import xml.etree.ElementTree as ET
 from floor1_geometry import segments
 
 S = '{http://www.w3.org/2000/svg}'
@@ -27,6 +28,7 @@ def validate_reference(root_path, svg, graph, floors):
     ref = graph.get('coordinate_reference')
     if not ref:
         return
+    require((root_path / ref['definition_path']).is_file(), '共用座標基準說明文件不存在。')
     registry = json.loads((root_path / ref['registry_path']).read_text(encoding='utf-8'))
     for key in ('building_id', 'map_version', 'coordinate_system_id'):
         require(registry[key] == graph[key], f'共用基準登記與 Graph 的 {key} 不同。')
@@ -53,11 +55,17 @@ def validate_reference(root_path, svg, graph, floors):
     walls = [seg for el in svg.find(S + 'g[@id="walls"]').iter(S + 'path') for seg in segments(el.get('data-source-centerline'))]
     source_floor = next(f for f in registry['floors'] if f['floor'] == registry['source_floor'])
     source_points = {p['id']: project(p['svg'], source_floor['draft_transform']) for p in source_floor['control_points']}
-    tolerance = registry['control_point_tolerance_svg']
+    source_svg = ET.parse(root_path / registry['source_svg']).getroot()
+    source_walls = [seg for el in source_svg.find(S + 'g[@id="walls"]').iter(S + 'path') for seg in segments(el.get('data-source-centerline'))]
+    tolerance = floor.get('control_point_tolerance_svg', registry['control_point_tolerance_svg'])
+    require(isinstance(tolerance, (int, float)) and not isinstance(tolerance, bool) and math.isfinite(tolerance) and tolerance > 0, '圖面控制點容差必須為有限正數。')
     for point in floor['control_points']:
         touching = [(a, b) for a, b in walls if distance(point['svg'], a, b) <= tolerance]
         require(any(abs(a[0] - b[0]) < 1e-6 for a, b in touching) and any(abs(a[1] - b[1]) < 1e-6 for a, b in touching), f'控制點不是交付牆線轉角：{point["id"]}')
         require(math.dist(project(point['svg'], floor['draft_transform']), source_points[point['id']]) <= tolerance, f'樓層控制點未對齊 1F：{point["id"]}')
+        original = next(p['svg'] for p in source_floor['control_points'] if p['id'] == point['id'])
+        source_touching = [(a, b) for a, b in source_walls if distance(original, a, b) <= .001]
+        require(any(abs(a[0] - b[0]) < 1e-6 for a, b in source_touching) and any(abs(a[1] - b[1]) < 1e-6 for a, b in source_touching), f'來源 1F 控制點不是實際牆線轉角：{point["id"]}')
     if graph['unit'] == 'm':
         t = graph['svg_transform']; vb = graph['source']['view_box']; angle = math.radians(t['rotation_deg'])
         du, dv = uv[0] - vb[0], uv[1] - vb[1]

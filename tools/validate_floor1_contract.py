@@ -37,17 +37,22 @@ def validate_contract(graph, mapping, destinations, floors):
             require(text(doc.get(key)) and doc[key] == graph.get(key), f'跨資料 {key} 缺失或不一致。')
     require(text(graph.get('coordinate_system_id')), 'Graph 缺少 coordinate_system_id。')
     require(floors.get('coordinate_system_id') == graph['coordinate_system_id'], 'Floor 與 Graph 座標系統不同。')
+    if any(f.get('floor') == 5 and str(f.get('label', '')).startswith('RF') for f in floors['floors']):
+        require(graph.get('vertical_access'), 'RF 必須保留停靠待現勘與跨層通行狀態。')
     if graph.get('draft_transform'):
         draft = graph['draft_transform']
         require(all(finite(draft.get(k)) for k in ('origin_u_svg', 'origin_v_svg', 'rotation_deg')), '草稿座標轉換必須使用有限數字。')
         require(draft.get('unit') == 'svg-unit', '草稿座標轉換不可冒用公尺。')
         require(graph.get('coordinate_reference') == floors.get('coordinate_reference'), 'Graph 與 Floor 的共用基準不同。')
-    nodes = {}
+    nodes, coordinates = {}, {}
     for node in graph['nodes']:
         require(text(node.get('id')) and node['id'] not in nodes, 'Graph Node ID 缺失或重複。')
         require(finite(node.get('x')) and finite(node.get('z')), f'Node 座標不是有限數字：{node["id"]}')
         require(integer(node.get('floor')) and node['floor'] != 0, 'Node 樓層必須是非零整數。')
         require(node.get('type') in ('walk', 'door', 'stair', 'elev'), f'Node type 不符規格：{node["id"]}')
+        coordinate = (node['floor'], node['x'], node['z'])
+        require(coordinate not in coordinates, f'同樓層節點座標重複：{coordinates.get(coordinate)} / {node["id"]}')
+        coordinates[coordinate] = node['id']
         nodes[node['id']] = node
     require(nodes, 'Graph 不可沒有 Node。')
     pairs = set()
@@ -62,6 +67,37 @@ def validate_contract(graph, mapping, destinations, floors):
         straight = math.hypot(nodes[a]['x'] - nodes[b]['x'], nodes[a]['z'] - nodes[b]['z'])
         require(edge['w'] + 1e-8 >= straight, f'Edge 權重小於 XZ 直線距離：{pair}')
         require(nodes[a]['floor'] == nodes[b]['floor'] or edge['kind'] in ('stair', 'elev'), '跨層 Edge 不能是 walk。')
+    if graph.get('vertical_access'):
+        access = graph['vertical_access']
+        require(integer(access.get('floor')) and access['floor'] == 5 and access.get('status') == 'pending_site_confirmation' and access.get('elevator_reachability') == 'unknown' and access.get('cross_floor_enabled') is False and text(access.get('reason')), 'RF 待現勘通行狀態無效。')
+        require(not any(n['floor'] == access['floor'] and n['type'] == 'elev' for n in nodes.values()), 'RF 電梯停靠尚未確認，不得建立電梯導航節點。')
+        require(not any(nodes[e['a']]['floor'] != nodes[e['b']]['floor'] and access['floor'] in (nodes[e['a']]['floor'], nodes[e['b']]['floor']) for e in graph['edges']), 'RF 待現勘，禁止跨層接入。')
+    if graph.get('navigation_components'):
+        declaration = graph['navigation_components']
+        require(graph.get('status') == 'draft' and declaration.get('status') == 'drawing-separated-access-unconfirmed' and text(declaration.get('reason')), '導航分區須明列草稿狀態與原因。')
+        groups = declaration.get('groups', [])
+        require(len(groups) >= 2, '分離導航分區至少須有兩區。')
+        declared, group_ids = set(), set()
+        adjacency = {id: set() for id in nodes}
+        for edge in graph['edges']:
+            adjacency[edge['a']].add(edge['b'])
+            adjacency[edge['b']].add(edge['a'])
+        for group in groups:
+            require(text(group.get('id')) and group['id'] not in group_ids, '導航分區 ID 缺失或重複。')
+            group_ids.add(group['id'])
+            ids = group.get('node_ids', [])
+            require(ids and len(ids) == len(set(ids)) and set(ids) <= nodes.keys() and not declared.intersection(ids), '導航分區節點缺失、重複或無效。')
+            declared.update(ids)
+            reached, queue = {ids[0]}, [ids[0]]
+            for id in queue:
+                for other in adjacency[id] - reached:
+                    reached.add(other)
+                    queue.append(other)
+            require(reached == set(ids), '導航分區與實際連通關係不同。')
+            terminals = group.get('terminal_ids', [])
+            expected = {id for id in ids if nodes[id].get('role') in ('room', 'entrance', 'stair', 'elev')}
+            require(len(terminals) == len(set(terminals)) and set(terminals) == expected, '導航分區目的地不完整或重複。')
+        require(declared == nodes.keys(), '導航分區未涵蓋全部節點。')
     floor_ids = set()
     for floor in floors['floors']:
         number = floor.get('floor')
@@ -72,6 +108,8 @@ def validate_contract(graph, mapping, destinations, floors):
         require(floor['svg_transform'] == graph['svg_transform'], 'Floor 與 Graph 使用不同轉換參數。')
         if graph.get('draft_transform'):
             require(floor.get('draft_transform') == graph['draft_transform'], 'Floor 與 Graph 草稿轉換不同。')
+        if graph.get('vertical_access') and number == graph['vertical_access']['floor']:
+            require(floor.get('vertical_access') == graph['vertical_access'], 'RF Floor 與 Graph 的跨層通行狀態不同。')
     require(all(node['floor'] in floor_ids for node in nodes.values()), 'Graph 引用了不存在的 Floor。')
     mapped_nodes, anchors = set(), set()
     for entry in mapping['entries']:
@@ -113,4 +151,8 @@ def formal_pending(graph, floors, wall_width_pending=True):
     if any(n.get('temporary_id') for n in graph['nodes']):
         ids = ', '.join(n['id'] for n in graph['nodes'] if n.get('temporary_id'))
         pending.append('仍有待確認的地點暫名：' + ids + '。')
+    if graph.get('navigation_components'):
+        pending.append('本層存在分離導航區域，兩區間通路尚未確認：' + graph['navigation_components']['reason'])
+    if graph.get('vertical_access'):
+        pending.append('RF 電梯是否停靠仍待現勘；目前禁止跨層接入 RF，不能將未確認解讀為無法抵達。')
     return pending
