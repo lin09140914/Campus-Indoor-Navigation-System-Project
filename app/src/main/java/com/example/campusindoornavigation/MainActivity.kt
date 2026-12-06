@@ -4,6 +4,8 @@ import android.os.Bundle
 import android.util.Log
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
+import androidx.compose.foundation.horizontalScroll
+import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -73,7 +75,8 @@ class MainActivity : ComponentActivity() {
     }
 }
 
-// Reads app/src/main/assets/destinations.json
+internal fun floorLabel(floor: Int) = if (floor == 5) "RF（5F）" else "${floor}F"
+
 private fun parseDestinations(text: String): List<Destination> =
     Json.parseToJsonElement(text).jsonObject.getValue("locations").jsonArray.map {
         val item = it.jsonObject
@@ -87,16 +90,16 @@ private fun parseDestinations(text: String): List<Destination> =
 @Composable
 fun NavigationScreen(onRequestChange: (NavigationRequest?) -> Unit = {}) {
     val context = LocalContext.current
-    val destinations = remember {
+    var selectedFloor by rememberSaveable { mutableIntStateOf(1) }
+    val destinations = remember(selectedFloor) {
         runCatching {
-            val text = context.assets.open("destinations.json")
+            val text = context.assets.open("data/drafts/floor-$selectedFloor/destinations.json")
                 .bufferedReader().use { it.readText() }
             parseDestinations(text)
         }.getOrDefault(emptyList())
     }
 
     var selectedId by rememberSaveable { mutableStateOf<String?>(null) }
-    var selectedFloor by rememberSaveable { mutableIntStateOf(1) }
     var mode by rememberSaveable { mutableStateOf("any") }
     var menuOpen by remember { mutableStateOf(false) }
     val selected = destinations.find { it.id == selectedId }
@@ -111,12 +114,18 @@ fun NavigationScreen(onRequestChange: (NavigationRequest?) -> Unit = {}) {
         Text("校園室內導航", style = MaterialTheme.typography.headlineSmall)
 
         Text("顯示樓層 Floor")
-        Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-            for (floor in 1..3) {
+        Row(Modifier.horizontalScroll(rememberScrollState()), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+            for (floor in 1..5) {
                 FilterChip(
                     selected = selectedFloor == floor,
-                    onClick = { selectedFloor = floor },
-                    label = { Text("${floor}F") }
+                    onClick = {
+                        if (selectedFloor != floor) {
+                            selectedId = null
+                            menuOpen = false
+                            selectedFloor = floor
+                        }
+                    },
+                    label = { Text(floorLabel(floor)) }
                 )
             }
         }
@@ -134,7 +143,7 @@ fun NavigationScreen(onRequestChange: (NavigationRequest?) -> Unit = {}) {
                 enabled = destinations.isNotEmpty(),
                 modifier = Modifier.fillMaxWidth().heightIn(min = 48.dp)
             ) {
-                Text(selected?.let { "${it.floor}F  ${it.name}" } ?: "選擇目的地 Destination")
+                Text(selected?.let { "${floorLabel(it.floor)}  ${it.name}" } ?: "選擇目的地 Destination")
             }
             DropdownMenu(
                 expanded = menuOpen,
@@ -149,7 +158,7 @@ fun NavigationScreen(onRequestChange: (NavigationRequest?) -> Unit = {}) {
                 }
                 destinations.forEach { place ->
                     DropdownMenuItem(
-                        text = { Text("${place.floor}F  ${place.name}") },
+                        text = { Text("${floorLabel(place.floor)}  ${place.name}") },
                         onClick = {
                             selectedId = place.id
                             menuOpen = false

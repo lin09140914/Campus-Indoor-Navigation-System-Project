@@ -111,7 +111,7 @@ function mountFloor({ root, layers, rooms, xml }, renderer, floor, options) {
   renderer.shadowMap.type = THREE.PCFSoftShadowMap;
   renderer.shadowMap.autoUpdate = false;
   renderer.shadowMap.needsUpdate = true;
-  renderer.domElement.setAttribute('aria-label',floor.floor+'F 樓層模型');
+  renderer.domElement.setAttribute('aria-label',root.userData.floorLabel+' 樓層模型');
   wrap.appendChild(renderer.domElement);
   scene.add(new THREE.HemisphereLight(0xf9fbf4,0xc1c4b7,1.8));
   const bounds = new THREE.Box3().setFromObject(root);
@@ -287,12 +287,10 @@ function mountFloor({ root, layers, rooms, xml }, renderer, floor, options) {
   });
   observer.observe(wrap);
   $('message').hidden = true;
-  // Both draft labels use SVG units until the 1F scale is measured.
-  const draft1F = ['unmeasured', 'origin-defined-scale-pending'].includes(xml.dataset.coordinateStatus) &&
-    floor.building_id === 'eng5' && floor.floor === 1;
+  const draft = !transform && ['unmeasured', 'origin-defined-scale-pending'].includes(xml.dataset.coordinateStatus);
   const routeLayer = createRouteLayer(scene, {
     ...floor, coordinate_system_id: floor.coordinate_system_id ?? xml.dataset.coordinateSystemId ??
-      (draft1F && !transform ? 'eng5_LOCAL_PENDING' : undefined),
+      (draft && floor.building_id === 'eng5' ? 'eng5_LOCAL_PENDING' : undefined),
   }, schedule);
   return {
     scene, controls, fullView, routeLayer,
@@ -390,9 +388,10 @@ async function renderMap(source = defaultPath, floor, options = {}) {
       $('source').disabled = false;
       $('source-name').textContent = path.split('/').pop();
       document.querySelector('.dialog-bar small').textContent = $('source-name').textContent;
-      document.querySelector('.floor-tag').textContent = floor.floor+'F';
-      document.querySelector('h1').textContent = floor.floor+'F 空間模型';
-      $('source-image').alt = floor.floor+'F 原始 SVG 平面圖';
+      const floorLabel = model.root.userData.floorLabel;
+      document.querySelector('.floor-tag').textContent = floorLabel;
+      document.querySelector('h1').textContent = floorLabel+' 空間模型';
+      $('source-image').alt = floorLabel+' 原始 SVG 平面圖';
     }
     $('message').hidden = true;
     return { ...result, status:'success', scene:activeMap.scene };

@@ -1,4 +1,4 @@
-# 工程五館 1F–3F｜Three.js 樓層模型 · Engineering Building 5 Floor Models
+# 工程五館 1F–RF（5F）｜Three.js 樓層模型 · Engineering Building 5 Floor Models
 
 同一份 `viewer.html` 可從路徑載入獨立的 SVG。Android WebView 的精簡模式只顯示模型與座標軸，可用單指旋轉及雙指縮放。桌面版提供圖層、房間定位、俯視與 GLB 匯出。
 
@@ -14,6 +14,16 @@ One shared `viewer.html` loads separate SVG drawings by path. The minimal Androi
 - **Android** — Install `android/app/build/outputs/apk/debug/app-debug.apk`. The WebView opens the [first-floor drawing](floor-1.svg).
 - **模型檔 / Model file** — [floor-1.glb](floor-1.glb)
 
+## 五層導航 · Five-floor navigation
+
+[團隊主 App](../app) 可選 1F、2F、3F、4F 或 RF（5F）。選樓後再選目的地。每層從已標示的西側入口或對外門作同層示範，切樓會清除前一層目的地。RF 的西、東兩區分開。從西側選東側機房會顯示無可達路線。跨樓層接點及實測尺度待確認。
+
+The [team app](../app) supports 1F–4F and RF (5F). Choose a floor and then a destination. Each demo starts at the indicated west entrance or exterior door on that floor. Changing floors clears the previous destination. The east roof machine room is unreachable from the west demo start. Cross-floor connections and metric calibration await confirmation.
+
+主 App 建置會從 `data/svg`、`data/drafts/floor-N` 與共用檢視器打包同一版資料。UI 使用目前樓層的 Graph 呼叫 `renderRoute(route, graph, scene, {active_floor: N})`；傳入 `null` 可清除路線。RF 依 Graph 的草稿轉換將節點對回原圖。可於[驗收紀錄](3d-team.md)查看對照畫面與偏差。
+
+The app build packages drawings from `data/svg`, floor records from `data/drafts/floor-N`, and the shared viewer together. The UI passes the current floor's graph to `renderRoute(route, graph, scene, {active_floor: N})`. Passing `null` clears the overlay. The roof overlay uses the graph's draft registration to match SVG anchors. See the [acceptance record](3d-team.md) for screenshots and offsets.
+
 ## 二、三樓模型 · Second- and Third-Floor Models
 
 | 樓層 / Floor | 圖面 / Drawing | 模型 / Model | 預覽 / Preview |
@@ -21,9 +31,20 @@ One shared `viewer.html` loads separate SVG drawings by path. The minimal Androi
 | 2F | [SVG](floor-2.svg) | [GLB](floor-2.glb) | [PNG](floor-2-preview.png) |
 | 3F | [SVG](floor-3.svg) | [GLB](floor-3.glb) | [PNG](floor-3-preview.png) |
 
-從上述本機 HTTP 伺服器開啟 `viewer.html?map=floor-2.svg` 或 `viewer.html?map=floor-3.svg` 即可旋轉、俯視或比對 SVG。兩層使用圖面版本 `2026-12-02-eng5-origin-draft2`，各自以本層地坪為高度基準，牆、門與踏階高度為示意值。
+從上述本機 HTTP 伺服器開啟 `viewer.html?map=floor-2.svg` 或 `viewer.html?map=floor-3.svg` 即可旋轉、俯視或比對 SVG。兩層使用圖面版本 `2026-12-05-eng5-node-dedup-draft1`，各自以本層地坪為高度基準，牆、門與踏階高度為示意值。
 
-Using the local HTTP server above, open `viewer.html?map=floor-2.svg` or `viewer.html?map=floor-3.svg` to orbit the model, view it from above, or compare it with the SVG. Both models use drawing revision `2026-12-02-eng5-origin-draft2`. Each uses its own floor plane as the height reference, with illustrative wall, door and tread heights.
+Using the local HTTP server above, open `viewer.html?map=floor-2.svg` or `viewer.html?map=floor-3.svg` to orbit the model, view it from above, or compare it with the SVG. Both models use drawing revision `2026-12-05-eng5-node-dedup-draft1`. Each uses its own floor plane as the height reference, with illustrative wall, door and tread heights.
+
+## 四樓與屋頂層模型 · Fourth Floor and Roof Models
+
+| 樓層 / Floor | 圖面 / Drawing | 模型 / Model | 預覽 / Preview |
+| --- | --- | --- | --- |
+| 4F | [SVG](floor-4.svg) | [GLB](floor-4.glb) | [PNG](floor-4-preview.png) |
+| RF（5F） | [SVG](floor-5.svg) | [GLB](floor-5.glb) | [PNG](floor-5-preview.png) |
+
+從本機 HTTP 伺服器開啟 `viewer.html?map=floor-4.svg` 或 `viewer.html?map=floor-5.svg`。兩層均依圖面版本 `2026-12-05-eng5-node-dedup-draft1` 建模，保留原始 SVG 平面座標，垂直尺寸為示意值。屋頂東、西區分開。電梯機房及井道虛線依圖保留，電梯是否停靠屋頂仍待現勘。
+
+On the local HTTP server, open `viewer.html?map=floor-4.svg` or `viewer.html?map=floor-5.svg`. Both models use drawing revision `2026-12-05-eng5-node-dedup-draft1`, retain the original SVG plan coordinates and use illustrative heights. The east and west roof areas are separate. The model includes the elevator machine room and dashed shaft outlines shown on the plan. Elevator service to the roof awaits field verification.
 
 ## 從原始碼建置 · Build from Source
 
@@ -58,9 +79,9 @@ Android UI 只需載入一次 `https://appassets.androidplatform.net/assets/view
 
 Load `https://appassets.androidplatform.net/assets/viewer.html?host=android` once. Use the local asset handler in [MapActivity.java](android/app/src/main/java/tw/eng5/floormap/MapActivity.java) to serve HTML and SVG files offline from the same origin. Once the page is ready, call the renderer with the selected path. Switching between packaged drawings uses the same page and APK. Adding a new packaged asset requires rebuilding the APK.
 
-UI 組可將已建好的 `viewer.html` 放在 `app/src/main/assets/`，將 `floor-1.svg` 放在 `app/src/main/assets/data/svg/`。測試版另附 A118 教室範例，路徑為 `data/svg/examples/A118_layered_template.svg`，可用來測試同頁切圖。
+從團隊專案根目錄執行 `gradlew.bat :app:assembleDebug`，Gradle 會從 `3d/viewer.html` 和 `data/` 複製五層資產。APK 位於 `app/build/outputs/apk/debug/app-debug.apk`。上方的獨立 Android 範例另供檢視器開發使用。
 
-In the UI app, place the built `viewer.html` in `app/src/main/assets/` and `floor-1.svg` in `app/src/main/assets/data/svg/`. The debug app also includes the A118 classroom example at `data/svg/examples/A118_layered_template.svg` for testing drawing changes on the same page.
+From the team repository root, run `gradlew.bat :app:assembleDebug`. Gradle copies the shared viewer from `3d/viewer.html` and the five floor datasets from `data/`. The main app APK is written to `app/build/outputs/apk/debug/app-debug.apk`. The standalone Android sample above is available for viewer development.
 
 ```kotlin
 // 在 onPageFinished 或 UI 切圖時呼叫 / Call after page load or when the host selects a drawing.
@@ -131,7 +152,7 @@ node android/verify-webview.mjs <裝置序號> <adb執行檔路徑>
 
 [3D screenshot](android/acceptance/android-3d.png) · [Top-down screenshot](android/acceptance/android-top.png) · [Source drawing screenshot](android/acceptance/android-svg.png) · [Full acceptance record](3d-team.md#4-1129-單樓層驗收紀錄)
 
-## 12/04 一樓導航路線 · First-floor navigation route
+## 12/04 一樓導航路線驗收紀錄 · First-floor route acceptance on December 4
 
 在[團隊主 App](../app) 選擇目的地或通行模式，會從 1F 西側入口 `ENTRANCE-A-W` 重新算路。綠色是起點、藍色是路線、橘色是目的地。打開目的地選單並點「清除路線」可移除路線。起點為示範用固定位置，圖資使用 SVG 單位。
 

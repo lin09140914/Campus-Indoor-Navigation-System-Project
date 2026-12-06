@@ -16,6 +16,14 @@ function verifyRoute(route, graph, floor) {
   const draft = !floor.svg_transform;
   if (draft ? graph.unit !== 'svg-unit' || graph.status !== 'draft' : graph.unit && graph.unit !== 'm')
     reject('MAP_MISMATCH', '路網與底圖的座標單位不符。');
+  if (draft) {
+    const registration = graph.draft_transform;
+    if ((floor.draft_transform || registration) &&
+        (registration?.unit !== 'svg-unit' ||
+         !['origin_u_svg','origin_v_svg','rotation_deg'].every(key =>
+           Number.isFinite(registration[key]) && (!floor.draft_transform || floor.draft_transform[key] === registration[key]))))
+      reject('MAP_MISMATCH', '路網與底圖的草稿座標轉換不符。');
+  }
   if (!Array.isArray(graph.nodes) || !Array.isArray(graph.edges) ||
       !Array.isArray(route.path) || !route.path.length || !Array.isArray(route.transitions) ||
       !Array.isArray(route.floors) || !['any','stair','elev'].includes(route.mode))
@@ -44,7 +52,7 @@ function verifyRoute(route, graph, floor) {
     reject('INVALID_ROUTE', '路線的樓層、轉層資訊或總權重與路網不符。');
 }
 
-// Graph X/Z are already in scene coordinates (SVG units for the 1F draft, metres for calibrated floors).
+// Graph X/Z are already in scene coordinates (SVG units for draft floors, metres for calibrated floors).
 export function createRouteLayer(scene, floor, redraw) {
   const overlay = new THREE.Group();
   overlay.name = 'navigation-route';
@@ -87,7 +95,13 @@ export function createRouteLayer(scene, floor, redraw) {
           reject('FLOOR_NOT_LOADED', '指定樓層尚未載入。');
         if (route !== null) verifyRoute(route, graph, floor);
         clear();
-        if (route !== null) draw(route.path);
+        if (route !== null) {
+          // The model stays in raw SVG space. Undo the Graph's draft registration once.
+          const t = !floor.svg_transform && graph.draft_transform;
+          overlay.position.set(t?.origin_u_svg ?? 0, 0, t?.origin_v_svg ?? 0);
+          overlay.rotation.y = THREE.MathUtils.degToRad(t?.rotation_deg ?? 0);
+          draw(route.path);
+        }
         redraw();
         return {...result, status:'success'};
       } catch (error) {
