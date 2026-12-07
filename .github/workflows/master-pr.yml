@@ -62,20 +62,22 @@ jobs:
 
       # 環境備妥後，即使前一項檢查失敗仍執行其餘項目，一次看到所有錯誤。
       # 任一步驟失敗，整個 job 就會顯示失敗。
-      - name: '1/4 Floor 1-5 draft outputs are in sync (build-floor1-graph --check)'
+      - name: '1/4 Floor and building draft outputs are in sync'
         run: |
           node tools/build-floor1-graph.mjs --check
           node tools/build-floor2-graph.mjs --check
           node tools/build-floor3-graph.mjs --check
           node tools/build-floor4-graph.mjs --check
           node tools/build-floor5-graph.mjs --check
+          node tools/build-building-graph.mjs --check
 
-      - name: '2/4 Floor 1-5 SVG and draft data consistency (validate-floor1-svg)'
+      - name: '2/4 Floor and building SVG and draft data consistency'
         if: ${{ !cancelled() && steps.setup-python.outcome == 'success' }}
         run: |
           for floor in 1 2 3 4 5; do
             python3 tools/validate-floor1-svg.py --floor "$floor"
           done
+          python3 tools/validate-building-graph.py
 
       - name: '3/4 Python regression tests (unittest)'
         if: ${{ !cancelled() && steps.setup-python.outcome == 'success' }}
@@ -83,7 +85,7 @@ jobs:
 
       - name: '4/4 Graph and draft route tests (node --test)'
         if: ${{ !cancelled() && steps.setup-python.outcome == 'success' }}
-        run: node --test tools/build-floor1-graph.test.mjs examples/floor1-draft-route.test.mjs tools/floor2-navigation.test.mjs tools/floor3-navigation.test.mjs tools/upper-floors-navigation.test.mjs tools/node-coordinate-uniqueness.test.mjs tools/map-coordinate-transform.test.mjs
+        run: node --test tools/build-floor1-graph.test.mjs examples/floor1-draft-route.test.mjs tools/floor2-navigation.test.mjs tools/floor3-navigation.test.mjs tools/upper-floors-navigation.test.mjs tools/node-coordinate-uniqueness.test.mjs tools/map-coordinate-transform.test.mjs tools/build-building-graph.test.mjs
 
   # 比對實際解析版本與 Technology_Stack.md、libs.versions.toml。
   # dependencyInsight 只供查看來源；是否相符由 check-android-versions.py 判定。
