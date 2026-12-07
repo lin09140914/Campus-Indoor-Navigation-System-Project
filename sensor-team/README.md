@@ -15,16 +15,31 @@ The APK is at `sensor-team/build/outputs/apk/debug/sensor-team-debug.apk`. The m
 
 ## PositionProvider integration
 
-[`PositionProvider.getCurrentPosition()`](src/main/java/com/example/sensorteam/PositionProvider.kt) is a suspending Kotlin function that takes no arguments and returns a `PositionResult`.
+[`PositionProvider.getCurrentPosition()`](src/main/java/com/example/sensorteam/PositionProvider.kt) is a suspending Kotlin function with the following signature.
+
+```kotlin
+suspend fun getCurrentPosition(options: PositionOptions = PositionOptions()): PositionResult
+```
+
+`PositionOptions` has three optional string fields with defaults: `buildingId = "eng5"`, `mapVersion = "1.1"`, and `coordinateSystemId = "1.1"`. Supplied values are copied into the success payload as metadata. Positioning uses the Engineering Building 5 first-floor fingerprint dataset.
 
 | Result variant | Fields |
 |---|---|
-| `PositionResult.Success` | `position: SvgPosition` and `trace: File?` |
+| `PositionResult.Success` | `localization: LocalizationResult` and `trace: File?` |
 | `PositionResult.Failure` | `reason: PositionError` and `trace: File?` |
 
-`SvgPosition` contains `u: Double` (horizontal) and `v: Double` (vertical) in the first-floor SVG viewBox coordinate system. Distances use SVG units. The failure variant carries an error such as `PERMISSION`, `SCAN_TIMEOUT`, `DATASET`, or `INSUFFICIENT_SIGNALS`.
+The serializable `LocalizationResult` is available at `result.localization` on success.
 
-In both variants, `trace` is the diagnostic CSV file when it was saved. It defaults to `null` when tracing is disabled or the write fails. The result contains no building metadata, floor field, confidence, or timestamp.
+| Kotlin property | JSON field | Type and meaning |
+|---|---|---|
+| `buildingId` | `building_id` | `String` from the resolved options |
+| `mapVersion` | `map_version` | `String` from the resolved options |
+| `coordinateSystemId` | `coordinate_system_id` | `String` from the resolved options |
+| `position` | `position` | `LocalizationPosition` containing `x: Double` (horizontal), `z: Double` (vertical), and `floor: Int` (fixed at `1`). The coordinates use SVG viewBox units. |
+| `confidence` | `confidence` | `Double` currently fixed at `0.0` |
+| `timestamp` | `timestamp` | `String` containing the estimate time in ISO 8601 UTC |
+
+On failure, `reason` contains an error such as `PERMISSION`, `SCAN_TIMEOUT`, `DATASET`, or `INSUFFICIENT_SIGNALS`. In both variants, `trace` holds the diagnostic CSV file if it was saved and is otherwise `null`. The trace is separate from the serialized localization payload.
 
 See how to connect the Wi-Fi positioning provider to the main Android app in the [中文整合指南](../docs/development/PositionProvider_Integration.md) or the [English integration guide](../docs/development/PositionProvider_Integration.en.md).
 
