@@ -13,7 +13,7 @@ Gradle packages `data/svg/floor-1.svg` and `sensor-data/wifi-fingerprint/raw/eng
 
 The APK is at `sensor-team/build/outputs/apk/debug/sensor-team-debug.apk`. The matcher standardizes each scan across all its valid APs, then uses shared BSSIDs for weighted KNN. Positions use SVG viewBox coordinates.
 
-## PositionProvider integration
+## PositionProvider.getCurrentPosition()
 
 [`PositionProvider.getCurrentPosition()`](src/main/java/com/example/sensorteam/PositionProvider.kt) is a suspending Kotlin function with the following signature.
 
@@ -41,7 +41,33 @@ The serializable `LocalizationResult` is available at `result.localization` on s
 
 On failure, `reason` contains an error such as `PERMISSION`, `SCAN_TIMEOUT`, `DATASET`, or `INSUFFICIENT_SIGNALS`. In both variants, `trace` holds the diagnostic CSV file if it was saved and is otherwise `null`. The trace is separate from the serialized localization payload.
 
-See how to connect the Wi-Fi positioning provider to the main Android app in the [中文整合指南](../docs/development/PositionProvider_Integration.md) or the [English integration guide](../docs/development/PositionProvider_Integration.en.md).
+## Integration with other modules
+
+`:sensor-team` is an Android application and its positioning API is currently `internal`. To share it with `:app` or another consumer, extract the positioning code into an Android library such as `:fingerprint-localization`. Register that library in `settings.gradle.kts` and add `implementation(project(":fingerprint-localization"))` to each consuming module. In the library, expose a public provider factory and the API types used by callers, including `PositionOptions`, `PositionResult`, and its public payload types. Package the fingerprint JSON with the library or provide it from the host app.
+
+Keep one provider instance in the host screen or ViewModel. The host must declare the Wi-Fi scan and location permissions and obtain precise location permission before calling. With Wi-Fi and device location enabled, call the suspending function from a coroutine. For example, after the shared library exposes the API:
+
+```kotlin
+scope.launch {
+    val result = provider.getCurrentPosition()
+    when (result) {
+        is PositionResult.Success -> showPosition(result.localization.position)
+        is PositionResult.Failure -> showPositionError(result.reason)
+    }
+}
+```
+
+Here, `scope` is the host's coroutine scope, and `showPosition` and `showPositionError` are host callbacks. To override only the metadata you need, pass named arguments from inside the coroutine:
+
+```kotlin
+val result = provider.getCurrentPosition(
+    options = PositionOptions(mapVersion = "1.2"),
+)
+```
+
+This call uses `buildingId = "eng5"` and `coordinateSystemId = "1.1"` from the defaults. Kotlin callers use the camelCase property names shown above. The snake_case names in the table are the serialized JSON fields. Changing an option labels the result and does not select a different dataset or convert its coordinates.
+
+See the [中文整合指南](../docs/development/PositionProvider_Integration.md) or the [English integration guide](../docs/development/PositionProvider_Integration.en.md) for the full app integration.
 
 ## Existing files edited
 
