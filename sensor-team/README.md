@@ -15,9 +15,16 @@ The APK is at `sensor-team/build/outputs/apk/debug/sensor-team-debug.apk`. The m
 
 ## PositionProvider integration
 
-`getCurrentPosition()` accepts optional `PositionOptions` with string defaults `buildingId = "eng5"`, `mapVersion = "1.1"`, and `coordinateSystemId = "1.1"`. Explicit values are copied into the result metadata. Positioning uses the Engineering Building 5 first-floor fingerprint dataset.
+[`PositionProvider.getCurrentPosition()`](src/main/java/com/example/sensorteam/PositionProvider.kt) is a suspending Kotlin function that takes no arguments and returns a `PositionResult`.
 
-On success, serialize `result.localization` for JSON fields `building_id`, `map_version`, `coordinate_system_id`, `position` (`x`, `z`, `floor`), `confidence`, and `timestamp`. The coordinates remain in SVG units, floor is 1, confidence is provisionally 0.0, and the timestamp is ISO 8601 UTC. The diagnostic CSV path is available separately on the outcome.
+| Result variant | Fields |
+|---|---|
+| `PositionResult.Success` | `position: SvgPosition` and `trace: File?` |
+| `PositionResult.Failure` | `reason: PositionError` and `trace: File?` |
+
+`SvgPosition` contains `u: Double` (horizontal) and `v: Double` (vertical) in the first-floor SVG viewBox coordinate system. Distances use SVG units. The failure variant carries an error such as `PERMISSION`, `SCAN_TIMEOUT`, `DATASET`, or `INSUFFICIENT_SIGNALS`.
+
+In both variants, `trace` is the diagnostic CSV file when it was saved. It defaults to `null` when tracing is disabled or the write fails. The result contains no building metadata, floor field, confidence, or timestamp.
 
 See how to connect the Wi-Fi positioning provider to the main Android app in the [中文整合指南](../docs/development/PositionProvider_Integration.md) or the [English integration guide](../docs/development/PositionProvider_Integration.en.md).
 
@@ -29,7 +36,7 @@ See how to connect the Wi-Fi positioning provider to the main Android app in the
 
 Each completed provider call writes a UTF-8 CSV to the app's private `files/position-traces/` directory. The `result` row records the final SVG coordinates or failure stage and reason. The `raw`, `normalized`, and `neighbor` rows contain the live RSSI readings, the Z-scores used for matching, and the ranked references with scores and weights.
 
-Use **Export CSV** beside **Locate** to open the Android document picker. The button becomes available when the latest manual **Locate** request saves a trace, even if positioning failed. It is disabled during positioning or when that request has no trace. Automatic requests do not supply a file for this button. Cancelling the picker keeps the internal CSV available for another attempt.
+After a manual **Locate** request, choose **Export CSV** to save a copy using the Android document picker. Failed requests with saved traces offer export after the positioning error dialog closes. Declining or cancelling leaves the internal CSV in place.
 
 For a debug build, list the private traces and copy a selected file to your computer:
 
