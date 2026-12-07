@@ -15,6 +15,17 @@ The APK is at `sensor-team/build/outputs/apk/debug/sensor-team-debug.apk`. The m
 
 ## PositionProvider integration
 
+[`PositionProvider.getCurrentPosition()`](src/main/java/com/example/sensorteam/PositionProvider.kt) is a suspending Kotlin function that takes no arguments and returns a `PositionResult`.
+
+| Result variant | Fields |
+|---|---|
+| `PositionResult.Success` | `position: SvgPosition` and `trace: File?` |
+| `PositionResult.Failure` | `reason: PositionError` and `trace: File?` |
+
+`SvgPosition` contains `u: Double` (horizontal) and `v: Double` (vertical) in the first-floor SVG viewBox coordinate system. Distances use SVG units. The failure variant carries an error such as `PERMISSION`, `SCAN_TIMEOUT`, `DATASET`, or `INSUFFICIENT_SIGNALS`.
+
+In both variants, `trace` is the diagnostic CSV file when it was saved. It defaults to `null` when tracing is disabled or the write fails. The result contains no building metadata, floor field, confidence, or timestamp.
+
 See how to connect the Wi-Fi positioning provider to the main Android app in the [中文整合指南](../docs/development/PositionProvider_Integration.md) or the [English integration guide](../docs/development/PositionProvider_Integration.en.md).
 
 ## Existing files edited
