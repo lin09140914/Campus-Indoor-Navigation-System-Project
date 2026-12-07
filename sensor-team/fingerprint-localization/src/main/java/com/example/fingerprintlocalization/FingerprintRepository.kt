@@ -1,4 +1,4 @@
-package com.example.sensorteam
+package com.example.fingerprintlocalization
 
 import kotlinx.serialization.Serializable
 import kotlinx.serialization.json.Json

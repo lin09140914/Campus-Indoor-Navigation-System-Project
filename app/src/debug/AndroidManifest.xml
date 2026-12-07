@@ -1,0 +1,15 @@
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+    <!-- Debug builds only: a second launcher entry for testing the positioning library. -->
+    <application>
+        <activity
+            android:name=".PositionDebugActivity"
+            android:exported="true"
+            android:label="定位測試"
+            android:taskAffinity="com.example.campusindoornavigation.positiondebug">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity>
+    </application>
+</manifest>

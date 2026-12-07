@@ -2,6 +2,8 @@
 
 目前 `:sensor-team` 與 `:app` 都是獨立的 Android application。建議將定位程式抽成共用 Android library（例如 `:fingerprint-localization`），讓兩個 app 使用同一份演算法。主 app 可以先接上 **定位與畫點**，路徑規劃另接座標相容且可用的起點。
 
+> **進度：** 第 1 節已完成。Library 為 `:fingerprint-localization`，位於 `sensor-team/fingerprint-localization/`，`getCurrentPosition()` 成功時回傳符合統一定位結果規格的 `Position`。`:app` 已加入依賴，debug 版另有「定位測試」入口可呼叫 library。用法見 [library README](../../sensor-team/fingerprint-localization/README.md)。第 2～4 節（正式 UI、3D 標記、導航起點）尚未實作。
+
 ## 1. 抽出定位程式
 
 將以下四個檔案從 [sensor-team 原始碼](../../sensor-team/src/main/java/com/example/sensorteam/) 移到共用 library，並搬移現有的 JVM 測試。保留兩個 app 各自的畫面、權限對話框與 WebView。
