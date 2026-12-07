@@ -22,7 +22,7 @@ internal class PositionTrace(private val id: String, private val startedAt: Inst
                     writer.appendLine((listOf(id, startedAt, type) + columns.map { fields[it] })
                         .joinToString(",") { csvField(it) })
                 }
-                val position = (result as? PositionResult.Success)?.position
+                val position = (result as? PositionResult.Success)?.localization?.position
                 val error = (result as? PositionResult.Failure)?.reason
                 val stage = when (error) {
                     null -> null
@@ -33,7 +33,7 @@ internal class PositionTrace(private val id: String, private val startedAt: Inst
                 row("result", "status" to if (position != null) "success" else "failure",
                     "failure_stage" to stage, "failure_reason" to (match?.failure ?: error?.name),
                     "raw_count" to raw?.size, "normalized_count" to match?.let { it.normalized?.size ?: 0 },
-                    "qualifying_count" to match?.qualifyingCount, "u" to position?.u, "v" to position?.v)
+                    "qualifying_count" to match?.qualifyingCount, "u" to position?.x, "v" to position?.z)
                 raw?.forEach { row("raw", "bssid" to it.bssid, "rssi_dbm" to it.rssi) }
                 match?.normalized?.forEach { (bssid, score) ->
                     row("normalized", "bssid" to bssid, "z_score" to score)

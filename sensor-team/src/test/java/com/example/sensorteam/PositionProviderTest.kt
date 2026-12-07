@@ -2,7 +2,11 @@ package com.example.sensorteam
 
 import java.io.File
 import java.io.IOException
+import java.time.Instant
 import kotlinx.coroutines.runBlocking
+import kotlinx.serialization.json.Json
+import kotlinx.serialization.json.jsonObject
+import kotlinx.serialization.json.jsonPrimitive
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertNotEquals
 import org.junit.Assert.assertNull
@@ -37,8 +41,8 @@ class PositionProviderTest {
         })
         assertEquals(listOf("0.0", "0.0", "0.0"), row("neighbor").map { value(it, "score") })
         assertEquals(listOf("10.0", "10.0", "10.0"), row("neighbor").map { value(it, "weight") })
-        assertEquals(first.position.u, value(row("result").single(), "u").toDouble(), 0.0)
-        assertEquals(first.position.v, value(row("result").single(), "v").toDouble(), 0.0)
+        assertEquals(first.localization.position.x, value(row("result").single(), "u").toDouble(), 0.0)
+        assertEquals(first.localization.position.z, value(row("result").single(), "v").toDouble(), 0.0)
     }
 
     @Test
@@ -68,8 +72,11 @@ class PositionProviderTest {
         val provider = PositionProvider({ WifiScan.Success(scan) }, unusableDirectory, { reported = true }) {
             references
         }
-        val expected = PositionProvider({ WifiScan.Success(scan) }) { references }.getCurrentPosition()
-        assertEquals(expected, provider.getCurrentPosition())
+        val expected = PositionProvider({ WifiScan.Success(scan) }) { references }
+            .getCurrentPosition() as PositionResult.Success
+        val actual = provider.getCurrentPosition() as PositionResult.Success
+        assertEquals(expected.localization, actual.localization.copy(timestamp = expected.localization.timestamp))
+        assertNull(actual.trace)
         assertTrue(reported)
     }
     private val scan = listOf(-60, -70, -80, -90).mapIndexed { index, rssi ->
@@ -117,11 +124,48 @@ class PositionProviderTest {
             loadFingerprints = { loads++; references },
         )
         val result = provider.getCurrentPosition() as PositionResult.Success
-        assertEquals(20.0, result.position.u, 1e-8)
-        assertEquals(40.0, result.position.v, 1e-8)
+        assertEquals(20.0, result.localization.position.x, 1e-8)
+        assertEquals(40.0, result.localization.position.z, 1e-8)
         assertEquals(PositionResult.Failure(PositionError.INSUFFICIENT_SIGNALS), provider.getCurrentPosition())
         assertEquals(PositionResult.Failure(PositionError.SCAN_TIMEOUT), provider.getCurrentPosition())
         assertEquals(1, loads)
+    }
+
+    @Test
+    fun serializesLocalizationResultAndPassesThroughOptionalMetadata() = runBlocking {
+        val provider = PositionProvider({ WifiScan.Success(scan) }) { references }
+        val started = Instant.now()
+        val defaultFix = (provider.getCurrentPosition() as PositionResult.Success).localization
+        val finished = Instant.now()
+        val json = Json.parseToJsonElement(Json.encodeToString(defaultFix)).jsonObject
+        assertEquals(
+            setOf("building_id", "map_version", "coordinate_system_id", "position", "confidence", "timestamp"),
+            json.keys,
+        )
+        assertEquals("\"eng5\"", json.getValue("building_id").toString())
+        assertEquals("\"1.1\"", json.getValue("map_version").toString())
+        assertEquals("\"1.1\"", json.getValue("coordinate_system_id").toString())
+        val position = json.getValue("position").jsonObject
+        assertEquals(setOf("x", "z", "floor"), position.keys)
+        assertEquals("20.0", position.getValue("x").toString())
+        assertEquals("40.0", position.getValue("z").toString())
+        assertEquals("1", position.getValue("floor").toString())
+        assertEquals("0.0", json.getValue("confidence").toString())
+        val timestamp = json.getValue("timestamp").jsonPrimitive.content
+        assertTrue(timestamp.endsWith("Z"))
+        assertTrue(Instant.parse(timestamp) in started..finished)
+
+        val partial = (provider.getCurrentPosition(PositionOptions(mapVersion = "draft / 2")) as PositionResult.Success)
+            .localization
+        assertEquals(defaultFix.copy(mapVersion = "draft / 2", timestamp = partial.timestamp), partial)
+
+        val custom = (provider.getCurrentPosition(PositionOptions("B / 2", "", "svg:local")) as PositionResult.Success)
+            .localization
+        assertEquals(
+            defaultFix.copy(buildingId = "B / 2", mapVersion = "", coordinateSystemId = "svg:local",
+                timestamp = custom.timestamp),
+            custom,
+        )
     }
 
     @Test
