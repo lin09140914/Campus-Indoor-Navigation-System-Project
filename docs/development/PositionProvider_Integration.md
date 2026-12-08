@@ -15,7 +15,7 @@
 | `FingerprintRepository.kt` | 讀取 1F 指紋 JSON，檢查樓層與座標系 |
 | `FingerprintMatcher.kt` | 對每筆掃描的所有有效 AP 做 Z-score，再按共同 BSSID 進行加權 KNN |
 
-在根目錄 `settings.gradle.kts` 註冊 library，讓 `:app` 與 `:sensor-team` 都使用 `implementation(project(":fingerprint-localization"))`。沿用專案的 SDK、Kotlin、serialization、coroutines 和 AndroidX 設定。現有 `PositionProvider`、`PositionResult` 和建構依賴多為 `internal`，因此 library 應提供公開工廠（例如 `PositionProvider.create(context)`），只公開 provider、`SvgPosition`、`PositionResult` 和 `PositionError`。工廠用 application context 建立掃描器並從 assets 讀取指紋，掃描、解析與 KNN 型別可保留在 library 內。
+在根目錄 `settings.gradle.kts` 註冊 library，讓 `:app` 與 `:sensor-team` 都使用 `implementation(project(":fingerprint-localization"))`。沿用專案的 SDK、Kotlin、serialization、coroutines 和 AndroidX 設定。現有 `PositionProvider`、`PositionResult` 和建構依賴多為 `internal`，因此 library 應提供公開工廠（例如 `PositionProvider.create(context)`），只公開 provider、`LocalizationPosition`, `LocalizationResult`, `PositionOptions`、`PositionResult` 和 `PositionError`。工廠用 application context 建立掃描器並從 assets 讀取指紋，掃描、解析與 KNN 型別可保留在 library 內。
 
 目前建置來源為 `sensor-data/wifi-fingerprint/raw/eng5_floor1_wifi_fingerprints.json`。將現有的指紋資產打包邏輯移到共用 library 的 generated assets，讓兩個 APK 都能以原本的檔名讀到 JSON。保留 `sensor-team` 自己的 SVG 打包設定；`app` 使用它既有的地圖資產。指紋若未隨 checkout 取得，須在建置前放到上述路徑，否則定位會回報 `DATASET`。
 
@@ -28,7 +28,7 @@
 ```kotlin
 // Run in the screen or ViewModel coroutine scope.
 when (val result = provider.getCurrentPosition()) {
-    is PositionResult.Success -> lastPosition = result.position
+    is PositionResult.Success -> lastPosition = result.localization.position
     is PositionResult.Failure -> positionError = result.reason
 }
 ```
@@ -37,13 +37,13 @@ when (val result = provider.getCurrentPosition()) {
 
 ## 3. 把座標交給 3D 地圖
 
-[FloorMap.kt](../../app/src/main/java/com/example/campusindoornavigation/FloorMap.kt) 目前只負責用 `viewer.html` 的 `renderMap()` 載入地圖。新增 `position: SvgPosition?` 參數，讓 Compose 傳入最新座標。等 `mapBridge` 回報地圖就緒後，才呼叫擬新增的 JS API，例如 `window.setUserPosition(u, v)`。WebView 重建後應在就緒時補送最新座標。
+[FloorMap.kt](../../app/src/main/java/com/example/campusindoornavigation/FloorMap.kt) 目前只負責用 `viewer.html` 的 `renderMap()` 載入地圖。新增 `position: LocalizationPosition?` 參數，讓 Compose 傳入最新座標。等 `mapBridge` 回報地圖就緒後，才呼叫擬新增的 JS API，例如 `window.setUserPosition(u, v)`。WebView 重建後應在就緒時補送最新座標。
 
-在 [3d/src/viewer.js](../../3d/src/viewer.js) 新增或更新同一個 3D 標記，沿用地圖目前的 SVG 到場景轉換，再依 3D 團隊的建置流程更新 app 封裝的 viewer。兩個模組目前使用同一版 1F SVG，provider 的 `u = position.x`、`v = position.z` 都是 **SVG units**；它們需要經過 viewer 的場景轉換才能放進 3D 場景。
+在 [3d/src/viewer.js](../../3d/src/viewer.js) 新增或更新同一個 3D 標記，沿用地圖目前的 SVG 到場景轉換，再依 3D 團隊的建置流程更新 app 封裝的 viewer。兩個模組目前使用同一版 1F SVG，以 `position.x` 作為 `u`、`position.z` 作為 `v`，兩者皆為 **SVG units**；它們需要經過 viewer 的場景轉換才能放進 3D 場景。
 
 ## 4. 若要將定位點用作導航起點
 
-[RoutePlanner.kt](../../app/src/main/java/com/example/campusindoornavigation/routing/RoutePlanner.kt) 目前只接受落在路網節點上的起點。KNN 的加權結果通常落在節點之間。若之後要啟動導航，需先將定位結果匹配到可安全使用的路網節點，再建立 `RouteStart`。路網須匹配 `buildingId`、`mapVersion`、`coordinateSystemId` 與樓層，並明確啟用 1F 草稿 SVG units 模式，或在取得尺規校正後轉為正式路網座標。現有定位結果也沒有路由所需的時間戳與信心值，整合層需定義其來源。
+[RoutePlanner.kt](../../app/src/main/java/com/example/campusindoornavigation/routing/RoutePlanner.kt) 目前只接受落在路網節點上的起點。KNN 的加權結果通常落在節點之間。若之後要啟動導航，需先將定位結果匹配到可安全使用的路網節點，再建立 `RouteStart`。路網須匹配 `buildingId`、`mapVersion`、`coordinateSystemId` 與樓層，並明確啟用 1F 草稿 SVG units 模式，或在取得尺規校正後轉為正式路網座標。定位結果包含 UTC 時間戳，可信度暫為 0.0。
 
 ## 驗收
 

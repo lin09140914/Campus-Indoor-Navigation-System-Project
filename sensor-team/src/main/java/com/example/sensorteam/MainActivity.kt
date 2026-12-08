@@ -42,16 +42,20 @@ class MainActivity : Activity() {
     }
     private lateinit var mapView: WebView
     private lateinit var locateButton: Button
+    private lateinit var exportButton: Button
     private lateinit var mapStatus: TextView
     private var waitingForMap = true
     private var locating = false
     private var manualRequest = false
     private var permissionPending = false
     private var pendingExport: File? = null
+    private var latestManualTrace: File? = null
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         pendingExport = savedInstanceState?.getString("export_filename")
+            ?.let { File(File(filesDir, "position-traces"), it) }
+        latestManualTrace = savedInstanceState?.getString("latest_manual_trace")
             ?.let { File(File(filesDir, "position-traces"), it) }
         permissionPending = savedInstanceState?.getBoolean("permission_pending") == true
         locating = permissionPending
@@ -63,11 +67,21 @@ class MainActivity : Activity() {
             isEnabled = false
             setOnClickListener { requestPosition(manual = true) }
         }
+        exportButton = Button(this).apply {
+            setText(R.string.position_export)
+            isEnabled = false
+            setOnClickListener { latestManualTrace?.let(::startExport) }
+        }
+        val controls = LinearLayout(this).apply {
+            orientation = LinearLayout.HORIZONTAL
+            addView(locateButton, LinearLayout.LayoutParams(0, WRAP_CONTENT, 1f))
+            addView(exportButton, LinearLayout.LayoutParams(0, WRAP_CONTENT, 1f))
+        }
         val screen = LinearLayout(this).apply {
             orientation = LinearLayout.VERTICAL
             addView(mapStatus)
             addView(mapView, LinearLayout.LayoutParams(MATCH_PARENT, 0, 1f))
-            addView(locateButton, LinearLayout.LayoutParams(MATCH_PARENT, WRAP_CONTENT))
+            addView(controls, LinearLayout.LayoutParams(MATCH_PARENT, WRAP_CONTENT))
         }
         ViewCompat.setOnApplyWindowInsetsListener(screen) { view, windowInsets ->
             val insets = windowInsets.getInsets(
@@ -121,6 +135,7 @@ class MainActivity : Activity() {
                     waitingForMap = false
                     mapStatus.visibility = View.GONE
                     if (pendingExport == null) requestPosition()
+                    updateControls()
                 }
                 state == "\"error\"" || SystemClock.elapsedRealtime() >= deadline -> showMapError()
                 else -> mapView.postDelayed({ checkMapReadiness(deadline) }, 100)
@@ -132,7 +147,8 @@ class MainActivity : Activity() {
         if (locating || pendingExport != null || isDestroyed || isFinishing) return
         locating = true
         manualRequest = manual
-        locateButton.isEnabled = false
+        if (manual) latestManualTrace = null
+        updateControls()
         if (hasFineLocation()) {
             locate()
         } else {
@@ -163,16 +179,15 @@ class MainActivity : Activity() {
     private fun finishPosition(result: PositionResult) {
         if (isDestroyed || isFinishing) return
         locating = false
-        val export = result.trace.takeIf { manualRequest }
+        if (manualRequest) latestManualTrace = result.trace
         manualRequest = false
-        locateButton.isEnabled = !waitingForMap && export == null
         when (result) {
             is PositionResult.Success -> {
                 // eng5_LOCAL_PENDING x/z are 1F SVG viewBox units.
                 val u = result.position.position.x
                 val v = result.position.position.z
                 mapView.evaluateJavascript("window.drawPosition($u, $v)", null)
-                export?.let(::offerExport)
+                // export?.let(::offerExport)
             }
             is PositionResult.Failure -> {
                 val message = when (result.reason) {
@@ -189,34 +204,33 @@ class MainActivity : Activity() {
                     .setTitle(R.string.position_failed)
                     .setMessage(message)
                     .setPositiveButton(android.R.string.ok, null)
-                    .setOnDismissListener { export?.let(::offerExport) }
                     .show()
             }
         }
+        updateControls()
     }
 
-    private fun offerExport(file: File) {
-        if (isFinishing || isDestroyed) return
-        AlertDialog.Builder(this)
-            .setMessage(R.string.position_export_prompt)
-            .setPositiveButton(R.string.position_export) { _, _ ->
-                pendingExport = file
-                try {
-                    startActivityForResult(Intent(Intent.ACTION_CREATE_DOCUMENT).apply {
-                        addCategory(Intent.CATEGORY_OPENABLE)
-                        type = "text/csv"
-                        putExtra(Intent.EXTRA_TITLE, file.name)
-                    }, EXPORT_REQUEST)
-                } catch (_: ActivityNotFoundException) {
-                    pendingExport = null
-                    showExportError()
-                }
-            }
-            .setNegativeButton(android.R.string.cancel, null)
-            .setOnDismissListener {
-                if (pendingExport == null && !waitingForMap) locateButton.isEnabled = true
-            }
-            .show()
+    private fun updateControls() {
+        val ready = mapStatus.visibility == View.GONE && !locating && pendingExport == null
+        locateButton.isEnabled = ready
+        exportButton.isEnabled = ready && latestManualTrace != null
+    }
+
+    private fun startExport(file: File) {
+        if (locating || pendingExport != null || isFinishing || isDestroyed) return
+        pendingExport = file
+        updateControls()
+        try {
+            startActivityForResult(Intent(Intent.ACTION_CREATE_DOCUMENT).apply {
+                addCategory(Intent.CATEGORY_OPENABLE)
+                type = "text/csv"
+                putExtra(Intent.EXTRA_TITLE, file.name)
+            }, EXPORT_REQUEST)
+        } catch (_: ActivityNotFoundException) {
+            pendingExport = null
+            updateControls()
+            showExportError()
+        }
     }
 
     override fun onActivityResult(requestCode: Int, resultCode: Int, data: Intent?) {
@@ -224,7 +238,7 @@ class MainActivity : Activity() {
         if (requestCode != EXPORT_REQUEST) return
         val file = pendingExport
         pendingExport = null
-        if (!waitingForMap && !locating) locateButton.isEnabled = true
+        updateControls()
         val destination = data?.data
         if (resultCode != RESULT_OK || destination == null || file == null) return
         positionScope.launch {
@@ -253,14 +267,15 @@ class MainActivity : Activity() {
     override fun onSaveInstanceState(outState: Bundle) {
         super.onSaveInstanceState(outState)
         outState.putString("export_filename", pendingExport?.name)
+        outState.putString("latest_manual_trace", latestManualTrace?.name)
         outState.putBoolean("permission_pending", permissionPending)
         outState.putBoolean("manual_request", manualRequest)
     }
 
     private fun showMapError() {
         waitingForMap = false
-        locateButton.isEnabled = false
         mapStatus.visibility = View.VISIBLE
+        updateControls()
         mapStatus.setText(R.string.map_error)
     }
 
