@@ -1,0 +1,115 @@
+{
+  "building_id": "eng5",
+  "map_version": "2026-12-05-eng5-building-integration-draft1",
+  "coordinate_system_id": "eng5_LOCAL_PENDING",
+  "status": "integration-test-draft",
+  "floors": [
+    {
+      "floor": 1,
+      "label": "1F",
+      "elevation_m": 0,
+      "svg": "svg/floor-1.svg",
+      "svg_transform": {
+        "origin_x_m": 0,
+        "origin_z_m": 0,
+        "scale_m_per_svg_unit": null,
+        "rotation_deg": 0
+      },
+      "draft_transform": {
+        "origin_u_svg": 0,
+        "origin_v_svg": 0,
+        "rotation_deg": 0,
+        "unit": "svg-unit"
+      }
+    },
+    {
+      "floor": 2,
+      "label": "2F",
+      "elevation_m": null,
+      "svg": "svg/floor-2.svg",
+      "svg_transform": {
+        "origin_x_m": 0,
+        "origin_z_m": 0,
+        "scale_m_per_svg_unit": null,
+        "rotation_deg": 0
+      },
+      "draft_transform": {
+        "origin_u_svg": 0,
+        "origin_v_svg": 0,
+        "rotation_deg": 0,
+        "unit": "svg-unit"
+      }
+    },
+    {
+      "floor": 3,
+      "label": "3F",
+      "elevation_m": null,
+      "svg": "svg/floor-3.svg",
+      "svg_transform": {
+        "origin_x_m": 0,
+        "origin_z_m": 0,
+        "scale_m_per_svg_unit": null,
+        "rotation_deg": 0
+      },
+      "draft_transform": {
+        "origin_u_svg": 0,
+        "origin_v_svg": 0,
+        "rotation_deg": 0,
+        "unit": "svg-unit"
+      }
+    },
+    {
+      "floor": 4,
+      "label": "4F",
+      "elevation_m": null,
+      "svg": "svg/floor-4.svg",
+      "svg_transform": {
+        "origin_x_m": 0,
+        "origin_z_m": 0,
+        "scale_m_per_svg_unit": null,
+        "rotation_deg": 0
+      },
+      "draft_transform": {
+        "origin_u_svg": 0,
+        "origin_v_svg": 0,
+        "rotation_deg": 0,
+        "unit": "svg-unit"
+      }
+    },
+    {
+      "floor": 5,
+      "label": "RF（5F）",
+      "elevation_m": null,
+      "svg": "svg/floor-5.svg",
+      "svg_transform": {
+        "origin_x_m": null,
+        "origin_z_m": null,
+        "scale_m_per_svg_unit": null,
+        "rotation_deg": 0
+      },
+      "vertical_access": {
+        "floor": 5,
+        "status": "pending_site_confirmation",
+        "elevator_reachability": "unknown",
+        "cross_floor_enabled": false,
+        "reason": "RF 圖號 29-6 僅見虛線井道與電梯機房，無法判定實際停靠樓層；使用者於 2026-12-05 確認尚未現勘，暫停跨層接入 RF。",
+        "evidence": [
+          "原始 PDF 第 6 頁／圖號 29-6（RF）",
+          "2026-12-05 使用者回覆：尚未確認，先標記待現勘並禁止跨層接入 RF"
+        ],
+        "required_confirmation": [
+          "東／西側各座電梯實際可停靠樓層",
+          "RF 乘客門與候梯平台位置",
+          "可用入口及門禁狀態",
+          "各樓層是否為同一座電梯"
+        ]
+      },
+      "draft_transform": {
+        "origin_u_svg": 0.24,
+        "origin_v_svg": -0.24,
+        "rotation_deg": 0,
+        "unit": "svg-unit"
+      }
+    }
+  ]
+}

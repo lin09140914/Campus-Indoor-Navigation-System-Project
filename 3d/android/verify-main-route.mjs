@@ -18,7 +18,7 @@ async function waitFor(fn, description) {
   }
   throw Error('Timed out: ' + description);
 }
-async function tapText(pattern, scroll) {
+async function tapText(pattern, scroll, activate = true) {
   const file = '/data/local/tmp/eng5-route-test.xml';
   const bounds = await waitFor(async () => {
     // The accessibility process may restart while a newly booted emulator settles.
@@ -40,6 +40,7 @@ async function tapText(pattern, scroll) {
       await run('shell','input','swipe',x,from,x,to,'650');
     }
   }, String(pattern));
+  if (!activate) return;
   const [x,y,right,bottom] = bounds;
   await run('shell','input','tap',String(Math.round((x+right)/2)),String(Math.round((y+bottom)/2)));
   console.log('Selected',String(pattern));
@@ -50,14 +51,18 @@ const pid = await waitFor(async () => String(await run('shell','pidof',app).catc
 const port = String(await run('forward','tcp:0','localabstract:webview_devtools_remote_'+pid)).trim();
 let socket;
 try {
-  const page = await waitFor(async () => {
-    try {
-      const list = await (await fetch('http://127.0.0.1:'+port+'/json/list')).json();
-      return list.find(p=>p.url.includes('viewer.html'));
-    } catch { return false; }
-  },'map WebView');
-  socket = new WebSocket(page.webSocketDebuggerUrl);
-  await new Promise((resolve,reject)=>{socket.onopen=resolve; socket.onerror=reject;});
+  async function connect() {
+    socket?.close();
+    const page = await waitFor(async () => {
+      try {
+        const list = await (await fetch('http://127.0.0.1:'+port+'/json/list')).json();
+        return list.find(p=>p.url.includes('viewer.html'));
+      } catch { return false; }
+    },'map WebView');
+    socket = new WebSocket(page.webSocketDebuggerUrl);
+    await new Promise((resolve,reject)=>{socket.onopen=resolve; socket.onerror=reject;});
+  }
+  await connect();
   let id = 0;
   async function js(expression) {
     const current = ++id;
@@ -70,7 +75,7 @@ try {
         else resolve(data.result.result.value);
       };
       socket.addEventListener('message',receive);
-      socket.send(JSON.stringify({id:current,method:'Runtime.evaluate',params:{expression,returnByValue:true}}));
+      socket.send(JSON.stringify({id:current,method:'Runtime.evaluate',params:{expression,awaitPromise:true,returnByValue:true}}));
     });
   }
   await waitFor(()=>js("!!window.floorScene?.getObjectByName('navigation-route')"),'native renderMap');
@@ -100,6 +105,56 @@ try {
   assert.equal(await js("window.testScene===window.floorScene && window.testCanvas===document.querySelector('canvas') && !!window.floorScene.getObjectByName('wall-A-001')"),true);
   assert.equal(await js("window.renderRoute(null,null,{}).error.code"),'INVALID_SCENE');
   console.log('Main app passed: A125 → elevator mode → A118 → clear; west entrance, same zoom/model/canvas, stale scene rejected.');
+
+  async function currentFloor(floor) {
+    await waitFor(async () => {
+      try {
+        await connect();
+        return await js("!!window.floorScene?.getObjectByName('floor-"+floor+"')");
+      } catch { return false; }
+    }, 'native map '+floor);
+  }
+  for (const [floor, goal] of [[2,'A211'],[3,'A309'],[4,'A417'],[5,'F5-RF-A-WEST-ROOM']]) {
+    const label = floor === 5 ? 'RF（5F）' : floor+'F';
+    await tapText(new RegExp('^'+label+'$'));
+    await currentFloor(floor);
+    assert.equal(await js(overlay+'.children.length'),0);
+    // The previous destination stays selected when the visible floor changes.
+    const previousButton = {2:/選擇目的地/,3:/^2F\s+A211\b/,4:/^3F\s+A309\b/,5:/^4F\s+A417\b/};
+    await tapText(previousButton[floor]);
+    const menuEntry = floor === 5 ? /RF 西側未命名房間/ : new RegExp('^'+label+'\\s+'+goal);
+    await tapText(menuEntry);
+    await waitFor(()=>destination(goal),'route to '+goal);
+    const error = await js(`(async()=>{
+      const svg = new DOMParser().parseFromString(await (await fetch(document.querySelector('#source-image').src)).text(),'image/svg+xml');
+      const anchor=svg.querySelector('circle[data-node-id="${goal}"]');
+      const marker=${overlay}.children.at(-1);
+      const v=marker.getWorldPosition(marker.position.clone());
+      return Math.hypot(v.x-Number(anchor.getAttribute('cx')),v.z-Number(anchor.getAttribute('cy')));
+    })()`);
+    assert.ok(error < 0.001, 'destination offset '+error);
+    console.log(floor+'F '+goal+' endpoint offset '+error+' SVG units');
+    if (floor === 4 || floor === 5) {
+      await writeFile(new URL('./acceptance/main-route-'+floor+'f.png', import.meta.url),await run('exec-out','screencap','-p'));
+    }
+  }
+  await tapText(/RF 西側未命名房間/);
+  await tapText(/RF 電梯機房/);
+  await waitFor(()=>js(overlay+'.children.length===0'),'unreachable roof component');
+  await tapText(/^RF 西側起點到此目的地無可達路線/,null,false);
+  await writeFile(new URL('./acceptance/main-rf-unreachable.png', import.meta.url),await run('exec-out','screencap','-p'));
+  // Use an actual failed asset request to exercise the native error bridge and Retry.
+  assert.equal(await js(`(async()=>{
+    const r=await window.renderMap('missing-floor.svg');
+    mapBridge.postMessage(JSON.stringify({status:r.status,code:r.error.code}));
+    return r.error.code;
+  })()`),'SVG_LOAD_FAILED');
+  await tapText(/重試 Retry/);
+  await currentFloor(5);
+  await tapText(/^1F$/);
+  await currentFloor(1);
+  assert.equal(await js(overlay+'.children.length'),0);
+  console.log('Five-floor UI passed, including RF no-route, missing map and native retry.');
 } finally {
   socket?.close();
   await run('forward','--remove','tcp:'+port);

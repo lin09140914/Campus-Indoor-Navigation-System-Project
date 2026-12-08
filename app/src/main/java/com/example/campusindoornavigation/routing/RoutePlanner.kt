@@ -42,8 +42,9 @@ class RoutePlanner(private val destinations: RouteDestinations, private val allo
         require(mode in modes) { "Invalid mode: $mode" }
         val index = GraphIndex(graph)
         val draft = graph.status == "draft" || graph.unit == "svg-unit" || graph.coordinateSystemId.endsWith("_PENDING")
-        require(!draft || (allowDraftSvgUnits && graph.unit == "svg-unit" && graph.status == "draft" &&
-            graph.nodes.all { it.floor == 1 })) { "Uncalibrated graph: explicit 1F draft mode required" }
+        require(!draft || (allowDraftSvgUnits && graph.unit == "svg-unit" && graph.status == "draft")) {
+            "Draft routing requires explicitly enabled SVG units"
+        }
         require(draft || graph.unit == null || graph.unit == "m") { "Unsupported graph unit" }
         require(start.buildingId == graph.buildingId && start.mapVersion == graph.mapVersion &&
             start.coordinateSystemId == graph.coordinateSystemId) { "Start / Graph metadata mismatch" }

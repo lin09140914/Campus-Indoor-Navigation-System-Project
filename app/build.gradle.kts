@@ -4,14 +4,7 @@ plugins {
     alias(libs.plugins.kotlin.serialization)
 }
 
-val routeAssets = tasks.register<Sync>("prepareFloor1RouteAssets") {
-    from(rootProject.file("data/drafts/floor-1/graph.json"))
-    into(layout.buildDirectory.dir("generated/routeAssets"))
-}
-tasks.named("preBuild") { dependsOn(routeAssets) }
-
 android {
-    sourceSets["main"].assets.srcDir(layout.buildDirectory.dir("generated/routeAssets").get().asFile)
     namespace = "com.example.campusindoornavigation"
     compileSdk = 37
 
@@ -38,6 +31,8 @@ tasks.withType<Test>().configureEach {
     inputs.files(
         rootProject.file("data/drafts/floor-1/graph.json"),
         rootProject.file("data/drafts/floor-1/destinations.json"),
+        file("src/main/assets/navigation/graph.json"),
+        file("src/main/assets/navigation/destinations.json"),
     ).withPathSensitivity(PathSensitivity.RELATIVE)
     systemProperty("repositoryRoot", rootProject.projectDir.absolutePath)
 }

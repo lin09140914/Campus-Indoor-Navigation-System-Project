@@ -9,7 +9,7 @@
   viewBox="0 0 1122.6667 793.62665"
   data-building-id="eng5"
   data-floor="1"
-  data-map-version="2026-12-02-eng5-origin-draft2"
+  data-map-version="2026-12-05-eng5-building-integration-draft1"
   data-coordinate-status="origin-defined-scale-pending"
   aria-labelledby="floor-1-title floor-1-description"
   data-origin-reference="ENG5_ORIGIN_F1_VIEWBOX_TOP_LEFT">
@@ -1054,7 +1054,7 @@
     </g>
   </g>
   <!--08 導航錨點（graph 草稿對應）-->
-  <g id="nav-anchors" xmlns:inkscape="http://www.inkscape.org/namespaces/inkscape" inkscape:groupmode="layer" inkscape:label="08 導航錨點（Graph 對應）" display="none" data-graph="../drafts/floor-1/graph.json">
+  <g id="nav-anchors" xmlns:inkscape="http://www.inkscape.org/namespaces/inkscape" inkscape:groupmode="layer" inkscape:label="08 導航錨點（Graph 對應）" display="none" data-graph="../graph.json">
     <circle id="anchor-F1-C-001" data-node-id="F1-C-001" cx="90" cy="202.5" r="0.8" />
     <circle id="anchor-F1-C-002" data-node-id="F1-C-002" cx="507.5" cy="202.5" r="0.8" />
     <circle id="anchor-F1-C-003" data-node-id="F1-C-003" cx="882.5" cy="202.5" r="0.8" />
