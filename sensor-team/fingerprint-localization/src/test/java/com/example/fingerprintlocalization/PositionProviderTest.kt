@@ -1,10 +1,12 @@
-package com.example.sensorteam
+package com.example.fingerprintlocalization
 
 import java.io.File
 import java.io.IOException
 import java.time.Instant
 import kotlinx.coroutines.runBlocking
 import kotlinx.serialization.json.Json
+import kotlinx.serialization.json.double
+import kotlinx.serialization.json.int
 import kotlinx.serialization.json.jsonObject
 import kotlinx.serialization.json.jsonPrimitive
 import org.junit.Assert.assertEquals
@@ -41,8 +43,8 @@ class PositionProviderTest {
         })
         assertEquals(listOf("0.0", "0.0", "0.0"), row("neighbor").map { value(it, "score") })
         assertEquals(listOf("10.0", "10.0", "10.0"), row("neighbor").map { value(it, "weight") })
-        assertEquals(first.localization.position.x, value(row("result").single(), "u").toDouble(), 0.0)
-        assertEquals(first.localization.position.z, value(row("result").single(), "v").toDouble(), 0.0)
+        assertEquals(first.position.position.x, value(row("result").single(), "u").toDouble(), 0.0)
+        assertEquals(first.position.position.z, value(row("result").single(), "v").toDouble(), 0.0)
     }
 
     @Test
@@ -69,14 +71,11 @@ class PositionProviderTest {
         }
         val unusableDirectory = temporary.newFile()
         var reported = false
-        val provider = PositionProvider({ WifiScan.Success(scan) }, unusableDirectory, { reported = true }) {
+        val provider = PositionProvider({ WifiScan.Success(scan) }, unusableDirectory, { reported = true }, fixedClock) {
             references
         }
-        val expected = PositionProvider({ WifiScan.Success(scan) }) { references }
-            .getCurrentPosition() as PositionResult.Success
-        val actual = provider.getCurrentPosition() as PositionResult.Success
-        assertEquals(expected.localization, actual.localization.copy(timestamp = expected.localization.timestamp))
-        assertNull(actual.trace)
+        val expected = PositionProvider({ WifiScan.Success(scan) }, now = fixedClock) { references }.getCurrentPosition()
+        assertEquals(expected, provider.getCurrentPosition())
         assertTrue(reported)
     }
     private val scan = listOf(-60, -70, -80, -90).mapIndexed { index, rssi ->
@@ -124,8 +123,8 @@ class PositionProviderTest {
             loadFingerprints = { loads++; references },
         )
         val result = provider.getCurrentPosition() as PositionResult.Success
-        assertEquals(20.0, result.localization.position.x, 1e-8)
-        assertEquals(40.0, result.localization.position.z, 1e-8)
+        assertEquals(20.0, result.position.position.x, 1e-8)
+        assertEquals(40.0, result.position.position.z, 1e-8)
         assertEquals(PositionResult.Failure(PositionError.INSUFFICIENT_SIGNALS), provider.getCurrentPosition())
         assertEquals(PositionResult.Failure(PositionError.SCAN_TIMEOUT), provider.getCurrentPosition())
         assertEquals(1, loads)
@@ -176,11 +175,81 @@ class PositionProviderTest {
 
     @Test
     fun loadsPackagedSourceRecordsWhenAvailable() {
-        val source = File("../sensor-data/wifi-fingerprint/raw", FINGERPRINT_ASSET)
+        val source = File(repositoryRoot, "sensor-data/wifi-fingerprint/raw/$FINGERPRINT_ASSET")
         assumeTrue(source.isFile)
         val fingerprints = parseFingerprints(source.readText())
         assertTrue(fingerprints.size >= 3)
         assertTrue(fingerprints.groupingBy { it.position }.eachCount().values.any { it > 1 })
         assertTrue(FingerprintMatcher(fingerprints).hasEnoughReferences)
     }
+
+    @Test
+    fun successFollowsTheLocalizationResultSpecification() = runBlocking {
+        val provider = PositionProvider({ WifiScan.Success(scan) }, now = fixedClock) { references }
+        val position = (provider.getCurrentPosition() as PositionResult.Success).position
+        val json = Json.parseToJsonElement(position.toJson()).jsonObject
+        assertEquals(
+            setOf("building_id", "map_version", "coordinate_system_id", "position", "confidence", "timestamp", "unit"),
+            json.keys,
+        )
+        assertEquals("eng5", json.getValue("building_id").jsonPrimitive.content)
+        assertEquals("eng5_LOCAL_PENDING", json.getValue("coordinate_system_id").jsonPrimitive.content)
+        assertEquals("svg-unit", json.getValue("unit").jsonPrimitive.content)
+        assertEquals("2026-12-06T01:02:03.456Z", json.getValue("timestamp").jsonPrimitive.content)
+        val point = json.getValue("position").jsonObject
+        assertEquals(setOf("x", "z", "floor"), point.keys)
+        assertEquals(20.0, point.getValue("x").jsonPrimitive.double, 1e-8)
+        assertEquals(40.0, point.getValue("z").jsonPrimitive.double, 1e-8)
+        assertEquals(1, point.getValue("floor").jsonPrimitive.int)
+        // Three identical references match perfectly.
+        assertEquals(1.0, json.getValue("confidence").jsonPrimitive.double, 1e-12)
+        assertEquals(position, Position.fromJson(position.toJson()))
+    }
+
+    @Test
+    fun confidenceStaysInRangeAndFallsWithWorseMatches() {
+        val origin = SvgPosition(0.0, 0.0)
+        val perfect = List(3) { FingerprintNeighbor(origin, 4, 0.0) }
+        val close = List(3) { FingerprintNeighbor(origin, 4, 0.5) }
+        val far = List(3) { FingerprintNeighbor(origin, 4, 5.0) }
+        assertEquals(1.0, confidence(perfect), 0.0)
+        assertTrue(confidence(close) < confidence(perfect))
+        assertTrue(confidence(far) < confidence(close))
+        assertTrue(confidence(far) > 0.0)
+        assertEquals(0.0, confidence(emptyList()), 0.0)
+    }
+
+    @Test
+    fun mapMetadataMatchesTheFloorOneMapData() {
+        val svg = File(repositoryRoot, "data/svg/floor-1.svg")
+        val graph = File(repositoryRoot, "data/drafts/floor-1/graph.json")
+        assumeTrue(svg.isFile && graph.isFile)
+        val text = svg.readText()
+        val header = text.substring(text.indexOf("<svg")).substringBefore(">")
+        assertTrue(header.contains("data-building-id=\"${Floor1Map.BUILDING_ID}\""))
+        assertTrue(header.contains("data-floor=\"${Floor1Map.FLOOR}\""))
+        assertTrue(header.contains("data-map-version=\"${Floor1Map.MAP_VERSION}\""))
+        val graphJson = Json.parseToJsonElement(graph.readText()).jsonObject
+        assertEquals(Floor1Map.BUILDING_ID, graphJson.getValue("building_id").jsonPrimitive.content)
+        assertEquals(Floor1Map.MAP_VERSION, graphJson.getValue("map_version").jsonPrimitive.content)
+        assertEquals(Floor1Map.COORDINATE_SYSTEM_ID, graphJson.getValue("coordinate_system_id").jsonPrimitive.content)
+        assertEquals(Floor1Map.UNIT, graphJson.getValue("unit").jsonPrimitive.content)
+    }
+
+    @Test
+    fun replayedDatasetScanReturnsValidPositionInsideTheFloor() = runBlocking {
+        val source = File(repositoryRoot, "sensor-data/wifi-fingerprint/raw/$FINGERPRINT_ASSET")
+        assumeTrue(source.isFile)
+        val fingerprints = parseFingerprints(source.readText())
+        val sample = fingerprints.first()
+        val provider = PositionProvider({ WifiScan.Success(sample.observations) }, now = fixedClock) { fingerprints }
+        val position = (provider.getCurrentPosition() as PositionResult.Success).position
+        assertEquals(1, position.position.floor)
+        assertTrue(position.position.x in 0.0..1122.6667)
+        assertTrue(position.position.z in 0.0..793.62665)
+        assertTrue(position.confidence in 0.0..1.0)
+    }
+
+    private val repositoryRoot = File(System.getProperty("repositoryRoot") ?: "../..")
+    private val fixedClock = { Instant.parse("2026-12-06T01:02:03.456789Z") }
 }

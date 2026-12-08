@@ -2,6 +2,8 @@
 
 Both `:sensor-team` and `:app` are standalone Android applications. Extract the localization code into a shared Android library, such as `:fingerprint-localization`, so both applications use the same algorithm. Integrate **positioning and map display** first. Routing also needs a compatible, usable start position.
 
+> **Status:** Section 1 is done. The library is `:fingerprint-localization` in `sensor-team/fingerprint-localization/`, and a successful `getCurrentPosition()` returns a `Position` in the unified Localization Result format. `:app` depends on it, and its debug build has a 定位測試 (positioning test) launcher entry that calls the library. See the [library README](../../sensor-team/fingerprint-localization/README.md). Sections 2–4 (production UI, 3D marker, route start) are not implemented yet.
+
 ## 1. Extract the localization code
 
 Move the following four files from [Sensor Team](../../sensor-team/src/main/java/com/example/sensorteam/) into the shared library, together with the existing JVM tests. Keep each application's screen, permission dialogs, and WebView in its application module.
