@@ -1,10 +1,12 @@
-package com.example.sensorteam
+package com.example.fingerprintlocalization
 
+import android.Manifest
 import android.annotation.SuppressLint
 import android.content.BroadcastReceiver
 import android.content.Context
 import android.content.Intent
 import android.content.IntentFilter
+import android.content.pm.PackageManager
 import android.location.LocationManager
 import android.net.wifi.WifiManager
 import android.os.SystemClock
@@ -16,6 +18,12 @@ import kotlinx.coroutines.withTimeoutOrNull
 
 internal class WifiFingerprintScanner(private val context: Context) {
     suspend fun capture(): WifiScan = withContext(Dispatchers.Main.immediate) {
+        // Without fine location Android returns no scan results instead of throwing.
+        if (ContextCompat.checkSelfPermission(context, Manifest.permission.ACCESS_FINE_LOCATION) !=
+            PackageManager.PERMISSION_GRANTED
+        ) {
+            return@withContext WifiScan.Failure(PositionError.PERMISSION)
+        }
         try {
             scan()
         } catch (_: SecurityException) {

@@ -41,7 +41,19 @@ android {
     }
 }
 
+tasks.withType<Test>().configureEach {
+    // PositionContractTest reads the 1F draft graph and destinations from the repository root.
+    inputs.files(
+        rootProject.file("data/drafts/floor-1/graph.json"),
+        rootProject.file("data/drafts/floor-1/destinations.json"),
+    ).withPathSensitivity(PathSensitivity.RELATIVE)
+    systemProperty("repositoryRoot", rootProject.projectDir.absolutePath)
+}
+
 dependencies {
+    // Localization Team's Wi-Fi fingerprint positioning (sensor-team/fingerprint-localization).
+    implementation(project(":fingerprint-localization"))
+
     implementation(platform(libs.androidx.compose.bom))
     implementation(libs.androidx.compose.ui)
     implementation(libs.androidx.compose.material3)
@@ -56,4 +68,5 @@ dependencies {
     implementation(libs.androidx.core.ktx)
     implementation(libs.kotlinx.coroutines.android)
     implementation(libs.kotlinx.serialization.json)
+    testImplementation("junit:junit:4.13.2")
 }

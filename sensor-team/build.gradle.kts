@@ -1,16 +1,11 @@
 plugins {
     alias(libs.plugins.android.application)
-    alias(libs.plugins.kotlin.serialization)
 }
 
 abstract class PackageFloorMap : DefaultTask() {
     @get:InputFile
     @get:PathSensitive(PathSensitivity.RELATIVE)
     abstract val mapFile: RegularFileProperty
-
-    @get:InputFiles
-    @get:PathSensitive(PathSensitivity.RELATIVE)
-    abstract val fingerprints: ConfigurableFileCollection
 
     @get:OutputDirectory
     abstract val outputDirectory: DirectoryProperty
@@ -19,13 +14,6 @@ abstract class PackageFloorMap : DefaultTask() {
     fun packageMap() {
         val source = mapFile.get().asFile
         source.copyTo(outputDirectory.file(source.name).get().asFile, overwrite = true)
-        val fingerprintAsset = outputDirectory.file("eng5_floor1_wifi_fingerprints.json").get().asFile
-        val fingerprintSource = fingerprints.files.singleOrNull()
-        if (fingerprintSource != null) {
-            fingerprintSource.copyTo(fingerprintAsset, overwrite = true)
-        } else {
-            check(!fingerprintAsset.exists() || fingerprintAsset.delete())
-        }
     }
 }
 
@@ -47,20 +35,11 @@ android {
     }
 }
 
-val fingerprintSourceFiles = rootProject.fileTree("sensor-data/wifi-fingerprint/raw") {
-    include("eng5_floor1_wifi_fingerprints.json")
-}
-
-tasks.withType<Test>().configureEach {
-    inputs.files(fingerprintSourceFiles).withPathSensitivity(PathSensitivity.RELATIVE)
-}
-
 androidComponents {
     onVariants { variant ->
         val variantName = variant.name.replaceFirstChar { it.uppercaseChar() }
         val packageFloorMap = tasks.register<PackageFloorMap>("package${variantName}FloorMap") {
             mapFile.set(rootProject.layout.projectDirectory.file("data/svg/floor-1.svg"))
-            fingerprints.from(fingerprintSourceFiles)
         }
         checkNotNull(variant.sources.assets)
             .addGeneratedSourceDirectory(packageFloorMap, PackageFloorMap::outputDirectory)
@@ -68,11 +47,11 @@ androidComponents {
 }
 
 dependencies {
+    // Positioning code, fingerprint dataset and location permissions come from the library.
+    implementation(project(":fingerprint-localization"))
     implementation(libs.androidx.core.ktx)
     implementation(libs.androidx.webkit)
     implementation(libs.kotlinx.coroutines.android)
-    implementation(libs.kotlinx.serialization.json)
-    testImplementation("junit:junit:4.13.2")
 
     constraints {
         // Match the versions resolved by the existing Android applications.
