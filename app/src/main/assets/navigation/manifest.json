@@ -1,0 +1,270 @@
+{
+  "building_id": "eng5",
+  "map_version": "2026-12-05-eng5-building-integration-draft1",
+  "status": "draft",
+  "assembly_sha256": "233e1cf6c18e24e61861ca6da92e1d415a0be27c2349cbac1e3b4d9a51068e11",
+  "input_hash_format": "canonical_json_utf8_lf_two_space_indent",
+  "sources": [
+    {
+      "floor": 1,
+      "source_map_version": "2026-12-05-eng5-node-dedup-draft1",
+      "source_svg": "data/svg/floor-1.svg",
+      "source_svg_sha256": "97e837f9e98abfab1d5aed0b95c3e3c559da15c18ff30ce3b225f3bf22f89a91",
+      "input_sha256": [
+        {
+          "path": "data/drafts/floor-1/graph.json",
+          "sha256": "9ea91b5319feccd0c384a292ee551d863a53674ecf453ae67f26939a25d1b898"
+        },
+        {
+          "path": "data/drafts/floor-1/node_map.json",
+          "sha256": "441a284debeeb822eebb9b2dff82006433d664c8bbd716685144a4fc782cf7d4"
+        },
+        {
+          "path": "data/drafts/floor-1/destinations.json",
+          "sha256": "91c7c6b2f82c3c24141346ebc4d41d52f7d196aa81a3d0483790d3991443b6c4"
+        },
+        {
+          "path": "data/drafts/floor-1/floors.pending.json",
+          "sha256": "c8fd3a6045673775f6a3b29bb42f08bd46284f836cd4dc88cdc8cd0ae5581076"
+        }
+      ],
+      "bundle_svg": "svg/floor-1.svg",
+      "bundle_svg_sha256": "1f8561fc19367f6be015f6ce5efbce4c479148f4183c6abd66ff7f9de0457cc7"
+    },
+    {
+      "floor": 2,
+      "source_map_version": "2026-12-05-eng5-node-dedup-draft1",
+      "source_svg": "data/svg/floor-2.svg",
+      "source_svg_sha256": "697ec55ac8bfd421376bf9ed433f655993e8b1e5773e11e9e2fc7733a6acfd8c",
+      "input_sha256": [
+        {
+          "path": "data/drafts/floor-2/graph.json",
+          "sha256": "85025eb871451b97a8371901ab1a499864ac458343b5a83dc807caf62371e835"
+        },
+        {
+          "path": "data/drafts/floor-2/node_map.json",
+          "sha256": "31c07dffc03f4e2d5375d4cea5366417ab32a20cebdcfb4cb8250857286c12e0"
+        },
+        {
+          "path": "data/drafts/floor-2/destinations.json",
+          "sha256": "5a29a666f5cce0407e8ce6a2aca78811e583791d4d8c1cce1d47660dc2e7801d"
+        },
+        {
+          "path": "data/drafts/floor-2/floors.pending.json",
+          "sha256": "454d823ba114f527c5f64514e381cb8a69ff3fb9abeb656809415dd44a1744b2"
+        }
+      ],
+      "bundle_svg": "svg/floor-2.svg",
+      "bundle_svg_sha256": "53eb2c3bfa843114c456080fec5851a8524b0090ad20b4f7637adc8511af7b27"
+    },
+    {
+      "floor": 3,
+      "source_map_version": "2026-12-05-eng5-node-dedup-draft1",
+      "source_svg": "data/svg/floor-3.svg",
+      "source_svg_sha256": "7d0b7f542e21fb1dcc40369a01446144ae2b662104c62d08ade3b0d31a0c371e",
+      "input_sha256": [
+        {
+          "path": "data/drafts/floor-3/graph.json",
+          "sha256": "f9334962d41cb1c63c4b536b923afd1f4219cc2d5c02e4a1c0366b1a055ee212"
+        },
+        {
+          "path": "data/drafts/floor-3/node_map.json",
+          "sha256": "7024285447a753bde3f06f46873ad4999d30501f46a12bce9ea3e6086a304a59"
+        },
+        {
+          "path": "data/drafts/floor-3/destinations.json",
+          "sha256": "738f14270c3778e9dc44c7a1d3b2f1d0f6f0b7af64269d3a7de185d48c85cbd2"
+        },
+        {
+          "path": "data/drafts/floor-3/floors.pending.json",
+          "sha256": "dc9179d339ea71d9250dadbed6ebc9e11cc6d1861d4233dfaaaffb4bd505d4d5"
+        }
+      ],
+      "bundle_svg": "svg/floor-3.svg",
+      "bundle_svg_sha256": "4ed986980916adbac89534051fb00b9827fba390fb90196d885ac2f1344913d6"
+    },
+    {
+      "floor": 4,
+      "source_map_version": "2026-12-05-eng5-node-dedup-draft1",
+      "source_svg": "data/svg/floor-4.svg",
+      "source_svg_sha256": "38b021c0d6f9d64609a8305d79a00986d4097aec1004caa27d872d698fb67fe7",
+      "input_sha256": [
+        {
+          "path": "data/drafts/floor-4/graph.json",
+          "sha256": "1a0c2320dafe4d64ffb3eb6563eac77a211b821f3f22e180f4554e3e9df5381a"
+        },
+        {
+          "path": "data/drafts/floor-4/node_map.json",
+          "sha256": "fee0da7e7a48b8a1e4a9ec1ab1f99ca5745f8e36f42f62f4a727c3a1c745f87b"
+        },
+        {
+          "path": "data/drafts/floor-4/destinations.json",
+          "sha256": "f0df89f4b1376d655033742e88c3a77f4920341ef570ae42a7fdce20f54feb15"
+        },
+        {
+          "path": "data/drafts/floor-4/floors.pending.json",
+          "sha256": "89c744ce49bd5cd6fdcf57dbbe21a65d4587d1938ab5b4a92a24199c37ba704e"
+        }
+      ],
+      "bundle_svg": "svg/floor-4.svg",
+      "bundle_svg_sha256": "80d64bec39d95ff11317a1ba74743f492f57057903108f49cf35ac6f51ef59cc"
+    },
+    {
+      "floor": 5,
+      "source_map_version": "2026-12-05-eng5-node-dedup-draft1",
+      "source_svg": "data/svg/floor-5.svg",
+      "source_svg_sha256": "49c78c20d1d5d0536a07c99795d42fa112899cb6087d4324fb6860f69942ca0e",
+      "input_sha256": [
+        {
+          "path": "data/drafts/floor-5/graph.json",
+          "sha256": "5c0424893751fe04fe197636a5e7767c248db63981bc4eb1660f3a9bfd84dee2"
+        },
+        {
+          "path": "data/drafts/floor-5/node_map.json",
+          "sha256": "3dddde928d311a03b50b66114048272e5ee1c0ca339994691201a786f19f1596"
+        },
+        {
+          "path": "data/drafts/floor-5/destinations.json",
+          "sha256": "dad8cca50824b6c42ddd8b28c251513dd7fe0f2c3e3be60af097edd6b417f8cd"
+        },
+        {
+          "path": "data/drafts/floor-5/floors.pending.json",
+          "sha256": "244db96da45b71fe012716c4f740f983ce78b7d889dbc1ccc138f230cf2e9f22"
+        }
+      ],
+      "bundle_svg": "svg/floor-5.svg",
+      "bundle_svg_sha256": "413e77c55b7d16fba76a5d548df4afe000a5fd9e6b5001b56c5aa9f7e5947767"
+    }
+  ],
+  "enabled_connections": [],
+  "pending_connections": [
+    {
+      "id": "PAIR-STAIR-A-EAST-F1-F2",
+      "a": "F1-STAIR-A-EAST",
+      "b": "F2-STAIR-A-EAST",
+      "kind": "stair",
+      "reason": "A棟東側甲梯的圖面候選配對，尚未確認同座與實際通行；西側樓梯目前僅有外側平台接點，不能據此啟用跨層邊。"
+    },
+    {
+      "id": "PAIR-STAIR-A-EAST-F2-F3",
+      "a": "F2-STAIR-A-EAST",
+      "b": "F3-STAIR-A-EAST",
+      "kind": "stair",
+      "reason": "A棟東側甲梯的圖面候選配對，尚未確認同座與實際通行；西側樓梯目前僅有外側平台接點，不能據此啟用跨層邊。"
+    },
+    {
+      "id": "PAIR-STAIR-A-EAST-F3-F4",
+      "a": "F3-STAIR-A-EAST",
+      "b": "F4-STAIR-A-EAST",
+      "kind": "stair",
+      "reason": "A棟東側甲梯的圖面候選配對，尚未確認同座與實際通行；西側樓梯目前僅有外側平台接點，不能據此啟用跨層邊。"
+    },
+    {
+      "id": "PAIR-STAIR-A-WEST-F1-F2",
+      "a": "F1-STAIR-A-WEST",
+      "b": "F2-STAIR-A-WEST",
+      "kind": "stair",
+      "reason": "A棟西側乙梯外側平台的圖面候選配對，尚未確認同座與實際通行；西側樓梯目前僅有外側平台接點，不能據此啟用跨層邊。"
+    },
+    {
+      "id": "PAIR-STAIR-A-WEST-F2-F3",
+      "a": "F2-STAIR-A-WEST",
+      "b": "F3-STAIR-A-WEST",
+      "kind": "stair",
+      "reason": "A棟西側乙梯外側平台的圖面候選配對，尚未確認同座與實際通行；西側樓梯目前僅有外側平台接點，不能據此啟用跨層邊。"
+    },
+    {
+      "id": "PAIR-STAIR-A-WEST-F3-F4",
+      "a": "F3-STAIR-A-WEST",
+      "b": "F4-STAIR-A-WEST",
+      "kind": "stair",
+      "reason": "A棟西側乙梯外側平台的圖面候選配對，尚未確認同座與實際通行；西側樓梯目前僅有外側平台接點，不能據此啟用跨層邊。"
+    },
+    {
+      "id": "PAIR-STAIR-B-WEST-F1-F2",
+      "a": "F1-STAIR-B-WEST",
+      "b": "F2-STAIR-B-WEST",
+      "kind": "stair",
+      "reason": "B棟西側丙梯的圖面候選配對，尚未確認同座與實際通行；西側樓梯目前僅有外側平台接點，不能據此啟用跨層邊。"
+    },
+    {
+      "id": "PAIR-STAIR-B-WEST-F2-F3",
+      "a": "F2-STAIR-B-WEST",
+      "b": "F3-STAIR-B-WEST",
+      "kind": "stair",
+      "reason": "B棟西側丙梯的圖面候選配對，尚未確認同座與實際通行；西側樓梯目前僅有外側平台接點，不能據此啟用跨層邊。"
+    },
+    {
+      "id": "PAIR-STAIR-B-WEST-F3-F4",
+      "a": "F3-STAIR-B-WEST",
+      "b": "F4-STAIR-B-WEST",
+      "kind": "stair",
+      "reason": "B棟西側丙梯的圖面候選配對，尚未確認同座與實際通行；西側樓梯目前僅有外側平台接點，不能據此啟用跨層邊。"
+    },
+    {
+      "id": "PAIR-ELEV-A-EAST-F1-F2",
+      "a": "F1-ELEV-A-EAST",
+      "b": "F2-ELEV-A-EAST",
+      "kind": "elev",
+      "reason": "A棟東側電梯的圖面候選配對，尚未確認同座與實際通行；西側樓梯目前僅有外側平台接點，不能據此啟用跨層邊。"
+    },
+    {
+      "id": "PAIR-ELEV-A-EAST-F2-F3",
+      "a": "F2-ELEV-A-EAST",
+      "b": "F3-ELEV-A-EAST",
+      "kind": "elev",
+      "reason": "A棟東側電梯的圖面候選配對，尚未確認同座與實際通行；西側樓梯目前僅有外側平台接點，不能據此啟用跨層邊。"
+    },
+    {
+      "id": "PAIR-ELEV-A-EAST-F3-F4",
+      "a": "F3-ELEV-A-EAST",
+      "b": "F4-ELEV-A-EAST",
+      "kind": "elev",
+      "reason": "A棟東側電梯的圖面候選配對，尚未確認同座與實際通行；西側樓梯目前僅有外側平台接點，不能據此啟用跨層邊。"
+    },
+    {
+      "id": "PAIR-ELEV-A-WEST-F1-F2",
+      "a": "F1-ELEV-A-WEST",
+      "b": "F2-ELEV-A-WEST",
+      "kind": "elev",
+      "reason": "A棟西側電梯的圖面候選配對，尚未確認同座與實際通行；西側樓梯目前僅有外側平台接點，不能據此啟用跨層邊。"
+    },
+    {
+      "id": "PAIR-ELEV-A-WEST-F2-F3",
+      "a": "F2-ELEV-A-WEST",
+      "b": "F3-ELEV-A-WEST",
+      "kind": "elev",
+      "reason": "A棟西側電梯的圖面候選配對，尚未確認同座與實際通行；西側樓梯目前僅有外側平台接點，不能據此啟用跨層邊。"
+    },
+    {
+      "id": "PAIR-ELEV-A-WEST-F3-F4",
+      "a": "F3-ELEV-A-WEST",
+      "b": "F4-ELEV-A-WEST",
+      "kind": "elev",
+      "reason": "A棟西側電梯的圖面候選配對，尚未確認同座與實際通行；西側樓梯目前僅有外側平台接點，不能據此啟用跨層邊。"
+    }
+  ],
+  "blocked_connections": [
+    {
+      "id": "BLOCKED-STAIR-A-EAST-F4-RF",
+      "a": "F4-STAIR-A-EAST",
+      "b": "F5-STAIR-A-EAST",
+      "kind": "stair",
+      "reason": "A棟東側甲梯的 RF 通行尚未現勘；依既有設定禁止任何跨層接入 RF。"
+    },
+    {
+      "id": "BLOCKED-STAIR-A-WEST-F4-RF",
+      "a": "F4-STAIR-A-WEST",
+      "b": "F5-STAIR-A-WEST",
+      "kind": "stair",
+      "reason": "A棟西側乙梯外側平台的 RF 通行尚未現勘；依既有設定禁止任何跨層接入 RF。"
+    },
+    {
+      "id": "BLOCKED-STAIR-B-WEST-F4-RF",
+      "a": "F4-STAIR-B-WEST",
+      "b": "F5-STAIR-B-WEST",
+      "kind": "stair",
+      "reason": "B棟西側丙梯的 RF 通行尚未現勘；依既有設定禁止任何跨層接入 RF。"
+    }
+  ]
+}

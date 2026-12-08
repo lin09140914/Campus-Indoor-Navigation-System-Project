@@ -119,7 +119,9 @@ try {
     await tapText(new RegExp('^'+label+'$'));
     await currentFloor(floor);
     assert.equal(await js(overlay+'.children.length'),0);
-    await tapText(/選擇目的地/);
+    // The previous destination stays selected when the visible floor changes.
+    const previousButton = {2:/選擇目的地/,3:/^2F\s+A211\b/,4:/^3F\s+A309\b/,5:/^4F\s+A417\b/};
+    await tapText(previousButton[floor]);
     const menuEntry = floor === 5 ? /RF 西側未命名房間/ : new RegExp('^'+label+'\\s+'+goal);
     await tapText(menuEntry);
     await waitFor(()=>destination(goal),'route to '+goal);

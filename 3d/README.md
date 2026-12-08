@@ -16,13 +16,25 @@ One shared `viewer.html` loads separate SVG drawings by path. The minimal Androi
 
 ## 五層導航 · Five-floor navigation
 
-[團隊主 App](../app) 可選 1F、2F、3F、4F 或 RF（5F）。選樓後再選目的地。每層從已標示的西側入口或對外門作同層示範，切樓會清除前一層目的地。RF 的西、東兩區分開。從西側選東側機房會顯示無可達路線。跨樓層接點及實測尺度待確認。
+在主 App 選擇起點所在的顯示樓層，打開目的地選單，再選目的地樓層與房間。起點固定在選取當時的西側入口或對外門。切換顯示樓層會保留目的地與原路線。正式圖資中的 RF 東西區各自獨立，跨樓層查詢顯示「沒有可達路線」。
 
-The [team app](../app) supports 1F–4F and RF (5F). Choose a floor and then a destination. Each demo starts at the indicated west entrance or exterior door on that floor. Changing floors clears the previous destination. The east roof machine room is unreachable from the west demo start. Cross-floor connections and metric calibration await confirmation.
+In the main app, display the starting floor, open the destination menu, then choose a destination floor and room. The demo starts at the west entrance or exterior door on the floor displayed when selecting the destination. Changing the displayed floor preserves the route and destination. The released map has separate east and west roof areas and no reachable cross-floor routes.
 
-主 App 建置會從 `data/svg`、`data/drafts/floor-N` 與共用檢視器打包同一版資料。UI 使用目前樓層的 Graph 呼叫 `renderRoute(route, graph, scene, {active_floor: N})`；傳入 `null` 可清除路線。RF 依 Graph 的草稿轉換將節點對回原圖。可於[驗收紀錄](3d-team.md)查看對照畫面與偏差。
+主 App 的離線導航資產位於 `app/src/main/assets/navigation/`。從 repo 根目錄執行以下命令，依序同步 PR #30 的整合包、比對已同步內容、建置 APK，再逐一比對 APK 中的 12 個檔案。
 
-The app build packages drawings from `data/svg`, floor records from `data/drafts/floor-N`, and the shared viewer together. The UI passes the current floor's graph to `renderRoute(route, graph, scene, {active_floor: N})`. Passing `null` clears the overlay. The roof overlay uses the graph's draft registration to match SVG anchors. See the [acceptance record](3d-team.md) for screenshots and offsets.
+The main app packages its offline navigation files from `app/src/main/assets/navigation/`. From the repository root, sync the reviewed PR #30 bundle, check the local copy, build the APK and compare its 12 navigation files byte for byte.
+
+```powershell
+python tools/sync-navigation-assets.py
+python tools/sync-navigation-assets.py --check
+.\gradlew.bat :app:assembleDebug
+python tools/sync-navigation-assets.py --apk app/build/outputs/apk/debug/app-debug.apk
+node 3d/tests/building-routes.mjs
+```
+
+同步工具從指定 Git 提交的 `data/drafts/building/bundle/` 取檔，檢查版本、建築、樓層及 SVG SHA-256。圖資更新時，將工具內的 `MAP_REVISION` 指向已審查的地圖組提交。修改檢視器時，先在 `3d/` 執行 `npm ci` 與 `npm run build`。一般 Gradle 建置直接使用主 App 的 assets。
+
+The sync tool reads `data/drafts/building/bundle/` from a pinned Git commit and checks map versions, building and floor IDs, and SVG SHA-256 hashes. To adopt an approved map update, set `MAP_REVISION` to its reviewed commit. For viewer changes, run `npm ci` and `npm run build` in `3d/` before syncing. Normal Gradle builds package the app’s own assets.
 
 ## 二、三樓模型 · Second- and Third-Floor Models
 
@@ -57,9 +69,9 @@ npm ci
 npm run build
 ```
 
-建置會將 Three.js 和檢視器程式打包成 [viewer.html](viewer.html)。Android 建置將此頁面與 SVG 分開放入 assets。把不同圖面放在 `data/svg/`，或將單一 SVG 放在專案根目錄，由 Gradle 複製到 APK 的 `assets/data/svg/`。同一相對路徑只需提供一份檔案。
+建置會將 Three.js 和檢視器程式打包成 [viewer.html](viewer.html)。獨立 Android 範例將此頁面與 SVG 分開放入 assets。把不同圖面放在 `data/svg/`，或將單一 SVG 放在專案根目錄，由 Gradle 複製到 APK 的 `assets/data/svg/`。同一相對路徑只需提供一份檔案。
 
-The web build bundles Three.js and the viewer into [viewer.html](viewer.html). Android packages the page and drawings as separate assets. Put drawings in `data/svg/` or place individual SVGs in the project root for Gradle to copy to `assets/data/svg/`. Supply each relative asset path only once.
+The web build bundles Three.js and the viewer into [viewer.html](viewer.html). The standalone Android sample packages the page and drawings as separate assets. Put drawings in `data/svg/` or place individual SVGs in the project root for Gradle to copy to `assets/data/svg/`. Supply each relative asset path only once.
 
 Android 建置使用 Android SDK 37 與 Gradle Wrapper，可使用 Android Studio 內建的 JDK。用 Android Studio 開啟 `android/` 後執行 App，或設定 `JAVA_HOME` 和 `ANDROID_HOME` 後，在 Windows 專案根目錄執行：
 
@@ -75,13 +87,9 @@ The minimum Android version is Android 8.0 (API 26). The device's Android System
 
 ## `renderMap()` 整合介面 · Integration API
 
-Android UI 只需載入一次 `https://appassets.androidplatform.net/assets/viewer.html?host=android`。使用 [MapActivity.java](android/app/src/main/java/tw/eng5/floormap/MapActivity.java) 的本機資產處理方式，讓 HTML 與 SVG 同源且可離線讀取。頁面就緒後，對每次切圖傳入新的 SVG 路徑。切換 APK 已包含的圖面只需再次呼叫函式，新增 APK 內的資產則需重新打包 APK。
+主 App WebView 使用 `https://appassets.androidplatform.net/assets/navigation/viewer.html?host=android`，SVG 路徑相對於此頁面。主 App 會讀取整合包的 Floor 資料，傳入每層的草稿座標轉換。獨立 Android 範例保有自己的資產路徑。
 
-Load `https://appassets.androidplatform.net/assets/viewer.html?host=android` once. Use the local asset handler in [MapActivity.java](android/app/src/main/java/tw/eng5/floormap/MapActivity.java) to serve HTML and SVG files offline from the same origin. Once the page is ready, call the renderer with the selected path. Switching between packaged drawings uses the same page and APK. Adding a new packaged asset requires rebuilding the APK.
-
-從團隊專案根目錄執行 `gradlew.bat :app:assembleDebug`，Gradle 會從 `3d/viewer.html` 和 `data/` 複製五層資產。APK 位於 `app/build/outputs/apk/debug/app-debug.apk`。上方的獨立 Android 範例另供檢視器開發使用。
-
-From the team repository root, run `gradlew.bat :app:assembleDebug`. Gradle copies the shared viewer from `3d/viewer.html` and the five floor datasets from `data/`. The main app APK is written to `app/build/outputs/apk/debug/app-debug.apk`. The standalone Android sample above is available for viewer development.
+The main app loads `https://appassets.androidplatform.net/assets/navigation/viewer.html?host=android`. SVG paths are relative to that page. The app passes the floor-specific draft transform from the bundled Floor registry. The standalone Android example has its own asset paths.
 
 ```kotlin
 // 在 onPageFinished 或 UI 切圖時呼叫 / Call after page load or when the host selects a drawing.
@@ -90,7 +98,7 @@ fun showMap(webView: WebView, svgPath: String) {
     webView.evaluateJavascript("void window.renderMap($path)", null)
 }
 
-showMap(webView, "data/svg/floor-1.svg")
+showMap(webView, "svg/floor-1.svg")
 ```
 
 `renderMap(svgPath, floor?, options?)` 回傳 Promise。JavaScript 可用下例取得成功或錯誤狀態。Kotlin 的 `evaluateJavascript` 回呼不會等待 Promise。原生端若需要結果，可在 JavaScript 的 `.then(...)` 中將狀態送回 UI 已有的訊息介面。
@@ -98,7 +106,7 @@ showMap(webView, "data/svg/floor-1.svg")
 `renderMap(svgPath, floor?, options?)` returns a Promise. JavaScript can await the result as shown below. Kotlin's `evaluateJavascript` callback does not await promises. A host that needs the result can forward the status from JavaScript's `.then(...)` through its own message interface.
 
 ```js
-const result = await window.renderMap('data/svg/floor-1.svg');
+const result = await window.renderMap('svg/floor-1.svg');
 if (result.status === 'error') console.warn(result.error.code, result.error.message);
 ```
 
@@ -159,7 +167,7 @@ node android/verify-webview.mjs <裝置序號> <adb執行檔路徑>
 In the [team Android app](../app), selecting a destination or travel mode calculates a route from the fixed demo start at the 1F west entrance. Green marks the start, blue the path, and orange the destination. Choose **Clear route** from the destination menu to remove the overlay. Coordinates use draft SVG units.
 
 ```js
-const map = await window.renderMap('data/svg/floor-1.svg');
+const map = await window.renderMap('svg/floor-1.svg');
 if (map.status === 'success') {
   // route = RouteJson.encodeRoute() 解析後的物件 / parsed object from RouteJson.encodeRoute()
   const result = window.renderRoute(route, graph, map.scene, {active_floor: 1});
@@ -168,9 +176,9 @@ if (map.status === 'success') {
 }
 ```
 
-傳入產生該路線的 [1F Graph](../data/drafts/floor-1/graph.json) 及目前頁面內的 `scene`。更新路線保留底圖和視角，單節點路線只顯示目的地。建物、版本、座標系統或路線驗證失敗時會回傳錯誤；指定其他樓層或傳入跨層路線會回傳 `FLOOR_NOT_LOADED`。1F 草稿的座標系統是 `eng5_LOCAL_PENDING`。
+傳入產生路線的全棟 Graph 和目前的 scene。檢視器只畫目前樓層的線段。紫色三角標記樓梯，綠色圓環標記電梯，主 App 文字顯示抵達或前往的樓層。切到路線以外的樓層時清空畫面上的路線，回到經過的樓層時恢復。傳入 `null` 清除整條路線。
 
-Pass the [1F graph](../data/drafts/floor-1/graph.json) used to compute the route and the current in-page scene. Replacing the overlay preserves the map and camera. A one-node route shows a destination marker. Invalid route data and mismatched identifiers return errors. Other floors and cross-floor routes return `FLOOR_NOT_LOADED`. The 1F draft uses `eng5_LOCAL_PENDING`.
+Pass the building Graph used to calculate the route and the current scene. The viewer draws segments on the displayed floor. Purple triangles mark stairs, green rings mark elevators, and the app identifies the previous or next floor. Viewing a floor outside the route hides the overlay. Returning restores the relevant segments. Passing `null` clears the route.
 
 ```powershell
 node tests/floor1-route.mjs ../data/drafts/floor-1/graph.json

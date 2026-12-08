@@ -109,3 +109,16 @@ Android API 37 模擬器、Android System WebView 145.0.7632.218。實際安裝�
 重跑主 App 驗收可在已安裝測試 APK 的模擬器執行 [Android 驗收程式](android/verify-main-route.mjs)。從團隊專案根目錄執行 `node 3d/android/verify-main-route.mjs <裝置序號> <adb路徑>`。
 
 工程五館各層草稿 Graph 目前僅含同層邊，電梯能否停靠屋頂仍待現勘。實際跨層路線、樓梯與電梯配對及公尺精度列為待外部資料驗收；示範起點是明示的固定節點。
+
+## 12/08 PR #32 複驗
+
+主 App 採用地圖組 PR #30 的整合版 `2026-12-05-eng5-building-integration-draft1`。Gradle 從 `app/src/main/assets/navigation/` 打包；更新步驟與 APK 比對指令見 [README](README.md)。12/06 表格保留當日分層草稿的驗收紀錄。
+
+| 測項 | 本次結果 |
+| --- | --- |
+| 正式 APK | Debug APK 內的檢視器與 11 份整合包檔案逐位元組比對通過，包括五張 SVG、Graph、Destination、Floor 和 NodeMapping。 |
+| 同層顯示 | 從各層西側示範起點測試 183 個目的地。178 個可達；RF 東側 5 個從西區無路線。線段、端點與 NodeMapping 的 SVG 錨點對位通過。 |
+| 正式跨層查詢 | 主 App 路徑規劃器以不限、樓梯與電梯模式查詢 1F → 4F、4F → 1F 和 4F → RF，均回傳無路線。 |
+| 本機假設資料 | 在 repo 外以獨立版本重建測試包。主 App 的 Kotlin 規劃器從 1F 西側入口至 4F A417，樓梯、電梯各回傳三次轉層。桌面瀏覽器執行打包版 Three.js 檢視器，依序切換 1 → 2 → 3 → 4 → 3 → 2 → 1，確認轉層標記與起終點恢復。本次未重跑 Android 裝置操作。 |
+
+重跑正式圖資的 Node 測試可執行 `node 3d/tests/building-routes.mjs`。本機測試時另複製專案至 repo 外的目錄，為測試用 assembly 設定獨立版本並使用地圖組建置程式產出 bundle，再將其路徑作為此測試的唯一參數。測試檔保留在本機。

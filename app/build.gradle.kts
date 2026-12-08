@@ -4,22 +4,7 @@ plugins {
     alias(libs.plugins.kotlin.serialization)
 }
 
-val navigationAssets = tasks.register<Sync>("prepareNavigationAssets") {
-    from(rootProject.file("3d/viewer.html"))
-    from(rootProject.file("data/svg")) {
-        include("floor-*.svg")
-        into("data/svg")
-    }
-    from(rootProject.file("data/drafts")) {
-        include("floor-*/graph.json", "floor-*/destinations.json", "floor-*/floors.pending.json")
-        into("data/drafts")
-    }
-    into(layout.buildDirectory.dir("generated/navigationAssets"))
-}
-tasks.named("preBuild") { dependsOn(navigationAssets) }
-
 android {
-    sourceSets["main"].assets.srcDir(layout.buildDirectory.dir("generated/navigationAssets").get().asFile)
     namespace = "com.example.campusindoornavigation"
     compileSdk = 37
 
@@ -46,6 +31,8 @@ tasks.withType<Test>().configureEach {
     inputs.files(
         rootProject.file("data/drafts/floor-1/graph.json"),
         rootProject.file("data/drafts/floor-1/destinations.json"),
+        file("src/main/assets/navigation/graph.json"),
+        file("src/main/assets/navigation/destinations.json"),
     ).withPathSensitivity(PathSensitivity.RELATIVE)
     systemProperty("repositoryRoot", rootProject.projectDir.absolutePath)
 }

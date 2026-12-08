@@ -19,5 +19,5 @@ const [template, css, license] = await Promise.all([
 const script = bundle.outputFiles[0].text.replace(/<\/script/gi, '<\\/script');
 const page = template.replace('/*__CSS__*/', () => css)
   .replace('/*__SCRIPT__*/', () => '/*!\n' + license + '\n*/\n' + script);
-await writeFile('viewer.html', page);
+await writeFile('viewer.html', page.replace(/\r\n/g, '\n'));
 console.log('Built viewer.html');

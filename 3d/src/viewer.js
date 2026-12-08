@@ -9,7 +9,8 @@ const query = new URLSearchParams(location.search);
 const androidHost = query.get('host') === 'android';
 const minimal = androidHost || query.get('display') === 'minimal';
 document.documentElement.classList.toggle('minimal', minimal);
-const defaultPath = androidHost ? 'data/svg/floor-1.svg' : 'floor-1.svg';
+const defaultPath = location.pathname.endsWith('/navigation/viewer.html')
+  ? 'svg/floor-1.svg' : androidHost ? 'data/svg/floor-1.svg' : 'floor-1.svg';
 const symbols = {
   building:'<path d="m2 9 10-6 10 6-10 6zM2 13l10 6 10-6M2 17l10 6 10-6M7 6l10 6"/>',
   cube:'<path d="m3 7 9-5 9 5v10l-9 5-9-5zM3 7l9 5 9-5M12 12v10"/>',
@@ -316,7 +317,7 @@ function mountFloor({ root, layers, rooms, xml }, renderer, floor, options) {
 }
 
 let activeMap, activeSvg, activeFloor, renderer;
-let pendingLoad;
+let pendingLoad, savedRoute;
 
 async function renderMap(source = defaultPath, floor, options = {}) {
   pendingLoad?.abort();
@@ -382,6 +383,10 @@ async function renderMap(source = defaultPath, floor, options = {}) {
       code = 'RENDER_FAILED';
       activeMap = mountFloor(model,renderer,floor,options);
       activeSvg = svg; activeFloor = key;
+      if (savedRoute) {
+        const restored = activeMap.routeLayer.render(savedRoute.route, savedRoute.graph);
+        if (restored.status !== 'success') savedRoute = null;
+      }
       if (sourceUrl) URL.revokeObjectURL(sourceUrl);
       sourceUrl = URL.createObjectURL(new Blob([svg],{type:'image/svg+xml'}));
       $('source-image').src = sourceUrl;
@@ -406,7 +411,9 @@ window.renderMap = renderMap;
 window.renderRoute = (route, graph, scene, options) => {
   if (!activeMap || scene !== activeMap.scene)
     return {status:'error', error:{code:'INVALID_SCENE', message:'請先載入地圖，並使用目前的場景。'}};
-  return activeMap.routeLayer.render(route, graph, options);
+  const result = activeMap.routeLayer.render(route, graph, options);
+  if (result.status === 'success') savedRoute = route === null ? null : {route, graph};
+  return result;
 };
 if (!androidHost && location.protocol === 'file:') {
   $('file-picker').hidden = false;

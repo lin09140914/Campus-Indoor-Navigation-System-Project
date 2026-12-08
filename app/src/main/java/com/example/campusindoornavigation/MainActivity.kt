@@ -46,7 +46,7 @@ data class Destination(val id: String, val name: String, val floor: Int)
 
 // The two values the UI chooses for findRoute(graph, start, destination_id, mode).
 // destinationId is the Location id (for example L_A125), not the Graph node ID.
-data class NavigationRequest(val destinationId: String, val mode: String) {
+data class NavigationRequest(val destinationId: String, val mode: String, val startFloor: Int = 1) {
     fun toJson(): String = buildJsonObject {
         put("destination_id", destinationId)
         put("mode", mode)
@@ -91,9 +91,9 @@ private fun parseDestinations(text: String): List<Destination> =
 fun NavigationScreen(onRequestChange: (NavigationRequest?) -> Unit = {}) {
     val context = LocalContext.current
     var selectedFloor by rememberSaveable { mutableIntStateOf(1) }
-    val destinations = remember(selectedFloor) {
+    val destinations = remember(context) {
         runCatching {
-            val text = context.assets.open("data/drafts/floor-$selectedFloor/destinations.json")
+            val text = context.assets.open("navigation/destinations.json")
                 .bufferedReader().use { it.readText() }
             parseDestinations(text)
         }.getOrDefault(emptyList())
@@ -102,8 +102,10 @@ fun NavigationScreen(onRequestChange: (NavigationRequest?) -> Unit = {}) {
     var selectedId by rememberSaveable { mutableStateOf<String?>(null) }
     var mode by rememberSaveable { mutableStateOf("any") }
     var menuOpen by remember { mutableStateOf(false) }
+    var startFloor by rememberSaveable { mutableIntStateOf(1) }
+    var destinationFloor by remember { mutableIntStateOf(1) }
     val selected = destinations.find { it.id == selectedId }
-    val request = selected?.let { NavigationRequest(destinationId = it.id, mode = mode) }
+    val request = selected?.let { NavigationRequest(it.id, mode, startFloor) }
 
     LaunchedEffect(request) { onRequestChange(request) }
 
@@ -120,7 +122,6 @@ fun NavigationScreen(onRequestChange: (NavigationRequest?) -> Unit = {}) {
                     selected = selectedFloor == floor,
                     onClick = {
                         if (selectedFloor != floor) {
-                            selectedId = null
                             menuOpen = false
                             selectedFloor = floor
                         }
@@ -139,7 +140,7 @@ fun NavigationScreen(onRequestChange: (NavigationRequest?) -> Unit = {}) {
 
         Box {
             OutlinedButton(
-                onClick = { menuOpen = true },
+                onClick = { destinationFloor = selectedFloor; menuOpen = true },
                 enabled = destinations.isNotEmpty(),
                 modifier = Modifier.fillMaxWidth().heightIn(min = 48.dp)
             ) {
@@ -156,10 +157,18 @@ fun NavigationScreen(onRequestChange: (NavigationRequest?) -> Unit = {}) {
                         menuOpen = false
                     })
                 }
-                destinations.forEach { place ->
+                Row(Modifier.horizontalScroll(rememberScrollState())) {
+                    for (floor in 1..5) {
+                        FilterChip(selected = destinationFloor == floor,
+                            onClick = { destinationFloor = floor },
+                            label = { Text("到 " + floorLabel(floor)) })
+                    }
+                }
+                destinations.filter { it.floor == destinationFloor }.forEach { place ->
                     DropdownMenuItem(
                         text = { Text("${floorLabel(place.floor)}  ${place.name}") },
                         onClick = {
+                            startFloor = selectedFloor
                             selectedId = place.id
                             menuOpen = false
                         }

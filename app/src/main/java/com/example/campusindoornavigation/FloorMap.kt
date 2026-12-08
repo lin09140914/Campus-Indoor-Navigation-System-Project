@@ -39,7 +39,7 @@ import java.time.Instant
 
 private const val HOST = "appassets.androidplatform.net"
 private const val ORIGIN = "https://$HOST"
-private const val PAGE = "$ORIGIN/assets/viewer.html?host=android"
+private const val PAGE = "$ORIGIN/assets/navigation/viewer.html?host=android"
 
 private sealed interface MapState {
     data object Loading : MapState
@@ -63,10 +63,13 @@ fun FloorMap(modifier: Modifier = Modifier, request: NavigationRequest? = null, 
     var attempt by remember { mutableIntStateOf(0) }
     var state by remember(floor, attempt) { mutableStateOf<MapState>(MapState.Loading) }
     val assets = LocalContext.current.assets
-    val routing = remember(assets, floor) { lazy { FloorRouting(assets, floor) } }
+    val routing = remember(assets) { lazy { BuildingRouting(assets) } }
+    // Keep the route and its original start when only the displayed floor changes.
+    val plannedRoute = remember(routing, request) { lazy { request?.let { routing.value.route(it) } ?: "null" } }
     var routeStatus by remember(request, floor, attempt) { mutableStateOf("") }
-    val startLabel = if (floor == 1) "1F 西側入口" else "${floorLabel(floor)} 西側對外門"
-    val mapHint = "同層示範起點：$startLabel。跨樓層連線待確認。"
+    val startFloor = request?.startFloor ?: floor
+    val startLabel = if (startFloor == 1) "1F 西側入口" else "${floorLabel(startFloor)} 西側對外門"
+    val mapHint = "示範起點：$startLabel。可在目的地選單選擇樓層。"
 
     Column(modifier) {
         when (val current = state) {
@@ -94,14 +97,25 @@ fun FloorMap(modifier: Modifier = Modifier, request: NavigationRequest? = null, 
                     view.showRoute("null", "null", floor)
                     if (request == null) return@LaunchedEffect
                     val (route, graph) = withContext(Dispatchers.IO) {
-                        val data = routing.value
-                        data.route(request) to data.graphJson
+                        plannedRoute.value to routing.value.graphJson
                     }
-                    view.showRoute(route, graph, floor)
+                    val display = view.showRoute(route, graph, floor)
                     routeStatus = when {
-                        route != "null" -> "同層示範起點：$startLabel"
-                        floor == 5 -> "RF 西側起點到此目的地無可達路線，屋頂東西區分開。"
-                        else -> "沒有可達路線 No route"
+                        route == "null" && startFloor == 5 && request.destinationId in routing.value.roofDestinations ->
+                            "RF 西側起點到此目的地無可達路線，屋頂東西區分開。"
+                        route == "null" -> "沒有可達路線 No route（起點：$startLabel）"
+                        !display.getBoolean("on_route") -> "此樓層沒有路線段（起點：$startLabel）"
+                        else -> {
+                            val transfers = display.getJSONArray("transfers")
+                            val steps = (0 until transfers.length()).map {
+                                val step = transfers.getJSONObject(it)
+                                val kind = if (step.getString("kind") == "stair") "紫色三角樓梯" else "綠色圓環電梯"
+                                val from = step.getInt("from_floor")
+                                val to = step.getInt("to_floor")
+                                if (from == floor) "$kind 前往 ${floorLabel(to)}" else "$kind 由 ${floorLabel(from)} 抵達"
+                            }
+                            (listOf("示範起點：$startLabel") + steps).joinToString(" · ")
+                        }
                     }
                 } catch (cancelled: CancellationException) {
                     throw cancelled
@@ -119,27 +133,29 @@ fun FloorMap(modifier: Modifier = Modifier, request: NavigationRequest? = null, 
     }
 }
 
-private class FloorRouting(assets: AssetManager, floor: Int) {
-    private val directory = "data/drafts/floor-$floor"
+private class BuildingRouting(assets: AssetManager) {
+    private val directory = "navigation"
     val graphJson = assets.open("$directory/graph.json").bufferedReader().use { it.readText() }
     private val graph = RouteJson.decodeGraph(graphJson)
     private val destinations = assets.open("$directory/destinations.json").bufferedReader().use { RouteJson.decodeDestinations(it.readText()) }
     private val planner = RoutePlanner(destinations, allowDraftSvgUnits = true)
-    private val startId = when (floor) {
-        1 -> "ENTRANCE-A-W"
-        5 -> "F5-RF-EXIT-A-W"
-        else -> "F${floor}-EXIT-A-W"
-    }
-    private val entrance = graph.nodes.single { it.id == startId && it.floor == floor }
+    val roofDestinations = destinations.locations.filter { it.floor == 5 }.map { it.id }.toSet()
 
     fun route(request: NavigationRequest): String {
+        val floor = request.startFloor
+        val startId = when (floor) {
+            1 -> "ENTRANCE-A-W"
+            5 -> "F5-RF-EXIT-A-W"
+            else -> "F${floor}-EXIT-A-W"
+        }
+        val entrance = graph.nodes.single { it.id == startId && it.floor == floor }
         val start = RouteStart(graph.buildingId, graph.mapVersion, graph.coordinateSystemId,
             RoutePosition(entrance.x, entrance.z, entrance.floor), 1.0, Instant.now().toString())
         return RouteJson.encodeRoute(planner.findRoute(graph, start, request.destinationId, request.mode))
     }
 }
 
-private suspend fun WebView.showRoute(route: String, graph: String, floor: Int) {
+private suspend fun WebView.showRoute(route: String, graph: String, floor: Int): JSONObject {
     val script = "window.renderRoute(JSON.parse(" + JSONObject.quote(route) + "), JSON.parse(" +
         JSONObject.quote(graph) + "), window.floorScene, {active_floor:$floor})"
     val response = suspendCancellableCoroutine<String> { pending ->
@@ -147,6 +163,7 @@ private suspend fun WebView.showRoute(route: String, graph: String, floor: Int) 
     }
     val result = JSONObject(response)
     check(result.optString("status") == "success") { result.optJSONObject("error")?.optString("code") ?: "RENDER_FAILED" }
+    return result
 }
 
 @SuppressLint("SetJavaScriptEnabled", "RequiresFeature")
@@ -183,8 +200,8 @@ private fun createMapWebView(webView: WebView, floor: Int, onState: (MapState) -
         override fun shouldInterceptRequest(view: WebView, request: WebResourceRequest): WebResourceResponse {
             val uri = request.url
             val path = uri.path.orEmpty()
-            val isPage = path == "/assets/viewer.html"
-            val isMap = path.startsWith("/assets/data/svg/") && path.endsWith(".svg")
+            val isPage = path == "/assets/navigation/viewer.html"
+            val isMap = path.startsWith("/assets/navigation/svg/") && path.endsWith(".svg")
             if (uri.scheme == "https" && uri.authority == HOST &&
                 ".." !in uri.pathSegments && (isPage || isMap)
             ) {
@@ -200,13 +217,14 @@ private fun createMapWebView(webView: WebView, floor: Int, onState: (MapState) -
 
         override fun onPageFinished(view: WebView, url: String) {
             if (url != PAGE) return
-            val svgPath = "data/svg/floor-$floor.svg"
+            val svgPath = "svg/floor-$floor.svg"
             val path = JSONObject.quote(svgPath)
             val floorSpec = try {
-                val record = webView.context.assets.open("data/drafts/floor-$floor/floors.pending.json")
+                val record = webView.context.assets.open("navigation/floors.pending.json")
                     .bufferedReader().use { JSONObject(it.readText()) }
-                val item = record.getJSONArray("floors").getJSONObject(0)
-                require(item.getInt("floor") == floor && item.getString("svg") == "../../svg/floor-$floor.svg")
+                val floors = record.getJSONArray("floors")
+                val item = (0 until floors.length()).map { floors.getJSONObject(it) }.single { it.getInt("floor") == floor }
+                require(item.getString("svg") == svgPath)
                 JSONObject().apply {
                     put("floor", floor)
                     put("svg", svgPath)
