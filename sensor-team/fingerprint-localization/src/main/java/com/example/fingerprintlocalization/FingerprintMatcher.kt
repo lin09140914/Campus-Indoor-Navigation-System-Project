@@ -1,4 +1,4 @@
-package com.example.sensorteam
+package com.example.fingerprintlocalization
 
 import kotlin.math.sqrt
 

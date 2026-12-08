@@ -22,6 +22,9 @@ import android.widget.TextView
 import androidx.core.view.ViewCompat
 import androidx.core.view.WindowInsetsCompat
 import androidx.webkit.WebViewAssetLoader
+import com.example.fingerprintlocalization.PositionError
+import com.example.fingerprintlocalization.PositionProvider
+import com.example.fingerprintlocalization.PositionResult
 import java.io.File
 import java.io.IOException
 import kotlinx.coroutines.CoroutineScope
@@ -33,12 +36,8 @@ import kotlinx.coroutines.withContext
 class MainActivity : Activity() {
     private val positionScope = CoroutineScope(Dispatchers.Main.immediate)
     private val positionProvider by lazy {
-        PositionProvider(
-            WifiFingerprintScanner(applicationContext)::capture,
-            File(filesDir, "position-traces"),
-            { Log.e("SensorTeam", "Could not save positioning CSV", it) },
-        ) {
-            assets.open(FINGERPRINT_ASSET).bufferedReader().use { parseFingerprints(it.readText()) }
+        PositionProvider.create(this, File(filesDir, "position-traces")) {
+            Log.e("SensorTeam", "Could not save positioning CSV", it)
         }
     }
     private lateinit var mapView: WebView
@@ -138,10 +137,7 @@ class MainActivity : Activity() {
             locate()
         } else {
             permissionPending = true
-            requestPermissions(
-                arrayOf(Manifest.permission.ACCESS_FINE_LOCATION, Manifest.permission.ACCESS_COARSE_LOCATION),
-                LOCATION_PERMISSION_REQUEST,
-            )
+            requestPermissions(PositionProvider.REQUIRED_PERMISSIONS, LOCATION_PERMISSION_REQUEST)
         }
     }
 
@@ -172,7 +168,9 @@ class MainActivity : Activity() {
         locateButton.isEnabled = !waitingForMap && export == null
         when (result) {
             is PositionResult.Success -> {
-                val (u, v) = result.position
+                // eng5_LOCAL_PENDING x/z are 1F SVG viewBox units.
+                val u = result.position.position.x
+                val v = result.position.position.z
                 mapView.evaluateJavascript("window.drawPosition($u, $v)", null)
                 export?.let(::offerExport)
             }
