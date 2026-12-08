@@ -5,6 +5,8 @@ plugins {
 }
 
 android {
+    // Keep field scans in one repository location and package them only for debug replay.
+    sourceSets["debug"].assets.srcDir(rootProject.file("sensor-data/position-traces/2026-12-08"))
     namespace = "com.example.campusindoornavigation"
     compileSdk = 37
 
