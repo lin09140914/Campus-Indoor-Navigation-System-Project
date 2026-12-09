@@ -74,7 +74,15 @@ data class RouteSvgTransform(val originX:Double,val originZ:Double,val scale:Dou
     init { require(listOf(originX,originZ,scale,rotationDeg).all { it.isFinite() } && scale>0) }
 }
 data class RouteFloorSvg(val floor:Int,val svg:String,val transform:RouteSvgTransform?=null)
-private class FloorGeometry(val walls:List<Poly>,val regions:List<Poly>) {
+private data class RoomOpening(val roomId:String,val a:P,val b:P,val tolerance:Double) {
+    fun contains(p:P):Boolean {
+        val d=b-a; val length=d.norm()
+        return length>0.0 && abs(d.cross(p-a))/length<=tolerance &&
+            (p-a).dot(d)/length in -tolerance..(length+tolerance)
+    }
+}
+private class FloorGeometry(val walls:List<Poly>,val regions:List<Poly>,
+    val rooms:Map<String,List<Poly>>,val openings:List<RoomOpening>) {
     fun clear(a:P,b:P)=walls.none { it.hits(a,b) }
     fun walkable(a:P,b:P)=clear(a,b) && covered(a,b,regions)
 }
@@ -96,6 +104,24 @@ class RouteGeometry private constructor(private val graph:RouteGraph,private val
         return nodes.asSequence().filter { it.floor==position.floor }
             .sortedWith(compareBy<RouteNode> { hypot(it.x-p.x,it.z-p.z) }.thenBy { it.id })
             .firstOrNull { floor.walkable(p,P(it.x,it.z)) }
+    }
+    internal fun validPosition(position:RoutePosition):Boolean {
+        val f=floors[position.floor] ?: return false
+        val p=P(position.x,position.z)
+        return f.walkable(p,p)
+    }
+    /** Fallback: only a declared opening belonging to the unique containing room.
+     * Do not snap to another room through a wall. The unmodelled in-room path is not rendered.
+     */
+    internal fun matchRoomDoor(position:RoutePosition,nodes:Collection<RouteNode>):RouteNode? {
+        val f=floors[position.floor] ?: return null
+        val p=P(position.x,position.z)
+        if (!f.walkable(p,p)) return null
+        val room=f.rooms.entries.filter { (_,polys)->polys.any { it.contains(p) } }.singleOrNull()?.key ?: return null
+        val openings=f.openings.filter { it.roomId==room }
+        return nodes.asSequence().filter { it.floor==position.floor && it.type=="door" }
+            .filter { n -> val q=P(n.x,n.z); f.clear(q,q) && openings.any { it.contains(q) } }
+            .minWithOrNull(compareBy<RouteNode>{hypot(it.x-p.x,it.z-p.z)}.thenBy{it.id})
     }
     companion object {
         /** Supports current explicit M/L/H/V/Z wall polygons, polygon and rect.
@@ -123,14 +149,17 @@ class RouteGeometry private constructor(private val graph:RouteGraph,private val
                 val theta=Math.toRadians(tr.rotationDeg); val cs=cos(theta); val sn=sin(theta)
                 fun convert(p:P):P { val u=p.x-vb[0]; val v=p.z-vb[1]; return P(tr.originX+tr.scale*(u*cs-v*sn),tr.originZ+tr.scale*(u*sn+v*cs)) }
                 val walls=mutableListOf<Poly>(); val regions=mutableListOf<Poly>()
+                val rooms=mutableMapOf<String,MutableList<Poly>>()
+                val openings=mutableListOf<RoomOpening>()
                 require(root.getAttribute("transform").isBlank())
                 for (name in listOf("walls","rooms","corridors","stairs","elevators")) {
                     val layers=children(root).filter { it.getAttribute("id")==name }
                     require(layers.size==1) { "Missing or duplicate SVG layer: $name" }
-                    fun visit(el:Element) {
+                    fun visit(el:Element, inheritedRoom:String?=null) {
+                        val room=if(name=="rooms") el.getAttribute("data-room-id").ifBlank { inheritedRoom ?: "" }.ifBlank { null } else null
                         require(el.getAttribute("transform").isBlank()) { "Unapplied SVG transform" }
                         when (el.localName) {
-                            "g" -> children(el).forEach { visit(it) }
+                            "g" -> children(el).forEach { visit(it,room) }
                             "title","desc","metadata" -> Unit
                             "rect","polygon","path" -> {
                                 val d=el.getAttribute("d")
@@ -149,7 +178,10 @@ class RouteGeometry private constructor(private val graph:RouteGraph,private val
                                 } else shape(el)
                                 val points=raw.map { convert(it) }
                                 val poly=Poly(points)
-                                if (name=="walls") walls.add(poly) else regions.add(poly)
+                                if (name=="walls") walls.add(poly) else {
+                                    regions.add(poly)
+                                    if(room!=null) rooms.getOrPut(room){mutableListOf()}.add(poly)
+                                }
                             }
                             else -> require(name!="walls") { "Unsupported wall element: ${el.localName}" }
                         }
@@ -157,7 +189,25 @@ class RouteGeometry private constructor(private val graph:RouteGraph,private val
                     visit(layers.single())
                 }
                 require(walls.isNotEmpty() && regions.isNotEmpty()) { "Missing wall or walkable geometry" }
-                input.floor to FloorGeometry(walls,regions)
+                // The map declares physical opening coordinates separately from door-leaf graphics.
+                // Unlabelled/malformed openings are deliberately ineligible for fallback.
+                fun readOpenings(el:Element) {
+                    if(el.getAttribute("transform").isNotBlank()) return
+                    val room=el.getAttribute("data-room-id")
+                    val axis=el.getAttribute("data-opening-axis").toIntOrNull()
+                    val fixed=el.getAttribute("data-opening-fixed").toDoubleOrNull()
+                    val lo=el.getAttribute("data-opening-min").toDoubleOrNull()
+                    val hi=el.getAttribute("data-opening-max").toDoubleOrNull()
+                    if(room in rooms && axis in listOf(0,1) && fixed!=null && lo!=null && hi!=null &&
+                        fixed.isFinite() && lo.isFinite() && hi.isFinite() && lo<hi) {
+                        val a=if(axis==0) P(lo,fixed) else P(fixed,lo)
+                        val b=if(axis==0) P(hi,fixed) else P(fixed,hi)
+                        openings.add(RoomOpening(room,convert(a),convert(b),0.001*tr.scale))
+                    }
+                    children(el).forEach { readOpenings(it) }
+                }
+                children(root).filter { it.getAttribute("id")=="doors" }.forEach { readOpenings(it) }
+                input.floor to FloorGeometry(walls,regions,rooms,openings)
             }
             return RouteGeometry(graph,result,omitted,approximated)
         }

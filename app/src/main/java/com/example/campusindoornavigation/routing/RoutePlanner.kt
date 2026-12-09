@@ -25,6 +25,15 @@ data class Route(
     val path: List<RouteNode>, val length: Double, val floors: List<Int>, val transitions: List<RouteTransition>
 )
 
+/** Detailed outcome for UI callers; legacy findRoute still returns Route? . */
+enum class RouteMatchKind { EXACT, DIRECT, ROOM_DOOR }
+enum class RoutePositionError { INVALID_AREA, AMBIGUOUS_NODE, NO_SAFE_MATCH }
+sealed interface RouteSearchResult {
+    data class Success(val route: Route, val matchKind: RouteMatchKind) : RouteSearchResult
+    data class PositionFailure(val reason: RoutePositionError) : RouteSearchResult
+    object NoRoute : RouteSearchResult
+}
+
 private val modes = setOf("any", "stair", "elev")
 private val kinds = setOf("walk", "stair", "elev")
 private val nodeTypes = kinds + "door"
@@ -38,7 +47,10 @@ private fun distance(a: RouteNode, b: RouteNode) = hypot(a.x - b.x, a.z - b.z)
  */
 class RoutePlanner(private val destinations: RouteDestinations, private val allowDraftSvgUnits: Boolean = false,
                    private val geometry: RouteGeometry? = null) {
-    fun findRoute(graph: RouteGraph, start: RouteStart, destinationId: String, mode: String): Route? {
+    fun findRoute(graph: RouteGraph, start: RouteStart, destinationId: String, mode: String): Route? =
+        (findRouteDetailed(graph, start, destinationId, mode) as? RouteSearchResult.Success)?.route
+
+    fun findRouteDetailed(graph: RouteGraph, start: RouteStart, destinationId: String, mode: String): RouteSearchResult {
         require(mode in modes) { "Invalid mode: $mode" }
         geometry?.requireMatches(graph)
         val index = GraphIndex(graph, geometry)
@@ -62,13 +74,25 @@ class RoutePlanner(private val destinations: RouteDestinations, private val allo
         val goal = requireNotNull(locations[destinationId]) { "Unknown destination: $destinationId" }
         val p = start.position
         val exact = index.nodes.values.filter { it.floor == p.floor && it.x == p.x && it.z == p.z }
-        if (exact.size > 1) return null
-        val source = exact.singleOrNull() ?: geometry?.match(p,index.nodes.values) ?: return null
-        // Exact on-node starts are trusted Graph anchors, but known walls are never ignored.
-        if (geometry != null && !geometry.clear(source,source)) return null
-        val route = index.search(graph, source.id, goal.nodeId, mode) ?: return null
+        if (exact.size > 1) return RouteSearchResult.PositionFailure(RoutePositionError.AMBIGUOUS_NODE)
+        val anchored = exact.singleOrNull()
+        val direct = if (anchored == null) geometry?.match(p,index.nodes.values) else null
+        if (anchored != null && geometry != null && !geometry.clear(anchored,anchored))
+            return RouteSearchResult.PositionFailure(RoutePositionError.INVALID_AREA)
+        if (anchored == null && geometry != null && !geometry.validPosition(p))
+            return RouteSearchResult.PositionFailure(RoutePositionError.INVALID_AREA)
+        val door = if (anchored == null && direct == null) geometry?.matchRoomDoor(p,index.nodes.values) else null
+        val source = anchored ?: direct ?: door
+            ?: return RouteSearchResult.PositionFailure(RoutePositionError.NO_SAFE_MATCH)
+        val matchKind = when {
+            anchored != null -> RouteMatchKind.EXACT
+            direct != null -> RouteMatchKind.DIRECT
+            else -> RouteMatchKind.ROOM_DOOR
+        }
+        // A room-door match is a snap, not proof of a traversable straight line from the sensor point.
+        val route = index.search(graph, source.id, goal.nodeId, mode) ?: return RouteSearchResult.NoRoute
         check(RouteValidator.isValid(graph,route,source.id,goal.nodeId,mode)) { "Invalid reconstructed Route" }
-        return route
+        return RouteSearchResult.Success(route,matchKind)
     }
 }
 
