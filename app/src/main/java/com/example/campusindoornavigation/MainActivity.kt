@@ -188,6 +188,8 @@ fun NavigationScreen(onRequestChange: (NavigationRequest?) -> Unit = {}) {
             }
         }
 
+        LocationPanel()
+
         Text(
             request?.toJson() ?: "請先選擇目的地 Please choose a destination"
         )
