@@ -4,6 +4,8 @@ import android.os.Bundle
 import android.util.Log
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
+import androidx.compose.foundation.horizontalScroll
+import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -23,6 +25,7 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.saveable.rememberSaveable
@@ -43,7 +46,7 @@ data class Destination(val id: String, val name: String, val floor: Int)
 
 // The two values the UI chooses for findRoute(graph, start, destination_id, mode).
 // destinationId is the Location id (for example L_A125), not the Graph node ID.
-data class NavigationRequest(val destinationId: String, val mode: String) {
+data class NavigationRequest(val destinationId: String, val mode: String, val startFloor: Int = 1) {
     fun toJson(): String = buildJsonObject {
         put("destination_id", destinationId)
         put("mode", mode)
@@ -72,7 +75,8 @@ class MainActivity : ComponentActivity() {
     }
 }
 
-// Reads app/src/main/assets/destinations.json
+internal fun floorLabel(floor: Int) = if (floor == 5) "RF（5F）" else "${floor}F"
+
 private fun parseDestinations(text: String): List<Destination> =
     Json.parseToJsonElement(text).jsonObject.getValue("locations").jsonArray.map {
         val item = it.jsonObject
@@ -86,9 +90,10 @@ private fun parseDestinations(text: String): List<Destination> =
 @Composable
 fun NavigationScreen(onRequestChange: (NavigationRequest?) -> Unit = {}) {
     val context = LocalContext.current
-    val destinations = remember {
+    var selectedFloor by rememberSaveable { mutableIntStateOf(1) }
+    val destinations = remember(context) {
         runCatching {
-            val text = context.assets.open("destinations.json")
+            val text = context.assets.open("navigation/destinations.json")
                 .bufferedReader().use { it.readText() }
             parseDestinations(text)
         }.getOrDefault(emptyList())
@@ -97,8 +102,10 @@ fun NavigationScreen(onRequestChange: (NavigationRequest?) -> Unit = {}) {
     var selectedId by rememberSaveable { mutableStateOf<String?>(null) }
     var mode by rememberSaveable { mutableStateOf("any") }
     var menuOpen by remember { mutableStateOf(false) }
+    var startFloor by rememberSaveable { mutableIntStateOf(1) }
+    var destinationFloor by remember { mutableIntStateOf(1) }
     val selected = destinations.find { it.id == selectedId }
-    val request = selected?.let { NavigationRequest(destinationId = it.id, mode = mode) }
+    val request = selected?.let { NavigationRequest(it.id, mode, startFloor) }
 
     LaunchedEffect(request) { onRequestChange(request) }
 
@@ -107,6 +114,22 @@ fun NavigationScreen(onRequestChange: (NavigationRequest?) -> Unit = {}) {
         verticalArrangement = Arrangement.spacedBy(12.dp)
     ) {
         Text("校園室內導航", style = MaterialTheme.typography.headlineSmall)
+
+        Text("顯示樓層 Floor")
+        Row(Modifier.horizontalScroll(rememberScrollState()), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+            for (floor in 1..5) {
+                FilterChip(
+                    selected = selectedFloor == floor,
+                    onClick = {
+                        if (selectedFloor != floor) {
+                            menuOpen = false
+                            selectedFloor = floor
+                        }
+                    },
+                    label = { Text(floorLabel(floor)) }
+                )
+            }
+        }
 
         if (destinations.isEmpty()) {
             Text(
@@ -117,21 +140,35 @@ fun NavigationScreen(onRequestChange: (NavigationRequest?) -> Unit = {}) {
 
         Box {
             OutlinedButton(
-                onClick = { menuOpen = true },
+                onClick = { destinationFloor = selectedFloor; menuOpen = true },
                 enabled = destinations.isNotEmpty(),
                 modifier = Modifier.fillMaxWidth().heightIn(min = 48.dp)
             ) {
-                Text(selected?.let { "${it.floor}F  ${it.name}" } ?: "選擇目的地 Destination")
+                Text(selected?.let { "${floorLabel(it.floor)}  ${it.name}" } ?: "選擇目的地 Destination")
             }
             DropdownMenu(
                 expanded = menuOpen,
                 onDismissRequest = { menuOpen = false },
                 modifier = Modifier.heightIn(max = 360.dp)
             ) {
-                destinations.forEach { place ->
+                if (selected != null) {
+                    DropdownMenuItem(text = { Text("清除路線 Clear route") }, onClick = {
+                        selectedId = null
+                        menuOpen = false
+                    })
+                }
+                Row(Modifier.horizontalScroll(rememberScrollState())) {
+                    for (floor in 1..5) {
+                        FilterChip(selected = destinationFloor == floor,
+                            onClick = { destinationFloor = floor },
+                            label = { Text("到 " + floorLabel(floor)) })
+                    }
+                }
+                destinations.filter { it.floor == destinationFloor }.forEach { place ->
                     DropdownMenuItem(
-                        text = { Text("${place.floor}F  ${place.name}") },
+                        text = { Text("${floorLabel(place.floor)}  ${place.name}") },
                         onClick = {
+                            startFloor = selectedFloor
                             selectedId = place.id
                             menuOpen = false
                         }
@@ -155,6 +192,6 @@ fun NavigationScreen(onRequestChange: (NavigationRequest?) -> Unit = {}) {
             request?.toJson() ?: "請先選擇目的地 Please choose a destination"
         )
 
-        FloorMap(Modifier.fillMaxWidth().weight(1f))
+        FloorMap(Modifier.fillMaxWidth().weight(1f), request, selectedFloor)
     }
 }

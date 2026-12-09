@@ -63,7 +63,7 @@ function stroke(path, y, material, parent) {
   parent.add(lines);
 }
 
-// Each list selects the riser marks of one flight in this particular drawing.
+// Each list selects the riser marks of one flight in the 1F drawing.
 // Break marks, arrows and perimeter lines stay as flat drafting details.
 const flights = {
   'STAIR-A': [[2,3,4,5,6,7,8,21,22,23], [19,18,17,16,15,14,13,12,11,10]],
@@ -72,12 +72,30 @@ const flights = {
   'STAIR-WEST-ANNEX': [[3,4,5,6,7,8,9,22,23,24], [20,19,18,17,16,15,14,13,12,11]],
 };
 
+// Upper floors retain the original drawing's path numbers. The middle A-west
+// flight has a broken riser symbol; count its two fragments as a single step.
+const upperFlights = {
+  'F2-STAIR-A-EAST': [[404,405,406,407,408,409,410,426,427,428], [424,423,422,421,420,419,418,417,416,415]],
+  'F2-STAIR-A-WEST': [[504,505,506,507,508,509], [510,511,512,513,514,515,517,518,519,520], [526,525,524,523,522,521]],
+  'F2-STAIR-B-WEST': [[345,346,347,348,349,350,351], [3100,3099,3098,3097,3096,3095,3094,3093,3092]],
+  'F3-STAIR-A-EAST': [[157,158,159,160,161,162,163,179,180,181], [177,176,175,174,173,172,171,170,169,168]],
+  'F3-STAIR-A-WEST': [[254,255,256,257,258,259], [260,261,262,263,264,265,267,268,269,270], [276,275,274,273,272,271]],
+  'F3-STAIR-B-WEST': [[98,99,100,101,102,103,104], [3350,3349,3348,3347,3346,3345,3344,3343,3342]],
+  'F4-STAIR-A-EAST': [[102,103,104,105,106,107,108,124,125,126], [122,121,120,119,118,117,116,115,114,113]],
+  'F4-STAIR-A-WEST': [[193,194,195,196,197,198], [199,200,201,202,203,204,206,207,208,209], [215,214,213,212,211,210]],
+  'F4-STAIR-B-WEST': [[46,47,48,49,50,51,52], [3156,3155,3154,3153,3152,3151,3150,3149,3148]],
+  'F5-STAIR-A-EAST': [[60,61,62,63,64,65,66,81,82], [79,78,77,76,75,74,73,72,71]],
+  'F5-STAIR-A-WEST': [[281,282,283,284,285,286], [287,288,289,290,291,292,294,295,296,297], [303,302,301,300,299,298]],
+  'F5-STAIR-B-WEST': [[14,15,16,17,18,19,20,21,22], [397,396,395,394,393,392,391,390,389]],
+};
+
 function stairTreads(source, paths, parent) {
-  const runs = flights[source.dataset.connectorId] ?? [];
+  const upper = upperFlights[source.dataset.nodeId];
+  const runs = upper ?? flights[source.dataset.connectorId] ?? [];
   const footprint = source.querySelector('rect');
   const riserTops = new Map();
   for (const marks of runs) {
-    const edges = marks.map(n => paths.get(source.id + '-detail-' + String(n).padStart(3, '0')));
+    const edges = marks.map(n => paths.get(upper ? 'detail-path'+n : source.id + '-detail-' + String(n).padStart(3, '0')));
     if (edges.some(edge => !edge)) continue;
     const segments = edges.map(edge => edge.subPaths[0].getPoints(1));
     const [a, b] = segments[0];
@@ -110,6 +128,9 @@ export function buildFloor(svg) {
   const paths = new Map(loaded.map(path => [path.userData.node.id, path]));
   const root = group(xml.id);
   root.userData = {
+    floor: Number(xml.dataset.floor), buildingId: xml.dataset.buildingId,
+    floorLabel: xml.dataset.floorLabel ?? xml.dataset.floor + 'F',
+    elevatorReachability: xml.dataset.elevatorReachability,
     mapVersion: xml.dataset.mapVersion, coordinateStatus: xml.dataset.coordinateStatus,
     coordinateMapping: 'world X = SVG x; world Z = SVG y; world Y = height; one unit per SVG unit',
     illustrativeDimensions: dimensions,
@@ -160,7 +181,9 @@ export function buildFloor(svg) {
     for (const source of layer(key).children) {
       const parent = group(source.id, layers[key]);
       parent.userData = { ...source.dataset };
-      solid(paths.get(source.querySelector('rect').id), dimensions.slabDepth + 0.1, 0.1, materials[key], parent);
+      for (const footprint of source.querySelectorAll('rect')) {
+        solid(paths.get(footprint.id), dimensions.slabDepth + 0.1, 0.1, materials[key], parent);
+      }
       const details = [...source.querySelectorAll('path')];
       if (key === 'stairs') {
         const riserTops = stairTreads(source, paths, parent);
@@ -178,7 +201,13 @@ export function buildFloor(svg) {
     }
   }
   for (const node of layer('fixtures')?.children ?? []) {
+    // Registration marks identify survey coordinates, not physical fixtures.
+    if (['registration-control-point','coordinate-reference'].includes(node.dataset.role)) continue;
     const path = paths.get(node.id);
+    if (path.userData.style.fill === 'none') {
+      stroke(path, 0.19, ink, layers.fixtures);
+      continue;
+    }
     const geometry = new THREE.ShapeGeometry(SVGLoader.createShapes(path), 12);
     if (!geometry.index?.count) {
       // Zero-area filled symbols have no visible surface in the source either.

@@ -12,7 +12,7 @@
   },
   "source": {
     "path": "data/svg/floor-1.svg",
-    "sha256": "9591dd78aad71d3bedee824306db61b8a00d2ebfc3744f955b5cf6fb322330d2",
+    "sha256": "97e837f9e98abfab1d5aed0b95c3e3c559da15c18ff30ce3b225f3bf22f89a91",
     "viewBox": [
       0,
       0,
@@ -1914,7 +1914,7 @@
   ],
   "coordinateRevision": "svg-page-no-browser-margin-v1",
   "buildingId": "eng5",
-  "mapVersion": "2026-12-02-eng5-origin-draft2",
+  "mapVersion": "2026-12-05-eng5-node-dedup-draft1",
   "coordinateSystemId": "eng5_LOCAL_PENDING",
   "svgTransform": {
     "origin_x_m": 0,

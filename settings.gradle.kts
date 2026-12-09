@@ -16,3 +16,6 @@ dependencyResolutionManagement {
 
 rootProject.name = "CampusIndoorNavigation"
 include(":app")
+include(":sensor-team")
+include(":fingerprint-localization")
+project(":fingerprint-localization").projectDir = file("sensor-team/fingerprint-localization")

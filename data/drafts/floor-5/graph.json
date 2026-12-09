@@ -1,0 +1,574 @@
+{
+  "building_id": "eng5",
+  "map_version": "2026-12-05-eng5-node-dedup-draft1",
+  "coordinate_system_id": "eng5_LOCAL_PENDING",
+  "building_id_status": "provisional",
+  "unit": "svg-unit",
+  "status": "draft",
+  "floor": 5,
+  "measurement_policy": {
+    "status": "deferred_by_user",
+    "current_scope": "svg_graph_structure_and_correspondence",
+    "distance_unit": "svg-unit",
+    "deferred_items": [
+      "metric_scale",
+      "site_registration",
+      "floor_elevation",
+      "actual_wall_thickness"
+    ]
+  },
+  "source": {
+    "path": "data/svg/floor-5.svg",
+    "sha256": "49c78c20d1d5d0536a07c99795d42fa112899cb6087d4324fb6860f69942ca0e",
+    "layers": [
+      "corridors",
+      "rooms",
+      "walls",
+      "stairs",
+      "elevators",
+      "doors",
+      "fixtures",
+      "nav-anchors",
+      "labels"
+    ],
+    "view_box": [
+      0,
+      0,
+      1122.6667,
+      793.62665
+    ]
+  },
+  "svg_transform": {
+    "origin_x_m": null,
+    "origin_z_m": null,
+    "scale_m_per_svg_unit": null,
+    "rotation_deg": 0
+  },
+  "draft_transform": {
+    "origin_u_svg": 0.24,
+    "origin_v_svg": -0.24,
+    "rotation_deg": 0,
+    "unit": "svg-unit"
+  },
+  "coordinate_reference": {
+    "reference_id": "ENG5_ORIGIN_F1_VIEWBOX_TOP_LEFT",
+    "status": "origin_defined_scale_pending",
+    "registry_path": "data/drafts/eng5-upper-floors-coordinate-reference.json",
+    "definition_path": "docs/maps/eng5-floors4-5-draft.md"
+  },
+  "vertical_access": {
+    "floor": 5,
+    "status": "pending_site_confirmation",
+    "elevator_reachability": "unknown",
+    "cross_floor_enabled": false,
+    "reason": "RF 圖號 29-6 僅見虛線井道與電梯機房，無法判定實際停靠樓層；使用者於 2026-12-05 確認尚未現勘，暫停跨層接入 RF。",
+    "evidence": [
+      "原始 PDF 第 6 頁／圖號 29-6（RF）",
+      "2026-12-05 使用者回覆：尚未確認，先標記待現勘並禁止跨層接入 RF"
+    ],
+    "required_confirmation": [
+      "東／西側各座電梯實際可停靠樓層",
+      "RF 乘客門與候梯平台位置",
+      "可用入口及門禁狀態",
+      "各樓層是否為同一座電梯"
+    ]
+  },
+  "review": {
+    "status": "needs-site-review",
+    "issues": [
+      "使用者確認 floor=5 對應 PDF RF 屋頂層，保留 RF 名稱；不是一般 5F 教室平面。",
+      "西側與東側為兩個分離的圖面區域，沒有依據可補造橫向通道。",
+      "RF 電梯實際停靠能力未知；底圖未能確認入口，待現勘前不建立電梯節點或任何跨層接入 RF。",
+      "圖面相對 1F 約右移 .24、上移 .24 SVG 單位；控制牆角另有 .08 單位製圖差異，以 .1 單位容差記錄，現場仍待核對。",
+      "比例、樓高及實際牆厚未測；ID eng5 暫用。",
+      "樓梯／電梯皆未配對同座，不建跨樓層邊。"
+    ],
+    "omitted": [
+      "消防設備原圖符號及圖例不納入導航目的地。",
+      "未標房號或無確認入口的區域保留 SVG，不臆造房號／路線。"
+    ]
+  },
+  "nodes": [
+    {
+      "id": "F5-C-001",
+      "x": 111.76,
+      "z": 235.24,
+      "floor": 5,
+      "type": "walk",
+      "role": "corridor",
+      "label": "走廊轉折／投影點"
+    },
+    {
+      "id": "F5-C-002",
+      "x": 111.76,
+      "z": 304.907,
+      "floor": 5,
+      "type": "walk",
+      "role": "corridor",
+      "label": "走廊轉折／投影點"
+    },
+    {
+      "id": "F5-C-003",
+      "x": 892.48,
+      "z": 264.34700000000004,
+      "floor": 5,
+      "type": "walk",
+      "role": "corridor",
+      "label": "走廊轉折／投影點"
+    },
+    {
+      "id": "F5-C-004",
+      "x": 892.48,
+      "z": 322.427,
+      "floor": 5,
+      "type": "walk",
+      "role": "corridor",
+      "label": "走廊轉折／投影點"
+    },
+    {
+      "id": "F5-C-005",
+      "x": 892.48,
+      "z": 480.24,
+      "floor": 5,
+      "type": "walk",
+      "role": "corridor",
+      "label": "走廊轉折／投影點"
+    },
+    {
+      "id": "F5-C-006",
+      "x": 894.88,
+      "z": 480.24,
+      "floor": 5,
+      "type": "walk",
+      "role": "corridor",
+      "label": "走廊轉折／投影點"
+    },
+    {
+      "id": "F5-C-007",
+      "x": 894.88,
+      "z": 500.24,
+      "floor": 5,
+      "type": "walk",
+      "role": "corridor",
+      "label": "走廊轉折／投影點"
+    },
+    {
+      "id": "F5-C-008",
+      "x": 881.76,
+      "z": 500.24,
+      "floor": 5,
+      "type": "walk",
+      "role": "corridor",
+      "label": "走廊轉折／投影點"
+    },
+    {
+      "id": "F5-C-009",
+      "x": 881.76,
+      "z": 562.427,
+      "floor": 5,
+      "type": "walk",
+      "role": "corridor",
+      "label": "走廊轉折／投影點"
+    },
+    {
+      "id": "F5-C-010",
+      "x": 110.08,
+      "z": 235.24,
+      "floor": 5,
+      "type": "walk",
+      "role": "corridor",
+      "label": "走廊轉折／投影點"
+    },
+    {
+      "id": "F5-C-011",
+      "x": 832.76,
+      "z": 264.34700000000004,
+      "floor": 5,
+      "type": "walk",
+      "role": "corridor",
+      "label": "走廊轉折／投影點"
+    },
+    {
+      "id": "F5-C-012",
+      "x": 832.76,
+      "z": 555.147,
+      "floor": 5,
+      "type": "walk",
+      "role": "corridor",
+      "label": "走廊轉折／投影點"
+    },
+    {
+      "id": "F5-C-013",
+      "x": 866.4,
+      "z": 264.34700000000004,
+      "floor": 5,
+      "type": "walk",
+      "role": "corridor",
+      "label": "走廊轉折／投影點"
+    },
+    {
+      "id": "F5-C-014",
+      "x": 111.76,
+      "z": 282.24,
+      "floor": 5,
+      "type": "walk",
+      "role": "corridor",
+      "label": "走廊轉折／投影點"
+    },
+    {
+      "id": "F5-C-015",
+      "x": 111.76,
+      "z": 290.24,
+      "floor": 5,
+      "type": "walk",
+      "role": "corridor",
+      "label": "走廊轉折／投影點"
+    },
+    {
+      "id": "F5-C-016",
+      "x": 854.76,
+      "z": 555.147,
+      "floor": 5,
+      "type": "walk",
+      "role": "corridor",
+      "label": "走廊轉折／投影點"
+    },
+    {
+      "id": "F5-C-017",
+      "x": 854.76,
+      "z": 562.427,
+      "floor": 5,
+      "type": "walk",
+      "role": "corridor",
+      "label": "走廊轉折／投影點"
+    },
+    {
+      "id": "F5-C-018",
+      "x": 866.4,
+      "z": 562.427,
+      "floor": 5,
+      "type": "walk",
+      "role": "corridor",
+      "label": "走廊轉折／投影點"
+    },
+    {
+      "id": "F5-RF-A-WEST-ROOM",
+      "x": 85.60000000000001,
+      "z": 193.947,
+      "floor": 5,
+      "type": "walk",
+      "role": "room",
+      "label": "RF 西側未命名房間（暫編）",
+      "source_label": "未命名房間",
+      "temporary_id": true,
+      "note": "RF 原圖無正式房號；暫編目的地，門與通行權限待確認。"
+    },
+    {
+      "id": "F5-RF-A-WEST-ROOM#door",
+      "x": 110.08,
+      "z": 222.267,
+      "floor": 5,
+      "type": "door",
+      "role": "door",
+      "label": "RF 西側未命名房間（暫編） 門口"
+    },
+    {
+      "id": "F5-RF-MACHINE",
+      "x": 889.76,
+      "z": 210.24,
+      "floor": 5,
+      "type": "walk",
+      "role": "room",
+      "label": "RF 電梯機房（通行待確認）",
+      "source_label": "電梯機房",
+      "temporary_id": true,
+      "note": "RF 原圖無正式房號；暫編目的地，門與通行權限待確認。"
+    },
+    {
+      "id": "F5-RF-MACHINE#door",
+      "x": 892.48,
+      "z": 257.627,
+      "floor": 5,
+      "type": "door",
+      "role": "door",
+      "label": "RF 電梯機房（通行待確認） 門口"
+    },
+    {
+      "id": "F5-RF-EXIT-A-W",
+      "x": 121.44000000000001,
+      "z": 304.907,
+      "floor": 5,
+      "type": "door",
+      "role": "entrance",
+      "label": "RF 西側屋頂門（用途待確認）",
+      "note": "依圖面門扇判讀的出入口，開放狀態待現勘。"
+    },
+    {
+      "id": "F5-RF-EXIT-A-E",
+      "x": 810.48,
+      "z": 264.34700000000004,
+      "floor": 5,
+      "type": "door",
+      "role": "entrance",
+      "label": "RF 東側樓梯旁屋頂門（用途待確認）",
+      "note": "依圖面門扇判讀的出入口，開放狀態待現勘。"
+    },
+    {
+      "id": "F5-RF-EXIT-B-W",
+      "x": 810.48,
+      "z": 555.147,
+      "floor": 5,
+      "type": "door",
+      "role": "entrance",
+      "label": "RF B棟屋頂門（用途待確認）",
+      "note": "依圖面門扇判讀的出入口，開放狀態待現勘。"
+    },
+    {
+      "id": "F5-STAIR-A-EAST",
+      "x": 832.76,
+      "z": 280.24,
+      "floor": 5,
+      "type": "stair",
+      "role": "stair",
+      "label": "RF A棟東側樓梯（候選）",
+      "note": "只建本層候選接點；西側平台入口及跨層同座關係未確認。",
+      "connector_status": "same-shaft-and-site-access-unconfirmed"
+    },
+    {
+      "id": "F5-STAIR-A-WEST",
+      "x": 89.76,
+      "z": 282.24,
+      "floor": 5,
+      "type": "stair",
+      "role": "stair",
+      "label": "RF A棟西側樓梯外側平台（入口待確認）",
+      "note": "只建本層候選接點；西側平台入口及跨層同座關係未確認。",
+      "connector_status": "same-shaft-and-site-access-unconfirmed"
+    },
+    {
+      "id": "F5-STAIR-B-WEST",
+      "x": 832.76,
+      "z": 532.24,
+      "floor": 5,
+      "type": "stair",
+      "role": "stair",
+      "label": "RF B棟西側樓梯（候選）",
+      "note": "只建本層候選接點；西側平台入口及跨層同座關係未確認。",
+      "connector_status": "same-shaft-and-site-access-unconfirmed"
+    }
+  ],
+  "edges": [
+    {
+      "a": "F5-C-001",
+      "b": "F5-C-014",
+      "w": 47,
+      "kind": "walk"
+    },
+    {
+      "a": "F5-C-014",
+      "b": "F5-C-015",
+      "w": 8,
+      "kind": "walk"
+    },
+    {
+      "a": "F5-C-015",
+      "b": "F5-C-002",
+      "w": 14.666999999999973,
+      "kind": "walk"
+    },
+    {
+      "a": "F5-C-003",
+      "b": "F5-C-004",
+      "w": 58.079999999999984,
+      "kind": "walk"
+    },
+    {
+      "a": "F5-C-004",
+      "b": "F5-C-005",
+      "w": 157.813,
+      "kind": "walk"
+    },
+    {
+      "a": "F5-C-005",
+      "b": "F5-C-006",
+      "w": 2.3999999999999773,
+      "kind": "walk"
+    },
+    {
+      "a": "F5-C-006",
+      "b": "F5-C-007",
+      "w": 20,
+      "kind": "walk"
+    },
+    {
+      "a": "F5-C-007",
+      "b": "F5-C-008",
+      "w": 13.120000000000005,
+      "kind": "walk"
+    },
+    {
+      "a": "F5-C-008",
+      "b": "F5-C-009",
+      "w": 62.18700000000001,
+      "kind": "walk"
+    },
+    {
+      "a": "F5-RF-A-WEST-ROOM",
+      "b": "F5-RF-A-WEST-ROOM#door",
+      "w": 37.433845648022846,
+      "kind": "walk"
+    },
+    {
+      "a": "F5-RF-MACHINE",
+      "b": "F5-RF-MACHINE#door",
+      "w": 47.46499941009165,
+      "kind": "walk"
+    },
+    {
+      "a": "F5-RF-A-WEST-ROOM#door",
+      "b": "F5-C-010",
+      "w": 12.973000000000013,
+      "kind": "walk"
+    },
+    {
+      "a": "F5-C-010",
+      "b": "F5-C-001",
+      "w": 1.6800000000000068,
+      "kind": "walk"
+    },
+    {
+      "a": "F5-RF-MACHINE#door",
+      "b": "F5-C-003",
+      "w": 6.720000000000027,
+      "kind": "walk"
+    },
+    {
+      "a": "F5-RF-EXIT-A-W",
+      "b": "F5-C-002",
+      "w": 9.680000000000007,
+      "kind": "walk"
+    },
+    {
+      "a": "F5-RF-EXIT-A-E",
+      "b": "F5-C-011",
+      "w": 22.279999999999973,
+      "kind": "walk"
+    },
+    {
+      "a": "F5-RF-EXIT-B-W",
+      "b": "F5-C-012",
+      "w": 22.279999999999973,
+      "kind": "walk"
+    },
+    {
+      "a": "F5-STAIR-A-EAST",
+      "b": "F5-C-011",
+      "w": 15.892999999999972,
+      "kind": "walk"
+    },
+    {
+      "a": "F5-C-011",
+      "b": "F5-C-013",
+      "w": 33.639999999999986,
+      "kind": "walk"
+    },
+    {
+      "a": "F5-C-013",
+      "b": "F5-C-003",
+      "w": 26.08000000000004,
+      "kind": "walk"
+    },
+    {
+      "a": "F5-STAIR-A-WEST",
+      "b": "F5-C-014",
+      "w": 22,
+      "kind": "walk"
+    },
+    {
+      "a": "F5-STAIR-B-WEST",
+      "b": "F5-C-012",
+      "w": 22.90700000000004,
+      "kind": "walk"
+    },
+    {
+      "a": "F5-C-012",
+      "b": "F5-C-016",
+      "w": 22,
+      "kind": "walk"
+    },
+    {
+      "a": "F5-C-016",
+      "b": "F5-C-017",
+      "w": 7.279999999999973,
+      "kind": "walk"
+    },
+    {
+      "a": "F5-C-017",
+      "b": "F5-C-018",
+      "w": 11.639999999999986,
+      "kind": "walk"
+    },
+    {
+      "a": "F5-C-018",
+      "b": "F5-C-009",
+      "w": 15.360000000000014,
+      "kind": "walk"
+    }
+  ],
+  "navigation_components": {
+    "status": "drawing-separated-access-unconfirmed",
+    "reason": "RF 原圖西側與東側區域分離，兩區之間屋頂通路未確認。",
+    "groups": [
+      {
+        "id": "RF-west",
+        "terminal_ids": [
+          "F5-RF-A-WEST-ROOM",
+          "F5-STAIR-A-WEST",
+          "F5-RF-EXIT-A-W"
+        ],
+        "node_ids": [
+          "F5-C-001",
+          "F5-C-002",
+          "F5-C-010",
+          "F5-C-014",
+          "F5-C-015",
+          "F5-RF-A-WEST-ROOM",
+          "F5-RF-A-WEST-ROOM#door",
+          "F5-RF-EXIT-A-W",
+          "F5-STAIR-A-WEST"
+        ]
+      },
+      {
+        "id": "RF-east",
+        "terminal_ids": [
+          "F5-RF-MACHINE",
+          "F5-STAIR-A-EAST",
+          "F5-STAIR-B-WEST",
+          "F5-RF-EXIT-A-E",
+          "F5-RF-EXIT-B-W"
+        ],
+        "node_ids": [
+          "F5-C-003",
+          "F5-C-004",
+          "F5-C-005",
+          "F5-C-006",
+          "F5-C-007",
+          "F5-C-008",
+          "F5-C-009",
+          "F5-C-011",
+          "F5-C-012",
+          "F5-C-013",
+          "F5-C-016",
+          "F5-C-017",
+          "F5-C-018",
+          "F5-RF-EXIT-A-E",
+          "F5-RF-EXIT-B-W",
+          "F5-RF-MACHINE",
+          "F5-RF-MACHINE#door",
+          "F5-STAIR-A-EAST",
+          "F5-STAIR-B-WEST"
+        ]
+      }
+    ]
+  }
+}

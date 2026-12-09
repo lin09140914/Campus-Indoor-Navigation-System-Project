@@ -13,6 +13,7 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.key
 import androidx.compose.runtime.mutableIntStateOf
@@ -20,19 +21,25 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.draw.clipToBounds
 import androidx.compose.ui.viewinterop.AndroidView
 import androidx.webkit.WebViewCompat
 import androidx.webkit.WebViewFeature
 import org.json.JSONObject
 import java.io.IOException
+import com.example.campusindoornavigation.routing.*
+import android.content.res.AssetManager
+import kotlinx.coroutines.CancellationException
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.suspendCancellableCoroutine
+import kotlinx.coroutines.withContext
+import kotlin.coroutines.resume
+import java.time.Instant
 
 private const val HOST = "appassets.androidplatform.net"
 private const val ORIGIN = "https://$HOST"
-private const val PAGE = "$ORIGIN/assets/viewer.html?host=android"
-
-// Path relative to viewer.html. The file is app/src/main/assets/data/svg/floor-1.svg
-private const val MAP_PATH = "data/svg/floor-1.svg"
+private const val PAGE = "$ORIGIN/assets/navigation/viewer.html?host=android"
 
 private sealed interface MapState {
     data object Loading : MapState
@@ -40,19 +47,37 @@ private sealed interface MapState {
     data class Failed(val code: String) : MapState
 }
 
+private fun errorHint(code: String) = when (code) {
+    "MAP_MISMATCH" -> "地圖與路線資料版本或座標不符。"
+    "SVG_LOAD_FAILED", "INVALID_SVG", "INVALID_FLOOR" -> "樓層圖資缺少或格式錯誤。"
+    "WEBGL_UNAVAILABLE", "WEBVIEW_TOO_OLD" -> "此 WebView 無法顯示 3D 地圖。"
+    "FLOOR_NOT_LOADED" -> "此路線包含尚未載入的樓層。"
+    "INVALID_NODE", "INVALID_EDGE", "INVALID_ROUTE", "INVALID_GRAPH" -> "路線與路網資料不一致。"
+    else -> "地圖或路線暫時無法顯示。"
+}
+
 // Shows the 3D team's viewer and calls their renderMap().
 @Composable
-fun FloorMap(modifier: Modifier = Modifier) {
+fun FloorMap(modifier: Modifier = Modifier, request: NavigationRequest? = null, floor: Int = 1) {
+    require(floor in 1..5)
     var attempt by remember { mutableIntStateOf(0) }
-    var state by remember { mutableStateOf<MapState>(MapState.Loading) }
+    var state by remember(floor, attempt) { mutableStateOf<MapState>(MapState.Loading) }
+    val assets = LocalContext.current.assets
+    val routing = remember(assets) { lazy { BuildingRouting(assets) } }
+    // Keep the route and its original start when only the displayed floor changes.
+    val plannedRoute = remember(routing, request) { lazy { request?.let { routing.value.route(it) } ?: "null" } }
+    var routeStatus by remember(request, floor, attempt) { mutableStateOf("") }
+    val startFloor = request?.startFloor ?: floor
+    val startLabel = if (startFloor == 1) "1F 西側入口" else "${floorLabel(startFloor)} 西側對外門"
+    val mapHint = "示範起點：$startLabel。可在目的地選單選擇樓層。"
 
     Column(modifier) {
         when (val current = state) {
             MapState.Loading -> Text("地圖載入中 Loading map…")
-            MapState.Ready -> Text("1F 草稿地圖 Draft map（單指旋轉，雙指縮放）")
+            MapState.Ready -> Text(routeStatus.ifEmpty { mapHint })
             is MapState.Failed -> {
                 Text(
-                    "地圖無法顯示，請按重試。\nThe map could not be shown. Please retry. (${current.code})",
+                    "${errorHint(current.code)}請按重試。（${current.code}）",
                     color = MaterialTheme.colorScheme.error
                 )
                 OutlinedButton(onClick = {
@@ -62,19 +87,87 @@ fun FloorMap(modifier: Modifier = Modifier) {
             }
         }
 
-        // A new key creates a new WebView when the user retries.
-        key(attempt) {
+        // Each floor loads its own SVG; retry also creates a fresh WebView.
+        key(floor, attempt) {
+            var webView by remember { mutableStateOf<WebView?>(null) }
+            LaunchedEffect(webView, state, request, floor) {
+                val view = webView ?: return@LaunchedEffect
+                if (state != MapState.Ready) return@LaunchedEffect
+                try {
+                    view.showRoute("null", "null", floor)
+                    if (request == null) return@LaunchedEffect
+                    val (route, graph) = withContext(Dispatchers.IO) {
+                        plannedRoute.value to routing.value.graphJson
+                    }
+                    val display = view.showRoute(route, graph, floor)
+                    routeStatus = when {
+                        route == "null" && startFloor == 5 && request.destinationId in routing.value.roofDestinations ->
+                            "RF 西側起點到此目的地無可達路線，屋頂東西區分開。"
+                        route == "null" -> "沒有可達路線 No route（起點：$startLabel）"
+                        !display.getBoolean("on_route") -> "此樓層沒有路線段（起點：$startLabel）"
+                        else -> {
+                            val transfers = display.getJSONArray("transfers")
+                            val steps = (0 until transfers.length()).map {
+                                val step = transfers.getJSONObject(it)
+                                val kind = if (step.getString("kind") == "stair") "紫色三角樓梯" else "綠色圓環電梯"
+                                val from = step.getInt("from_floor")
+                                val to = step.getInt("to_floor")
+                                if (from == floor) "$kind 前往 ${floorLabel(to)}" else "$kind 由 ${floorLabel(from)} 抵達"
+                            }
+                            (listOf("示範起點：$startLabel") + steps).joinToString(" · ")
+                        }
+                    }
+                } catch (cancelled: CancellationException) {
+                    throw cancelled
+                } catch (error: Exception) {
+                    val reason = error.message ?: "RENDER_FAILED"
+                    routeStatus = "${errorHint(reason)}（$reason）"
+                }
+            }
             AndroidView(
                 modifier = Modifier.fillMaxWidth().weight(1f).clipToBounds(),
-                factory = { context -> createMapWebView(WebView(context)) { state = it } },
+                factory = { context -> createMapWebView(WebView(context), floor) { state = it }.also { webView = it } },
                 onRelease = { it.destroy() }
             )
         }
     }
 }
 
+private class BuildingRouting(assets: AssetManager) {
+    private val directory = "navigation"
+    val graphJson = assets.open("$directory/graph.json").bufferedReader().use { it.readText() }
+    private val graph = RouteJson.decodeGraph(graphJson)
+    private val destinations = assets.open("$directory/destinations.json").bufferedReader().use { RouteJson.decodeDestinations(it.readText()) }
+    private val planner = RoutePlanner(destinations, allowDraftSvgUnits = true)
+    val roofDestinations = destinations.locations.filter { it.floor == 5 }.map { it.id }.toSet()
+
+    fun route(request: NavigationRequest): String {
+        val floor = request.startFloor
+        val startId = when (floor) {
+            1 -> "ENTRANCE-A-W"
+            5 -> "F5-RF-EXIT-A-W"
+            else -> "F${floor}-EXIT-A-W"
+        }
+        val entrance = graph.nodes.single { it.id == startId && it.floor == floor }
+        val start = RouteStart(graph.buildingId, graph.mapVersion, graph.coordinateSystemId,
+            RoutePosition(entrance.x, entrance.z, entrance.floor), 1.0, Instant.now().toString())
+        return RouteJson.encodeRoute(planner.findRoute(graph, start, request.destinationId, request.mode))
+    }
+}
+
+private suspend fun WebView.showRoute(route: String, graph: String, floor: Int): JSONObject {
+    val script = "window.renderRoute(JSON.parse(" + JSONObject.quote(route) + "), JSON.parse(" +
+        JSONObject.quote(graph) + "), window.floorScene, {active_floor:$floor})"
+    val response = suspendCancellableCoroutine<String> { pending ->
+        evaluateJavascript(script) { value -> if (pending.isActive) pending.resume(value ?: "null") }
+    }
+    val result = JSONObject(response)
+    check(result.optString("status") == "success") { result.optJSONObject("error")?.optString("code") ?: "RENDER_FAILED" }
+    return result
+}
+
 @SuppressLint("SetJavaScriptEnabled", "RequiresFeature")
-private fun createMapWebView(webView: WebView, onState: (MapState) -> Unit): WebView {
+private fun createMapWebView(webView: WebView, floor: Int, onState: (MapState) -> Unit): WebView {
     webView.layoutParams = ViewGroup.LayoutParams(
         ViewGroup.LayoutParams.MATCH_PARENT,
         ViewGroup.LayoutParams.MATCH_PARENT
@@ -107,8 +200,8 @@ private fun createMapWebView(webView: WebView, onState: (MapState) -> Unit): Web
         override fun shouldInterceptRequest(view: WebView, request: WebResourceRequest): WebResourceResponse {
             val uri = request.url
             val path = uri.path.orEmpty()
-            val isPage = path == "/assets/viewer.html"
-            val isMap = path.startsWith("/assets/data/svg/") && path.endsWith(".svg")
+            val isPage = path == "/assets/navigation/viewer.html"
+            val isMap = path.startsWith("/assets/navigation/svg/") && path.endsWith(".svg")
             if (uri.scheme == "https" && uri.authority == HOST &&
                 ".." !in uri.pathSegments && (isPage || isMap)
             ) {
@@ -124,7 +217,25 @@ private fun createMapWebView(webView: WebView, onState: (MapState) -> Unit): Web
 
         override fun onPageFinished(view: WebView, url: String) {
             if (url != PAGE) return
-            val path = JSONObject.quote(MAP_PATH)
+            val svgPath = "svg/floor-$floor.svg"
+            val path = JSONObject.quote(svgPath)
+            val floorSpec = try {
+                val record = webView.context.assets.open("navigation/floors.pending.json")
+                    .bufferedReader().use { JSONObject(it.readText()) }
+                val floors = record.getJSONArray("floors")
+                val item = (0 until floors.length()).map { floors.getJSONObject(it) }.single { it.getInt("floor") == floor }
+                require(item.getString("svg") == svgPath)
+                JSONObject().apply {
+                    put("floor", floor)
+                    put("svg", svgPath)
+                    for (key in listOf("building_id", "map_version", "coordinate_system_id")) put(key, record.getString(key))
+                    put("coordinate_status", "unmeasured")
+                    put("draft_transform", item.getJSONObject("draft_transform"))
+                }
+            } catch (error: Exception) {
+                onState(MapState.Failed("INVALID_FLOOR"))
+                return
+            }
             val script = """
                 (function () {
                   function send(status, code) {
@@ -134,8 +245,8 @@ private fun createMapWebView(webView: WebView, onState: (MapState) -> Unit): Web
                     send('error', 'VIEWER_UNAVAILABLE');
                     return;
                   }
-                  window.renderMap($path).then(
-                    function (r) { send(r.status, r.error ? r.error.code : ''); },
+                  window.renderMap($path, JSON.parse(${JSONObject.quote(floorSpec.toString())})).then(
+                    function (r) { window.floorScene = r.scene; send(r.status, r.error ? r.error.code : ''); },
                     function () { send('error', 'RENDER_FAILED'); }
                   );
                 })();

@@ -2,13 +2,15 @@ import * as THREE from 'three';
 import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
 import { GLTFExporter } from 'three/addons/exporters/GLTFExporter.js';
 import { buildFloor, dimensions, palette } from './model.js';
+import { createRouteLayer } from './route.js';
 
 const $ = id => document.getElementById(id);
 const query = new URLSearchParams(location.search);
 const androidHost = query.get('host') === 'android';
 const minimal = androidHost || query.get('display') === 'minimal';
 document.documentElement.classList.toggle('minimal', minimal);
-const defaultPath = androidHost ? 'data/svg/floor-1.svg' : 'floor-1.svg';
+const defaultPath = location.pathname.endsWith('/navigation/viewer.html')
+  ? 'svg/floor-1.svg' : androidHost ? 'data/svg/floor-1.svg' : 'floor-1.svg';
 const symbols = {
   building:'<path d="m2 9 10-6 10 6-10 6zM2 13l10 6 10-6M2 17l10 6 10-6M7 6l10 6"/>',
   cube:'<path d="m3 7 9-5 9 5v10l-9 5-9-5zM3 7l9 5 9-5M12 12v10"/>',
@@ -110,7 +112,7 @@ function mountFloor({ root, layers, rooms, xml }, renderer, floor, options) {
   renderer.shadowMap.type = THREE.PCFSoftShadowMap;
   renderer.shadowMap.autoUpdate = false;
   renderer.shadowMap.needsUpdate = true;
-  renderer.domElement.setAttribute('aria-label',floor.floor+'F 樓層模型');
+  renderer.domElement.setAttribute('aria-label',root.userData.floorLabel+' 樓層模型');
   wrap.appendChild(renderer.domElement);
   scene.add(new THREE.HemisphereLight(0xf9fbf4,0xc1c4b7,1.8));
   const bounds = new THREE.Box3().setFromObject(root);
@@ -260,7 +262,7 @@ function mountFloor({ root, layers, rooms, xml }, renderer, floor, options) {
     ['rooms','房間與空間',layers.rooms.children.length],['corridors','走廊',layers.corridors.children.length],
     ['walls','牆體',xml.querySelectorAll('#walls path,#walls rect,#walls polygon').length],['doors','門扇與開向',layers.doors.children.length],
     ['stairs','樓梯',layers.stairs.children.length],['elevators','電梯',layers.elevators.children.length],
-    ['fixtures','設備符號',xml.querySelector('#fixtures')?.children.length ?? 0],['labels','圖面文字',xml.querySelector('#labels')?.children.length ?? 0],
+    ['fixtures','設備符號',layers.fixtures.children.length],['labels','圖面文字',xml.querySelector('#labels')?.children.length ?? 0],
   ];
   for (const [key,title,count] of settings) {
     const layer = key === 'labels' ? labels : layers[key];
@@ -286,9 +288,15 @@ function mountFloor({ root, layers, rooms, xml }, renderer, floor, options) {
   });
   observer.observe(wrap);
   $('message').hidden = true;
+  const draft = !transform && ['unmeasured', 'origin-defined-scale-pending'].includes(xml.dataset.coordinateStatus);
+  const routeLayer = createRouteLayer(scene, {
+    ...floor, coordinate_system_id: floor.coordinate_system_id ?? xml.dataset.coordinateSystemId ??
+      (draft && floor.building_id === 'eng5' ? 'eng5_LOCAL_PENDING' : undefined),
+  }, schedule);
   return {
-    scene, controls, fullView,
+    scene, controls, fullView, routeLayer,
     dispose() {
+      routeLayer.dispose();
       observer.disconnect();
       events.abort();
       controls.dispose();
@@ -309,7 +317,7 @@ function mountFloor({ root, layers, rooms, xml }, renderer, floor, options) {
 }
 
 let activeMap, activeSvg, activeFloor, renderer;
-let pendingLoad;
+let pendingLoad, savedRoute;
 
 async function renderMap(source = defaultPath, floor, options = {}) {
   pendingLoad?.abort();
@@ -375,15 +383,20 @@ async function renderMap(source = defaultPath, floor, options = {}) {
       code = 'RENDER_FAILED';
       activeMap = mountFloor(model,renderer,floor,options);
       activeSvg = svg; activeFloor = key;
+      if (savedRoute) {
+        const restored = activeMap.routeLayer.render(savedRoute.route, savedRoute.graph);
+        if (restored.status !== 'success') savedRoute = null;
+      }
       if (sourceUrl) URL.revokeObjectURL(sourceUrl);
       sourceUrl = URL.createObjectURL(new Blob([svg],{type:'image/svg+xml'}));
       $('source-image').src = sourceUrl;
       $('source').disabled = false;
       $('source-name').textContent = path.split('/').pop();
       document.querySelector('.dialog-bar small').textContent = $('source-name').textContent;
-      document.querySelector('.floor-tag').textContent = floor.floor+'F';
-      document.querySelector('h1').textContent = floor.floor+'F 空間模型';
-      $('source-image').alt = floor.floor+'F 原始 SVG 平面圖';
+      const floorLabel = model.root.userData.floorLabel;
+      document.querySelector('.floor-tag').textContent = floorLabel;
+      document.querySelector('h1').textContent = floorLabel+' 空間模型';
+      $('source-image').alt = floorLabel+' 原始 SVG 平面圖';
     }
     $('message').hidden = true;
     return { ...result, status:'success', scene:activeMap.scene };
@@ -395,6 +408,13 @@ async function renderMap(source = defaultPath, floor, options = {}) {
   }
 }
 window.renderMap = renderMap;
+window.renderRoute = (route, graph, scene, options) => {
+  if (!activeMap || scene !== activeMap.scene)
+    return {status:'error', error:{code:'INVALID_SCENE', message:'請先載入地圖，並使用目前的場景。'}};
+  const result = activeMap.routeLayer.render(route, graph, options);
+  if (result.status === 'success') savedRoute = route === null ? null : {route, graph};
+  return result;
+};
 if (!androidHost && location.protocol === 'file:') {
   $('file-picker').hidden = false;
   $('message').textContent = '請選擇本機 SVG 圖面。';

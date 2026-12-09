@@ -1,0 +1,256 @@
+{
+  "building_id": "eng5",
+  "map_version": "2026-12-05-eng5-node-dedup-draft1",
+  "coordinate_system_id": "eng5_LOCAL_PENDING",
+  "reference_id": "ENG5_ORIGIN_F1_VIEWBOX_TOP_LEFT",
+  "status": "origin_defined_scale_pending",
+  "definition": "依 master PR #15：正式世界原點為 1F SVG viewBox 左上角 (0,0)，1F 地坪定為 y=0。A129 牆角僅作圖面對齊控制點，不是世界原點。",
+  "source_floor": 1,
+  "source_svg": "data/svg/floor-1.svg",
+  "svg_marker_id": "reference-origin-eng5",
+  "source_svg_point": {
+    "u": 0,
+    "v": 0
+  },
+  "vertical_datum": "1F 地坪定義為 y=0；4F／RF 高度未測。",
+  "axes": {
+    "up": "+y",
+    "svg_right_at_zero_rotation": "+x",
+    "svg_down_at_zero_rotation": "+z"
+  },
+  "metric_scale_status": "unmeasured_deferred_by_user",
+  "horizontal_registration_status": "drawing_correspondence_only",
+  "control_point_tolerance_svg": 0.1,
+  "control_points": [
+    {
+      "id": "calibration-A129-NW",
+      "svg": [
+        36.08,
+        160.42667
+      ],
+      "description": "1F A129／2F A213／3F A313 西北牆線交點"
+    },
+    {
+      "id": "A-wing-NW",
+      "svg": [
+        110.64,
+        96.66667
+      ],
+      "description": "A棟長翼西北外牆轉角"
+    },
+    {
+      "id": "B-wing-NW",
+      "svg": [
+        630.88,
+        489.22667
+      ],
+      "description": "B棟長翼西北外牆轉角"
+    },
+    {
+      "id": "B-wing-SE",
+      "svg": [
+        1082.4,
+        619.78667
+      ],
+      "description": "B棟長翼東南外牆轉角"
+    }
+  ],
+  "notes": [
+    "本次統一圖資版本以修正 2F／3F／4F 重複節點；本登記 1F 列只作唯讀對齊參考，所有樓層幾何與控制點不變。",
+    "4F 共同牆角原座標一致；RF 原圖約向右 .24、向上 .24 SVG 單位，另有 .08 單位製圖差異。",
+    "RF 控制點使用 .1 SVG 單位圖面容差，不代表公尺精度或已確認現場同座。"
+  ],
+  "floors": [
+    {
+      "floor": 1,
+      "svg": "data/svg/floor-1.svg",
+      "reference_room_label": "A129",
+      "svg_marker_id": "reference-origin-eng5",
+      "registration_status": "drawing_correspondence_only",
+      "draft_transform": {
+        "origin_u_svg": 0,
+        "origin_v_svg": 0,
+        "rotation_deg": 0,
+        "unit": "svg-unit"
+      },
+      "control_points": [
+        {
+          "id": "calibration-A129-NW",
+          "svg": [
+            36.08,
+            160.42667
+          ],
+          "description": "1F A129／2F A213／3F A313 西北牆線交點"
+        },
+        {
+          "id": "A-wing-NW",
+          "svg": [
+            110.64,
+            96.66667
+          ],
+          "description": "A棟長翼西北外牆轉角"
+        },
+        {
+          "id": "B-wing-NW",
+          "svg": [
+            630.88,
+            489.22667
+          ],
+          "description": "B棟長翼西北外牆轉角"
+        },
+        {
+          "id": "B-wing-SE",
+          "svg": [
+            1082.4,
+            619.78667
+          ],
+          "description": "B棟長翼東南外牆轉角"
+        },
+        {
+          "id": "RF-east-shaft-NW",
+          "svg": [
+            810.48,
+            228.18667000000002
+          ],
+          "description": "東側井道西北牆角"
+        },
+        {
+          "id": "RF-east-link-SW",
+          "svg": [
+            810.48,
+            489.22667
+          ],
+          "description": "東側聯絡塔西側轉角"
+        },
+        {
+          "id": "RF-east-link-NW",
+          "svg": [
+            810.48,
+            322.34667
+          ],
+          "description": "東側聯絡塔西北牆角"
+        }
+      ],
+      "elevation_m": 0,
+      "svg_transform": {
+        "origin_x_m": 0,
+        "origin_z_m": 0,
+        "scale_m_per_svg_unit": null,
+        "rotation_deg": 0
+      },
+      "registration_marker_id": "reference-A129-NW",
+      "reference_only": true
+    },
+    {
+      "floor": 4,
+      "svg": "data/svg/floor-4.svg",
+      "reference_room_label": "A-wing-NW",
+      "svg_marker_id": "reference-origin-eng5",
+      "registration_marker_id": "reference-registration-F4",
+      "registration_status": "drawing_correspondence_only",
+      "draft_transform": {
+        "origin_u_svg": 0,
+        "origin_v_svg": 0,
+        "rotation_deg": 0,
+        "unit": "svg-unit"
+      },
+      "control_points": [
+        {
+          "id": "A-wing-NW",
+          "svg": [
+            110.64,
+            96.66667
+          ],
+          "description": "A棟長翼西北外牆"
+        },
+        {
+          "id": "B-wing-NW",
+          "svg": [
+            630.88,
+            489.22667
+          ],
+          "description": "B棟長翼西北外牆"
+        },
+        {
+          "id": "B-wing-SE",
+          "svg": [
+            1082.4,
+            619.78667
+          ],
+          "description": "B棟長翼東南外牆"
+        }
+      ],
+      "elevation_m": null,
+      "svg_transform": {
+        "origin_x_m": 0,
+        "origin_z_m": 0,
+        "scale_m_per_svg_unit": null,
+        "rotation_deg": 0
+      },
+      "control_point_tolerance_svg": 0.001
+    },
+    {
+      "floor": 5,
+      "svg": "data/svg/floor-5.svg",
+      "reference_room_label": "RF-east-shaft-NW",
+      "svg_marker_id": "reference-origin-eng5",
+      "registration_marker_id": "reference-registration-F5",
+      "registration_status": "drawing_correspondence_only",
+      "draft_transform": {
+        "origin_u_svg": 0.24,
+        "origin_v_svg": -0.24,
+        "rotation_deg": 0,
+        "unit": "svg-unit"
+      },
+      "control_points": [
+        {
+          "id": "RF-east-shaft-NW",
+          "svg": [
+            810.72,
+            227.94667
+          ],
+          "description": "東側井道西北牆角"
+        },
+        {
+          "id": "RF-east-link-SW",
+          "svg": [
+            810.72,
+            488.98667
+          ],
+          "description": "東側聯絡塔西側轉角"
+        },
+        {
+          "id": "RF-east-link-NW",
+          "svg": [
+            810.72,
+            322.18667
+          ],
+          "description": "東側聯絡塔西北牆角"
+        }
+      ],
+      "elevation_m": null,
+      "svg_transform": {
+        "origin_x_m": null,
+        "origin_z_m": null,
+        "scale_m_per_svg_unit": null,
+        "rotation_deg": 0
+      },
+      "control_point_tolerance_svg": 0.1
+    }
+  ],
+  "world_origin_m": {
+    "x": 0,
+    "y": 0,
+    "z": 0
+  },
+  "origin_decision": "https://github.com/lin09140914/Campus-Indoor-Navigation-System-Project/pull/15",
+  "registration_reference": {
+    "id": "ENG5_CONTROL_A129_NW",
+    "svg_point": {
+      "u": 36.08,
+      "v": 160.42667
+    },
+    "svg_marker_id": "reference-A129-NW",
+    "status": "drawing_control_site_correspondence_pending"
+  }
+}
