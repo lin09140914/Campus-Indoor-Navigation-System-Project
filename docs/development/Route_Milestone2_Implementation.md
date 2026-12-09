@@ -1,5 +1,7 @@
 # 路徑組 V0.1 — 第二階段開發說明
 
+> 2026-12-09 更新：依 PR #27 審查要求，移除路徑組自行合併樓層圖資的功能，改為直接使用地圖組全棟交付包。最新匹配及錯誤處理介面見[本週開發說明](Route_Position_Matching_2026-12-09.md)。舊版測試紀錄保留作為歷史證據。
+
 ## 1. 完成內容
 
 - 起點不必剛好位於 Graph 節點，可自動匹配同樓層最近的合法節點。
@@ -19,14 +21,14 @@
 
 資料流程：定位結果與目的地 → 合法節點匹配 → A* 搜尋 → Route 驗證 → UI／3D 顯示。
 
-### 呼叫範例（目前 1F 草稿）
+### 呼叫範例（目前全棟草稿）
 
-先載入同版本的 Graph、Destination、SVG 與定位 JSON，再呼叫：
+從 `data/drafts/building/bundle/` 或主 App 同版本導航資產載入全棟 Graph、Destination 及所有樓層 SVG，再接收相容版本的定位 JSON。以下 `svgByFloor` 為各層 SVG 的 Map<Int, String>：
 
 ```kotlin
 val graph = RouteJson.decodeGraph(graphText)
 val destinations = RouteJson.decodeDestinations(destinationsText)
-val geometry = RouteGeometry.fromSvg(graph, listOf(RouteFloorSvg(1, svgText)))
+val geometry = RouteGeometry.fromSvg(graph, svgByFloor.map { (floor, svg) -> RouteFloorSvg(floor, svg) })
 val planner = RoutePlanner(destinations, allowDraftSvgUnits = true, geometry = geometry)
 val start = RouteJson.decodeStart(startText)
 val route = planner.findRoute(graph, start, "L_A118", "any")
@@ -35,7 +37,7 @@ val result = RouteJson.encodeRoute(route)
 
 移動模式：`any` 不限制樓梯／電梯；`stair` 排除電梯邊；`elev` 排除樓梯邊。
 
-找不到合法匹配或路徑時回傳 `null`；輸入資料不合法時拋出 `IllegalArgumentException`。UI 需處理這兩種情況。
+舊 `findRoute()` 找不到合法匹配或路徑時回傳 `null`；新 `findRouteDetailed()` 可區分定位失敗與無路線。輸入資料不合法仍會拋出 `IllegalArgumentException`。請參閱本週開發說明。
 
 ### 如何顯示結果
 
@@ -43,7 +45,7 @@ val result = RouteJson.encodeRoute(route)
 - `length`：Graph 路徑的邊權重總和，不含定位點至首節點的接入距離。
 - `floors`、`transitions`：經過的樓層及跨層設施紀錄。
 
-定位點到第一個節點的接入線已檢查，但不包含在 `path` 內。若需要顯示，請另外以原定位點與首節點繪製。
+直接匹配的接入線已檢查，但不包含在 `path` 內。房間門口備用匹配不代表已驗證定位點到門口的直線可通行，UI／3D 不應將這段畫成可走路線。
 
 ## 3. 目前限制及待整合事項
 
@@ -51,7 +53,7 @@ val result = RouteJson.encodeRoute(route)
 | --- | --- |
 | 跨樓層 | 演算法已通過模擬測試，待地圖組提供正式樓梯／電梯連接 |
 | 座標 | 草稿仍使用 SVG 單位，待確認公尺比例、樓高及轉換 |
-| 節點資料 | 2F、3F 各有三組重疊座標，精確匹配不唯一時回傳 `null` |
+| 節點資料 | 舊版重疊座標已由地圖組修正；若未來精確匹配不唯一，仍拒絕猜測 |
 | 特殊位置 | 定位誤差修正及無法直線接入節點的區域，留待後續討論 |
 | 跨組整合 | 本機測試及 APK 編譯已通過，Android 執行期及實機串接待測 |
 
@@ -62,9 +64,9 @@ val result = RouteJson.encodeRoute(route)
 <details>
 <summary>多樓層圖資與正式座標</summary>
 
-- 每層建立 `RouteDataset(graph, destinations)`，以 `RouteDataset.merge(parts, verifiedCrossFloorEdges)` 合併。若已取得整棟 Graph，則不必合併。
-- `verifiedCrossFloorEdges` 預設為空，須由地圖組確認實際樓梯／電梯配對及權重後才提供。
-- 以 `RouteGeometry.fromSvg(merged.graph, floorSvgs)` 讀取每層 SVG。
+- 直接讀取地圖組 `data/drafts/building/bundle/graph.json`、`destinations.json` 與所有樓層 SVG；不再於路徑組執行樓層合併。
+- 跨樓層配對、權重與驗證由地圖組產生器管理，路徑組只使用圖資中已提供的邊。
+- 以 `RouteGeometry.fromSvg(graph, floorSvgs)` 讀取全棟 Graph 所有樓層 SVG。
 - 正式公尺圖資不可開啟 `allowDraftSvgUnits`。每個 `RouteFloorSvg` 需提供依 floors.json 建立的 `RouteSvgTransform(originX, originZ, scale, rotationDeg)`。
 - 草稿 SVG 單位不是公尺，也不是正式感測器座標。
 
@@ -78,7 +80,6 @@ val result = RouteJson.encodeRoute(route)
 | RoutePlanner.kt | 主介面、資料模型、A* 與流程控制 |
 | RouteJson.kt | 原有 JSON 讀取及輸出（不變） |
 | RouteGeometry.kt | SVG 解析、牆壁與通行區判斷、節點匹配 |
-| RouteDataset.kt | 合併多樓層資料並檢查一致性 |
 | RouteValidator.kt | 驗證節點、邊、成本、樓層、模式及跨層紀錄 |
 
 候選節點依同樓層 XZ 直線距離排序，等距按 ID。接入線須全段位於通行區且不碰牆；已知碰牆的同層 Graph 邊也會被排除。精確座標不唯一時拒絕匹配。精確 Graph 錨點仍須不在已知牆體內；未載入 geometry 時只保留舊版精確節點行為。RouteValidator 檢查輸出一致性，不取代最短路徑及幾何獨立驗證。
@@ -95,10 +96,11 @@ SVG 解析限於已交付圖資的絕對 M/L/H/V/Z、rect、polygon；不支援�
 ```powershell
 python tools/routing/run_milestone2_checks.py
 python tools/routing/run_core_checks.py --synthetic-only
-python tools/routing/run_milestone2_checks.py --floors 1 2 3
+python tools/routing/run_milestone2_checks.py --floors 1 2 3 4 5
+python tools/routing/run_position_matching_checks.py
 .\gradlew.bat :app:assembleDebug
 ```
 
-三層測試需使用同版本圖資；單層可用 `--floors 1`。JSON 回歸沿用[第一階段重現方式](Route_Milestone1_Validation_2026-11-25.md)，暫時 JVM 專案須複製 routing/ 內全部 Kotlin 檔案及 RouteJsonCheck.kt。
+`--floors` 只選擇測試起點／目的地樓層，仍讀取完整全棟 Graph、Destination 與所有樓層 SVG。模擬跨層測試使用獨立暫存圖資。JSON 回歸沿用[第一階段重現方式](Route_Milestone1_Validation_2026-11-25.md)，暫時 JVM 專案須複製 routing/ 內全部 Kotlin 檔案及 RouteJsonCheck.kt。
 
 </details>

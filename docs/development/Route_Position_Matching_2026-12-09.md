@@ -7,7 +7,7 @@
 - 找不到可直線抵達的合法節點時，若可辨識唯一所屬房間，使用該房間的合法門口節點作為備用起點。
 - 新增詳細結果介面，區分定位失敗與目的地不可達；原本的 `findRoute()` 仍回傳 `Route?`，共用 JSON 不變。
 
-全棟 Graph 已由地圖組整合，因此正式流程直接讀取全棟圖資，不必呼叫 `RouteDataset.merge()`。該檔案保留供獨立樓層資料及既有測試使用。A* 核心演算法未改動；本次不新增版本 Adapter，也不改其他組的 UI、定位或 3D 程式。
+依 PR #27 審查要求，移除路徑組重複的圖資合併檔案，正式流程與相關測試均直接讀取地圖組全棟 Graph、Destination 及同版本 SVG。地圖組負責跨樓層配對與圖資合併；路徑組只使用已提供的圖資。A* 核心演算法未改動；本次不新增版本 Adapter，也不改其他組的 UI、定位或 3D 程式。
 
 ## 2. 匹配流程及使用方式
 
@@ -117,4 +117,16 @@ python tools/routing/check_position_traces.py
 python tools/routing/route_matching_lab.py
 ```
 
-開啟 `http://127.0.0.1:8765/`，選擇樓層並輸入上表座標。藍色線僅表示匹配關係，不代表已計算房間內行走路徑。Ctrl+C 關閉。所有工具均使用暫存目錄編譯目前 Kotlin，讀取正式圖資，不變更正式 Graph、SVG 或 assembly。整理版保留原先已在 Windows 執行過的測試內容，移除對舊 PR 合併／補丁工具的依賴；整理後須從正式路徑再跑一次確認。
+開啟 `http://127.0.0.1:8765/`，選擇樓層並輸入上表座標。藍色線僅表示匹配關係，不代表已計算房間內行走路徑。Ctrl+C 關閉。所有工具均使用暫存目錄編譯目前 Kotlin，讀取正式圖資，不變更正式 Graph、SVG 或 assembly。整理版保留原先已在 Windows 執行過的測試內容，移除對舊 PR 合併／補丁工具的依賴；整理後的兩項測試已由本人從正式路徑重跑，結果一致。移除舊合併依賴後，需再執行下列回歸測試；本文件上方數據為清理前的已完成測試紀錄。
+
+### 審查清理後的回歸測試
+
+```powershell
+python tools/routing/run_core_checks.py
+python tools/routing/run_milestone2_checks.py --floors 1 2 3 4 5
+python tools/routing/run_position_matching_checks.py
+python tools/routing/check_position_traces.py
+.\gradlew.bat :app:assembleDebug :app:testDebugUnitTest
+```
+
+舊核心測試維持一樓所有起點／目的地比對，但使用全棟 Graph；第二階段測試改為直接使用全棟交付包，保留矩形幾何、跨層模式、路徑驗證及獨立 Dijkstra 比對。已由地圖組負責的獨立樓層合併及設施配對檢查不再於路徑組重複實作。既有歷史報告與終端紀錄不回寫。

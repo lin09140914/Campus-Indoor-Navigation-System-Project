@@ -1,5 +1,5 @@
-"""Pure Kotlin/JVM milestone 2 checks, optional real draft fixtures from a local checkout.
-Run: python tools/routing/run_milestone2_checks.py [--floors 1 2 3]
+"""Pure Kotlin/JVM milestone 2 checks, optional real checks against the map-team building bundle.
+Run: python tools/routing/run_milestone2_checks.py [--floors 1 2 3 4 5]
 """
 import argparse
 import json
@@ -27,7 +27,7 @@ def export_fixture(graph_path, destinations_path, target):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument('--floors', nargs='+', type=int, choices=[1, 2, 3], default=[])
+    parser.add_argument('--floors', nargs='+', type=int, choices=[1, 2, 3, 4, 5], default=[])
     args = parser.parse_args()
     compiler = shutil.which('kotlinc') or shutil.which('kotlinc.bat')
     java = shutil.which('java')
@@ -35,14 +35,20 @@ def main():
         parser.error('JDK and kotlinc must be on PATH')
     with tempfile.TemporaryDirectory() as temp:
         jar = Path(temp)/'route-m2.jar'
-        subprocess.run([compiler, *(str(CORE/x) for x in ('RoutePlanner.kt','RouteGeometry.kt','RouteDataset.kt','RouteValidator.kt')),
+        subprocess.run([compiler, *(str(CORE/x) for x in ('RoutePlanner.kt','RouteGeometry.kt','RouteValidator.kt')),
                         str(Path(__file__).with_name('RouteMilestone2Check.kt')), '-include-runtime','-d',str(jar)],check=True)
         cmd = [java,'-Xmx512m','-jar',str(jar)]
-        for f in args.floors:
-            data = ROOT/'data'/'drafts'/f'floor-{f}'
-            tsv = Path(temp)/f'floor-{f}.tsv'
-            export_fixture(data/'graph.json',data/'destinations.json',tsv)
-            cmd += [str(tsv),str(ROOT/'data'/'svg'/f'floor-{f}.svg')]
+        if args.floors:
+            bundle = ROOT/'data'/'drafts'/'building'/'bundle'
+            tsv = Path(temp)/'building.tsv'
+            export_fixture(bundle/'graph.json',bundle/'destinations.json',tsv)
+            graph = json.loads((bundle/'graph.json').read_text(encoding='utf-8'))
+            floors = sorted({n['floor'] for n in graph['nodes']})
+            if not set(args.floors).issubset(floors):
+                parser.error('Selected floor not in building graph')
+            cmd += [str(tsv),','.join(map(str, sorted(set(args.floors))))]
+            for f in floors:
+                cmd += [str(f),str(bundle/'svg'/f'floor-{f}.svg')]
         subprocess.run(cmd,check=True)
 
 

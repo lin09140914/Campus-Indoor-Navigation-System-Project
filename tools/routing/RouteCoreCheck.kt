@@ -110,11 +110,14 @@ fun main(args: Array<String>) {
     })
     val planner = RoutePlanner(d, allowDraftSvgUnits = true)
     invalid { RoutePlanner(d).findRoute(g, start(g, g.nodes.first()), d.locations.first().id, "any") }
+    val starts = g.nodes.filter { it.floor == 1 }
+    val goals = d.locations.filter { it.floor == 1 }
+    check(starts.isNotEmpty() && goals.isNotEmpty())
     var count = 0
     var reachable = 0
-    for (mode in listOf("any", "stair", "elev")) for (n in g.nodes) {
+    for (mode in listOf("any", "stair", "elev")) for (n in starts) {
         val expected = oracle(g, n.id, mode)
-        for (l in d.locations) {
+        for (l in goals) {
             val r = planner.findRoute(g, start(g, n), l.id, mode)
             val cost = expected.getValue(l.nodeId)
             if (cost.isFinite()) { validate(g, checkNotNull(r), n.id, l.nodeId, mode, cost); reachable++ }
@@ -122,7 +125,7 @@ fun main(args: Array<String>) {
             count++
         }
     }
-    println("1F: ${g.nodes.size} nodes, ${g.edges.size} edges, ${d.locations.size} destinations; $count oracle comparisons, $reachable reachable PASS")
+    println("1F regression on building bundle: ${starts.size} starts, ${goals.size} destinations (whole graph ${g.nodes.size} nodes, ${g.edges.size} edges); $count oracle comparisons, $reachable reachable PASS")
     val source = g.nodes.first { it.id == "ENTRANCE-A-W" }
     val sample = checkNotNull(planner.findRoute(g, start(g, source), "L_A118", "any"))
     println("Sample: ${sample.path.joinToString(" -> ") { it.id }}; length=${sample.length} SVG units")
