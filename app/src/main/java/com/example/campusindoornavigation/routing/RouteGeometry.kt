@@ -1,0 +1,236 @@
+package com.example.campusindoornavigation.routing
+
+import java.io.StringReader
+import javax.xml.parsers.DocumentBuilderFactory
+import org.w3c.dom.Element
+import org.xml.sax.InputSource
+import kotlin.math.*
+
+private const val EPS = 1e-8
+private const val SVG = "http://www.w3.org/2000/svg"
+private data class P(val x: Double, val z: Double) {
+    operator fun minus(b: P) = P(x-b.x, z-b.z)
+    operator fun plus(b: P) = P(x+b.x, z+b.z)
+    operator fun times(t: Double) = P(x*t, z*t)
+    fun dot(b: P) = x*b.x+z*b.z
+    fun cross(b: P) = x*b.z-z*b.x
+    fun norm() = hypot(x,z)
+}
+private class Poly(val points: List<P>) {
+    init { require(points.size >= 3 && points.all { it.x.isFinite() && it.z.isFinite() }) }
+    val minX = points.minOf { it.x }; val maxX = points.maxOf { it.x }
+    val minZ = points.minOf { it.z }; val maxZ = points.maxOf { it.z }
+    val edges = points.indices.map { points[it] to points[(it+1)%points.size] }
+    init { require(abs(edges.sumOf { (a,b) -> (a-points[0]).cross(b-points[0]) }) > 0.0) { "Degenerate polygon" } }
+    fun overlaps(a: P,b: P) = max(a.x,b.x)+EPS >= minX && min(a.x,b.x)-EPS <= maxX &&
+        max(a.z,b.z)+EPS >= minZ && min(a.z,b.z)-EPS <= maxZ
+    fun contains(p: P): Boolean {
+        if (!overlaps(p,p)) return false
+        var inside = false
+        for ((a,b) in edges) {
+            if (onSegment(p,a,b)) return true
+            if ((a.z > p.z) != (b.z > p.z) && p.x < a.x+(p.z-a.z)*(b.x-a.x)/(b.z-a.z)) inside = !inside
+        }
+        return inside
+    }
+    fun hits(a: P,b: P) = overlaps(a,b) && (contains(a) || contains(b) || edges.any { (c,d) -> intersects(a,b,c,d) })
+}
+private fun onSegment(p:P,a:P,b:P):Boolean {
+    val ab=b-a; val ap=p-a; val len=ab.norm()
+    if (len <= EPS) return ap.norm() <= EPS
+    return abs(ab.cross(ap))/len <= EPS && ap.dot(ab)/len >= -EPS && ap.dot(ab)/len <= len+EPS
+}
+private fun orientation(a:P,b:P,c:P):Int {
+    val v=b-a; val len=v.norm(); if (len <= EPS) return 0
+    val x=v.cross(c-a)/len
+    return if (x > EPS) 1 else if (x < -EPS) -1 else 0
+}
+private fun intersects(a:P,b:P,c:P,d:P):Boolean {
+    if (onSegment(a,c,d) || onSegment(b,c,d) || onSegment(c,a,b) || onSegment(d,a,b)) return true
+    return orientation(a,b,c)*orientation(a,b,d)<0 && orientation(c,d,a)*orientation(c,d,b)<0
+}
+// Split at every polygon-boundary crossing, then check the whole segment, not only endpoints/midpoint.
+private fun covered(a:P,b:P,regions:List<Poly>):Boolean {
+    val candidates=regions.filter { it.overlaps(a,b) }
+    if (!candidates.any { it.contains(a) } || !candidates.any { it.contains(b) }) return false
+    val v=b-a; val vv=v.dot(v)
+    if (vv <= EPS*EPS) return true
+    val cuts=mutableListOf(0.0,1.0)
+    for (poly in candidates) for ((c,d) in poly.edges) {
+        val w=d-c; val den=v.cross(w)
+        if (den != 0.0) {
+            val t=(c-a).cross(w)/den; val u=(c-a).cross(v)/den
+            if (t in 0.0..1.0 && u in 0.0..1.0) cuts.add(t)
+        }
+        // Also split at collinear vertices; near-collinear extra cuts are harmless.
+        for (p in listOf(c,d)) if (onSegment(p,a,b)) cuts.add(((p-a).dot(v)/vv).coerceIn(0.0,1.0))
+    }
+    cuts.sort()
+    return cuts.zipWithNext().all { (l,r) -> r==l || candidates.any { it.contains(a+v*((l+r)/2)) } }
+}
+
+/** Same formula as Data_Specification section 2.4. A calibrated transform is required for metre graphs. */
+data class RouteSvgTransform(val originX:Double,val originZ:Double,val scale:Double,val rotationDeg:Double) {
+    init { require(listOf(originX,originZ,scale,rotationDeg).all { it.isFinite() } && scale>0) }
+}
+data class RouteFloorSvg(val floor:Int,val svg:String,val transform:RouteSvgTransform?=null)
+private class FloorGeometry(val walls:List<Poly>,val regions:List<Poly>) {
+    fun clear(a:P,b:P)=walls.none { it.hits(a,b) }
+    fun walkable(a:P,b:P)=clear(a,b) && covered(a,b,regions)
+}
+
+/** Immutable, routing-internal geometry. No change to Graph/Route JSON contract. */
+class RouteGeometry private constructor(private val graph:RouteGraph,private val floors:Map<Int,FloorGeometry>,
+    val omittedCurvedRegions:Int, val approximatedCurvedRegions:Int) {
+    internal fun requireMatches(g:RouteGraph) {
+        require(graph.buildingId==g.buildingId && graph.mapVersion==g.mapVersion && graph.coordinateSystemId==g.coordinateSystemId &&
+            graph.unit==g.unit && graph.status==g.status && floors.keys==g.nodes.map { it.floor }.toSet()) { "Geometry / Graph metadata mismatch" }
+    }
+    internal fun clear(a:RouteNode,b:RouteNode):Boolean {
+        require(a.floor==b.floor)
+        return floors.getValue(a.floor).clear(P(a.x,a.z),P(b.x,b.z))
+    }
+    internal fun match(position:RoutePosition,nodes:Collection<RouteNode>):RouteNode? {
+        val floor=floors[position.floor] ?: return null
+        val p=P(position.x,position.z)
+        return nodes.asSequence().filter { it.floor==position.floor }
+            .sortedWith(compareBy<RouteNode> { hypot(it.x-p.x,it.z-p.z) }.thenBy { it.id })
+            .firstOrNull { floor.walkable(p,P(it.x,it.z)) }
+    }
+    companion object {
+        /** Supports current explicit M/L/H/V/Z wall polygons, polygon and rect.
+         * Cubic walkable shapes use an inscribed chord polygon only when provably safe;
+         * other curved regions are conservatively omitted.
+         * Unsupported wall geometry and unapplied SVG transforms are rejected.
+         */
+        fun fromSvg(graph:RouteGraph,inputs:List<RouteFloorSvg>):RouteGeometry {
+            require(inputs.map { it.floor }.toSet()==graph.nodes.map { it.floor }.toSet() && inputs.size==inputs.map { it.floor }.toSet().size) { "Missing or duplicate floor geometry" }
+            val draft=graph.status=="draft" && graph.unit=="svg-unit"
+            require(draft || (graph.status!="draft" && (graph.unit==null || graph.unit=="m") && !graph.coordinateSystemId.endsWith("_PENDING"))) { "Unsupported geometry coordinate system" }
+            var omitted=0; var approximated=0
+            val result=inputs.associate { input ->
+                require(!input.svg.contains("<!DOCTYPE") && !input.svg.contains("<!ENTITY")) { "SVG DTD/entity declarations are forbidden" }
+                val builder=DocumentBuilderFactory.newInstance().apply { isNamespaceAware=true; isExpandEntityReferences=false }.newDocumentBuilder()
+                builder.setEntityResolver { _,_ -> throw IllegalArgumentException("External XML entity forbidden") }
+                val root=builder.parse(InputSource(StringReader(input.svg))).documentElement
+                require(root.namespaceURI==SVG && root.localName=="svg" && root.getAttribute("data-building-id")==graph.buildingId &&
+                    root.getAttribute("data-map-version")==graph.mapVersion && root.getAttribute("data-floor").toIntOrNull()==input.floor) { "SVG / Graph metadata mismatch" }
+                val vb=numbers(root.getAttribute("viewBox")); require(vb.size==4 && vb[2]>0 && vb[3]>0)
+                val tr=if (draft) {
+                    require(input.transform==null && vb[0]==0.0 && vb[1]==0.0) { "Draft SVG requires the current zero-origin drawing units" }
+                    RouteSvgTransform(0.0,0.0,1.0,0.0)
+                } else requireNotNull(input.transform) { "Calibrated floor transform required" }
+                val theta=Math.toRadians(tr.rotationDeg); val cs=cos(theta); val sn=sin(theta)
+                fun convert(p:P):P { val u=p.x-vb[0]; val v=p.z-vb[1]; return P(tr.originX+tr.scale*(u*cs-v*sn),tr.originZ+tr.scale*(u*sn+v*cs)) }
+                val walls=mutableListOf<Poly>(); val regions=mutableListOf<Poly>()
+                require(root.getAttribute("transform").isBlank())
+                for (name in listOf("walls","rooms","corridors","stairs","elevators")) {
+                    val layers=children(root).filter { it.getAttribute("id")==name }
+                    require(layers.size==1) { "Missing or duplicate SVG layer: $name" }
+                    fun visit(el:Element) {
+                        require(el.getAttribute("transform").isBlank()) { "Unapplied SVG transform" }
+                        when (el.localName) {
+                            "g" -> children(el).forEach { visit(it) }
+                            "title","desc","metadata" -> Unit
+                            "rect","polygon","path" -> {
+                                val d=el.getAttribute("d")
+                                if (name=="stairs" || name=="elevators") {
+                                    // Only filled facility rectangles are walkable in the current contract; symbols are not floors.
+                                    if (el.localName!="rect") return
+                                }
+                                if (el.localName=="path" && !d.trimEnd().endsWith("Z")) {
+                                    require(name!="walls") { "Open wall path" }; return
+                                }
+                                val raw = if (el.localName=="path" && Regex("[CcQqAaSsTt]").containsMatchIn(d)) {
+                                    require(name!="walls") { "Unsupported curved wall" }
+                                    val safe=inscribedCubicPolygon(d)
+                                    if (safe==null) { omitted++; return }
+                                    approximated++; safe
+                                } else shape(el)
+                                val points=raw.map { convert(it) }
+                                val poly=Poly(points)
+                                if (name=="walls") walls.add(poly) else regions.add(poly)
+                            }
+                            else -> require(name!="walls") { "Unsupported wall element: ${el.localName}" }
+                        }
+                    }
+                    visit(layers.single())
+                }
+                require(walls.isNotEmpty() && regions.isNotEmpty()) { "Missing wall or walkable geometry" }
+                input.floor to FloorGeometry(walls,regions)
+            }
+            return RouteGeometry(graph,result,omitted,approximated)
+        }
+    }
+}
+private fun children(el:Element):List<Element> = (0 until el.childNodes.length).mapNotNull { el.childNodes.item(it) as? Element }
+private val number=Regex("[-+]?(?:\\d*\\.\\d+|\\d+\\.?\\d*)(?:[eE][-+]?\\d+)?")
+private fun numbers(s:String):List<Double> {
+    require(number.replace(s,"").all { it.isWhitespace() || it==',' }) { "Invalid SVG numeric list" }
+    return number.findAll(s).map { it.value.toDouble().also { v -> require(v.isFinite()) } }.toList()
+}
+private fun shape(e:Element):List<P> = when(e.localName) {
+    "rect" -> {
+        fun attr(key:String,default:Double?=null)=e.getAttribute(key).let { if(it.isBlank() && default!=null) default else it.toDouble() }
+        require(e.getAttribute("rx").isBlank() && e.getAttribute("ry").isBlank()) { "Rounded rect unsupported" }
+        val x=attr("x",0.0); val y=attr("y",0.0); val w=attr("width"); val h=attr("height")
+        require(w>0 && h>0); listOf(P(x,y),P(x+w,y),P(x+w,y+h),P(x,y+h))
+    }
+    "polygon" -> numbers(e.getAttribute("points")).let { a -> require(a.size>=6 && a.size%2==0); a.chunked(2).map { P(it[0],it[1]) } }
+    "path" -> {
+        val d=e.getAttribute("d")
+        val token=Regex("[MLHVZ]|"+number.pattern)
+        require(token.replace(d,"").all { it.isWhitespace() || it==',' }) { "Unsupported SVG path command" }
+        val t=token.findAll(d).map { it.value }.toList(); require(t.firstOrNull()=="M" && t.lastOrNull()=="Z" && t.count { it=="M" }==1 && t.count { it=="Z" }==1)
+        val p=mutableListOf<P>(); var i=0; var at=P(0.0,0.0)
+        fun next():Double=t[i++].toDouble().also { require(it.isFinite()) }
+        while(i<t.lastIndex) {
+            at=when(val c=t[i++]) {
+                "M","L" -> P(next(),next()); "H" -> P(next(),at.z); "V" -> P(at.x,next()); else -> error("Unsupported SVG command $c")
+            }; p.add(at)
+        }
+        require(i==t.lastIndex); if(p.last()==p.first()) p.removeAt(p.lastIndex); p
+    }
+    else -> error("Unsupported polygon shape")
+}
+
+// For a convex polygon, a cubic may replace a chord by bulging strictly outward,
+// within every other edge's interior half-plane. The chord polygon is then a
+// conservative subset of the original filled shape. Unsupported shapes are omitted.
+private fun inscribedCubicPolygon(d:String):List<P>? = runCatching {
+    val token=Regex("[MLHVCZ]|"+number.pattern)
+    require(token.replace(d,"").all { it.isWhitespace() || it==',' })
+    val t=token.findAll(d).map { it.value }.toList()
+    require(t.firstOrNull()=="M" && t.lastOrNull()=="Z" && t.count { it=="M" }==1 && t.count { it=="Z" }==1)
+    val points=mutableListOf<P>(); val controls=mutableMapOf<Int,List<P>>()
+    var i=0; var at=P(0.0,0.0)
+    fun next()=t[i++].toDouble().also { require(it.isFinite()) }
+    while(i<t.lastIndex) {
+        at=when(t[i++]) {
+            "M","L" -> P(next(),next())
+            "H" -> P(next(),at.z)
+            "V" -> P(at.x,next())
+            "C" -> {
+                require(points.isNotEmpty())
+                val a=P(next(),next()); val b=P(next(),next()); val end=P(next(),next())
+                controls[points.lastIndex]=listOf(a,b); end
+            }
+            else -> error("Unsupported curve")
+        }
+        points.add(at)
+    }
+    require(i==t.lastIndex && points.size>=3 && controls.isNotEmpty())
+    if(points.last()==points.first()) points.removeAt(points.lastIndex)
+    val poly=Poly(points)
+    val signed=poly.edges.sumOf { (a,b) -> (a-points[0]).cross(b-points[0]) }
+    val sign=if(signed>0) 1 else -1
+    // Require strict convexity apart from collinear consecutive edges; every vertex
+    // must lie on the interior side of each directed edge.
+    for ((a,b) in poly.edges) require(points.all { sign*orientation(a,b,it)>=0 })
+    for ((edge,cp) in controls) {
+        val (a,b)=poly.edges[edge]
+        require(cp.all { sign*orientation(a,b,it)<=0 })
+        for ((j,e) in poly.edges.withIndex()) if(j!=edge) require(cp.all { sign*orientation(e.first,e.second,it)>=0 })
+    }
+    points.toList()
+}.getOrNull()

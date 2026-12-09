@@ -7,6 +7,7 @@ import android.os.Bundle
 import android.util.Log
 import android.view.ViewGroup.LayoutParams.MATCH_PARENT
 import android.view.ViewGroup.LayoutParams.WRAP_CONTENT
+import android.webkit.WebView
 import android.widget.ArrayAdapter
 import android.widget.Button
 import android.widget.LinearLayout
@@ -21,6 +22,7 @@ import com.example.fingerprintlocalization.PositionTraceReplay
 import java.time.Instant
 import java.time.ZoneId
 import java.time.format.DateTimeFormatter
+import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.cancel
@@ -28,87 +30,155 @@ import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 import kotlin.math.abs
 
-/**
- * Debug-only check that `:app` can call the positioning library. Not product UI.
- *
- * Launch from the "定位測試" debug launcher icon or with
- * `adb shell am start -n com.example.campusindoornavigation/.PositionDebugActivity`.
- * Each result is also logged under the `PositionDebug` tag.
- */
+/** Debug-only replay of saved 1F Wi-Fi scans against the local test building Graph. */
 class PositionDebugActivity : Activity() {
     private val scope = CoroutineScope(Dispatchers.Main.immediate)
     private val provider by lazy { PositionProvider.create(this) }
+    private val modes = listOf("any", "stair", "elev")
     private lateinit var output: TextView
+    private lateinit var routeJsonOutput: TextView
+    private lateinit var mapView: WebView
     private lateinit var locate: Button
     private lateinit var replaySelector: Spinner
+    private lateinit var destinationSelector: Spinner
+    private lateinit var modeSelector: Spinner
     private lateinit var replaySelected: Button
     private var savedTraces: List<Pair<String, PositionTraceReplay>> = emptyList()
+    private var routing: DebugReplayRouting? = null
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         output = TextView(this).apply {
             typeface = Typeface.MONOSPACE
-            setPadding(32, 32, 32, 32)
-            text = "Locate scans live Wi-Fi. Choose a saved 1F scan below to replay its Wi-Fi signals."
+            setPadding(24, 24, 24, 12)
+            text = "Loading 11 saved Wi-Fi scans and the local test Graph…"
+            setTextIsSelectable(true)
+        }
+        routeJsonOutput = TextView(this).apply {
+            typeface = Typeface.MONOSPACE
+            setPadding(24, 12, 24, 24)
+            text = "null"
+            setTextIsSelectable(true)
+        }
+        mapView = WebView(this).apply {
+            settings.javaScriptEnabled = false
+            settings.allowFileAccess = false
+            settings.allowContentAccess = false
+            settings.blockNetworkLoads = true
+            settings.builtInZoomControls = true
+            settings.displayZoomControls = false
         }
         locate = Button(this).apply {
-            text = "Locate"
+            text = "Locate live Wi-Fi"
             setOnClickListener { requestPosition() }
         }
         replaySelector = Spinner(this).apply { isEnabled = false }
+        destinationSelector = Spinner(this).apply { isEnabled = false }
+        modeSelector = Spinner(this).apply { isEnabled = false }
         replaySelected = Button(this).apply {
-            text = "Replay selected"
+            text = "Replay selected and plan route"
             isEnabled = false
             setOnClickListener { replaySelectedTrace() }
+        }
+        val results = LinearLayout(this).apply {
+            orientation = LinearLayout.VERTICAL
+            addView(output)
+            addView(TextView(this@PositionDebugActivity).apply {
+                text = "Route JSON"
+                setPadding(24, 12, 24, 0)
+            })
+            addView(routeJsonOutput)
+            addView(TextView(this@PositionDebugActivity).apply {
+                text = "1F SVG · cyan ring: recorded CSV estimate · orange dot: matched node"
+                setPadding(24, 12, 24, 12)
+            })
+            addView(mapView, LinearLayout.LayoutParams(MATCH_PARENT, (480 * resources.displayMetrics.density).toInt()))
+            addView(TextView(this@PositionDebugActivity).apply {
+                text = "Local simulation only. Cross-floor access and weights are unverified. Full-route wall filtering is not enabled."
+                setPadding(24, 12, 24, 24)
+            })
         }
         setContentView(LinearLayout(this).apply {
             orientation = LinearLayout.VERTICAL
             fitsSystemWindows = true
             addView(locate, LinearLayout.LayoutParams(MATCH_PARENT, WRAP_CONTENT))
+            addView(TextView(this@PositionDebugActivity).apply { text = "Saved Wi-Fi scan" })
             addView(replaySelector, LinearLayout.LayoutParams(MATCH_PARENT, WRAP_CONTENT))
+            addView(TextView(this@PositionDebugActivity).apply { text = "Destination" })
+            addView(destinationSelector, LinearLayout.LayoutParams(MATCH_PARENT, WRAP_CONTENT))
+            addView(TextView(this@PositionDebugActivity).apply { text = "Mode" })
+            addView(modeSelector, LinearLayout.LayoutParams(MATCH_PARENT, WRAP_CONTENT))
             addView(replaySelected, LinearLayout.LayoutParams(MATCH_PARENT, WRAP_CONTENT))
-            addView(ScrollView(context).apply { addView(output) }, LinearLayout.LayoutParams(MATCH_PARENT, 0, 1f))
+            addView(ScrollView(context).apply { addView(results) }, LinearLayout.LayoutParams(MATCH_PARENT, 0, 1f))
         })
         loadSavedTraces()
     }
 
+    private fun labels(items: List<String>) = ArrayAdapter(this, android.R.layout.simple_spinner_item, items).apply {
+        setDropDownViewResource(android.R.layout.simple_spinner_dropdown_item)
+    }
+
+    private fun setControlsEnabled(enabled: Boolean) {
+        locate.isEnabled = enabled
+        replaySelector.isEnabled = enabled && savedTraces.isNotEmpty()
+        destinationSelector.isEnabled = enabled && routing != null
+        modeSelector.isEnabled = enabled && routing != null
+        replaySelected.isEnabled = enabled && savedTraces.isNotEmpty() && routing != null
+    }
+
     private fun loadSavedTraces() {
         scope.launch {
-            val traces = try {
-                withContext(Dispatchers.IO) {
+            val loaded = try {
+                withContext(Dispatchers.Default) {
+                    val testRouting = DebugReplayRouting(assets)
                     val names = assets.list("").orEmpty()
                         .filter { it.startsWith("position-") && it.endsWith(".csv") }
                     require(names.size == 11) { "Expected 11 CSV traces in the debug APK; found ${names.size}" }
-                    names.map { name ->
+                    val traces = names.map { name ->
                         val csv = assets.open(name).bufferedReader().use { it.readText() }
                         name to PositionTraceReplay.fromCsv(this@PositionDebugActivity, csv)
                     }.sortedBy { it.second.recordedAtUtc }
+                    traces to testRouting
                 }
+            } catch (cancelled: CancellationException) {
+                throw cancelled
             } catch (error: Exception) {
-                output.text = "Cannot load saved scans: ${error.message}"
+                output.text = "Cannot load debug data: ${error.message}"
+                Log.e(TAG, "Cannot load debug data", error)
                 return@launch
             }
-            savedTraces = traces
+            savedTraces = loaded.first
+            routing = loaded.second
             val localTime = DateTimeFormatter.ofPattern("MM/dd HH:mm:ss")
                 .withZone(ZoneId.of("Asia/Taipei"))
-            val labels = traces.mapIndexed { index, (name, trace) ->
+            replaySelector.adapter = labels(savedTraces.mapIndexed { index, (name, trace) ->
                 val time = localTime.format(Instant.parse(trace.recordedAtUtc))
                 "${index + 1}/11 $time · ${trace.signalCount} AP · ${name.removePrefix("position-").take(8)}"
-            }
-            replaySelector.adapter = ArrayAdapter(this@PositionDebugActivity, android.R.layout.simple_spinner_item, labels).apply {
-                setDropDownViewResource(android.R.layout.simple_spinner_dropdown_item)
-            }
-            replaySelector.isEnabled = true
-            replaySelected.isEnabled = true
-            output.text = "Loaded 11 recorded Wi-Fi scans. Choose one and press Replay selected. No live Wi-Fi scan is used for replay."
+            })
+            destinationSelector.adapter = labels(loaded.second.locations.map { location ->
+                "${if (location.floor == 5) "RF" else "${location.floor}F"} · ${location.name} (${location.id})"
+            })
+            modeSelector.adapter = labels(modes)
+            showSvg(loaded.second.plainSvg())
+            output.text = "Loaded 11 recorded scans and the 540-node / 565-edge local test Graph. Choose a scan, destination and mode."
+            setControlsEnabled(true)
         }
     }
 
+    private fun showSvg(svg: String) {
+        val inlineSvg = svg.replaceFirst(Regex("^\\s*<\\?xml[^>]*>"), "")
+        val html = """
+            <!doctype html><html><head><meta name="viewport" content="width=device-width, initial-scale=1">
+            <style>body{margin:0;background:#fff}svg{display:block;width:100%;height:auto}</style></head>
+            <body>$inlineSvg</body></html>
+        """.trimIndent()
+        mapView.loadDataWithBaseURL(null, html, "text/html", "UTF-8", null)
+    }
+
     private fun requestPosition() {
-        locate.isEnabled = false
-        replaySelector.isEnabled = false
-        replaySelected.isEnabled = false
-        output.text = "Scanning Wi-Fi…"
+        setControlsEnabled(false)
+        output.text = "Scanning live Wi-Fi…"
+        routeJsonOutput.text = "null"
         val missing = PositionProvider.REQUIRED_PERMISSIONS.any {
             checkSelfPermission(it) != PackageManager.PERMISSION_GRANTED
         }
@@ -125,7 +195,6 @@ class PositionDebugActivity : Activity() {
             val text = when (val result = provider.getCurrentPosition()) {
                 is PositionResult.Success -> {
                     val json = result.position.toJson()
-                    // Same decoder the route team uses for its start position.
                     val routeStart = runCatching { RouteJson.decodeStart(json) }
                     "SUCCESS\n\n$json\n\nRouteJson.decodeStart: " +
                         routeStart.fold({ "OK" }, { "FAILED (${it.message})" })
@@ -134,44 +203,60 @@ class PositionDebugActivity : Activity() {
             }
             Log.i(TAG, text)
             output.text = text
-            locate.isEnabled = true
-            replaySelector.isEnabled = savedTraces.isNotEmpty()
-            replaySelected.isEnabled = savedTraces.isNotEmpty()
+            setControlsEnabled(true)
         }
     }
 
     private fun replaySelectedTrace() {
         val (name, trace) = savedTraces.getOrNull(replaySelector.selectedItemPosition) ?: return
-        locate.isEnabled = false
-        replaySelector.isEnabled = false
-        replaySelected.isEnabled = false
+        val testRouting = routing ?: return
+        val destination = testRouting.locations.getOrNull(destinationSelector.selectedItemPosition) ?: return
+        val mode = modes.getOrNull(modeSelector.selectedItemPosition) ?: return
+        setControlsEnabled(false)
         output.text = "Replaying saved Wi-Fi signals from $name…"
+        routeJsonOutput.text = "null"
         scope.launch {
+            var routeJson = "null"
+            var svg = testRouting.annotatedSvg(trace.recordedX, trace.recordedZ, null)
             val text = try {
-                val heading = "SIMULATED WI-FI SCAN — no live Wi-Fi scan\n\n" +
-                    "$name (${trace.signalCount} signals)\n" +
-                    "Recorded: x=${trace.recordedX}, z=${trace.recordedZ} at ${trace.recordedAtUtc}\n"
+                val heading = "SIMULATED WI-FI SCAN — no live Wi-Fi scan\n" +
+                    "CSV: $name (${trace.signalCount} signals)\n" +
+                    "Recorded CSV estimate: x=${trace.recordedX}, z=${trace.recordedZ} at ${trace.recordedAtUtc}\n" +
+                    "Destination: ${destination.name} (${destination.id}), mode=$mode\n"
                 when (val result = trace.getCurrentPosition()) {
                     is PositionResult.Success -> {
                         val point = result.position.position
                         val matches = abs(point.x - trace.recordedX) < 0.001 &&
                             abs(point.z - trace.recordedZ) < 0.001
-                        val json = result.position.toJson()
-                        val routeStart = runCatching { RouteJson.decodeStart(json) }
+                        val outcome = withContext(Dispatchers.Default) {
+                            val start = RouteJson.decodeStart(result.position.toJson())
+                            testRouting.route(start, destination.id, mode)
+                        }
+                        svg = testRouting.annotatedSvg(trace.recordedX, trace.recordedZ, outcome.matched)
+                        routeJson = outcome.route?.let { org.json.JSONObject(RouteJson.encodeRoute(it)).toString(2) } ?: "null"
                         heading + "Replayed: x=${point.x}, z=${point.z} — ${if (matches) "MATCH" else "DIFFERENT"}\n" +
-                            "RouteJson.decodeStart: ${if (routeStart.isSuccess) "OK" else "FAILED (${routeStart.exceptionOrNull()?.message})"}\n" +
-                            json
+                            "Matched node: ${outcome.matched?.id ?: "none"} " +
+                            "(${outcome.matched?.x ?: "-"}, ${outcome.matched?.z ?: "-"})\n" +
+                            "Matching distance: ${outcome.matchingDistance ?: "-"} svg-unit\n" +
+                            "Route length: ${outcome.route?.length ?: "-"} svg-unit\n" +
+                            "Route floors: ${outcome.route?.floors ?: "-"}\n" +
+                            "Route transitions: ${outcome.route?.transitions ?: "-"}\n" +
+                            "Route validation: ${outcome.validated ?: "N/A"}\n" +
+                            "Error: ${outcome.error ?: "none"}"
                     }
                     is PositionResult.Failure -> heading + "Replay failed: ${result.reason}"
                 }
+            } catch (cancelled: CancellationException) {
+                throw cancelled
             } catch (error: Exception) {
+                Log.e(TAG, "Replay error for $name", error)
                 "Replay error for $name: ${error.message}"
             }
             Log.i(TAG, text)
             output.text = text
-            locate.isEnabled = true
-            replaySelector.isEnabled = true
-            replaySelected.isEnabled = true
+            routeJsonOutput.text = routeJson
+            showSvg(svg)
+            setControlsEnabled(true)
         }
     }
 
@@ -187,6 +272,7 @@ class PositionDebugActivity : Activity() {
 
     override fun onDestroy() {
         scope.cancel()
+        mapView.destroy()
         super.onDestroy()
     }
 

@@ -1,0 +1,65 @@
+Source: user-provided terminal transcript, 2026-12-03; local paths removed. Not an original log file.
+
+Source verification: checking Kotlin files against the compiled jar manifest.
+Source checks PASS (LF-normalized Kotlin sources)
+java version "25.0.3" 2026-04-21 LTS
+Java(TM) SE Runtime Environment (build 25.0.3+9-LTS-195)
+Java HotSpot(TM) 64-Bit Server VM (build 25.0.3+9-LTS-195, mixed mode, sharing)
+Floor 1: map_version=2026-12-02-eng5-origin-draft2; graph SHA256=aed9b6d921853164f9d7382ae5c5baf8f524bea1173f9d88d3dd74ca99af47f2; destinations SHA256=d2e0c335dfccbe5410bf3fd17b9944da95be9a53732727080d8c42820b8bade4; SVG SHA256=9591dd78aad71d3bedee824306db61b8a00d2ebfc3744f955b5cf6fb322330d2
+Floor 2: map_version=2026-12-02-eng5-origin-draft2; graph SHA256=140535cb30ee970e6fa4f3535db87aec5591b6dcdcb31c957043292d38c3a348; destinations SHA256=2079454184fbc8ba544069c2a2dcd7464c9634949c235b89d5113264b9d27c06; SVG SHA256=5f9cfe38999aa925af8f8fc37a91473af828afd48d5e66274199380611f99864
+Floor 3: map_version=2026-12-02-eng5-origin-draft2; graph SHA256=de5841538346b413b561151c5fd2b3fe93c9ab0fdb0fc42f840b4ec7c5a77f27; destinations SHA256=ad2bcc254a8ba86df71eb7a84c3314c4d07946004e86f6e6734d77ec5299cbc3; SVG SHA256=fa0ef0bf41e3f218be7417de395b84cb84dcba712a9c2498287c8bb6daa54e0d
+Synthetic: 147 oracle comparisons + explicit shortest/mode/error/matching checks PASS
+1F: 157 nodes, 159 edges, 54 destinations; 25434 oracle comparisons, 25434 reachable PASS
+Sample: ENTRANCE-A-W -> F1-C-051 -> F1-C-001 -> F1-C-027 -> F1-C-028 -> F1-C-029 -> F1-C-011 -> F1-C-012 -> F1-C-013 -> F1-C-030 -> A118#door -> A118; length=299.2666337835625 SVG units
+PASS legacy exact-node behavior
+PASS nearest candidate across wall rejected; safe alternative route
+  independent points: 625, matched=574, rejected=51
+PASS independent rectangle oracle: 625 localization points
+PASS same-floor match even when another floor has exact coordinates
+PASS wall interior returns null
+PASS wall boundary returns null
+PASS wall corner contact returns null
+PASS outside allowed regions returns null
+PASS unknown floor returns null
+PASS disconnected real floors return null
+PASS door/gap passes
+PASS invalid graph metadata rejected
+PASS missing geometry floor rejected
+PASS metre transform required
+PASS unsupported wall SVG fails closed
+PASS DTD blocked
+PASS ambiguous exact node remains rejected
+PASS separate walkable polygons with gap cannot be joined
+PASS adjacent walkable polygons share doorway
+PASS segment grazing wall is rejected
+PASS calibrated nonzero viewBox rotation and scale
+  lobby chord=1, omitted=0
+PASS actual lobby curve uses conservative chord or is explicitly omitted
+PASS merge floors without invented links
+PASS cross-floor any selects minimum 5
+PASS cross-floor stair selects only stairs
+PASS cross-floor elev selects only elevator
+PASS draft requires explicit opt in
+PASS merge rejects version mismatch
+PASS merge rejects walk cross-floor link
+PASS merge rejects wrong facility type
+PASS merge rejects duplicate edge
+PASS merge rejects duplicate floor
+PASS validator rejects fabricated node
+PASS validator rejects wrong cost
+PASS validator rejects missing transitions
+PASS validator rejects disallowed mode
+Synthetic: 36 named checks PASS
+Ambiguous exact coordinate: F2-C-004, F2-STAIR-A-WEST
+Ambiguous exact coordinate: F2-C-008, F2-EXIT-B-E
+Ambiguous exact coordinate: F2-C-010, F2-EXIT-B-S
+Ambiguous exact coordinate: F3-C-004, F3-STAIR-A-WEST
+Ambiguous exact coordinate: F3-C-008, F3-EXIT-B-E
+Ambiguous exact coordinate: F3-C-010, F3-EXIT-B-S
+Real floor 1: 157 exact starts x 3 modes; 157 off-node diagnostics
+Real floor 2: 116 exact starts x 3 modes; 116 off-node diagnostics
+Real floor 3: 119 exact starts x 3 modes; 119 off-node diagnostics
+Real draft: floors=3, nodes=392, edges=399, blocked=0, oracle reachable=1520, expected unreachable=18, ambiguous exact queries=36, off-node matches=380, off-node no-match (diagnostic)=12, conservative curves=1, omitted curves=0
+PASS: JVM regression and selected draft fixtures. Off-node no-match samples are diagnostic, not proof of correctness.
+JSON serialization, Android APK, and device integration have not been tested by this tool.
+Report: route-verification-20261203-094851.txt

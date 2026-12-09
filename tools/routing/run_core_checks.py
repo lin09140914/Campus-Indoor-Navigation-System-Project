@@ -36,7 +36,7 @@ def main():
         parser.error('kotlinc and java must be installed and on PATH')
     with tempfile.TemporaryDirectory() as tmp:
         jar = Path(tmp) / 'route-check.jar'
-        subprocess.run([compiler, str(CORE), str(Path(__file__).with_name('RouteCoreCheck.kt')), '-include-runtime', '-d', str(jar)], check=True)
+        subprocess.run([compiler, str(CORE), str(CORE.with_name('RouteGeometry.kt')), str(CORE.with_name('RouteDataset.kt')), str(CORE.with_name('RouteValidator.kt')), str(Path(__file__).with_name('RouteCoreCheck.kt')), '-include-runtime', '-d', str(jar)], check=True)
         command = [java, '-Xmx512m', '-jar', str(jar)]
         if not args.synthetic_only:
             fixture = Path(tmp) / 'floor1.tsv'
