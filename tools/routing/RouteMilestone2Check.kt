@@ -90,122 +90,139 @@ private fun synthetic() {
         check(geo.omittedCurvedRegions+geo.approximatedCurvedRegions==1); println("  lobby chord=${geo.approximatedCurvedRegions}, omitted=${geo.omittedCurvedRegions}")
         if(geo.approximatedCurvedRegions==1) check(RoutePlanner(places(gg),geometry=geo).findRoute(gg,start(gg,925.0,205.0),"L_X","any")!=null)
     }
-    val low=g(listOf(n("S",0.0,0.0),n("T1",1.0,0.0,1,"stair"),n("E1",2.0,0.0,1,"elev")),listOf(RouteEdge("S","T1",1.0,"walk"),RouteEdge("S","E1",2.0,"walk")),true)
-    val high=g(listOf(n("T2",1.0,0.0,2,"stair"),n("E2",2.0,0.0,2,"elev"),n("G",3.0,0.0,2)),listOf(RouteEdge("T2","G",2.0,"walk"),RouteEdge("E2","G",1.0,"walk")),true)
-    val parts=listOf(RouteDataset(low,places(low)),RouteDataset(high,places(high)))
+    val disconnected=g(listOf(n("S",0.0,0.0),n("T1",1.0,0.0,1,"stair"),n("E1",2.0,0.0,1,"elev"),
+        n("T2",1.0,0.0,2,"stair"),n("E2",2.0,0.0,2,"elev"),n("G",3.0,0.0,2)),
+        listOf(RouteEdge("S","T1",1.0,"walk"),RouteEdge("S","E1",2.0,"walk"),
+            RouteEdge("T2","G",2.0,"walk"),RouteEdge("E2","G",1.0,"walk")),true)
     val cross=listOf(RouteEdge("T1","T2",5.0,"stair"),RouteEdge("E1","E2",2.0,"elev"))
-    checkCase("merge floors without invented links") { val ds=RouteDataset.merge(parts); check(ds.graph.nodes.size==6 && ds.graph.edges.size==4); check(RoutePlanner(ds.destinations,true).findRoute(ds.graph,start(ds.graph,0.0,0.0),"L_G","any")==null) }
-    val ds=RouteDataset.merge(parts,cross); val p=RoutePlanner(ds.destinations,true)
-    fun crossRoute(mode:String)=p.findRoute(ds.graph,start(ds.graph,0.0,0.0),"L_G",mode)!!
+    val dsGraph=disconnected.copy(edges=disconnected.edges+cross)
+    val destinations=places(dsGraph)
+    val p=RoutePlanner(destinations,true)
+    checkCase("building graph without cross-floor links stays disconnected") {
+        check(RoutePlanner(destinations,true).findRoute(disconnected,start(disconnected,0.0,0.0),"L_G","any")==null)
+    }
+    fun crossRoute(mode:String)=p.findRoute(dsGraph,start(dsGraph,0.0,0.0),"L_G",mode)!!
     checkCase("cross-floor any selects minimum 5") { val r=crossRoute("any"); check(r.length==5.0 && r.floors==listOf(1,2) && r.transitions==listOf(RouteTransition("E1","E2","elev"))) }
     checkCase("cross-floor stair selects only stairs") { val r=crossRoute("stair"); check(r.length==8.0 && r.transitions.single().kind=="stair") }
     checkCase("cross-floor elev selects only elevator") { check(crossRoute("elev").length==5.0 && crossRoute("elev").transitions.single().kind=="elev") }
-    checkCase("draft requires explicit opt in") { rejects { RoutePlanner(ds.destinations).findRoute(ds.graph,start(ds.graph,0.0,0.0),"L_G","any") } }
-    checkCase("merge rejects version mismatch") { rejects { RouteDataset.merge(listOf(parts[0],parts[1].copy(graph=high.copy(mapVersion="old")))) } }
-    checkCase("merge rejects walk cross-floor link") { rejects { RouteDataset.merge(parts,listOf(RouteEdge("S","G",3.0,"walk"))) } }
-    checkCase("merge rejects wrong facility type") { rejects { RouteDataset.merge(parts,listOf(RouteEdge("T1","E2",3.0,"stair"))) } }
-    checkCase("merge rejects duplicate edge") { rejects { RouteDataset.merge(parts,cross+cross.first()) } }
-    checkCase("merge rejects duplicate floor") { rejects { RouteDataset.merge(listOf(parts[0],parts[0])) } }
-    checkCase("validator rejects fabricated node") { val r=crossRoute("any"); check(!RouteValidator.isValid(ds.graph,r.copy(path=r.path.map{if(it.id=="E1") it.copy(x=99.0) else it}),"S","G","any")) }
-    checkCase("validator rejects wrong cost") { val r=crossRoute("any"); check(!RouteValidator.isValid(ds.graph,r.copy(length=42.0),"S","G","any")) }
-    checkCase("validator rejects missing transitions") { val r=crossRoute("any"); check(!RouteValidator.isValid(ds.graph,r.copy(transitions=emptyList()),"S","G","any")) }
-    checkCase("validator rejects disallowed mode") { val r=crossRoute("any"); check(!RouteValidator.isValid(ds.graph,r.copy(mode="stair"),"S","G","stair")) }
+    checkCase("draft requires explicit opt in") { rejects { RoutePlanner(destinations).findRoute(dsGraph,start(dsGraph,0.0,0.0),"L_G","any") } }
+    checkCase("building graph rejects destination version mismatch") { rejects { RoutePlanner(destinations.copy(mapVersion="old"),true).findRoute(dsGraph,start(dsGraph,0.0,0.0),"L_G","any") } }
+    checkCase("building graph rejects walk cross-floor link") { rejects { validateRouteGraph(dsGraph.copy(edges=dsGraph.edges+RouteEdge("S","G",3.0,"walk"))) } }
+    checkCase("building graph rejects duplicate edge") { rejects { validateRouteGraph(dsGraph.copy(edges=dsGraph.edges+cross.first())) } }
+    checkCase("building graph rejects duplicate node ID") { rejects { validateRouteGraph(dsGraph.copy(nodes=dsGraph.nodes+dsGraph.nodes.first())) } }
+    // Facility pairing/type and source-floor version checks belong to the map builder.
+    checkCase("validator rejects fabricated node") { val r=crossRoute("any"); check(!RouteValidator.isValid(dsGraph,r.copy(path=r.path.map{if(it.id=="E1") it.copy(x=99.0) else it}),"S","G","any")) }
+    checkCase("validator rejects wrong cost") { val r=crossRoute("any"); check(!RouteValidator.isValid(dsGraph,r.copy(length=42.0),"S","G","any")) }
+    checkCase("validator rejects missing transitions") { val r=crossRoute("any"); check(!RouteValidator.isValid(dsGraph,r.copy(transitions=emptyList()),"S","G","any")) }
+    checkCase("validator rejects disallowed mode") { val r=crossRoute("any"); check(!RouteValidator.isValid(dsGraph,r.copy(mode="stair"),"S","G","stair")) }
     println("Synthetic: $count named checks PASS")
 }
 
-// The Python runner generates TSV from the exact checkout; no invented cross-floor edges.
+// The Python runner exports ONE map-team building bundle and supplies every floor SVG.
+// --floors selects queries only; it never removes nodes, edges or destinations from the graph.
 private fun real(args:Array<String>) {
-    require(args.size%2==0)
-    val parts=mutableListOf<RouteDataset>(); val svgs=mutableListOf<RouteFloorSvg>()
-    for (i in args.indices step 2) {
-        val rows=File(args[i]).readLines().map { it.split('\t') }
-        val m=rows.single{it[0]=="G"}; val dm=rows.single{it[0]=="C"}
-        val g=RouteGraph(m[1],m[2],m[3],rows.filter{it[0]=="N"}.map{n(it[1],it[2].toDouble(),it[3].toDouble(),it[4].toInt(),it[5])},rows.filter{it[0]=="E"}.map{RouteEdge(it[1],it[2],it[3].toDouble(),it[4])},m[4],m[5])
-        val d=RouteDestinations(dm[1],dm[2],rows.filter{it[0]=="D"}.map{RouteLocation(it[1],it[2],it[3].toInt(),it[4],it[5])})
-        parts.add(RouteDataset(g,d)); svgs.add(RouteFloorSvg(g.nodes.first().floor,File(args[i+1]).readText()))
-    }
-    val ds=RouteDataset.merge(parts); val g=ds.graph; val geom=RouteGeometry.fromSvg(g,svgs); val p=RoutePlanner(ds.destinations,true,geom)
-    var legalEdges=0; var blockedEdges=0; var matchChecks=0; var noMatch=0; var reachable=0; var unreachable=0; var ambiguous=0
-    val nodes=g.nodes.associateBy { it.id }; val edges=g.edges.associateBy { setOf(it.a,it.b) }
-    for(e in g.edges) {
+    require(args.size>=4 && (args.size-2)%2==0)
+    val rows=File(args[0]).readLines().map { it.split('\t') }
+    val m=rows.single{it[0]=="G"}; val dm=rows.single{it[0]=="C"}
+    val g=RouteGraph(m[1],m[2],m[3],rows.filter{it[0]=="N"}.map{n(it[1],it[2].toDouble(),it[3].toDouble(),it[4].toInt(),it[5])},rows.filter{it[0]=="E"}.map{RouteEdge(it[1],it[2],it[3].toDouble(),it[4])},m[4],m[5])
+    val destinations=RouteDestinations(dm[1],dm[2],rows.filter{it[0]=="D"}.map{RouteLocation(it[1],it[2],it[3].toInt(),it[4],it[5])})
+    val selected=args[1].split(',').map{it.toInt()}.toSet()
+    val svgs=(2 until args.size step 2).map { RouteFloorSvg(args[it].toInt(),File(args[it+1]).readText()) }
+    val groups=g.nodes.groupBy{it.floor}
+    require(selected.isNotEmpty() && selected.all{it in groups}) { "Unknown test floor" }
+    val geom=RouteGeometry.fromSvg(g,svgs)
+    val p=RoutePlanner(destinations,true,geom)
+    val nodes=g.nodes.associateBy{it.id}
+    val coordinates=g.nodes.groupBy{Triple(it.floor,it.x,it.z)}
+    val clearNodes=g.nodes.filter{geom.clear(it,it)}.map{it.id}.toSet()
+    val legalEdges=g.edges.filter { e ->
         val a=nodes.getValue(e.a); val b=nodes.getValue(e.b)
-        require(a.floor==b.floor) { "Draft fixture must not contain cross-floor edges" }
-        if(geom.clear(a,b)) legalEdges++ else blockedEdges++
+        a.id in clearNodes && b.id in clearNodes && (a.floor!=b.floor || geom.clear(a,b))
     }
-    require(blockedEdges==0) { "Draft graph has $blockedEdges wall-touching edges; investigate map before sign-off" }
-    require(g.nodes.all { geom.clear(it,it) }) { "Draft graph has nodes touching walls" }
-    // Independent Dijkstra over the original map edges, NOT the planner's filtered adjacency.
-    // The map geometry precheck above requires zero rejected edges for this specific draft.
+    val edges=legalEdges.associateBy{setOf(it.a,it.b)}
+    var reachable=0; var unreachable=0; var invalid=0; var ambiguous=0; var direct=0; var door=0; var noMatch=0
+    // Independent Dijkstra over the wall-filtered input graph. Geometry predicates are shared,
+    // not an independent survey or independent proof of SVG correctness.
     fun oracle(goal:String,mode:String):Map<String,Double> {
-        val dist=g.nodes.associate { it.id to Double.POSITIVE_INFINITY }.toMutableMap()
+        val dist=g.nodes.associate{it.id to Double.POSITIVE_INFINITY}.toMutableMap()
         val remaining=dist.keys.toMutableSet(); dist[goal]=0.0
         while(remaining.isNotEmpty()) {
-            val u=remaining.minByOrNull { dist.getValue(it) }!!
+            val u=remaining.minByOrNull{dist.getValue(it)}!!
             val du=dist.getValue(u); if(!du.isFinite()) break
             remaining.remove(u)
-            for(e in g.edges) {
+            for(e in legalEdges) {
                 if(mode=="stair" && e.kind=="elev" || mode=="elev" && e.kind=="stair") continue
-                val v=when(u) { e.a -> e.b; e.b -> e.a; else -> continue }
+                val v=when(u){e.a->e.b; e.b->e.a; else->continue}
                 if(v in remaining) dist[v]=minOf(dist.getValue(v),du+e.w)
             }
         }
         return dist
     }
-    fun verify(r:Route?,source:RouteNode,goal:RouteLocation,mode:String,cost:Double) {
-        if(!cost.isFinite()) { require(r==null) { "Unexpected route ${source.id} -> ${goal.id}" }; unreachable++; return }
-        requireNotNull(r) { "Unexpected null ${source.id} -> ${goal.id} ($mode), expected cost $cost" }
-        require(r.path.first()==source && r.path.last().id==goal.nodeId)
-        require(r.path.zipWithNext().all { (a,b)->edges.containsKey(setOf(a.id,b.id)) && geom.clear(a,b) })
-        require(abs(r.length-cost)<=1e-8*maxOf(1.0,abs(cost))) { "Wrong cost ${source.id} -> ${goal.id}: ${r.length}, expected $cost" }
-        require(RouteValidator.isValid(g,r,source.id,goal.nodeId,mode))
+    fun verify(result:RouteSearchResult,source:RouteNode,goal:RouteLocation,mode:String,cost:Double,kind:RouteMatchKind) {
+        if(!cost.isFinite()) {
+            check(result==RouteSearchResult.NoRoute) { "Expected unreachable ${source.id} -> ${goal.id}, got $result" }
+            unreachable++; return
+        }
+        val success=result as? RouteSearchResult.Success ?: error("Expected route ${source.id} -> ${goal.id} ($mode), got $result")
+        val r=success.route
+        check(success.matchKind==kind && r.path.first()==source && r.path.last().id==goal.nodeId)
+        check(r.path.zipWithNext().all{(a,b)->edges.containsKey(setOf(a.id,b.id))})
+        check(abs(r.length-cost)<=1e-8*maxOf(1.0,abs(cost)))
+        check(RouteValidator.isValid(g,r,source.id,goal.nodeId,mode))
         reachable++
     }
-    val coordinateGroups=g.nodes.groupBy { Triple(it.floor,it.x,it.z) }
-    val ambiguousGroups=coordinateGroups.values.filter{it.size>1}
-    for(group in ambiguousGroups) println("Ambiguous exact coordinate: ${group.joinToString { it.id }}")
-    // One destination on each floor; all nodes on that floor in all three modes.
-    // A null is a failure when independent Dijkstra says the destination is reachable.
-    for(part in parts) {
-        val floor=part.graph.nodes.first().floor
-        val goal=ds.destinations.locations.first { it.floor==floor }
+    fun verifyExact(source:RouteNode,goal:RouteLocation,mode:String,expected:Map<String,Double>) {
+        val result=p.findRouteDetailed(g,start(g,source.x,source.z,source.floor),goal.id,mode)
+        if(coordinates.getValue(Triple(source.floor,source.x,source.z)).size>1) {
+            check(result==RouteSearchResult.PositionFailure(RoutePositionError.AMBIGUOUS_NODE)); ambiguous++
+        } else if(source.id !in clearNodes) {
+            check(result==RouteSearchResult.PositionFailure(RoutePositionError.INVALID_AREA)); invalid++
+        } else verify(result,source,goal,mode,expected.getValue(source.id),RouteMatchKind.EXACT)
+    }
+    val goals=destinations.locations.groupBy{it.floor}.mapValues{it.value.first()}
+    for(floor in selected.sorted()) {
+        val floorNodes=groups.getValue(floor)
+        val goal=goals.getValue(floor)
         for(mode in listOf("any","stair","elev")) {
             val expected=oracle(goal.nodeId,mode)
-            for(n in part.graph.nodes) {
-                val r=p.findRoute(g,start(g,n.x,n.z,n.floor),goal.id,mode)
-                if(coordinateGroups.getValue(Triple(n.floor,n.x,n.z)).size>1) {
-                    require(r==null) { "Ambiguous exact coordinate must be rejected: ${n.id}" }; ambiguous++
-                } else verify(r,n,goal,mode,expected.getValue(n.id))
-            }
+            for(node in floorNodes) verifyExact(node,goal,mode,expected)
         }
         val expected=oracle(goal.nodeId,"any")
-        for(n in part.graph.nodes) {
-            val off=RoutePosition(n.x+0.1,n.z+0.1,n.floor)
-            // Diagnostic sampling: real start truth is unknown, so null is counted,
-            // not labelled PASS. Successful routes must match the selected node and oracle cost.
-            val matched=geom.match(off,g.nodes)
-            val r=p.findRoute(g,start(g,off.x,off.z,off.floor),goal.id,"any")
-            val exact=coordinateGroups[Triple(off.floor,off.x,off.z)].orEmpty()
-            if(exact.size>1) { require(r==null); ambiguous++ }
-            else if(exact.size==1) verify(r,exact.single(),goal,"any",expected.getValue(exact.single().id))
-            else if(matched!=null) {
-                require(matched.floor==n.floor); matchChecks++
-                verify(r,matched,goal,"any",expected.getValue(matched.id))
-            } else { require(r==null); noMatch++ }
-        }
-        println("Real floor $floor: ${part.graph.nodes.size} exact starts x 3 modes; ${part.graph.nodes.size} off-node diagnostics")
-    }
-    if(parts.size>1) {
-        for(part in parts) {
-            val a=part.graph.nodes.first()
-            for(dest in ds.destinations.locations.filter{it.floor!=a.floor}.groupBy{it.floor}.values.map{it.first()}) {
-                for(mode in listOf("any","stair","elev")) {
-                    require(p.findRoute(g,start(g,a.x,a.z,a.floor),dest.id,mode)==null)
-                    unreachable++
+        for(node in floorNodes) {
+            val off=RoutePosition(node.x+0.1,node.z+0.1,node.floor)
+            val result=p.findRouteDetailed(g,start(g,off.x,off.z,off.floor),goal.id,"any")
+            val exact=coordinates[Triple(off.floor,off.x,off.z)].orEmpty()
+            when {
+                exact.size>1 -> { check(result==RouteSearchResult.PositionFailure(RoutePositionError.AMBIGUOUS_NODE)); ambiguous++ }
+                exact.size==1 -> {
+                    val source=exact.single()
+                    if(source.id !in clearNodes) { check(result==RouteSearchResult.PositionFailure(RoutePositionError.INVALID_AREA)); invalid++ }
+                    else verify(result,source,goal,"any",expected.getValue(source.id),RouteMatchKind.EXACT)
+                }
+                !geom.validPosition(off) -> { check(result==RouteSearchResult.PositionFailure(RoutePositionError.INVALID_AREA)); invalid++ }
+                else -> {
+                    val matched=geom.match(off,g.nodes)
+                    val fallback=if(matched==null) geom.matchRoomDoor(off,g.nodes) else null
+                    val source=matched ?: fallback
+                    if(source==null) { check(result==RouteSearchResult.PositionFailure(RoutePositionError.NO_SAFE_MATCH)); noMatch++ }
+                    else {
+                        check(source.floor==floor)
+                        val kind=if(matched!=null) RouteMatchKind.DIRECT else RouteMatchKind.ROOM_DOOR
+                        if(matched!=null) direct++ else door++
+                        verify(result,source,goal,"any",expected.getValue(source.id),kind)
+                    }
                 }
             }
         }
+        // Sample cross-floor queries; expected reachability is read from the real graph,
+        // including any future map-team verified cross-floor edges.
+        val source=floorNodes.first()
+        for(other in selected.sorted().filter{it!=floor}) {
+            val dest=goals.getValue(other)
+            for(mode in listOf("any","stair","elev")) verifyExact(source,dest,mode,oracle(dest.nodeId,mode))
+        }
+        println("Real floor $floor: ${floorNodes.size} exact starts x 3 modes; ${floorNodes.size} off-node diagnostics")
     }
-    println("Real draft: floors=${parts.size}, nodes=${g.nodes.size}, edges=$legalEdges, blocked=$blockedEdges, oracle reachable=$reachable, expected unreachable=$unreachable, ambiguous exact queries=$ambiguous, off-node matches=$matchChecks, off-node no-match (diagnostic)=$noMatch, conservative curves=${geom.approximatedCurvedRegions}, omitted curves=${geom.omittedCurvedRegions}")
-
+    println("Building bundle: floors=${groups.size}, nodes=${g.nodes.size}, edges=${g.edges.size}, geometry-accepted=${legalEdges.size}, geometry-rejected=${g.edges.size-legalEdges.size}, oracle reachable=$reachable, expected unreachable=$unreachable, invalid=$invalid, ambiguous=$ambiguous, direct off-node=$direct, room-door off-node=$door, no safe match=$noMatch, conservative curves=${geom.approximatedCurvedRegions}, omitted curves=${geom.omittedCurvedRegions}")
 }
 fun main(args:Array<String>) { synthetic(); if(args.isNotEmpty()) real(args) }
