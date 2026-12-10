@@ -1,6 +1,6 @@
 <resources>
-    <string name="position_export">Export CSV</string>
-    <string name="position_export_error">Could not export the CSV. The original trace is still saved in the app.</string>
+    <string name="position_export">Export CSVs</string>
+    <string name="position_export_error">Could not export both CSVs. Any saved traces are still available in the app.</string>
     <string name="app_name">Sensor Team</string>
     <string name="locate">Locate</string>
     <string name="position_failed">Position unavailable</string>

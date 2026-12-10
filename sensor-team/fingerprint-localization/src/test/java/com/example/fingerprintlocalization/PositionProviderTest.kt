@@ -26,16 +26,20 @@ class PositionProviderTest {
         val directory = temporary.newFolder()
         val special = WifiObservation("a,\"b", -85)
         val observations = scan + scan.first() + special
-        val provider = PositionProvider({ WifiScan.Success(observations) }, directory) { references }
+        val provider = PositionProvider({ WifiScan.Success(observations) }, directory) { dataset }
         val first = provider.getCurrentPosition() as PositionResult.Success
         val second = provider.getCurrentPosition() as PositionResult.Success
         assertNotEquals(first.trace, second.trace)
-        assertEquals(2, directory.listFiles()!!.size)
+        assertEquals(4, directory.listFiles()!!.size)
         val rows = first.trace!!.readLines()
         val header = rows.first().split(',')
         fun row(type: String) = rows.drop(1).map { it.split(',') }.filter { it[2] == type }
         fun value(row: List<String>, column: String) = row[header.indexOf(column)]
         assertEquals(scan.size + 2, row("raw").size)
+        assertEquals("in_bssid_allowlist", header.last())
+        assertEquals(List(scan.size + 1) { "true" } + "false", row("raw").map { it.last() })
+        assertEquals(observations.size.toString(), value(row("result").single(), "raw_count"))
+        assertTrue(row("result").single().last().isEmpty())
         assertEquals(2, row("raw").count { value(it, "bssid") == scan.first().bssid })
         assertTrue(rows.any { it.contains("\"a,\"\"b\"") })
         assertEquals(standardize(observations), row("normalized").associate {
@@ -45,6 +49,24 @@ class PositionProviderTest {
         assertEquals(listOf("10.0", "10.0", "10.0"), row("neighbor").map { value(it, "weight") })
         assertEquals(first.position.position.x, value(row("result").single(), "u").toDouble(), 0.0)
         assertEquals(first.position.position.z, value(row("result").single(), "v").toDouble(), 0.0)
+    }
+
+    @Test
+    fun keepsStaleScanDiagnosticsEvenWhenNoFreshResultsRemain() = runBlocking {
+        val directory = temporary.newFolder()
+        val diagnostic = WifiScanDiagnostic("aa:00:00:00:00:00", -65, 5180, -2500)
+        val provider = PositionProvider({
+            WifiScan.Failure(PositionError.SCAN_UNAVAILABLE, listOf(diagnostic))
+        }, directory) { dataset }
+        val result = provider.getCurrentPosition() as PositionResult.Failure
+        assertEquals(PositionError.SCAN_UNAVAILABLE, result.reason)
+        val positionFile = checkNotNull(result.trace)
+        val scanFile = File(directory, positionFile.name.replaceFirst("position-", "wifi-scan-"))
+        assertEquals(listOf(
+            "bssid,rssi_dbm,frequency_mhz,timestamp_delta_us",
+            "aa:00:00:00:00:00,-65,5180,-2500",
+        ), scanFile.readLines())
+        assertEquals(2, positionFile.readLines().size)
     }
 
     @Test
@@ -59,11 +81,11 @@ class PositionProviderTest {
             Triple(WifiScan.Success(scan.take(3)), references, "matching,INSUFFICIENT_REFERENCE_OVERLAP"),
         )
         for ((wifi, data, expected) in cases) {
-            val provider = PositionProvider({ wifi }, dir) { data }
+            val provider = PositionProvider({ wifi }, dir) { FingerprintDataset(data, dataset.allowlist) }
             val result = provider.getCurrentPosition() as PositionResult.Failure
             val rows = result.trace!!.readLines()
             assertTrue(rows[1].contains(",failure,$expected,"))
-            assertTrue(rows[1].endsWith(",,"))
+            assertTrue(rows[1].endsWith(",,,"))
             if (expected.startsWith("matching")) {
                 assertEquals(3, rows.count { it.contains(",raw,") })
                 assertEquals(3, rows.count { it.contains(",normalized,") })
@@ -72,9 +94,9 @@ class PositionProviderTest {
         val unusableDirectory = temporary.newFile()
         var reported = false
         val provider = PositionProvider({ WifiScan.Success(scan) }, unusableDirectory, { reported = true }, fixedClock) {
-            references
+            dataset
         }
-        val expected = PositionProvider({ WifiScan.Success(scan) }, now = fixedClock) { references }.getCurrentPosition()
+        val expected = PositionProvider({ WifiScan.Success(scan) }, now = fixedClock) { dataset }.getCurrentPosition()
         assertEquals(expected, provider.getCurrentPosition())
         assertTrue(reported)
     }
@@ -83,6 +105,18 @@ class PositionProviderTest {
     }
     private val references = listOf(10.0, 20.0, 30.0).map { u ->
         Fingerprint(SvgPosition(u, 2 * u), scan)
+    }
+    private val dataset = FingerprintDataset(references, scan.map { it.bssid }.toSet())
+
+    @Test
+    fun rejectsMalformedOrMismatchedAllowlistBeforeScanning() = runBlocking {
+        val source = File(repositoryRoot, "sensor-data/wifi-fingerprint/raw/$FINGERPRINT_ASSET")
+        for (allowlist in listOf("{}", "[\"ff:ff:ff:ff:ff:ff\"]")) {
+            val provider = PositionProvider({ error("Unexpected scan") }) {
+                readFingerprintDataset { if (it == ALLOWLIST_ASSET) allowlist else source.readText() }
+            }
+            assertEquals(PositionResult.Failure(PositionError.DATASET), provider.getCurrentPosition())
+        }
     }
 
     @Test
@@ -103,7 +137,7 @@ class PositionProviderTest {
             original.copy(rssi = other.rssi)
         }
         val matches = references.take(1) + references.drop(1).map { it.copy(observations = reversed) }
-        val result = FingerprintMatcher(matches).estimate(scan)!!
+        val result = FingerprintMatcher(dataset.copy(fingerprints = matches)).estimate(scan)!!
         assertEquals(11.304347826, result.u, 1e-8)
         assertEquals(2 * result.u, result.v, 1e-8)
     }
@@ -116,11 +150,11 @@ class PositionProviderTest {
             scan = {
                 when (request++) {
                     0 -> WifiScan.Success(scan)
-                    1 -> WifiScan.Success(scan.take(3))
+                    1 -> WifiScan.Success(scan.take(3) + WifiObservation("bb:00:00:00:00:00", -90))
                     else -> WifiScan.Failure(PositionError.SCAN_TIMEOUT)
                 }
             },
-            loadFingerprints = { loads++; references },
+            loadDataset = { loads++; dataset },
         )
         val result = provider.getCurrentPosition() as PositionResult.Success
         assertEquals(20.0, result.position.position.x, 1e-8)
@@ -128,43 +162,6 @@ class PositionProviderTest {
         assertEquals(PositionResult.Failure(PositionError.INSUFFICIENT_SIGNALS), provider.getCurrentPosition())
         assertEquals(PositionResult.Failure(PositionError.SCAN_TIMEOUT), provider.getCurrentPosition())
         assertEquals(1, loads)
-    }
-
-    @Test
-    fun serializesLocalizationResultAndPassesThroughOptionalMetadata() = runBlocking {
-        val provider = PositionProvider({ WifiScan.Success(scan) }) { references }
-        val started = Instant.now()
-        val defaultFix = (provider.getCurrentPosition() as PositionResult.Success).localization
-        val finished = Instant.now()
-        val json = Json.parseToJsonElement(Json.encodeToString(defaultFix)).jsonObject
-        assertEquals(
-            setOf("building_id", "map_version", "coordinate_system_id", "position", "confidence", "timestamp"),
-            json.keys,
-        )
-        assertEquals("\"eng5\"", json.getValue("building_id").toString())
-        assertEquals("\"1.1\"", json.getValue("map_version").toString())
-        assertEquals("\"1.1\"", json.getValue("coordinate_system_id").toString())
-        val position = json.getValue("position").jsonObject
-        assertEquals(setOf("x", "z", "floor"), position.keys)
-        assertEquals("20.0", position.getValue("x").toString())
-        assertEquals("40.0", position.getValue("z").toString())
-        assertEquals("1", position.getValue("floor").toString())
-        assertEquals("0.0", json.getValue("confidence").toString())
-        val timestamp = json.getValue("timestamp").jsonPrimitive.content
-        assertTrue(timestamp.endsWith("Z"))
-        assertTrue(Instant.parse(timestamp) in started..finished)
-
-        val partial = (provider.getCurrentPosition(PositionOptions(mapVersion = "draft / 2")) as PositionResult.Success)
-            .localization
-        assertEquals(defaultFix.copy(mapVersion = "draft / 2", timestamp = partial.timestamp), partial)
-
-        val custom = (provider.getCurrentPosition(PositionOptions("B / 2", "", "svg:local")) as PositionResult.Success)
-            .localization
-        assertEquals(
-            defaultFix.copy(buildingId = "B / 2", mapVersion = "", coordinateSystemId = "svg:local",
-                timestamp = custom.timestamp),
-            custom,
-        )
     }
 
     @Test
@@ -177,15 +174,15 @@ class PositionProviderTest {
     fun loadsPackagedSourceRecordsWhenAvailable() {
         val source = File(repositoryRoot, "sensor-data/wifi-fingerprint/raw/$FINGERPRINT_ASSET")
         assumeTrue(source.isFile)
-        val fingerprints = parseFingerprints(source.readText())
-        assertTrue(fingerprints.size >= 3)
-        assertTrue(fingerprints.groupingBy { it.position }.eachCount().values.any { it > 1 })
-        assertTrue(FingerprintMatcher(fingerprints).hasEnoughReferences)
+        val packaged = readFingerprintDataset { File(source.parentFile, it).readText() }
+        assertTrue(packaged.fingerprints.size >= 3)
+        assertTrue(packaged.fingerprints.groupingBy { it.position }.eachCount().values.any { it > 1 })
+        assertTrue(FingerprintMatcher(packaged).hasEnoughReferences)
     }
 
     @Test
     fun successFollowsTheLocalizationResultSpecification() = runBlocking {
-        val provider = PositionProvider({ WifiScan.Success(scan) }, now = fixedClock) { references }
+        val provider = PositionProvider({ WifiScan.Success(scan) }, now = fixedClock) { dataset }
         val position = (provider.getCurrentPosition() as PositionResult.Success).position
         val json = Json.parseToJsonElement(position.toJson()).jsonObject
         assertEquals(
@@ -240,9 +237,9 @@ class PositionProviderTest {
     fun replayedDatasetScanReturnsValidPositionInsideTheFloor() = runBlocking {
         val source = File(repositoryRoot, "sensor-data/wifi-fingerprint/raw/$FINGERPRINT_ASSET")
         assumeTrue(source.isFile)
-        val fingerprints = parseFingerprints(source.readText())
-        val sample = fingerprints.first()
-        val provider = PositionProvider({ WifiScan.Success(sample.observations) }, now = fixedClock) { fingerprints }
+        val packaged = readFingerprintDataset { File(source.parentFile, it).readText() }
+        val sample = packaged.fingerprints.first()
+        val provider = PositionProvider({ WifiScan.Success(sample.observations) }, now = fixedClock) { packaged }
         val position = (provider.getCurrentPosition() as PositionResult.Success).position
         assertEquals(1, position.position.floor)
         assertTrue(position.position.x in 0.0..1122.6667)

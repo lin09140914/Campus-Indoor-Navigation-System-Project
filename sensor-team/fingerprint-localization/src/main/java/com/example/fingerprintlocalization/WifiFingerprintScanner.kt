@@ -16,7 +16,17 @@ import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
 import kotlinx.coroutines.withTimeoutOrNull
 
-internal class WifiFingerprintScanner(private val context: Context) {
+internal data class WifiScanDiagnostic(
+    val bssid: String?,
+    val rssi: Int,
+    val frequencyMhz: Int,
+    val timestampDeltaUs: Long,
+)
+
+internal class WifiFingerprintScanner(
+    private val context: Context,
+    private val captureDiagnostics: Boolean,
+) {
     suspend fun capture(): WifiScan = withContext(Dispatchers.Main.immediate) {
         // Without fine location Android returns no scan results instead of throwing.
         if (ContextCompat.checkSelfPermission(context, Manifest.permission.ACCESS_FINE_LOCATION) !=
@@ -60,7 +70,11 @@ internal class WifiFingerprintScanner(private val context: Context) {
                 false -> return WifiScan.Failure(PositionError.SCAN_UNAVAILABLE)
                 true -> Unit
             }
-            val observations = wifi.scanResults.orEmpty().mapNotNull { result ->
+            val results = wifi.scanResults.orEmpty()
+            val diagnostics = if (captureDiagnostics) results.map { result ->
+                WifiScanDiagnostic(result.BSSID, result.level, result.frequency, result.timestamp - startedUs)
+            } else emptyList()
+            val observations = results.mapNotNull { result ->
                 val bssid = result.BSSID
                 if (result.timestamp >= startedUs && bssid != null) {
                     WifiObservation(bssid, result.level)
@@ -68,8 +82,8 @@ internal class WifiFingerprintScanner(private val context: Context) {
                     null
                 }
             }
-            return if (observations.isEmpty()) WifiScan.Failure(PositionError.SCAN_UNAVAILABLE)
-            else WifiScan.Success(observations)
+            return if (observations.isEmpty()) WifiScan.Failure(PositionError.SCAN_UNAVAILABLE, diagnostics)
+            else WifiScan.Success(observations, diagnostics)
         } finally {
             context.unregisterReceiver(receiver)
         }

@@ -27,6 +27,8 @@ import com.example.fingerprintlocalization.PositionProvider
 import com.example.fingerprintlocalization.PositionResult
 import java.io.File
 import java.io.IOException
+import java.util.zip.ZipEntry
+import java.util.zip.ZipOutputStream
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.cancel
@@ -223,8 +225,8 @@ class MainActivity : Activity() {
         try {
             startActivityForResult(Intent(Intent.ACTION_CREATE_DOCUMENT).apply {
                 addCategory(Intent.CATEGORY_OPENABLE)
-                type = "text/csv"
-                putExtra(Intent.EXTRA_TITLE, file.name)
+                type = "application/zip"
+                putExtra(Intent.EXTRA_TITLE, "${file.nameWithoutExtension}.zip")
             }, EXPORT_REQUEST)
         } catch (_: ActivityNotFoundException) {
             pendingExport = null
@@ -244,9 +246,17 @@ class MainActivity : Activity() {
         positionScope.launch {
             try {
                 withContext(Dispatchers.IO) {
+                    val scanFile = file.resolveSibling("wifi-scan-${file.nameWithoutExtension.removePrefix("position-")}.csv")
+                    if (!file.isFile || !scanFile.isFile) throw IOException("Missing positioning or scan CSV")
                     val output = contentResolver.openOutputStream(destination, "wt")
                         ?: throw IOException("Could not open export destination")
-                    output.use { target -> file.inputStream().use { it.copyTo(target) } }
+                    ZipOutputStream(output).use { zip ->
+                        for (csv in listOf(file, scanFile)) {
+                            zip.putNextEntry(ZipEntry(csv.name))
+                            csv.inputStream().use { it.copyTo(zip) }
+                            zip.closeEntry()
+                        }
+                    }
                 }
             } catch (_: IOException) {
                 showExportError()

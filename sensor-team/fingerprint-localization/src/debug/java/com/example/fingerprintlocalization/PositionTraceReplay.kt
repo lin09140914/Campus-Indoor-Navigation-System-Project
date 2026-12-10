@@ -13,7 +13,10 @@ class PositionTraceReplay private constructor(
     suspend fun getCurrentPosition(): PositionResult = provider.getCurrentPosition()
 
     companion object {
-        fun fromCsv(context: Context, csv: String): PositionTraceReplay {
+        fun fromCsv(context: Context, csv: String): PositionTraceReplay =
+            fromCsv(csv) { loadFingerprintDataset(context.applicationContext.assets) }
+
+        internal fun fromCsv(csv: String, loadDataset: () -> FingerprintDataset): PositionTraceReplay {
             val rows = csv.lineSequence()
                 .filter { it.isNotBlank() }
                 .map { it.trimEnd('\r').split(',') }
@@ -45,12 +48,9 @@ class PositionTraceReplay private constructor(
             val recordedZ = cell(resultRow, "v").toDoubleOrNull()
             require(recordedX != null && recordedZ != null) { "Trace has no recorded coordinates" }
 
-            val appContext = context.applicationContext
             val provider = PositionProvider(
                 scan = { WifiScan.Success(observations) },
-                loadFingerprints = {
-                    appContext.assets.open(FINGERPRINT_ASSET).bufferedReader().use { parseFingerprints(it.readText()) }
-                },
+                loadDataset = loadDataset,
             )
             return PositionTraceReplay(
                 signalCount = observations.size,

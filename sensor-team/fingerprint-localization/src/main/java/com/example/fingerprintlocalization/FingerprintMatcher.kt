@@ -7,14 +7,18 @@ internal data class Fingerprint(val position: SvgPosition, val observations: Lis
 
 private val bssidPattern = Regex("(?:[0-9a-f]{2}:){5}[0-9a-f]{2}")
 
+internal fun normalizeBssid(bssid: String): String = bssid.trim().lowercase()
+
+internal fun isValidBssid(bssid: String): Boolean = bssidPattern.matches(bssid)
+
 internal fun standardize(
     observations: List<WifiObservation>,
     onFailure: (String) -> Unit = {},
 ): Map<String, Double>? {
     val strongest = mutableMapOf<String, Int>()
     for ((rawBssid, rssi) in observations) {
-        val bssid = rawBssid.trim().lowercase()
-        if (bssidPattern.matches(bssid) && rssi in -126..-1) {
+        val bssid = normalizeBssid(rawBssid)
+        if (isValidBssid(bssid) && rssi in -126..-1) {
             strongest[bssid] = maxOf(strongest[bssid] ?: rssi, rssi)
         }
     }
@@ -42,16 +46,21 @@ internal data class MatchDiagnostics(
     val failure: String? = null,
 )
 
-internal class FingerprintMatcher(fingerprints: List<Fingerprint>) {
-    private val references = fingerprints.mapNotNull { fingerprint ->
+internal class FingerprintMatcher(dataset: FingerprintDataset) {
+    private val allowlist = dataset.allowlist
+    private val references = dataset.fingerprints.mapNotNull { fingerprint ->
         standardize(fingerprint.observations)
             ?.takeIf { it.size >= MIN_COMMON }
             ?.let { fingerprint.position to it }
     }
     val hasEnoughReferences get() = references.size >= K
 
+    fun isAllowed(observation: WifiObservation): Boolean = normalizeBssid(observation.bssid) in allowlist
+
     fun estimate(observations: List<WifiObservation>, report: (MatchDiagnostics) -> Unit = {}): SvgPosition? {
-        val live = standardize(observations) { report(MatchDiagnostics(failure = it)) } ?: return null
+        val live = standardize(observations.filter(::isAllowed)) {
+            report(MatchDiagnostics(failure = it))
+        } ?: return null
         val qualifying = references.mapNotNull { (position, reference) ->
             val common = live.keys.intersect(reference.keys)
             if (common.size < MIN_COMMON) return@mapNotNull null

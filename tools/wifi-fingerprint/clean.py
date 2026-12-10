@@ -12,7 +12,7 @@ DATA_DIR = Path(__file__).resolve().parents[2] / "sensor-data" / "wifi-fingerpri
 OUTPUT_DIR = DATA_DIR / "raw"
 DEFAULT_INPUT = DATA_DIR / "eng5_floor1_wifi_fingerprints_org.json"
 DEFAULT_OUTPUT_NAME = "eng5_floor1_wifi_fingerprints.json"
-RULE_VERSION = "1.0.0"
+RULE_VERSION = "1.1.0"
 MAX_REMOVED_SCAN_COUNT = 2
 
 
@@ -67,8 +67,9 @@ def clean(input_path, output_dir):
     output_name = DEFAULT_OUTPUT_NAME if source == original else input_path.name
     output = output_dir / output_name
     manifest_path = output.with_suffix(".manifest.json")
-    targets = [output.resolve(), manifest_path.resolve()]
-    if len(set(targets)) != 2 or any(
+    allowlist_path = output.with_suffix(".bssid-allowlist.json")
+    targets = [path.resolve() for path in (output, manifest_path, allowlist_path)]
+    if len(set(targets)) != len(targets) or any(
         target in (source, original) for target in targets
     ):
         raise ValueError("Outputs must be distinct and must not overwrite raw input")
@@ -84,6 +85,7 @@ def clean(input_path, output_dir):
         for scan in scans
     ]
     processed_bytes = json_bytes(processed)
+    allowlist_bytes = json_bytes(sorted(keep))
     manifest = json_bytes({
         "cleaning_rule_version": RULE_VERSION,
         "max_removed_scan_count": MAX_REMOVED_SCAN_COUNT,
@@ -91,11 +93,14 @@ def clean(input_path, output_dir):
         "source_sha256": hashlib.sha256(source_bytes).hexdigest(),
         "output_file": output.name,
         "output_sha256": hashlib.sha256(processed_bytes).hexdigest(),
+        "allowlist_file": allowlist_path.name,
+        "allowlist_sha256": hashlib.sha256(allowlist_bytes).hexdigest(),
         "before": summarize(scans, len(counts)),
         "after": summarize(processed, len(keep)),
     })
     output_dir.mkdir(parents=True, exist_ok=True)
     publish(output, processed_bytes)
+    publish(allowlist_path, allowlist_bytes)
     publish(manifest_path, manifest)
 
 

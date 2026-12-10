@@ -78,7 +78,7 @@ See how to connect the Wi-Fi positioning provider to the main Android app in the
 
 Each completed provider call writes a UTF-8 CSV to the app's private `files/position-traces/` directory. The `result` row records the final SVG coordinates or failure stage and reason. The `raw`, `normalized`, and `neighbor` rows contain the live RSSI readings, the Z-scores used for matching, and the ranked references with scores and weights.
 
-After a manual **Locate** request, choose **Export CSV** to save a copy using the Android document picker. Failed requests with saved traces offer export after the positioning error dialog closes. Declining or cancelling leaves the internal CSV in place.
+After a manual **Locate** request, choose **Export CSVs** to save one ZIP containing `position-<request_id>.csv` and `wifi-scan-<request_id>.csv`. Use the positioning CSV for App replay. The scan CSV contains every Android scan result before the freshness filter, including BSSID, RSSI in dBm, frequency in MHz, and `ScanResult.timestamp - startedUs` in microseconds. Negative values mark observations last seen before the request started. A request with no scan results produces a scan CSV with only its header. Cancelling export leaves both files in the app.
 
 For a debug build, list the private traces and copy a selected file to your computer:
 
@@ -99,10 +99,18 @@ Run the cleaner from the repository root with Python 3.8 or later.
 python tools/wifi-fingerprint/clean.py
 ```
 
-The default input is `sensor-data/wifi-fingerprint/eng5_floor1_wifi_fingerprints_org.json`. It is a JSON array of scan records with a `wifi_signals` array per scan and a nonempty string `bssid` per observation. The script writes `eng5_floor1_wifi_fingerprints.json` and `eng5_floor1_wifi_fingerprints.manifest.json` to `sensor-data/wifi-fingerprint/raw/`. Gradle already packages the cleaned JSON from that path.
+The default input is `sensor-data/wifi-fingerprint/eng5_floor1_wifi_fingerprints_org.json`. It is a JSON array of scan records with a `wifi_signals` array per scan and a nonempty string `bssid` per observation. The script writes `eng5_floor1_wifi_fingerprints.json`, `eng5_floor1_wifi_fingerprints.bssid-allowlist.json`, and `eng5_floor1_wifi_fingerprints.manifest.json` to `sensor-data/wifi-fingerprint/raw/`. The shared localization library packages the cleaned JSON and allowlist for both Android apps.
 
 Use `--input PATH` and `--output-dir DIRECTORY` to process another dataset or write to a separate directory. Explicit relative paths are resolved from the working directory. Other input files keep their basenames in the output directory. Invalid input produces a nonzero exit code.
 
 The script counts each trimmed, case-folded BSSID once per scan record across the input. Scans at the same coordinate count separately. It removes every observation of BSSIDs found in one or two scans and keeps BSSIDs found in three or more. It preserves scan records, including those left with empty signal arrays, and retains the values and order of surviving observations.
 
-The manifest records `cleaning_rule_version`, the inclusive threshold `max_removed_scan_count`, source and output filenames and SHA-256 checksums, and before/after counts of scans, distinct BSSIDs, and observations. Bump `RULE_VERSION` from its current value of `1.0.0` when changing counting or filtering behavior. Regenerate and commit the cleaned JSON and manifest together. Identical input bytes and rules produce identical output bytes.
+The manifest records `cleaning_rule_version`, the inclusive threshold `max_removed_scan_count`, source and output filenames and SHA-256 checksums, and before/after counts of scans, distinct BSSIDs, and observations. Bump `RULE_VERSION` from its current value of `1.1.0` when changing counting, filtering, or output behavior. Regenerate and commit the cleaned JSON, allowlist, and manifest together. Identical input bytes and rules produce identical output bytes.
+
+## Positioning algorithm
+
+Offline cleaning keeps BSSIDs observed in at least three scans. At runtime, the shared matcher filters the phone scan against that allowlist, keeps the strongest valid RSSI per BSSID, and computes z-scores within each scan. Weighted KNN compares shared BSSIDs, penalizes low overlap, and estimates the position from the three best references. Each candidate needs at least four shared BSSIDs.
+
+The positioning CSV keeps every original observation in the `raw` rows, including duplicates and excluded BSSIDs. The final column, `in_bssid_allowlist`, is `true` or `false` on those rows and blank elsewhere. The `normalized` rows show the filtered input used for matching. App debug replay accepts traces with or without the final column.
+
+If Sensor Team reports a dataset error after switching from an older branch, clean the Sensor Team module and rebuild so its generated assets use the current fingerprint pair.

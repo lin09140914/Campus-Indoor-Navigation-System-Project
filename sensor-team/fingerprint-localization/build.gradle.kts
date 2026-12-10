@@ -3,7 +3,7 @@ plugins {
     alias(libs.plugins.kotlin.serialization)
 }
 
-/** Copies the 1F Wi-Fi fingerprint dataset into the library's generated assets. */
+/** Copies the 1F Wi-Fi fingerprint dataset and allowlist into generated assets. */
 abstract class PackageFingerprints : DefaultTask() {
     @get:InputFiles
     @get:PathSensitive(PathSensitivity.RELATIVE)
@@ -14,13 +14,22 @@ abstract class PackageFingerprints : DefaultTask() {
 
     @TaskAction
     fun packageFingerprints() {
-        val fingerprintAsset = outputDirectory.file("eng5_floor1_wifi_fingerprints.json").get().asFile
-        val fingerprintSource = fingerprints.files.singleOrNull()
-        if (fingerprintSource != null) {
-            fingerprintSource.copyTo(fingerprintAsset, overwrite = true)
-        } else {
-            check(!fingerprintAsset.exists() || fingerprintAsset.delete())
+        val sources = fingerprints.files.associateBy { it.name }
+        for (name in assetNames) {
+            val asset = outputDirectory.file(name).get().asFile
+            val source = sources[name]
+            if (source != null) {
+                source.copyTo(asset, overwrite = true)
+            } else {
+                check(!asset.exists() || asset.delete())
+            }
         }
+    }
+    companion object {
+        val assetNames = listOf(
+            "eng5_floor1_wifi_fingerprints.json",
+            "eng5_floor1_wifi_fingerprints.bssid-allowlist.json",
+        )
     }
 }
 
@@ -39,7 +48,7 @@ android {
 }
 
 val fingerprintSourceFiles = rootProject.fileTree("sensor-data/wifi-fingerprint/raw") {
-    include("eng5_floor1_wifi_fingerprints.json")
+    include(PackageFingerprints.assetNames)
 }
 
 tasks.withType<Test>().configureEach {

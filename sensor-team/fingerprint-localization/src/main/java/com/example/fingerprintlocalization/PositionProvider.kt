@@ -29,8 +29,17 @@ sealed interface PositionResult {
 }
 
 internal sealed interface WifiScan {
-    data class Success(val observations: List<WifiObservation>) : WifiScan
-    data class Failure(val reason: PositionError) : WifiScan
+    val diagnostics: List<WifiScanDiagnostic>
+
+    data class Success(
+        val observations: List<WifiObservation>,
+        override val diagnostics: List<WifiScanDiagnostic> = emptyList(),
+    ) : WifiScan
+
+    data class Failure(
+        val reason: PositionError,
+        override val diagnostics: List<WifiScanDiagnostic> = emptyList(),
+    ) : WifiScan
 }
 
 /**
@@ -50,11 +59,11 @@ class PositionProvider internal constructor(
     private val traceDirectory: File? = null,
     private val reportWriteError: (Exception) -> Unit = {},
     private val now: () -> Instant = Instant::now,
-    loadFingerprints: () -> List<Fingerprint>,
+    loadDataset: () -> FingerprintDataset,
 ) {
     private val matcher by lazy {
         try {
-            FingerprintMatcher(loadFingerprints())
+            FingerprintMatcher(loadDataset())
         } catch (_: IOException) {
             null
         } catch (_: IllegalArgumentException) {
@@ -67,15 +76,9 @@ class PositionProvider internal constructor(
         val result = locate(trace)
         val directory = traceDirectory ?: return result
         val file = withContext(Dispatchers.IO) {
-            try {
-                trace.save(directory, result)
-            } catch (error: IOException) {
-                reportWriteError(error)
-                null
-            } catch (error: SecurityException) {
-                reportWriteError(error)
-                null
-            }
+            val positionFile = saveTrace { trace.save(directory, result) }
+            saveTrace { trace.saveScanDiagnostics(directory) }
+            positionFile
         }
         return when (result) {
             is PositionResult.Success -> result.copy(trace = file)
@@ -83,15 +86,27 @@ class PositionProvider internal constructor(
         }
     }
 
+    private fun saveTrace(save: () -> File): File? = try {
+        save()
+    } catch (error: IOException) {
+        reportWriteError(error)
+        null
+    } catch (error: SecurityException) {
+        reportWriteError(error)
+        null
+    }
+
     private suspend fun locate(trace: PositionTrace): PositionResult {
         val readyMatcher = withContext(Dispatchers.IO) { matcher?.takeIf { it.hasEnoughReferences } }
             ?: return PositionResult.Failure(PositionError.DATASET)
 
-        return when (val result = scan()) {
+        val result = scan()
+        trace.scanDiagnostics = result.diagnostics
+        return when (result) {
             is WifiScan.Failure -> PositionResult.Failure(result.reason)
             is WifiScan.Success -> withContext(Dispatchers.Default) {
                 val scannedAt = now()
-                trace.raw = result.observations
+                trace.recordRaw(result.observations, readyMatcher::isAllowed)
                 readyMatcher.estimate(result.observations) { trace.match = it }
                     ?.let { PositionResult.Success(toPosition(it, trace.match?.neighbors.orEmpty(), scannedAt)) }
                     ?: PositionResult.Failure(PositionError.INSUFFICIENT_SIGNALS)
@@ -123,7 +138,7 @@ class PositionProvider internal constructor(
          * Creates a provider that scans with the device's Wi-Fi and matches against the
          * fingerprint dataset packaged in this library's assets.
          *
-         * @param traceDirectory where to write one CSV diagnostic per request, or null for none.
+         * @param traceDirectory where to write the positioning and scan CSV files, or null for none.
          * @param onTraceWriteError called when a CSV cannot be written; the result is unaffected.
          */
         @JvmStatic
@@ -134,8 +149,9 @@ class PositionProvider internal constructor(
             onTraceWriteError: (Exception) -> Unit = {},
         ): PositionProvider {
             val appContext = context.applicationContext
-            return PositionProvider(WifiFingerprintScanner(appContext)::capture, traceDirectory, onTraceWriteError) {
-                appContext.assets.open(FINGERPRINT_ASSET).bufferedReader().use { parseFingerprints(it.readText()) }
+            val scanner = WifiFingerprintScanner(appContext, captureDiagnostics = traceDirectory != null)
+            return PositionProvider(scanner::capture, traceDirectory, onTraceWriteError) {
+                loadFingerprintDataset(appContext.assets)
             }
         }
     }
