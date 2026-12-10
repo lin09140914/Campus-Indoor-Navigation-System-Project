@@ -1,0 +1,1287 @@
+{
+  "building_id": "eng5",
+  "map_version": "2026-12-05-eng5-building-integration-local-test1",
+  "locations": [
+    {
+      "id": "L_A129",
+      "name": "A129 氣體室",
+      "floor": 1,
+      "node_id": "A129",
+      "category": "room"
+    },
+    {
+      "id": "L_A125",
+      "name": "A125 氣體吸附儀室",
+      "floor": 1,
+      "node_id": "A125",
+      "category": "room"
+    },
+    {
+      "id": "L_A123",
+      "name": "A123 光電子能譜儀室",
+      "floor": 1,
+      "node_id": "A123",
+      "category": "room"
+    },
+    {
+      "id": "L_A121",
+      "name": "A121 掃描式電子顯微鏡室（二）",
+      "floor": 1,
+      "node_id": "A121",
+      "category": "room"
+    },
+    {
+      "id": "L_TEMP-A119-N",
+      "name": "A119 北側（房號待確認）",
+      "floor": 1,
+      "node_id": "TEMP-A119-N",
+      "category": "room"
+    },
+    {
+      "id": "L_A117",
+      "name": "A117 掃描式電子顯微鏡室（一）",
+      "floor": 1,
+      "node_id": "A117",
+      "category": "room"
+    },
+    {
+      "id": "L_A115-1",
+      "name": "A115-1 精儀中心主任辦公室",
+      "floor": 1,
+      "node_id": "A115-1",
+      "category": "room"
+    },
+    {
+      "id": "L_A115",
+      "name": "A115 工學院副院長室",
+      "floor": 1,
+      "node_id": "A115",
+      "category": "room"
+    },
+    {
+      "id": "L_A111",
+      "name": "A111 工學院會議室",
+      "floor": 1,
+      "node_id": "A111",
+      "category": "room"
+    },
+    {
+      "id": "L_A107",
+      "name": "A107 工學院院長室",
+      "floor": 1,
+      "node_id": "A107",
+      "category": "room"
+    },
+    {
+      "id": "L_A103",
+      "name": "A103 工學院辦公室",
+      "floor": 1,
+      "node_id": "A103",
+      "category": "room"
+    },
+    {
+      "id": "L_A109",
+      "name": "A109 茶水間",
+      "floor": 1,
+      "node_id": "A109",
+      "category": "room"
+    },
+    {
+      "id": "L_A101",
+      "name": "A101 檔案室",
+      "floor": 1,
+      "node_id": "A101",
+      "category": "room"
+    },
+    {
+      "id": "L_A124",
+      "name": "A124（與 A124-1 的分區待確認）",
+      "floor": 1,
+      "node_id": "A124",
+      "category": "room"
+    },
+    {
+      "id": "L_A122",
+      "name": "A122 熱分析儀室",
+      "floor": 1,
+      "node_id": "A122",
+      "category": "room"
+    },
+    {
+      "id": "L_A120",
+      "name": "A120 材料所辦公室",
+      "floor": 1,
+      "node_id": "A120",
+      "category": "room"
+    },
+    {
+      "id": "L_TEMP-A119-S",
+      "name": "A119 南側（房號待確認）",
+      "floor": 1,
+      "node_id": "TEMP-A119-S",
+      "category": "room"
+    },
+    {
+      "id": "L_A118",
+      "name": "A118 鍍金室",
+      "floor": 1,
+      "node_id": "A118",
+      "category": "room"
+    },
+    {
+      "id": "L_A116",
+      "name": "A116 穿透式電子顯微鏡室（二）",
+      "floor": 1,
+      "node_id": "A116",
+      "category": "room"
+    },
+    {
+      "id": "L_TEMP-A114-W",
+      "name": "A114 西側（房號待確認）",
+      "floor": 1,
+      "node_id": "TEMP-A114-W",
+      "category": "room"
+    },
+    {
+      "id": "L_A112",
+      "name": "A112",
+      "floor": 1,
+      "node_id": "A112",
+      "category": "room"
+    },
+    {
+      "id": "L_TEMP-A114-E",
+      "name": "A114 東側（房號待確認）",
+      "floor": 1,
+      "node_id": "TEMP-A114-E",
+      "category": "room"
+    },
+    {
+      "id": "L_A108",
+      "name": "A108 資料室",
+      "floor": 1,
+      "node_id": "A108",
+      "category": "room"
+    },
+    {
+      "id": "L_A106",
+      "name": "A106 環境與能源研究中心主任辦公室",
+      "floor": 1,
+      "node_id": "A106",
+      "category": "room"
+    },
+    {
+      "id": "L_A104",
+      "name": "A104 環境與能源研究中心管理辦公室",
+      "floor": 1,
+      "node_id": "A104",
+      "category": "room"
+    },
+    {
+      "id": "L_A102",
+      "name": "A102 綜合教室",
+      "floor": 1,
+      "node_id": "A102",
+      "category": "room"
+    },
+    {
+      "id": "L_B113",
+      "name": "B113 研究室",
+      "floor": 1,
+      "node_id": "B113",
+      "category": "room"
+    },
+    {
+      "id": "L_B111",
+      "name": "B111 實驗室",
+      "floor": 1,
+      "node_id": "B111",
+      "category": "room"
+    },
+    {
+      "id": "L_B109",
+      "name": "B109 實驗室",
+      "floor": 1,
+      "node_id": "B109",
+      "category": "room"
+    },
+    {
+      "id": "L_B107",
+      "name": "B107 實驗室",
+      "floor": 1,
+      "node_id": "B107",
+      "category": "room"
+    },
+    {
+      "id": "L_B105",
+      "name": "B105 資訊電機學院",
+      "floor": 1,
+      "node_id": "B105",
+      "category": "room"
+    },
+    {
+      "id": "L_B103",
+      "name": "B103（經 B105 進入）",
+      "floor": 1,
+      "node_id": "B103",
+      "category": "room"
+    },
+    {
+      "id": "L_B101",
+      "name": "B101 實驗室",
+      "floor": 1,
+      "node_id": "B101",
+      "category": "room"
+    },
+    {
+      "id": "L_B116",
+      "name": "B116 研究室",
+      "floor": 1,
+      "node_id": "B116",
+      "category": "room"
+    },
+    {
+      "id": "L_B114",
+      "name": "B114 實驗室",
+      "floor": 1,
+      "node_id": "B114",
+      "category": "room"
+    },
+    {
+      "id": "L_B112",
+      "name": "B112 實驗室",
+      "floor": 1,
+      "node_id": "B112",
+      "category": "room"
+    },
+    {
+      "id": "L_B110",
+      "name": "B110 實驗室",
+      "floor": 1,
+      "node_id": "B110",
+      "category": "room"
+    },
+    {
+      "id": "L_B108",
+      "name": "B108 實驗室",
+      "floor": 1,
+      "node_id": "B108",
+      "category": "room"
+    },
+    {
+      "id": "L_B106",
+      "name": "B106 實驗室",
+      "floor": 1,
+      "node_id": "B106",
+      "category": "room"
+    },
+    {
+      "id": "L_B104",
+      "name": "B104 實驗室",
+      "floor": 1,
+      "node_id": "B104",
+      "category": "room"
+    },
+    {
+      "id": "L_B102",
+      "name": "B102 實驗室",
+      "floor": 1,
+      "node_id": "B102",
+      "category": "room"
+    },
+    {
+      "id": "L_ENTRANCE-A-W",
+      "name": "A 區西側入口",
+      "floor": 1,
+      "node_id": "ENTRANCE-A-W",
+      "category": "entrance"
+    },
+    {
+      "id": "L_ENTRANCE-A-NW",
+      "name": "A 區西北側入口",
+      "floor": 1,
+      "node_id": "ENTRANCE-A-NW",
+      "category": "entrance"
+    },
+    {
+      "id": "L_ENTRANCE-A-SW",
+      "name": "A 區西南側入口",
+      "floor": 1,
+      "node_id": "ENTRANCE-A-SW",
+      "category": "entrance"
+    },
+    {
+      "id": "L_ENTRANCE-A-N",
+      "name": "A 區大廳北側入口",
+      "floor": 1,
+      "node_id": "ENTRANCE-A-N",
+      "category": "entrance"
+    },
+    {
+      "id": "L_ENTRANCE-LINK-E",
+      "name": "連接走廊東側入口",
+      "floor": 1,
+      "node_id": "ENTRANCE-LINK-E",
+      "category": "entrance"
+    },
+    {
+      "id": "L_ENTRANCE-B-E",
+      "name": "B 區東側入口",
+      "floor": 1,
+      "node_id": "ENTRANCE-B-E",
+      "category": "entrance"
+    },
+    {
+      "id": "L_ENTRANCE-B-S",
+      "name": "B 區南側入口",
+      "floor": 1,
+      "node_id": "ENTRANCE-B-S",
+      "category": "entrance"
+    },
+    {
+      "id": "L_F1-STAIR-A-EAST",
+      "name": "1F A棟東側樓梯（甲梯）",
+      "floor": 1,
+      "node_id": "F1-STAIR-A-EAST",
+      "category": "stair"
+    },
+    {
+      "id": "L_F1-STAIR-A-WEST",
+      "name": "1F A棟西側樓梯外側平台（乙梯，入口待確認）",
+      "floor": 1,
+      "node_id": "F1-STAIR-A-WEST",
+      "category": "stair"
+    },
+    {
+      "id": "L_F1-STAIR-B-WEST",
+      "name": "1F B棟西側樓梯（丙梯）",
+      "floor": 1,
+      "node_id": "F1-STAIR-B-WEST",
+      "category": "stair"
+    },
+    {
+      "id": "L_F1-STAIR-WEST-ANNEX",
+      "name": "1F 西南側附屬樓梯（通行待確認）",
+      "floor": 1,
+      "node_id": "F1-STAIR-WEST-ANNEX",
+      "category": "stair"
+    },
+    {
+      "id": "L_F1-ELEV-A-EAST",
+      "name": "1F A棟東側電梯",
+      "floor": 1,
+      "node_id": "F1-ELEV-A-EAST",
+      "category": "elev"
+    },
+    {
+      "id": "L_F1-ELEV-A-WEST",
+      "name": "1F A棟西側電梯",
+      "floor": 1,
+      "node_id": "F1-ELEV-A-WEST",
+      "category": "elev"
+    },
+    {
+      "id": "L_A211",
+      "name": "A211",
+      "floor": 2,
+      "node_id": "A211",
+      "category": "room"
+    },
+    {
+      "id": "L_A209",
+      "name": "A209",
+      "floor": 2,
+      "node_id": "A209",
+      "category": "room"
+    },
+    {
+      "id": "L_A207",
+      "name": "A207",
+      "floor": 2,
+      "node_id": "A207",
+      "category": "room"
+    },
+    {
+      "id": "L_A205",
+      "name": "A205",
+      "floor": 2,
+      "node_id": "A205",
+      "category": "room"
+    },
+    {
+      "id": "L_A203",
+      "name": "A203",
+      "floor": 2,
+      "node_id": "A203",
+      "category": "room"
+    },
+    {
+      "id": "L_A201",
+      "name": "A201",
+      "floor": 2,
+      "node_id": "A201",
+      "category": "room"
+    },
+    {
+      "id": "L_A200",
+      "name": "A200",
+      "floor": 2,
+      "node_id": "A200",
+      "category": "room"
+    },
+    {
+      "id": "L_A202",
+      "name": "A202",
+      "floor": 2,
+      "node_id": "A202",
+      "category": "room"
+    },
+    {
+      "id": "L_A204",
+      "name": "A204",
+      "floor": 2,
+      "node_id": "A204",
+      "category": "room"
+    },
+    {
+      "id": "L_A206",
+      "name": "A206",
+      "floor": 2,
+      "node_id": "A206",
+      "category": "room"
+    },
+    {
+      "id": "L_A208",
+      "name": "A208",
+      "floor": 2,
+      "node_id": "A208",
+      "category": "room"
+    },
+    {
+      "id": "L_A210",
+      "name": "A210",
+      "floor": 2,
+      "node_id": "A210",
+      "category": "room"
+    },
+    {
+      "id": "L_A212",
+      "name": "A212",
+      "floor": 2,
+      "node_id": "A212",
+      "category": "room"
+    },
+    {
+      "id": "L_A213",
+      "name": "A213",
+      "floor": 2,
+      "node_id": "A213",
+      "category": "room"
+    },
+    {
+      "id": "L_B215",
+      "name": "B215",
+      "floor": 2,
+      "node_id": "B215",
+      "category": "room"
+    },
+    {
+      "id": "L_B213",
+      "name": "B213",
+      "floor": 2,
+      "node_id": "B213",
+      "category": "room"
+    },
+    {
+      "id": "L_B211",
+      "name": "B211",
+      "floor": 2,
+      "node_id": "B211",
+      "category": "room"
+    },
+    {
+      "id": "L_B209",
+      "name": "B209",
+      "floor": 2,
+      "node_id": "B209",
+      "category": "room"
+    },
+    {
+      "id": "L_B207",
+      "name": "B207",
+      "floor": 2,
+      "node_id": "B207",
+      "category": "room"
+    },
+    {
+      "id": "L_B205",
+      "name": "B205",
+      "floor": 2,
+      "node_id": "B205",
+      "category": "room"
+    },
+    {
+      "id": "L_B203",
+      "name": "B203",
+      "floor": 2,
+      "node_id": "B203",
+      "category": "room"
+    },
+    {
+      "id": "L_B201",
+      "name": "B201",
+      "floor": 2,
+      "node_id": "B201",
+      "category": "room"
+    },
+    {
+      "id": "L_B216",
+      "name": "B216",
+      "floor": 2,
+      "node_id": "B216",
+      "category": "room"
+    },
+    {
+      "id": "L_B214",
+      "name": "B214",
+      "floor": 2,
+      "node_id": "B214",
+      "category": "room"
+    },
+    {
+      "id": "L_B212",
+      "name": "B212",
+      "floor": 2,
+      "node_id": "B212",
+      "category": "room"
+    },
+    {
+      "id": "L_B210",
+      "name": "B210",
+      "floor": 2,
+      "node_id": "B210",
+      "category": "room"
+    },
+    {
+      "id": "L_B208",
+      "name": "B208",
+      "floor": 2,
+      "node_id": "B208",
+      "category": "room"
+    },
+    {
+      "id": "L_B206",
+      "name": "B206",
+      "floor": 2,
+      "node_id": "B206",
+      "category": "room"
+    },
+    {
+      "id": "L_B204",
+      "name": "B204",
+      "floor": 2,
+      "node_id": "B204",
+      "category": "room"
+    },
+    {
+      "id": "L_B202",
+      "name": "B202",
+      "floor": 2,
+      "node_id": "B202",
+      "category": "room"
+    },
+    {
+      "id": "L_F2-EXIT-A-W",
+      "name": "2F A棟西側對外門（用途待確認）",
+      "floor": 2,
+      "node_id": "F2-EXIT-A-W",
+      "category": "entrance"
+    },
+    {
+      "id": "L_F2-EXIT-B-E",
+      "name": "2F B棟東側對外門（用途待確認）",
+      "floor": 2,
+      "node_id": "F2-EXIT-B-E",
+      "category": "entrance"
+    },
+    {
+      "id": "L_F2-EXIT-B-S",
+      "name": "2F B棟南側對外門（用途待確認）",
+      "floor": 2,
+      "node_id": "F2-EXIT-B-S",
+      "category": "entrance"
+    },
+    {
+      "id": "L_F2-STAIR-A-EAST",
+      "name": "2F A棟東側樓梯（甲梯）",
+      "floor": 2,
+      "node_id": "F2-STAIR-A-EAST",
+      "category": "stair"
+    },
+    {
+      "id": "L_F2-STAIR-A-WEST",
+      "name": "2F A棟西側樓梯外側平台（乙梯，入口待確認）",
+      "floor": 2,
+      "node_id": "F2-STAIR-A-WEST",
+      "category": "stair"
+    },
+    {
+      "id": "L_F2-STAIR-B-WEST",
+      "name": "2F B棟西側樓梯（丙梯）",
+      "floor": 2,
+      "node_id": "F2-STAIR-B-WEST",
+      "category": "stair"
+    },
+    {
+      "id": "L_F2-ELEV-A-EAST",
+      "name": "2F A棟東側電梯",
+      "floor": 2,
+      "node_id": "F2-ELEV-A-EAST",
+      "category": "elev"
+    },
+    {
+      "id": "L_F2-ELEV-A-WEST",
+      "name": "2F A棟西側電梯",
+      "floor": 2,
+      "node_id": "F2-ELEV-A-WEST",
+      "category": "elev"
+    },
+    {
+      "id": "L_A309",
+      "name": "A309",
+      "floor": 3,
+      "node_id": "A309",
+      "category": "room"
+    },
+    {
+      "id": "L_A307",
+      "name": "A307",
+      "floor": 3,
+      "node_id": "A307",
+      "category": "room"
+    },
+    {
+      "id": "L_A305-1",
+      "name": "A305-1",
+      "floor": 3,
+      "node_id": "A305-1",
+      "category": "room"
+    },
+    {
+      "id": "L_A305",
+      "name": "A305",
+      "floor": 3,
+      "node_id": "A305",
+      "category": "room"
+    },
+    {
+      "id": "L_A303-1",
+      "name": "A303-1",
+      "floor": 3,
+      "node_id": "A303-1",
+      "category": "room"
+    },
+    {
+      "id": "L_A303",
+      "name": "A303",
+      "floor": 3,
+      "node_id": "A303",
+      "category": "room"
+    },
+    {
+      "id": "L_A301",
+      "name": "A301",
+      "floor": 3,
+      "node_id": "A301",
+      "category": "room"
+    },
+    {
+      "id": "L_A306",
+      "name": "A306",
+      "floor": 3,
+      "node_id": "A306",
+      "category": "room"
+    },
+    {
+      "id": "L_A308",
+      "name": "A308",
+      "floor": 3,
+      "node_id": "A308",
+      "category": "room"
+    },
+    {
+      "id": "L_A310",
+      "name": "A310",
+      "floor": 3,
+      "node_id": "A310",
+      "category": "room"
+    },
+    {
+      "id": "L_A312",
+      "name": "A312",
+      "floor": 3,
+      "node_id": "A312",
+      "category": "room"
+    },
+    {
+      "id": "L_A311",
+      "name": "A311",
+      "floor": 3,
+      "node_id": "A311",
+      "category": "room"
+    },
+    {
+      "id": "L_A313",
+      "name": "A313",
+      "floor": 3,
+      "node_id": "A313",
+      "category": "room"
+    },
+    {
+      "id": "L_F3-MACHINE-A304-ACCESS",
+      "name": "A棟3F 機房前室（通行待確認）",
+      "floor": 3,
+      "node_id": "F3-MACHINE-A304-ACCESS",
+      "category": "room"
+    },
+    {
+      "id": "L_A304",
+      "name": "A304",
+      "floor": 3,
+      "node_id": "A304",
+      "category": "room"
+    },
+    {
+      "id": "L_B315",
+      "name": "B315",
+      "floor": 3,
+      "node_id": "B315",
+      "category": "room"
+    },
+    {
+      "id": "L_B313",
+      "name": "B313",
+      "floor": 3,
+      "node_id": "B313",
+      "category": "room"
+    },
+    {
+      "id": "L_B311",
+      "name": "B311",
+      "floor": 3,
+      "node_id": "B311",
+      "category": "room"
+    },
+    {
+      "id": "L_B309",
+      "name": "B309",
+      "floor": 3,
+      "node_id": "B309",
+      "category": "room"
+    },
+    {
+      "id": "L_B307",
+      "name": "B307",
+      "floor": 3,
+      "node_id": "B307",
+      "category": "room"
+    },
+    {
+      "id": "L_B305",
+      "name": "B305",
+      "floor": 3,
+      "node_id": "B305",
+      "category": "room"
+    },
+    {
+      "id": "L_B303",
+      "name": "B303",
+      "floor": 3,
+      "node_id": "B303",
+      "category": "room"
+    },
+    {
+      "id": "L_B301",
+      "name": "B301",
+      "floor": 3,
+      "node_id": "B301",
+      "category": "room"
+    },
+    {
+      "id": "L_B316",
+      "name": "B316",
+      "floor": 3,
+      "node_id": "B316",
+      "category": "room"
+    },
+    {
+      "id": "L_B314",
+      "name": "B314",
+      "floor": 3,
+      "node_id": "B314",
+      "category": "room"
+    },
+    {
+      "id": "L_B312",
+      "name": "B312",
+      "floor": 3,
+      "node_id": "B312",
+      "category": "room"
+    },
+    {
+      "id": "L_B310",
+      "name": "B310",
+      "floor": 3,
+      "node_id": "B310",
+      "category": "room"
+    },
+    {
+      "id": "L_B308",
+      "name": "B308",
+      "floor": 3,
+      "node_id": "B308",
+      "category": "room"
+    },
+    {
+      "id": "L_B306",
+      "name": "B306",
+      "floor": 3,
+      "node_id": "B306",
+      "category": "room"
+    },
+    {
+      "id": "L_B304",
+      "name": "B304",
+      "floor": 3,
+      "node_id": "B304",
+      "category": "room"
+    },
+    {
+      "id": "L_B302",
+      "name": "B302",
+      "floor": 3,
+      "node_id": "B302",
+      "category": "room"
+    },
+    {
+      "id": "L_F3-EXIT-A-W",
+      "name": "3F A棟西側對外門（用途待確認）",
+      "floor": 3,
+      "node_id": "F3-EXIT-A-W",
+      "category": "entrance"
+    },
+    {
+      "id": "L_F3-EXIT-B-E",
+      "name": "3F B棟東側對外門（用途待確認）",
+      "floor": 3,
+      "node_id": "F3-EXIT-B-E",
+      "category": "entrance"
+    },
+    {
+      "id": "L_F3-EXIT-B-S",
+      "name": "3F B棟南側對外門（用途待確認）",
+      "floor": 3,
+      "node_id": "F3-EXIT-B-S",
+      "category": "entrance"
+    },
+    {
+      "id": "L_F3-STAIR-A-EAST",
+      "name": "3F A棟東側樓梯（甲梯）",
+      "floor": 3,
+      "node_id": "F3-STAIR-A-EAST",
+      "category": "stair"
+    },
+    {
+      "id": "L_F3-STAIR-A-WEST",
+      "name": "3F A棟西側樓梯外側平台（乙梯，入口待確認）",
+      "floor": 3,
+      "node_id": "F3-STAIR-A-WEST",
+      "category": "stair"
+    },
+    {
+      "id": "L_F3-STAIR-B-WEST",
+      "name": "3F B棟西側樓梯（丙梯）",
+      "floor": 3,
+      "node_id": "F3-STAIR-B-WEST",
+      "category": "stair"
+    },
+    {
+      "id": "L_F3-ELEV-A-EAST",
+      "name": "3F A棟東側電梯",
+      "floor": 3,
+      "node_id": "F3-ELEV-A-EAST",
+      "category": "elev"
+    },
+    {
+      "id": "L_F3-ELEV-A-WEST",
+      "name": "3F A棟西側電梯",
+      "floor": 3,
+      "node_id": "F3-ELEV-A-WEST",
+      "category": "elev"
+    },
+    {
+      "id": "L_A306-1",
+      "name": "A306-1（暫與 A306 共用未分隔區域）",
+      "floor": 3,
+      "node_id": "A306",
+      "category": "room"
+    },
+    {
+      "id": "L_A417",
+      "name": "A417",
+      "floor": 4,
+      "node_id": "A417",
+      "category": "room"
+    },
+    {
+      "id": "L_A413",
+      "name": "A413",
+      "floor": 4,
+      "node_id": "A413",
+      "category": "room"
+    },
+    {
+      "id": "L_A411",
+      "name": "A411",
+      "floor": 4,
+      "node_id": "A411",
+      "category": "room"
+    },
+    {
+      "id": "L_A409",
+      "name": "A409",
+      "floor": 4,
+      "node_id": "A409",
+      "category": "room"
+    },
+    {
+      "id": "L_A407",
+      "name": "A407",
+      "floor": 4,
+      "node_id": "A407",
+      "category": "room"
+    },
+    {
+      "id": "L_A405",
+      "name": "A405",
+      "floor": 4,
+      "node_id": "A405",
+      "category": "room"
+    },
+    {
+      "id": "L_A403",
+      "name": "A403",
+      "floor": 4,
+      "node_id": "A403",
+      "category": "room"
+    },
+    {
+      "id": "L_A401",
+      "name": "A401",
+      "floor": 4,
+      "node_id": "A401",
+      "category": "room"
+    },
+    {
+      "id": "L_A422",
+      "name": "A422",
+      "floor": 4,
+      "node_id": "A422",
+      "category": "room"
+    },
+    {
+      "id": "L_A420",
+      "name": "A420",
+      "floor": 4,
+      "node_id": "A420",
+      "category": "room"
+    },
+    {
+      "id": "L_A418",
+      "name": "A418",
+      "floor": 4,
+      "node_id": "A418",
+      "category": "room"
+    },
+    {
+      "id": "L_A416",
+      "name": "A416",
+      "floor": 4,
+      "node_id": "A416",
+      "category": "room"
+    },
+    {
+      "id": "L_A414",
+      "name": "A414",
+      "floor": 4,
+      "node_id": "A414",
+      "category": "room"
+    },
+    {
+      "id": "L_A412",
+      "name": "A412",
+      "floor": 4,
+      "node_id": "A412",
+      "category": "room"
+    },
+    {
+      "id": "L_A410",
+      "name": "A410",
+      "floor": 4,
+      "node_id": "A410",
+      "category": "room"
+    },
+    {
+      "id": "L_A408",
+      "name": "A408",
+      "floor": 4,
+      "node_id": "A408",
+      "category": "room"
+    },
+    {
+      "id": "L_A406",
+      "name": "A406",
+      "floor": 4,
+      "node_id": "A406",
+      "category": "room"
+    },
+    {
+      "id": "L_A404",
+      "name": "A404",
+      "floor": 4,
+      "node_id": "A404",
+      "category": "room"
+    },
+    {
+      "id": "L_A419",
+      "name": "A419",
+      "floor": 4,
+      "node_id": "A419",
+      "category": "room"
+    },
+    {
+      "id": "L_A402",
+      "name": "A402",
+      "floor": 4,
+      "node_id": "A402",
+      "category": "room"
+    },
+    {
+      "id": "L_B415",
+      "name": "B415",
+      "floor": 4,
+      "node_id": "B415",
+      "category": "room"
+    },
+    {
+      "id": "L_B413",
+      "name": "B413",
+      "floor": 4,
+      "node_id": "B413",
+      "category": "room"
+    },
+    {
+      "id": "L_B411",
+      "name": "B411",
+      "floor": 4,
+      "node_id": "B411",
+      "category": "room"
+    },
+    {
+      "id": "L_B409",
+      "name": "B409",
+      "floor": 4,
+      "node_id": "B409",
+      "category": "room"
+    },
+    {
+      "id": "L_B407",
+      "name": "B407",
+      "floor": 4,
+      "node_id": "B407",
+      "category": "room"
+    },
+    {
+      "id": "L_B405",
+      "name": "B405",
+      "floor": 4,
+      "node_id": "B405",
+      "category": "room"
+    },
+    {
+      "id": "L_B403",
+      "name": "B403",
+      "floor": 4,
+      "node_id": "B403",
+      "category": "room"
+    },
+    {
+      "id": "L_B401",
+      "name": "B401",
+      "floor": 4,
+      "node_id": "B401",
+      "category": "room"
+    },
+    {
+      "id": "L_B416",
+      "name": "B416",
+      "floor": 4,
+      "node_id": "B416",
+      "category": "room"
+    },
+    {
+      "id": "L_B414",
+      "name": "B414",
+      "floor": 4,
+      "node_id": "B414",
+      "category": "room"
+    },
+    {
+      "id": "L_B412",
+      "name": "B412",
+      "floor": 4,
+      "node_id": "B412",
+      "category": "room"
+    },
+    {
+      "id": "L_B410",
+      "name": "B410",
+      "floor": 4,
+      "node_id": "B410",
+      "category": "room"
+    },
+    {
+      "id": "L_B408",
+      "name": "B408",
+      "floor": 4,
+      "node_id": "B408",
+      "category": "room"
+    },
+    {
+      "id": "L_B406",
+      "name": "B406",
+      "floor": 4,
+      "node_id": "B406",
+      "category": "room"
+    },
+    {
+      "id": "L_B404",
+      "name": "B404",
+      "floor": 4,
+      "node_id": "B404",
+      "category": "room"
+    },
+    {
+      "id": "L_B402",
+      "name": "B402",
+      "floor": 4,
+      "node_id": "B402",
+      "category": "room"
+    },
+    {
+      "id": "L_F4-EXIT-A-W",
+      "name": "4F A棟西側對外門（用途待確認）",
+      "floor": 4,
+      "node_id": "F4-EXIT-A-W",
+      "category": "entrance"
+    },
+    {
+      "id": "L_F4-EXIT-B-E",
+      "name": "4F B棟東側對外門（用途待確認）",
+      "floor": 4,
+      "node_id": "F4-EXIT-B-E",
+      "category": "entrance"
+    },
+    {
+      "id": "L_F4-STAIR-A-EAST",
+      "name": "4F A棟東側樓梯（甲梯）",
+      "floor": 4,
+      "node_id": "F4-STAIR-A-EAST",
+      "category": "stair"
+    },
+    {
+      "id": "L_F4-STAIR-A-WEST",
+      "name": "4F A棟西側樓梯外側平台（乙梯，入口待確認）",
+      "floor": 4,
+      "node_id": "F4-STAIR-A-WEST",
+      "category": "stair"
+    },
+    {
+      "id": "L_F4-STAIR-B-WEST",
+      "name": "4F B棟西側樓梯（丙梯）",
+      "floor": 4,
+      "node_id": "F4-STAIR-B-WEST",
+      "category": "stair"
+    },
+    {
+      "id": "L_F4-ELEV-A-EAST",
+      "name": "4F A棟東側電梯",
+      "floor": 4,
+      "node_id": "F4-ELEV-A-EAST",
+      "category": "elev"
+    },
+    {
+      "id": "L_F4-ELEV-A-WEST",
+      "name": "4F A棟西側電梯",
+      "floor": 4,
+      "node_id": "F4-ELEV-A-WEST",
+      "category": "elev"
+    },
+    {
+      "id": "L_F5-RF-A-WEST-ROOM",
+      "name": "RF 西側未命名房間（暫編）",
+      "floor": 5,
+      "node_id": "F5-RF-A-WEST-ROOM",
+      "category": "room"
+    },
+    {
+      "id": "L_F5-RF-MACHINE",
+      "name": "RF 電梯機房（通行待確認）",
+      "floor": 5,
+      "node_id": "F5-RF-MACHINE",
+      "category": "room"
+    },
+    {
+      "id": "L_F5-RF-EXIT-A-W",
+      "name": "RF 西側屋頂門（用途待確認）",
+      "floor": 5,
+      "node_id": "F5-RF-EXIT-A-W",
+      "category": "entrance"
+    },
+    {
+      "id": "L_F5-RF-EXIT-A-E",
+      "name": "RF 東側樓梯旁屋頂門（用途待確認）",
+      "floor": 5,
+      "node_id": "F5-RF-EXIT-A-E",
+      "category": "entrance"
+    },
+    {
+      "id": "L_F5-RF-EXIT-B-W",
+      "name": "RF B棟屋頂門（用途待確認）",
+      "floor": 5,
+      "node_id": "F5-RF-EXIT-B-W",
+      "category": "entrance"
+    },
+    {
+      "id": "L_F5-STAIR-A-EAST",
+      "name": "RF A棟東側樓梯（候選）",
+      "floor": 5,
+      "node_id": "F5-STAIR-A-EAST",
+      "category": "stair"
+    },
+    {
+      "id": "L_F5-STAIR-A-WEST",
+      "name": "RF A棟西側樓梯外側平台（入口待確認）",
+      "floor": 5,
+      "node_id": "F5-STAIR-A-WEST",
+      "category": "stair"
+    },
+    {
+      "id": "L_F5-STAIR-B-WEST",
+      "name": "RF B棟西側樓梯（候選）",
+      "floor": 5,
+      "node_id": "F5-STAIR-B-WEST",
+      "category": "stair"
+    }
+  ]
+}

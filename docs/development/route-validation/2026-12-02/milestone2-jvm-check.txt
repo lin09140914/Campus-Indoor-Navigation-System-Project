@@ -1,0 +1,37 @@
+PASS legacy exact-node behavior
+PASS nearest candidate across wall rejected; safe alternative route
+PASS same-floor match even when another floor has exact coordinates
+PASS wall interior returns null
+PASS wall boundary returns null
+PASS wall corner contact returns null
+PASS outside allowed regions returns null
+PASS unknown floor returns null
+PASS disconnected real floors return null
+PASS door/gap passes
+PASS invalid graph metadata rejected
+PASS missing geometry floor rejected
+PASS metre transform required
+PASS unsupported wall SVG fails closed
+PASS DTD blocked
+PASS ambiguous exact node remains rejected
+PASS separate walkable polygons with gap cannot be joined
+PASS adjacent walkable polygons share doorway
+PASS segment grazing wall is rejected
+PASS calibrated nonzero viewBox rotation and scale
+  lobby chord=1, omitted=0
+PASS actual lobby curve uses conservative chord or is explicitly omitted
+PASS merge floors without invented links
+PASS cross-floor any selects minimum 5
+PASS cross-floor stair selects only stairs
+PASS cross-floor elev selects only elevator
+PASS draft requires explicit opt in
+PASS merge rejects version mismatch
+PASS merge rejects walk cross-floor link
+PASS merge rejects wrong facility type
+PASS merge rejects duplicate edge
+PASS merge rejects duplicate floor
+PASS validator rejects fabricated node
+PASS validator rejects wrong cost
+PASS validator rejects missing transitions
+PASS validator rejects disallowed mode
+Synthetic: 35 named checks PASS

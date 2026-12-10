@@ -1,5 +1,4 @@
 <resources>
-    <string name="position_export_prompt">Export the CSV for this location request?</string>
     <string name="position_export">Export CSV</string>
     <string name="position_export_error">Could not export the CSV. The original trace is still saved in the app.</string>
     <string name="app_name">Sensor Team</string>

@@ -81,6 +81,12 @@ const upperFlights = {
   'F3-STAIR-A-EAST': [[157,158,159,160,161,162,163,179,180,181], [177,176,175,174,173,172,171,170,169,168]],
   'F3-STAIR-A-WEST': [[254,255,256,257,258,259], [260,261,262,263,264,265,267,268,269,270], [276,275,274,273,272,271]],
   'F3-STAIR-B-WEST': [[98,99,100,101,102,103,104], [3350,3349,3348,3347,3346,3345,3344,3343,3342]],
+  'F4-STAIR-A-EAST': [[102,103,104,105,106,107,108,124,125,126], [122,121,120,119,118,117,116,115,114,113]],
+  'F4-STAIR-A-WEST': [[193,194,195,196,197,198], [199,200,201,202,203,204,206,207,208,209], [215,214,213,212,211,210]],
+  'F4-STAIR-B-WEST': [[46,47,48,49,50,51,52], [3156,3155,3154,3153,3152,3151,3150,3149,3148]],
+  'F5-STAIR-A-EAST': [[60,61,62,63,64,65,66,81,82], [79,78,77,76,75,74,73,72,71]],
+  'F5-STAIR-A-WEST': [[281,282,283,284,285,286], [287,288,289,290,291,292,294,295,296,297], [303,302,301,300,299,298]],
+  'F5-STAIR-B-WEST': [[14,15,16,17,18,19,20,21,22], [397,396,395,394,393,392,391,390,389]],
 };
 
 function stairTreads(source, paths, parent) {
@@ -123,6 +129,8 @@ export function buildFloor(svg) {
   const root = group(xml.id);
   root.userData = {
     floor: Number(xml.dataset.floor), buildingId: xml.dataset.buildingId,
+    floorLabel: xml.dataset.floorLabel ?? xml.dataset.floor + 'F',
+    elevatorReachability: xml.dataset.elevatorReachability,
     mapVersion: xml.dataset.mapVersion, coordinateStatus: xml.dataset.coordinateStatus,
     coordinateMapping: 'world X = SVG x; world Z = SVG y; world Y = height; one unit per SVG unit',
     illustrativeDimensions: dimensions,

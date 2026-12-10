@@ -4,14 +4,9 @@ plugins {
     alias(libs.plugins.kotlin.serialization)
 }
 
-val routeAssets = tasks.register<Sync>("prepareFloor1RouteAssets") {
-    from(rootProject.file("data/drafts/floor-1/graph.json"))
-    into(layout.buildDirectory.dir("generated/routeAssets"))
-}
-tasks.named("preBuild") { dependsOn(routeAssets) }
-
 android {
-    sourceSets["main"].assets.srcDir(layout.buildDirectory.dir("generated/routeAssets").get().asFile)
+    // Keep field scans in one repository location and package them only for debug replay.
+    sourceSets["debug"].assets.srcDir(rootProject.file("sensor-data/position-traces/2026-12-08"))
     namespace = "com.example.campusindoornavigation"
     compileSdk = 37
 
@@ -33,7 +28,21 @@ android {
     }
 }
 
+tasks.withType<Test>().configureEach {
+    // PositionContractTest reads the 1F draft graph and destinations from the repository root.
+    inputs.files(
+        rootProject.file("data/drafts/floor-1/graph.json"),
+        rootProject.file("data/drafts/floor-1/destinations.json"),
+        file("src/main/assets/navigation/graph.json"),
+        file("src/main/assets/navigation/destinations.json"),
+    ).withPathSensitivity(PathSensitivity.RELATIVE)
+    systemProperty("repositoryRoot", rootProject.projectDir.absolutePath)
+}
+
 dependencies {
+    // Localization Team's Wi-Fi fingerprint positioning (sensor-team/fingerprint-localization).
+    implementation(project(":fingerprint-localization"))
+
     implementation(platform(libs.androidx.compose.bom))
     implementation(libs.androidx.compose.ui)
     implementation(libs.androidx.compose.material3)
@@ -48,4 +57,5 @@ dependencies {
     implementation(libs.androidx.core.ktx)
     implementation(libs.kotlinx.coroutines.android)
     implementation(libs.kotlinx.serialization.json)
+    testImplementation("junit:junit:4.13.2")
 }
