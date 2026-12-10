@@ -43,20 +43,32 @@ The serializable `LocalizationResult` is available at `result.localization` on s
 
 On failure, `reason` contains an error such as `PERMISSION`, `SCAN_TIMEOUT`, `DATASET`, or `INSUFFICIENT_SIGNALS`. In both variants, `trace` holds the diagnostic CSV file if it was saved and is otherwise `null`. The trace is separate from the serialized localization payload.
 
-## PositionProvider integration
+## Integration with other modules
 
-[`PositionProvider.getCurrentPosition()`](src/main/java/com/example/sensorteam/PositionProvider.kt) is a suspending Kotlin function that takes no arguments and returns a `PositionResult`.
+`:sensor-team` is an Android application and its positioning API is currently `internal`. To share it with `:app` or another consumer, extract the positioning code into an Android library such as `:fingerprint-localization`. Register that library in `settings.gradle.kts` and add `implementation(project(":fingerprint-localization"))` to each consuming module. In the library, expose a public provider factory and the API types used by callers, including `PositionOptions`, `PositionResult`, and its public payload types. Package the fingerprint JSON with the library or provide it from the host app.
 
-| Result variant | Fields |
-|---|---|
-| `PositionResult.Success` | `position: SvgPosition` and `trace: File?` |
-| `PositionResult.Failure` | `reason: PositionError` and `trace: File?` |
+Keep one provider instance in the host screen or ViewModel. The host must declare the Wi-Fi scan and location permissions and obtain precise location permission before calling. With Wi-Fi and device location enabled, call the suspending function from a coroutine. For example, after the shared library exposes the API:
 
-`SvgPosition` contains `u: Double` (horizontal) and `v: Double` (vertical) in the first-floor SVG viewBox coordinate system. Distances use SVG units. The failure variant carries an error such as `PERMISSION`, `SCAN_TIMEOUT`, `DATASET`, or `INSUFFICIENT_SIGNALS`.
+```kotlin
+scope.launch {
+    val result = provider.getCurrentPosition()
+    when (result) {
+        is PositionResult.Success -> showPosition(result.localization.position)
+        is PositionResult.Failure -> showPositionError(result.reason)
+    }
+}
+```
 
-In both variants, `trace` is the diagnostic CSV file when it was saved. It defaults to `null` when tracing is disabled or the write fails. The result contains no building metadata, floor field, confidence, or timestamp.
+Here, `scope` is the host's coroutine scope, and `showPosition` and `showPositionError` are host callbacks. To override only the metadata you need, pass named arguments from inside the coroutine:
 
-See how to connect the Wi-Fi positioning provider to the main Android app in the [中文整合指南](../docs/development/PositionProvider_Integration.md) or the [English integration guide](../docs/development/PositionProvider_Integration.en.md).
+```kotlin
+val result = provider.getCurrentPosition(
+    options = PositionOptions(mapVersion = "1.2"),
+)
+```
+
+This call uses `buildingId = "eng5"` and `coordinateSystemId = "1.1"` from the defaults. Kotlin callers use the camelCase property names shown above. The snake_case names in the table are the serialized JSON fields. Changing an option labels the result and does not select a different dataset or convert its coordinates.
+See how to connect the Wi-Fi positioning provider to the main Android app in the [中文整合指南](../docs/development/PositionProvider_Integration.md) or the [English integration guide](../docs/development/PositionProvider_Integration.en.md). Steps 1 (extract the library) and the `:app` dependency are done; the debug build of `:app` has a **定位測試** launcher entry that calls the library.
 
 ## Existing files edited
 
@@ -78,3 +90,19 @@ adb exec-out run-as com.example.sensorteam cat files/position-traces/position-RE
 ## Verification
 
 The debug APK builds and the library's JVM tests pass. The packaged SVG and fingerprint JSON match their source files. The Windows verification used a writable Gradle cache and the locally installed SDK AAPT2 executable. Device checks are pending for live scanning, permission and stale-result errors, and marker updates on site.
+
+## Offline Wi-Fi fingerprint cleaning
+
+Run the cleaner from the repository root with Python 3.8 or later.
+
+```sh
+python tools/wifi-fingerprint/clean.py
+```
+
+The default input is `sensor-data/wifi-fingerprint/eng5_floor1_wifi_fingerprints_org.json`. It is a JSON array of scan records with a `wifi_signals` array per scan and a nonempty string `bssid` per observation. The script writes `eng5_floor1_wifi_fingerprints.json` and `eng5_floor1_wifi_fingerprints.manifest.json` to `sensor-data/wifi-fingerprint/raw/`. Gradle already packages the cleaned JSON from that path.
+
+Use `--input PATH` and `--output-dir DIRECTORY` to process another dataset or write to a separate directory. Explicit relative paths are resolved from the working directory. Other input files keep their basenames in the output directory. Invalid input produces a nonzero exit code.
+
+The script counts each trimmed, case-folded BSSID once per scan record across the input. Scans at the same coordinate count separately. It removes every observation of BSSIDs found in one or two scans and keeps BSSIDs found in three or more. It preserves scan records, including those left with empty signal arrays, and retains the values and order of surviving observations.
+
+The manifest records `cleaning_rule_version`, the inclusive threshold `max_removed_scan_count`, source and output filenames and SHA-256 checksums, and before/after counts of scans, distinct BSSIDs, and observations. Bump `RULE_VERSION` from its current value of `1.0.0` when changing counting or filtering behavior. Regenerate and commit the cleaned JSON and manifest together. Identical input bytes and rules produce identical output bytes.

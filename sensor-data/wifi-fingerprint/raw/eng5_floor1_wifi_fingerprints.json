@@ -66,13 +66,6 @@
         "is_rtt_responder": false
       },
       {
-        "bssid": "80:26:89:0a:71:d6",
-        "ssid": "\"620308\"",
-        "rssi": -77,
-        "frequency_mhz": 2412,
-        "is_rtt_responder": false
-      },
-      {
         "bssid": "78:d2:94:a8:32:57",
         "ssid": "\"NETGEAR15\"",
         "rssi": -77,
@@ -178,13 +171,6 @@
         "is_rtt_responder": false
       },
       {
-        "bssid": "70:4d:7b:5d:58:90",
-        "ssid": "\"E6-B518_2G\"",
-        "rssi": -81,
-        "frequency_mhz": 2427,
-        "is_rtt_responder": false
-      },
-      {
         "bssid": "cc:28:aa:6a:f2:10",
         "ssid": "\"Harn Office\"",
         "rssi": -81,
@@ -231,13 +217,6 @@
         "ssid": "\"NCU-CSIE-802.1X\"",
         "rssi": -83,
         "frequency_mhz": 5180,
-        "is_rtt_responder": false
-      },
-      {
-        "bssid": "78:32:1b:ce:0d:a8",
-        "ssid": "\"YauOffice2.4g\"",
-        "rssi": -83,
-        "frequency_mhz": 2417,
         "is_rtt_responder": false
       },
       {
@@ -294,13 +273,6 @@
         "ssid": "\"recast-guest\"",
         "rssi": -85,
         "frequency_mhz": 5580,
-        "is_rtt_responder": false
-      },
-      {
-        "bssid": "78:d2:94:a8:32:59",
-        "ssid": "\"NETGEAR15-5G\"",
-        "rssi": -85,
-        "frequency_mhz": 5220,
         "is_rtt_responder": false
       },
       {
@@ -379,24 +351,10 @@
     },
     "wifi_signals": [
       {
-        "bssid": "60:26:ef:4b:00:81",
-        "ssid": "\"recast-guest\"",
-        "rssi": -68,
-        "frequency_mhz": 2437,
-        "is_rtt_responder": false
-      },
-      {
         "bssid": "10:7c:61:43:26:40",
         "ssid": "\"ECcorridor1\"",
         "rssi": -68,
         "frequency_mhz": 2457,
-        "is_rtt_responder": false
-      },
-      {
-        "bssid": "60:26:ef:4b:00:80",
-        "ssid": "\"recast-wifi\"",
-        "rssi": -70,
-        "frequency_mhz": 2437,
         "is_rtt_responder": false
       },
       {
@@ -498,31 +456,10 @@
         "is_rtt_responder": false
       },
       {
-        "bssid": "80:02:9c:57:25:52",
-        "ssid": "\"920032\"",
-        "rssi": -76,
-        "frequency_mhz": 2427,
-        "is_rtt_responder": false
-      },
-      {
         "bssid": "24:de:c6:95:ec:c0",
         "ssid": "\"NCUWL\"",
         "rssi": -76,
         "frequency_mhz": 2462,
-        "is_rtt_responder": false
-      },
-      {
-        "bssid": "60:26:ef:4a:cb:a0",
-        "ssid": "\"recast-wifi\"",
-        "rssi": -77,
-        "frequency_mhz": 2412,
-        "is_rtt_responder": false
-      },
-      {
-        "bssid": "60:26:ef:4a:cb:a1",
-        "ssid": "\"recast-guest\"",
-        "rssi": -77,
-        "frequency_mhz": 2412,
         "is_rtt_responder": false
       },
       {
@@ -593,13 +530,6 @@
         "ssid": "\"NETGEAR15\"",
         "rssi": -79,
         "frequency_mhz": 2472,
-        "is_rtt_responder": false
-      },
-      {
-        "bssid": "10:7c:61:d0:ab:d0",
-        "ssid": "",
-        "rssi": -79,
-        "frequency_mhz": 2422,
         "is_rtt_responder": false
       },
       {
@@ -722,13 +652,6 @@
         "is_rtt_responder": false
       },
       {
-        "bssid": "60:26:ef:4b:1c:f0",
-        "ssid": "\"recast-wifi\"",
-        "rssi": -87,
-        "frequency_mhz": 5260,
-        "is_rtt_responder": false
-      },
-      {
         "bssid": "a2:ad:9f:e4:2e:02",
         "ssid": "\"WIDM_Robotics_guest\"",
         "rssi": -88,
@@ -754,13 +677,6 @@
         "ssid": "\"WIDM_Robotics\"",
         "rssi": -90,
         "frequency_mhz": 5660,
-        "is_rtt_responder": false
-      },
-      {
-        "bssid": "60:26:ef:4b:1c:f1",
-        "ssid": "\"recast-guest\"",
-        "rssi": -90,
-        "frequency_mhz": 5260,
         "is_rtt_responder": false
       }
     ]
@@ -853,27 +769,6 @@
         "is_rtt_responder": false
       },
       {
-        "bssid": "a8:42:a1:12:79:0e",
-        "ssid": "\"sallylin204\"",
-        "rssi": -74,
-        "frequency_mhz": 5765,
-        "is_rtt_responder": false
-      },
-      {
-        "bssid": "72:a7:41:1b:e9:c9",
-        "ssid": "\"eduroam\"",
-        "rssi": -75,
-        "frequency_mhz": 2462,
-        "is_rtt_responder": false
-      },
-      {
-        "bssid": "60:26:ef:4a:93:20",
-        "ssid": "\"recast-wifi\"",
-        "rssi": -76,
-        "frequency_mhz": 2412,
-        "is_rtt_responder": false
-      },
-      {
         "bssid": "7e:e9:31:56:c5:92",
         "ssid": "",
         "rssi": -76,
@@ -885,13 +780,6 @@
         "ssid": "\"wmlab-B318\"",
         "rssi": -76,
         "frequency_mhz": 5180,
-        "is_rtt_responder": false
-      },
-      {
-        "bssid": "60:26:ef:4a:cb:a1",
-        "ssid": "\"recast-guest\"",
-        "rssi": -77,
-        "frequency_mhz": 2412,
         "is_rtt_responder": false
       },
       {
@@ -986,13 +874,6 @@
         "is_rtt_responder": false
       },
       {
-        "bssid": "60:26:ef:4b:64:40",
-        "ssid": "\"recast-wifi\"",
-        "rssi": -80,
-        "frequency_mhz": 2462,
-        "is_rtt_responder": false
-      },
-      {
         "bssid": "60:26:ef:4a:93:31",
         "ssid": "\"recast-guest\"",
         "rssi": -80,
@@ -1035,13 +916,6 @@
         "is_rtt_responder": false
       },
       {
-        "bssid": "7a:d2:94:b5:d4:93",
-        "ssid": "\"OpenWrt-2\"",
-        "rssi": -81,
-        "frequency_mhz": 5200,
-        "is_rtt_responder": false
-      },
-      {
         "bssid": "60:26:ef:4b:b8:10",
         "ssid": "\"recast-wifi\"",
         "rssi": -82,
@@ -1053,13 +927,6 @@
         "ssid": "\"B210-AP\"",
         "rssi": -83,
         "frequency_mhz": 5785,
-        "is_rtt_responder": false
-      },
-      {
-        "bssid": "78:d2:94:b5:d4:93",
-        "ssid": "\"OpenWrt\"",
-        "rssi": -83,
-        "frequency_mhz": 5200,
         "is_rtt_responder": false
       },
       {
@@ -1077,24 +944,10 @@
         "is_rtt_responder": false
       },
       {
-        "bssid": "a0:ad:9f:8d:2d:b4",
-        "ssid": "\"B-218\"",
-        "rssi": -83,
-        "frequency_mhz": 2422,
-        "is_rtt_responder": false
-      },
-      {
         "bssid": "a2:c5:99:6c:1c:46",
         "ssid": "\"B210-AP_IoT\"",
         "rssi": -84,
         "frequency_mhz": 5785,
-        "is_rtt_responder": false
-      },
-      {
-        "bssid": "1a:ca:6a:ea:6c:22",
-        "ssid": "\"Galaxy A16 5G 3F0C\"",
-        "rssi": -85,
-        "frequency_mhz": 2412,
         "is_rtt_responder": false
       },
       {
@@ -1116,13 +969,6 @@
         "ssid": "\"B112\"",
         "rssi": -86,
         "frequency_mhz": 5180,
-        "is_rtt_responder": false
-      },
-      {
-        "bssid": "18:31:bf:37:8f:74",
-        "ssid": "\"LIAO\"",
-        "rssi": -87,
-        "frequency_mhz": 5805,
         "is_rtt_responder": false
       },
       {
@@ -1151,13 +997,6 @@
         "ssid": "\"DNS_filtering\"",
         "rssi": -87,
         "frequency_mhz": 5200,
-        "is_rtt_responder": false
-      },
-      {
-        "bssid": "a2:ad:9f:9d:2d:b4",
-        "ssid": "\"B-218\"",
-        "rssi": -88,
-        "frequency_mhz": 5220,
         "is_rtt_responder": false
       },
       {
@@ -1208,13 +1047,6 @@
         "is_rtt_responder": false
       },
       {
-        "bssid": "60:26:ef:4a:93:20",
-        "ssid": "\"recast-wifi\"",
-        "rssi": -70,
-        "frequency_mhz": 2412,
-        "is_rtt_responder": false
-      },
-      {
         "bssid": "82:c5:99:6c:1c:42",
         "ssid": "\"B210-AP_IoT\"",
         "rssi": -71,
@@ -1240,20 +1072,6 @@
         "ssid": "",
         "rssi": -71,
         "frequency_mhz": 2432,
-        "is_rtt_responder": false
-      },
-      {
-        "bssid": "60:26:ef:4a:93:21",
-        "ssid": "\"recast-guest\"",
-        "rssi": -71,
-        "frequency_mhz": 2412,
-        "is_rtt_responder": false
-      },
-      {
-        "bssid": "72:a7:41:2b:e9:c9",
-        "ssid": "\"CSIE-Guest\"",
-        "rssi": -71,
-        "frequency_mhz": 2462,
         "is_rtt_responder": false
       },
       {
@@ -1285,20 +1103,6 @@
         "is_rtt_responder": false
       },
       {
-        "bssid": "70:a7:41:6b:e9:c9",
-        "ssid": "\"NCU-CSIE\"",
-        "rssi": -72,
-        "frequency_mhz": 2462,
-        "is_rtt_responder": false
-      },
-      {
-        "bssid": "7a:83:c2:34:2a:53",
-        "ssid": "\"ChanLab-Test\"",
-        "rssi": -74,
-        "frequency_mhz": 2437,
-        "is_rtt_responder": false
-      },
-      {
         "bssid": "a8:42:a1:12:79:0f",
         "ssid": "\"sallylin204\"",
         "rssi": -74,
@@ -1317,13 +1121,6 @@
         "ssid": "\"recast-wifi\"",
         "rssi": -75,
         "frequency_mhz": 5500,
-        "is_rtt_responder": false
-      },
-      {
-        "bssid": "82:83:c2:34:2a:53",
-        "ssid": "\"DNS_filtering\"",
-        "rssi": -75,
-        "frequency_mhz": 2437,
         "is_rtt_responder": false
       },
       {
@@ -1415,13 +1212,6 @@
         "ssid": "",
         "rssi": -78,
         "frequency_mhz": 5785,
-        "is_rtt_responder": false
-      },
-      {
-        "bssid": "1a:ca:6a:ea:6c:22",
-        "ssid": "\"Galaxy A16 5G 3F0C\"",
-        "rssi": -78,
-        "frequency_mhz": 2412,
         "is_rtt_responder": false
       },
       {
@@ -1558,13 +1348,6 @@
         "is_rtt_responder": false
       },
       {
-        "bssid": "18:31:bf:37:8f:74",
-        "ssid": "\"LIAO\"",
-        "rssi": -84,
-        "frequency_mhz": 5805,
-        "is_rtt_responder": false
-      },
-      {
         "bssid": "40:9b:cd:a8:fd:74",
         "ssid": "\"CEECS\"",
         "rssi": -85,
@@ -1575,34 +1358,6 @@
         "bssid": "86:83:c2:35:2a:53",
         "ssid": "\"DNS_filtering\"",
         "rssi": -86,
-        "frequency_mhz": 5200,
-        "is_rtt_responder": false
-      },
-      {
-        "bssid": "74:83:c2:35:2a:53",
-        "ssid": "\"NLT-ChanLab\"",
-        "rssi": -86,
-        "frequency_mhz": 5200,
-        "is_rtt_responder": false
-      },
-      {
-        "bssid": "78:d2:94:a8:32:59",
-        "ssid": "\"NETGEAR15-5G\"",
-        "rssi": -87,
-        "frequency_mhz": 5220,
-        "is_rtt_responder": false
-      },
-      {
-        "bssid": "7a:83:c2:35:2a:53",
-        "ssid": "\"ChanLab-Test\"",
-        "rssi": -87,
-        "frequency_mhz": 5200,
-        "is_rtt_responder": false
-      },
-      {
-        "bssid": "82:83:c2:35:2a:53",
-        "ssid": "",
-        "rssi": -88,
         "frequency_mhz": 5200,
         "is_rtt_responder": false
       },
@@ -2156,20 +1911,6 @@
         "is_rtt_responder": false
       },
       {
-        "bssid": "60:26:ef:4a:cb:a0",
-        "ssid": "\"recast-wifi\"",
-        "rssi": -80,
-        "frequency_mhz": 2412,
-        "is_rtt_responder": false
-      },
-      {
-        "bssid": "70:a7:41:6b:e9:c9",
-        "ssid": "\"NCU-CSIE\"",
-        "rssi": -80,
-        "frequency_mhz": 2462,
-        "is_rtt_responder": false
-      },
-      {
         "bssid": "18:64:72:69:af:16",
         "ssid": "\"eduroam\"",
         "rssi": -80,
@@ -2511,20 +2252,6 @@
         "is_rtt_responder": false
       },
       {
-        "bssid": "cc:28:aa:b6:76:6c",
-        "ssid": "\"ASUS_XX6C\"",
-        "rssi": -84,
-        "frequency_mhz": 2427,
-        "is_rtt_responder": false
-      },
-      {
-        "bssid": "60:26:ef:4b:00:81",
-        "ssid": "\"recast-guest\"",
-        "rssi": -85,
-        "frequency_mhz": 2437,
-        "is_rtt_responder": false
-      },
-      {
         "bssid": "72:a7:41:4b:ff:aa",
         "ssid": "",
         "rssi": -85,
@@ -2800,13 +2527,6 @@
         "ssid": "\"NCU-CSIE-802.1X\"",
         "rssi": -76,
         "frequency_mhz": 5240,
-        "is_rtt_responder": false
-      },
-      {
-        "bssid": "c8:7f:54:3c:9f:d8",
-        "ssid": "\"A408\"",
-        "rssi": -76,
-        "frequency_mhz": 2442,
         "is_rtt_responder": false
       },
       {
@@ -3207,13 +2927,6 @@
         "is_rtt_responder": false
       },
       {
-        "bssid": "ca:42:a1:12:79:0f",
-        "ssid": "",
-        "rssi": -82,
-        "frequency_mhz": 2447,
-        "is_rtt_responder": false
-      },
-      {
         "bssid": "40:9b:cd:a8:fd:74",
         "ssid": "\"CEECS\"",
         "rssi": -87,
@@ -3286,13 +2999,6 @@
         "ssid": "\"XiuTing_Wifi_2G\"",
         "rssi": -58,
         "frequency_mhz": 2412,
-        "is_rtt_responder": false
-      },
-      {
-        "bssid": "9a:8c:b5:c1:64:47",
-        "ssid": "",
-        "rssi": -63,
-        "frequency_mhz": 2422,
         "is_rtt_responder": false
       },
       {
@@ -3412,13 +3118,6 @@
         "ssid": "\"CEECS\"",
         "rssi": -85,
         "frequency_mhz": 5240,
-        "is_rtt_responder": false
-      },
-      {
-        "bssid": "a4:2b:b0:fe:3d:78",
-        "ssid": "\"office302\"",
-        "rssi": -85,
-        "frequency_mhz": 2437,
         "is_rtt_responder": false
       }
     ]
@@ -3550,13 +3249,6 @@
         "ssid": "",
         "rssi": -79,
         "frequency_mhz": 2447,
-        "is_rtt_responder": false
-      },
-      {
-        "bssid": "b4:fb:e4:28:99:b6",
-        "ssid": "\"SNMG IoT Test\"",
-        "rssi": -82,
-        "frequency_mhz": 2437,
         "is_rtt_responder": false
       },
       {
@@ -4044,13 +3736,6 @@
         "is_rtt_responder": false
       },
       {
-        "bssid": "80:02:9c:57:25:52",
-        "ssid": "\"920032\"",
-        "rssi": -86,
-        "frequency_mhz": 2427,
-        "is_rtt_responder": false
-      },
-      {
         "bssid": "18:64:72:69:af:19",
         "ssid": "",
         "rssi": -86,
@@ -4115,13 +3800,6 @@
         "bssid": "70:4d:7b:4f:6e:34",
         "ssid": "\"Meeting\"",
         "rssi": -63,
-        "frequency_mhz": 2412,
-        "is_rtt_responder": false
-      },
-      {
-        "bssid": "18:64:72:69:af:11",
-        "ssid": "",
-        "rssi": -64,
         "frequency_mhz": 2412,
         "is_rtt_responder": false
       },
@@ -4214,13 +3892,6 @@
         "ssid": "\"ROLY-BF20E7C9\"",
         "rssi": -82,
         "frequency_mhz": 5220,
-        "is_rtt_responder": false
-      },
-      {
-        "bssid": "18:31:bf:ab:28:50",
-        "ssid": "\"wmlab-B318\"",
-        "rssi": -84,
-        "frequency_mhz": 2447,
         "is_rtt_responder": false
       },
       {
@@ -4542,13 +4213,6 @@
         "is_rtt_responder": false
       },
       {
-        "bssid": "04:42:1a:c4:3b:20",
-        "ssid": "\"ASUS_20_2G\"",
-        "rssi": -82,
-        "frequency_mhz": 2417,
-        "is_rtt_responder": false
-      },
-      {
         "bssid": "18:64:72:69:af:1d",
         "ssid": "\"TANetRoaming\"",
         "rssi": -83,
@@ -4828,13 +4492,6 @@
         "bssid": "18:64:72:69:af:15",
         "ssid": "\"TANetRoaming\"",
         "rssi": -74,
-        "frequency_mhz": 2412,
-        "is_rtt_responder": false
-      },
-      {
-        "bssid": "18:64:72:69:af:11",
-        "ssid": "",
-        "rssi": -76,
         "frequency_mhz": 2412,
         "is_rtt_responder": false
       },
@@ -5213,27 +4870,6 @@
         "is_rtt_responder": false
       },
       {
-        "bssid": "60:45:cb:cb:01:b4",
-        "ssid": "\"B118_5G\"",
-        "rssi": -75,
-        "frequency_mhz": 5765,
-        "is_rtt_responder": false
-      },
-      {
-        "bssid": "2c:4d:54:82:b7:f0",
-        "ssid": "\"NDEML\"",
-        "rssi": -81,
-        "frequency_mhz": 2457,
-        "is_rtt_responder": false
-      },
-      {
-        "bssid": "2c:30:33:f7:44:3c",
-        "ssid": "\"NCUMSE-5G\"",
-        "rssi": -85,
-        "frequency_mhz": 5745,
-        "is_rtt_responder": false
-      },
-      {
         "bssid": "18:d6:c7:fc:80:9f",
         "ssid": "\"OpenWrt\"",
         "rssi": -86,
@@ -5334,20 +4970,6 @@
         "ssid": "\"OpenWrt\"",
         "rssi": -74,
         "frequency_mhz": 2412,
-        "is_rtt_responder": false
-      },
-      {
-        "bssid": "60:45:cb:cb:01:b0",
-        "ssid": "\"B118\"",
-        "rssi": -76,
-        "frequency_mhz": 2427,
-        "is_rtt_responder": false
-      },
-      {
-        "bssid": "68:ff:7b:6a:37:20",
-        "ssid": "\"HPAL_2.4G\"",
-        "rssi": -77,
-        "frequency_mhz": 2432,
         "is_rtt_responder": false
       },
       {
@@ -5543,13 +5165,6 @@
         "is_rtt_responder": false
       },
       {
-        "bssid": "1e:e8:29:c4:cb:84",
-        "ssid": "",
-        "rssi": -62,
-        "frequency_mhz": 2462,
-        "is_rtt_responder": false
-      },
-      {
         "bssid": "7e:e9:31:56:c5:92",
         "ssid": "",
         "rssi": -62,
@@ -5568,13 +5183,6 @@
         "ssid": "\"Chen office\"",
         "rssi": -70,
         "frequency_mhz": 2437,
-        "is_rtt_responder": false
-      },
-      {
-        "bssid": "60:45:cb:cb:01:b0",
-        "ssid": "\"B118\"",
-        "rssi": -80,
-        "frequency_mhz": 2427,
         "is_rtt_responder": false
       },
       {
@@ -5602,20 +5210,6 @@
         "bssid": "72:a7:41:2b:e5:95",
         "ssid": "\"CSIE-Guest\"",
         "rssi": -83,
-        "frequency_mhz": 2412,
-        "is_rtt_responder": false
-      },
-      {
-        "bssid": "72:a7:41:1b:e5:95",
-        "ssid": "\"eduroam\"",
-        "rssi": -83,
-        "frequency_mhz": 2412,
-        "is_rtt_responder": false
-      },
-      {
-        "bssid": "72:a7:41:3b:e5:95",
-        "ssid": "",
-        "rssi": -84,
         "frequency_mhz": 2412,
         "is_rtt_responder": false
       },
@@ -5748,20 +5342,6 @@
         "ssid": "\"WIDM_Robotics_guest\"",
         "rssi": -82,
         "frequency_mhz": 5660,
-        "is_rtt_responder": false
-      },
-      {
-        "bssid": "60:26:ef:4b:b8:00",
-        "ssid": "\"recast-wifi\"",
-        "rssi": -84,
-        "frequency_mhz": 2462,
-        "is_rtt_responder": false
-      },
-      {
-        "bssid": "6a:fb:8f:c8:9d:c2",
-        "ssid": "\"\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\"",
-        "rssi": -88,
-        "frequency_mhz": 5745,
         "is_rtt_responder": false
       },
       {
@@ -5999,37 +5579,9 @@
         "is_rtt_responder": false
       },
       {
-        "bssid": "18:31:bf:ab:28:50",
-        "ssid": "\"wmlab-B318\"",
-        "rssi": -80,
-        "frequency_mhz": 2447,
-        "is_rtt_responder": false
-      },
-      {
         "bssid": "9c:5c:8e:b4:7a:64",
         "ssid": "\"Chen office\"",
         "rssi": -82,
-        "frequency_mhz": 2437,
-        "is_rtt_responder": false
-      },
-      {
-        "bssid": "0e:10:21:e6:01:51",
-        "ssid": "\"PSL\"",
-        "rssi": -84,
-        "frequency_mhz": 2437,
-        "is_rtt_responder": false
-      },
-      {
-        "bssid": "60:26:ef:4b:64:40",
-        "ssid": "\"recast-wifi\"",
-        "rssi": -84,
-        "frequency_mhz": 2462,
-        "is_rtt_responder": false
-      },
-      {
-        "bssid": "0c:51:01:e6:21:10",
-        "ssid": "\"\u0000\u0000\u0000\u0000\"",
-        "rssi": -85,
         "frequency_mhz": 2437,
         "is_rtt_responder": false
       },
@@ -6331,22 +5883,8 @@
         "is_rtt_responder": false
       },
       {
-        "bssid": "04:d4:c4:b6:77:30",
-        "ssid": "\"DILAB\"",
-        "rssi": -75,
-        "frequency_mhz": 2447,
-        "is_rtt_responder": false
-      },
-      {
         "bssid": "18:e8:29:c5:cd:2f",
         "ssid": "\"Office\"",
-        "rssi": -76,
-        "frequency_mhz": 5200,
-        "is_rtt_responder": false
-      },
-      {
-        "bssid": "1e:e8:29:c5:cd:2f",
-        "ssid": "",
         "rssi": -76,
         "frequency_mhz": 5200,
         "is_rtt_responder": false
@@ -6387,13 +5925,6 @@
         "is_rtt_responder": false
       },
       {
-        "bssid": "f6:92:bf:95:bf:5b",
-        "ssid": "",
-        "rssi": -80,
-        "frequency_mhz": 5785,
-        "is_rtt_responder": false
-      },
-      {
         "bssid": "10:7c:61:43:26:44",
         "ssid": "\"ECcorridor1\"",
         "rssi": -80,
@@ -6405,27 +5936,6 @@
         "ssid": "\"R3-302-2.4G\"",
         "rssi": -81,
         "frequency_mhz": 2422,
-        "is_rtt_responder": false
-      },
-      {
-        "bssid": "f4:92:bf:95:bf:5b",
-        "ssid": "\"WuRet\"",
-        "rssi": -81,
-        "frequency_mhz": 5785,
-        "is_rtt_responder": false
-      },
-      {
-        "bssid": "b4:fb:e4:28:99:b6",
-        "ssid": "\"SNMG IoT Test\"",
-        "rssi": -81,
-        "frequency_mhz": 2437,
-        "is_rtt_responder": false
-      },
-      {
-        "bssid": "f6:92:bf:a5:bf:5b",
-        "ssid": "",
-        "rssi": -81,
-        "frequency_mhz": 5785,
         "is_rtt_responder": false
       },
       {
@@ -6471,27 +5981,6 @@
         "is_rtt_responder": false
       },
       {
-        "bssid": "04:d4:c4:12:f5:70",
-        "ssid": "\"R3407\"",
-        "rssi": -84,
-        "frequency_mhz": 2422,
-        "is_rtt_responder": false
-      },
-      {
-        "bssid": "5c:62:8b:28:4c:f4",
-        "ssid": "\"IntellBioLab\"",
-        "rssi": -84,
-        "frequency_mhz": 2417,
-        "is_rtt_responder": false
-      },
-      {
-        "bssid": "10:62:eb:2a:8e:81",
-        "ssid": "\"KSLab\"",
-        "rssi": -84,
-        "frequency_mhz": 2452,
-        "is_rtt_responder": false
-      },
-      {
         "bssid": "ea:fa:c4:18:47:4b",
         "ssid": "",
         "rssi": -84,
@@ -6503,13 +5992,6 @@
         "ssid": "",
         "rssi": -84,
         "frequency_mhz": 2447,
-        "is_rtt_responder": false
-      },
-      {
-        "bssid": "a0:36:bc:9b:d0:78",
-        "ssid": "\"水洞房花燭夜\"",
-        "rssi": -85,
-        "frequency_mhz": 2427,
         "is_rtt_responder": false
       },
       {
@@ -6534,13 +6016,6 @@
         "is_rtt_responder": false
       },
       {
-        "bssid": "38:d5:47:46:eb:a4",
-        "ssid": "\"SherryOffice_5G\"",
-        "rssi": -87,
-        "frequency_mhz": 5280,
-        "is_rtt_responder": false
-      },
-      {
         "bssid": "18:64:72:69:af:1b",
         "ssid": "",
         "rssi": -88,
@@ -6559,13 +6034,6 @@
         "ssid": "\"eduroam\"",
         "rssi": -88,
         "frequency_mhz": 5660,
-        "is_rtt_responder": false
-      },
-      {
-        "bssid": "b4:fb:e4:28:99:b5",
-        "ssid": "\"SNMG\"",
-        "rssi": -88,
-        "frequency_mhz": 5300,
         "is_rtt_responder": false
       },
       {
@@ -6604,38 +6072,10 @@
         "is_rtt_responder": false
       },
       {
-        "bssid": "ba:fb:e4:28:99:b5",
-        "ssid": "",
-        "rssi": -88,
-        "frequency_mhz": 5300,
-        "is_rtt_responder": false
-      },
-      {
-        "bssid": "be:fb:e4:28:99:b5",
-        "ssid": "",
-        "rssi": -89,
-        "frequency_mhz": 5300,
-        "is_rtt_responder": false
-      },
-      {
         "bssid": "18:64:72:69:af:19",
         "ssid": "",
         "rssi": -89,
         "frequency_mhz": 5660,
-        "is_rtt_responder": false
-      },
-      {
-        "bssid": "c2:fb:e4:28:99:b5",
-        "ssid": "\"Allen UniFi Portal Test\"",
-        "rssi": -89,
-        "frequency_mhz": 5300,
-        "is_rtt_responder": false
-      },
-      {
-        "bssid": "c6:fb:e4:28:99:b5",
-        "ssid": "",
-        "rssi": -90,
-        "frequency_mhz": 5300,
         "is_rtt_responder": false
       },
       {
@@ -6823,13 +6263,6 @@
         "ssid": "\"NCU-CSIE\"",
         "rssi": -74,
         "frequency_mhz": 2437,
-        "is_rtt_responder": false
-      },
-      {
-        "bssid": "a8:63:7d:e7:ca:5d",
-        "ssid": "\"Kameikamei\"",
-        "rssi": -75,
-        "frequency_mhz": 2422,
         "is_rtt_responder": false
       },
       {
@@ -7356,22 +6789,8 @@
         "is_rtt_responder": false
       },
       {
-        "bssid": "aa:c5:99:65:fc:cd",
-        "ssid": "\"B223\"",
-        "rssi": -88,
-        "frequency_mhz": 5785,
-        "is_rtt_responder": false
-      },
-      {
         "bssid": "60:a4:b7:21:47:61",
         "ssid": "\"Prof.Sun_Wifi_5G\"",
-        "rssi": -89,
-        "frequency_mhz": 5785,
-        "is_rtt_responder": false
-      },
-      {
-        "bssid": "30:c5:99:65:fc:cc",
-        "ssid": "",
         "rssi": -89,
         "frequency_mhz": 5785,
         "is_rtt_responder": false
@@ -7571,20 +6990,6 @@
         "is_rtt_responder": false
       },
       {
-        "bssid": "b0:82:e2:be:14:60",
-        "ssid": "",
-        "rssi": -73,
-        "frequency_mhz": 2417,
-        "is_rtt_responder": false
-      },
-      {
-        "bssid": "9a:8c:b5:c1:64:47",
-        "ssid": "",
-        "rssi": -76,
-        "frequency_mhz": 2422,
-        "is_rtt_responder": false
-      },
-      {
         "bssid": "bc:fc:e7:5f:a7:a6",
         "ssid": "\"B323\"",
         "rssi": -77,
@@ -7694,13 +7099,6 @@
         "ssid": "\"eduroam\"",
         "rssi": -85,
         "frequency_mhz": 5240,
-        "is_rtt_responder": false
-      },
-      {
-        "bssid": "38:d5:47:46:eb:a4",
-        "ssid": "\"SherryOffice_5G\"",
-        "rssi": -85,
-        "frequency_mhz": 5280,
         "is_rtt_responder": false
       },
       {
@@ -7842,13 +7240,6 @@
         "is_rtt_responder": false
       },
       {
-        "bssid": "10:7c:61:d0:ab:d0",
-        "ssid": "",
-        "rssi": -68,
-        "frequency_mhz": 2422,
-        "is_rtt_responder": false
-      },
-      {
         "bssid": "ca:7c:61:d0:ab:d2",
         "ssid": "\"R3-302-2.4G_IoT\"",
         "rssi": -69,
@@ -7905,13 +7296,6 @@
         "is_rtt_responder": false
       },
       {
-        "bssid": "22:e8:29:67:5b:30",
-        "ssid": "\"CSIE-Guest\"",
-        "rssi": -76,
-        "frequency_mhz": 2462,
-        "is_rtt_responder": false
-      },
-      {
         "bssid": "88:76:b9:49:f6:59",
         "ssid": "\"R3-219\"",
         "rssi": -76,
@@ -7944,13 +7328,6 @@
         "ssid": "\"mtlab\"",
         "rssi": -80,
         "frequency_mhz": 5745,
-        "is_rtt_responder": false
-      },
-      {
-        "bssid": "38:d5:47:46:eb:a0",
-        "ssid": "\"SherryOffice\"",
-        "rssi": -80,
-        "frequency_mhz": 2462,
         "is_rtt_responder": false
       },
       {
@@ -8075,13 +7452,6 @@
       {
         "bssid": "d4:5d:64:2e:f3:65",
         "ssid": "\"R204_5G_Guest\"",
-        "rssi": -87,
-        "frequency_mhz": 5745,
-        "is_rtt_responder": false
-      },
-      {
-        "bssid": "d4:5d:64:2e:f3:64",
-        "ssid": "\"R218_5G\"",
         "rssi": -87,
         "frequency_mhz": 5745,
         "is_rtt_responder": false
@@ -8407,20 +7777,6 @@
         "is_rtt_responder": false
       },
       {
-        "bssid": "18:e8:29:67:5b:30",
-        "ssid": "\"NCU-CSIE\"",
-        "rssi": -82,
-        "frequency_mhz": 2462,
-        "is_rtt_responder": false
-      },
-      {
-        "bssid": "ac:22:0b:92:f0:6c",
-        "ssid": "\"ASUS_53\"",
-        "rssi": -82,
-        "frequency_mhz": 2437,
-        "is_rtt_responder": false
-      },
-      {
         "bssid": "fe:19:28:5d:04:83",
         "ssid": "\"ROLY-285D0483\"",
         "rssi": -83,
@@ -8708,13 +8064,6 @@
       {
         "bssid": "82:c5:99:6c:1c:41",
         "ssid": "\"B210-AP\"",
-        "rssi": -82,
-        "frequency_mhz": 2452,
-        "is_rtt_responder": false
-      },
-      {
-        "bssid": "30:c5:99:6c:1c:40",
-        "ssid": "",
         "rssi": -82,
         "frequency_mhz": 2452,
         "is_rtt_responder": false
@@ -9061,13 +8410,6 @@
         "is_rtt_responder": false
       },
       {
-        "bssid": "18:e8:29:67:5b:30",
-        "ssid": "\"NCU-CSIE\"",
-        "rssi": -75,
-        "frequency_mhz": 2462,
-        "is_rtt_responder": false
-      },
-      {
         "bssid": "a8:63:7d:e7:c7:f6",
         "ssid": "\"GRSL\"",
         "rssi": -76,
@@ -9079,13 +8421,6 @@
         "ssid": "\"mtlab\"",
         "rssi": -77,
         "frequency_mhz": 5745,
-        "is_rtt_responder": false
-      },
-      {
-        "bssid": "1e:e8:29:67:5b:30",
-        "ssid": "\"eduroam\"",
-        "rssi": -77,
-        "frequency_mhz": 2462,
         "is_rtt_responder": false
       },
       {
@@ -9121,13 +8456,6 @@
         "ssid": "\"EVALUE_Charger_25E-XX-A115\"",
         "rssi": -81,
         "frequency_mhz": 2422,
-        "is_rtt_responder": false
-      },
-      {
-        "bssid": "de:69:cc:11:26:18",
-        "ssid": "\"[LG_Dehumidifier]2618\"",
-        "rssi": -81,
-        "frequency_mhz": 2462,
         "is_rtt_responder": false
       },
       {
@@ -9194,13 +8522,6 @@
         "is_rtt_responder": false
       },
       {
-        "bssid": "a2:0e:ae:fd:a4:d3",
-        "ssid": "\"chocolate\"",
-        "rssi": -87,
-        "frequency_mhz": 5745,
-        "is_rtt_responder": false
-      },
-      {
         "bssid": "72:a7:41:4b:e5:96",
         "ssid": "",
         "rssi": -87,
@@ -9233,13 +8554,6 @@
         "ssid": "\"recast-wifi\"",
         "rssi": -88,
         "frequency_mhz": 5540,
-        "is_rtt_responder": false
-      },
-      {
-        "bssid": "fe:19:28:1c:89:25",
-        "ssid": "",
-        "rssi": -89,
-        "frequency_mhz": 5180,
         "is_rtt_responder": false
       },
       {
@@ -9476,13 +8790,6 @@
         "ssid": "\"Office\"",
         "rssi": -79,
         "frequency_mhz": 5200,
-        "is_rtt_responder": false
-      },
-      {
-        "bssid": "c2:fb:e4:28:98:76",
-        "ssid": "\"NCU-CSIE-802.1X\"",
-        "rssi": -79,
-        "frequency_mhz": 2462,
         "is_rtt_responder": false
       },
       {
@@ -10035,13 +9342,6 @@
         "is_rtt_responder": false
       },
       {
-        "bssid": "1e:e8:29:c4:cd:2f",
-        "ssid": "",
-        "rssi": -61,
-        "frequency_mhz": 2412,
-        "is_rtt_responder": false
-      },
-      {
         "bssid": "10:7c:61:43:26:40",
         "ssid": "\"ECcorridor1\"",
         "rssi": -62,
@@ -10189,13 +9489,6 @@
         "is_rtt_responder": false
       },
       {
-        "bssid": "b0:82:e2:be:14:60",
-        "ssid": "",
-        "rssi": -78,
-        "frequency_mhz": 2417,
-        "is_rtt_responder": false
-      },
-      {
         "bssid": "70:a7:41:6b:ff:aa",
         "ssid": "\"NCU-CSIE\"",
         "rssi": -78,
@@ -10228,13 +9521,6 @@
         "ssid": "\"OpenWrt\"",
         "rssi": -80,
         "frequency_mhz": 5180,
-        "is_rtt_responder": false
-      },
-      {
-        "bssid": "b0:82:e2:be:1c:88",
-        "ssid": "",
-        "rssi": -80,
-        "frequency_mhz": 2442,
         "is_rtt_responder": false
       },
       {
@@ -10579,27 +9865,6 @@
         "is_rtt_responder": false
       },
       {
-        "bssid": "92:82:e2:be:14:61",
-        "ssid": "\"DLMSLAB_B321\"",
-        "rssi": -77,
-        "frequency_mhz": 2417,
-        "is_rtt_responder": false
-      },
-      {
-        "bssid": "22:e8:29:67:5b:30",
-        "ssid": "\"CSIE-Guest\"",
-        "rssi": -77,
-        "frequency_mhz": 2462,
-        "is_rtt_responder": false
-      },
-      {
-        "bssid": "9a:ad:9f:94:60:72",
-        "ssid": "\"ROSA_Lab_IoT\"",
-        "rssi": -78,
-        "frequency_mhz": 2457,
-        "is_rtt_responder": false
-      },
-      {
         "bssid": "70:a7:41:6b:e5:96",
         "ssid": "\"NCU-CSIE\"",
         "rssi": -79,
@@ -10632,13 +9897,6 @@
         "ssid": "\"Office\"",
         "rssi": -80,
         "frequency_mhz": 5200,
-        "is_rtt_responder": false
-      },
-      {
-        "bssid": "a0:e4:cb:8b:da:45",
-        "ssid": "\"Bad_Signal\"",
-        "rssi": -81,
-        "frequency_mhz": 2412,
         "is_rtt_responder": false
       },
       {
@@ -10791,13 +10049,6 @@
         "ssid": "\"dbse106\"",
         "rssi": -57,
         "frequency_mhz": 2412,
-        "is_rtt_responder": false
-      },
-      {
-        "bssid": "6e:d7:9a:77:ac:aa",
-        "ssid": "",
-        "rssi": -58,
-        "frequency_mhz": 2462,
         "is_rtt_responder": false
       },
       {
@@ -10976,13 +10227,6 @@
         "is_rtt_responder": false
       },
       {
-        "bssid": "88:76:b9:49:f6:5c",
-        "ssid": "\"R3-219\"",
-        "rssi": -77,
-        "frequency_mhz": 5765,
-        "is_rtt_responder": false
-      },
-      {
         "bssid": "40:9b:cd:a8:fd:74",
         "ssid": "\"CEECS\"",
         "rssi": -77,
@@ -11022,13 +10266,6 @@
         "ssid": "\"LCN@NCU_5G\"",
         "rssi": -79,
         "frequency_mhz": 5785,
-        "is_rtt_responder": false
-      },
-      {
-        "bssid": "88:76:b9:49:f6:5d",
-        "ssid": "",
-        "rssi": -80,
-        "frequency_mhz": 5765,
         "is_rtt_responder": false
       },
       {
@@ -11123,13 +10360,6 @@
         "is_rtt_responder": false
       },
       {
-        "bssid": "88:76:b9:f2:c6:eb",
-        "ssid": "\"E4-152\"",
-        "rssi": -84,
-        "frequency_mhz": 5240,
-        "is_rtt_responder": false
-      },
-      {
         "bssid": "72:7c:61:d0:ab:d6",
         "ssid": "\"R3-302-2.4G_IoT\"",
         "rssi": -84,
@@ -11148,13 +10378,6 @@
         "ssid": "\"CCP\"",
         "rssi": -84,
         "frequency_mhz": 5220,
-        "is_rtt_responder": false
-      },
-      {
-        "bssid": "62:d7:9a:78:ac:aa",
-        "ssid": "",
-        "rssi": -84,
-        "frequency_mhz": 5180,
         "is_rtt_responder": false
       },
       {
@@ -11235,20 +10458,6 @@
         "is_rtt_responder": false
       },
       {
-        "bssid": "04:d4:c4:12:f5:74",
-        "ssid": "\"R3407_5G\"",
-        "rssi": -88,
-        "frequency_mhz": 5200,
-        "is_rtt_responder": false
-      },
-      {
-        "bssid": "6a:d7:9a:78:ac:aa",
-        "ssid": "",
-        "rssi": -88,
-        "frequency_mhz": 5180,
-        "is_rtt_responder": false
-      },
-      {
         "bssid": "ec:fc:c6:6a:01:12",
         "ssid": "\"HRAIC\"",
         "rssi": -88,
@@ -11284,13 +10493,6 @@
         "is_rtt_responder": false
       },
       {
-        "bssid": "04:92:26:6c:7f:d4",
-        "ssid": "\"NLT-401\"",
-        "rssi": -89,
-        "frequency_mhz": 5220,
-        "is_rtt_responder": false
-      },
-      {
         "bssid": "1a:e8:29:c5:cd:2f",
         "ssid": "",
         "rssi": -89,
@@ -11302,13 +10504,6 @@
         "ssid": "\"OpenWrt\"",
         "rssi": -89,
         "frequency_mhz": 5180,
-        "is_rtt_responder": false
-      },
-      {
-        "bssid": "1a:e8:29:22:0e:8e",
-        "ssid": "",
-        "rssi": -90,
-        "frequency_mhz": 5240,
         "is_rtt_responder": false
       },
       {
@@ -11527,20 +10722,6 @@
         "is_rtt_responder": false
       },
       {
-        "bssid": "8e:e9:31:76:45:9e",
-        "ssid": "",
-        "rssi": -78,
-        "frequency_mhz": 2422,
-        "is_rtt_responder": false
-      },
-      {
-        "bssid": "10:7c:61:32:06:f8",
-        "ssid": "\"A301\"",
-        "rssi": -79,
-        "frequency_mhz": 2417,
-        "is_rtt_responder": false
-      },
-      {
         "bssid": "72:a7:41:2b:e9:4a",
         "ssid": "\"eduroam\"",
         "rssi": -80,
@@ -11650,13 +10831,6 @@
         "ssid": "",
         "rssi": -86,
         "frequency_mhz": 5200,
-        "is_rtt_responder": false
-      },
-      {
-        "bssid": "62:d7:9a:78:ac:aa",
-        "ssid": "",
-        "rssi": -86,
-        "frequency_mhz": 5180,
         "is_rtt_responder": false
       },
       {
@@ -11798,13 +10972,6 @@
         "is_rtt_responder": false
       },
       {
-        "bssid": "7e:e9:31:85:a2:43",
-        "ssid": "",
-        "rssi": -70,
-        "frequency_mhz": 2452,
-        "is_rtt_responder": false
-      },
-      {
         "bssid": "74:bf:b7:00:a8:02",
         "ssid": "\"dbse106\"",
         "rssi": -71,
@@ -11837,20 +11004,6 @@
         "ssid": "\"GRSL\"",
         "rssi": -77,
         "frequency_mhz": 5200,
-        "is_rtt_responder": false
-      },
-      {
-        "bssid": "a0:36:bc:9b:d0:78",
-        "ssid": "\"水洞房花燭夜\"",
-        "rssi": -78,
-        "frequency_mhz": 2427,
-        "is_rtt_responder": false
-      },
-      {
-        "bssid": "9c:d6:43:01:47:0e",
-        "ssid": "\"DSL-6740C\"",
-        "rssi": -78,
-        "frequency_mhz": 2462,
         "is_rtt_responder": false
       },
       {
@@ -12043,34 +11196,6 @@
         "is_rtt_responder": false
       },
       {
-        "bssid": "04:92:26:6c:7f:d4",
-        "ssid": "\"NLT-401\"",
-        "rssi": -86,
-        "frequency_mhz": 5220,
-        "is_rtt_responder": false
-      },
-      {
-        "bssid": "c6:fb:e4:28:99:b5",
-        "ssid": "",
-        "rssi": -87,
-        "frequency_mhz": 5300,
-        "is_rtt_responder": false
-      },
-      {
-        "bssid": "c2:fb:e4:28:99:b5",
-        "ssid": "\"Allen UniFi Portal Test\"",
-        "rssi": -87,
-        "frequency_mhz": 5300,
-        "is_rtt_responder": false
-      },
-      {
-        "bssid": "fe:19:28:14:10:6d",
-        "ssid": "",
-        "rssi": -88,
-        "frequency_mhz": 5240,
-        "is_rtt_responder": false
-      },
-      {
         "bssid": "74:bf:b7:00:a9:85",
         "ssid": "\"208\"",
         "rssi": -88,
@@ -12078,45 +11203,10 @@
         "is_rtt_responder": false
       },
       {
-        "bssid": "ba:fb:e4:28:99:b5",
-        "ssid": "",
-        "rssi": -88,
-        "frequency_mhz": 5300,
-        "is_rtt_responder": false
-      },
-      {
-        "bssid": "b4:fb:e4:28:99:b5",
-        "ssid": "\"SNMG\"",
-        "rssi": -89,
-        "frequency_mhz": 5300,
-        "is_rtt_responder": false
-      },
-      {
         "bssid": "ec:fc:c6:68:d9:91",
         "ssid": "",
         "rssi": -89,
         "frequency_mhz": 5580,
-        "is_rtt_responder": false
-      },
-      {
-        "bssid": "90:fb:5d:47:70:0e",
-        "ssid": "\"Xiaomi_25EA\"",
-        "rssi": -89,
-        "frequency_mhz": 5180,
-        "is_rtt_responder": false
-      },
-      {
-        "bssid": "6a:d7:9a:78:ac:aa",
-        "ssid": "",
-        "rssi": -90,
-        "frequency_mhz": 5180,
-        "is_rtt_responder": false
-      },
-      {
-        "bssid": "2a:e8:29:68:5d:94",
-        "ssid": "\"NCU-CSIE-802.1X\"",
-        "rssi": -90,
-        "frequency_mhz": 5240,
         "is_rtt_responder": false
       },
       {
@@ -12138,13 +11228,6 @@
         "ssid": "\"HRAIC\"",
         "rssi": -90,
         "frequency_mhz": 5580,
-        "is_rtt_responder": false
-      },
-      {
-        "bssid": "54:d7:e3:50:6e:d0",
-        "ssid": "\"ME_WIFI\"",
-        "rssi": -90,
-        "frequency_mhz": 5260,
         "is_rtt_responder": false
       }
     ]
@@ -12220,13 +11303,6 @@
         "ssid": "\"Sulab_5G\"",
         "rssi": -63,
         "frequency_mhz": 5765,
-        "is_rtt_responder": false
-      },
-      {
-        "bssid": "d4:5d:64:2d:d3:20",
-        "ssid": "\"LCN@NCU\"",
-        "rssi": -65,
-        "frequency_mhz": 2447,
         "is_rtt_responder": false
       },
       {
@@ -12314,13 +11390,6 @@
         "is_rtt_responder": false
       },
       {
-        "bssid": "b4:fb:e4:28:a0:d2",
-        "ssid": "",
-        "rssi": -75,
-        "frequency_mhz": 2462,
-        "is_rtt_responder": false
-      },
-      {
         "bssid": "74:bf:b7:00:a8:05",
         "ssid": "\"dbse106\"",
         "rssi": -75,
@@ -12335,13 +11404,6 @@
         "is_rtt_responder": false
       },
       {
-        "bssid": "2c:56:dc:fa:13:f0",
-        "ssid": "\"HCH-office\"",
-        "rssi": -76,
-        "frequency_mhz": 2412,
-        "is_rtt_responder": false
-      },
-      {
         "bssid": "74:bf:b7:00:a8:02",
         "ssid": "\"dbse106\"",
         "rssi": -76,
@@ -12353,20 +11415,6 @@
         "ssid": "\"Dean\"",
         "rssi": -77,
         "frequency_mhz": 5805,
-        "is_rtt_responder": false
-      },
-      {
-        "bssid": "c2:bf:2e:1d:00:74",
-        "ssid": "\"R3-313\"",
-        "rssi": -77,
-        "frequency_mhz": 2412,
-        "is_rtt_responder": false
-      },
-      {
-        "bssid": "12:e3:43:4b:6d:7d",
-        "ssid": "\"AiboxWiFi-4741\"",
-        "rssi": -77,
-        "frequency_mhz": 5765,
         "is_rtt_responder": false
       },
       {
@@ -12388,13 +11436,6 @@
         "ssid": "\"NCU-CSIE\"",
         "rssi": -79,
         "frequency_mhz": 5240,
-        "is_rtt_responder": false
-      },
-      {
-        "bssid": "8e:e9:31:76:45:9e",
-        "ssid": "",
-        "rssi": -79,
-        "frequency_mhz": 2422,
         "is_rtt_responder": false
       },
       {
@@ -12503,13 +11544,6 @@
         "is_rtt_responder": false
       },
       {
-        "bssid": "10:7c:61:e5:5d:e0",
-        "ssid": "\"R3-315\"",
-        "rssi": -83,
-        "frequency_mhz": 2447,
-        "is_rtt_responder": false
-      },
-      {
         "bssid": "2c:30:33:fb:d1:1b",
         "ssid": "\"Constantinople-2.4G\"",
         "rssi": -83,
@@ -12605,13 +11639,6 @@
         "ssid": "\"eduroam\"",
         "rssi": -86,
         "frequency_mhz": 5240,
-        "is_rtt_responder": false
-      },
-      {
-        "bssid": "6e:d7:9a:78:ac:aa",
-        "ssid": "",
-        "rssi": -86,
-        "frequency_mhz": 5180,
         "is_rtt_responder": false
       },
       {
@@ -12872,24 +11899,10 @@
         "is_rtt_responder": false
       },
       {
-        "bssid": "cc:28:aa:b6:76:6c",
-        "ssid": "\"ASUS_XX6C\"",
-        "rssi": -79,
-        "frequency_mhz": 2427,
-        "is_rtt_responder": false
-      },
-      {
         "bssid": "4c:ed:fb:58:43:bc",
         "ssid": "\"ASUS_5G\"",
         "rssi": -79,
         "frequency_mhz": 5765,
-        "is_rtt_responder": false
-      },
-      {
-        "bssid": "5c:e9:31:76:45:9e",
-        "ssid": "\"LSC\"",
-        "rssi": -79,
-        "frequency_mhz": 2422,
         "is_rtt_responder": false
       },
       {
@@ -13022,13 +12035,6 @@
         "bssid": "be:fb:e4:28:a0:d1",
         "ssid": "",
         "rssi": -86,
-        "frequency_mhz": 5745,
-        "is_rtt_responder": false
-      },
-      {
-        "bssid": "ba:fb:e4:28:a0:d1",
-        "ssid": "",
-        "rssi": -87,
         "frequency_mhz": 5745,
         "is_rtt_responder": false
       },
@@ -13472,13 +12478,6 @@
         "is_rtt_responder": false
       },
       {
-        "bssid": "ba:fb:e4:28:a0:d1",
-        "ssid": "",
-        "rssi": -88,
-        "frequency_mhz": 5745,
-        "is_rtt_responder": false
-      },
-      {
         "bssid": "8e:e9:31:76:45:9f",
         "ssid": "",
         "rssi": -88,
@@ -13729,13 +12728,6 @@
         "is_rtt_responder": false
       },
       {
-        "bssid": "9c:d6:43:01:47:0e",
-        "ssid": "\"DSL-6740C\"",
-        "rssi": -80,
-        "frequency_mhz": 2462,
-        "is_rtt_responder": false
-      },
-      {
         "bssid": "04:42:1a:19:9d:f4",
         "ssid": "\"Dean\"",
         "rssi": -80,
@@ -13866,20 +12858,6 @@
         "ssid": "",
         "rssi": -88,
         "frequency_mhz": 5260,
-        "is_rtt_responder": false
-      },
-      {
-        "bssid": "c6:fb:e4:28:a0:d1",
-        "ssid": "\"NCU-CSIE-802.1X\"",
-        "rssi": -88,
-        "frequency_mhz": 5745,
-        "is_rtt_responder": false
-      },
-      {
-        "bssid": "88:76:b9:f2:c6:eb",
-        "ssid": "\"E4-152\"",
-        "rssi": -89,
-        "frequency_mhz": 5240,
         "is_rtt_responder": false
       }
     ]
@@ -14425,13 +13403,6 @@
         "is_rtt_responder": false
       },
       {
-        "bssid": "1a:ea:14:15:d1:3a",
-        "ssid": "",
-        "rssi": -79,
-        "frequency_mhz": 2437,
-        "is_rtt_responder": false
-      },
-      {
         "bssid": "cc:28:aa:3e:bb:a0",
         "ssid": "\"R3-222\"",
         "rssi": -80,
@@ -14492,13 +13463,6 @@
         "ssid": "\"HRAIC\"",
         "rssi": -83,
         "frequency_mhz": 5580,
-        "is_rtt_responder": false
-      },
-      {
-        "bssid": "18:e8:29:42:0e:8d",
-        "ssid": "\"NLT-ChanLab\"",
-        "rssi": -84,
-        "frequency_mhz": 2412,
         "is_rtt_responder": false
       },
       {
@@ -14703,13 +13667,6 @@
         "is_rtt_responder": false
       },
       {
-        "bssid": "1a:e8:29:22:0e:8d",
-        "ssid": "",
-        "rssi": -84,
-        "frequency_mhz": 2412,
-        "is_rtt_responder": false
-      },
-      {
         "bssid": "ec:fc:c6:68:d9:92",
         "ssid": "\"HRAIC\"",
         "rssi": -84,
@@ -14721,13 +13678,6 @@
         "ssid": "",
         "rssi": -84,
         "frequency_mhz": 5580,
-        "is_rtt_responder": false
-      },
-      {
-        "bssid": "1a:e8:29:42:0e:8d",
-        "ssid": "\"NLT-LiaoLab\"",
-        "rssi": -85,
-        "frequency_mhz": 2412,
         "is_rtt_responder": false
       },
       {
@@ -15418,13 +14368,6 @@
         "is_rtt_responder": false
       },
       {
-        "bssid": "18:e8:29:42:0e:8d",
-        "ssid": "\"NLT-ChanLab\"",
-        "rssi": -86,
-        "frequency_mhz": 2412,
-        "is_rtt_responder": false
-      },
-      {
         "bssid": "a8:63:7d:e7:c7:f6",
         "ssid": "\"GRSL\"",
         "rssi": -87,
@@ -15577,13 +14520,6 @@
         "is_rtt_responder": false
       },
       {
-        "bssid": "1a:ea:14:15:d1:3a",
-        "ssid": "",
-        "rssi": -80,
-        "frequency_mhz": 2437,
-        "is_rtt_responder": false
-      },
-      {
         "bssid": "fc:ec:da:48:f8:59",
         "ssid": "\"NCU-CSIE\"",
         "rssi": -84,
@@ -15689,13 +14625,6 @@
       {
         "bssid": "02:ec:da:4b:f5:ba",
         "ssid": "\"eduroam\"",
-        "rssi": -45,
-        "frequency_mhz": 2462,
-        "is_rtt_responder": false
-      },
-      {
-        "bssid": "fc:ec:da:4b:f5:ba",
-        "ssid": "\"NCU-CSIE\"",
         "rssi": -45,
         "frequency_mhz": 2462,
         "is_rtt_responder": false
@@ -15831,13 +14760,6 @@
         "ssid": "\"Sulab\"",
         "rssi": -81,
         "frequency_mhz": 2457,
-        "is_rtt_responder": false
-      },
-      {
-        "bssid": "5c:e9:31:76:45:9e",
-        "ssid": "\"LSC\"",
-        "rssi": -84,
-        "frequency_mhz": 2422,
         "is_rtt_responder": false
       },
       {
@@ -16729,13 +15651,6 @@
         "is_rtt_responder": false
       },
       {
-        "bssid": "fc:ec:da:48:f8:5a",
-        "ssid": "\"NCU-CSIE\"",
-        "rssi": -73,
-        "frequency_mhz": 2412,
-        "is_rtt_responder": false
-      },
-      {
         "bssid": "ec:fc:c6:6a:01:12",
         "ssid": "\"HRAIC\"",
         "rssi": -75,
@@ -16796,13 +15711,6 @@
         "ssid": "\"CEECS\"",
         "rssi": -81,
         "frequency_mhz": 5240,
-        "is_rtt_responder": false
-      },
-      {
-        "bssid": "d4:5d:64:0a:c5:31",
-        "ssid": "\"NLT-401\"",
-        "rssi": -82,
-        "frequency_mhz": 2427,
         "is_rtt_responder": false
       },
       {
@@ -17264,13 +16172,6 @@
         "is_rtt_responder": false
       },
       {
-        "bssid": "1e:e8:29:c4:cd:2f",
-        "ssid": "",
-        "rssi": -86,
-        "frequency_mhz": 2412,
-        "is_rtt_responder": false
-      },
-      {
         "bssid": "70:a7:41:6b:ff:aa",
         "ssid": "\"NCU-CSIE\"",
         "rssi": -87,
@@ -17673,13 +16574,6 @@
         "is_rtt_responder": false
       },
       {
-        "bssid": "fc:ec:da:4b:f5:ba",
-        "ssid": "\"NCU-CSIE\"",
-        "rssi": -77,
-        "frequency_mhz": 2462,
-        "is_rtt_responder": false
-      },
-      {
         "bssid": "ec:fc:c6:6a:01:12",
         "ssid": "\"HRAIC\"",
         "rssi": -77,
@@ -17913,13 +16807,6 @@
         "ssid": "\"NCUE5115\"",
         "rssi": -80,
         "frequency_mhz": 2447,
-        "is_rtt_responder": false
-      },
-      {
-        "bssid": "72:a7:41:1b:e5:95",
-        "ssid": "\"eduroam\"",
-        "rssi": -82,
-        "frequency_mhz": 2412,
         "is_rtt_responder": false
       },
       {
@@ -18575,20 +17462,6 @@
         "is_rtt_responder": false
       },
       {
-        "bssid": "a8:63:7d:e7:c3:1e",
-        "ssid": "\"305A\"",
-        "rssi": -77,
-        "frequency_mhz": 2432,
-        "is_rtt_responder": false
-      },
-      {
-        "bssid": "0a:ec:da:4b:f5:ba",
-        "ssid": "",
-        "rssi": -77,
-        "frequency_mhz": 2462,
-        "is_rtt_responder": false
-      },
-      {
         "bssid": "a8:63:7d:e7:c7:f6",
         "ssid": "\"GRSL\"",
         "rssi": -78,
@@ -18652,13 +17525,6 @@
         "is_rtt_responder": false
       },
       {
-        "bssid": "aa:82:e2:be:26:91",
-        "ssid": "\"CJH_WiFi7\"",
-        "rssi": -82,
-        "frequency_mhz": 2417,
-        "is_rtt_responder": false
-      },
-      {
         "bssid": "72:a7:41:2b:e5:96",
         "ssid": "\"eduroam\"",
         "rssi": -83,
@@ -18684,13 +17550,6 @@
         "ssid": "\"HRAIC\"",
         "rssi": -84,
         "frequency_mhz": 5260,
-        "is_rtt_responder": false
-      },
-      {
-        "bssid": "c8:be:19:71:6f:e2",
-        "ssid": "\"407A\"",
-        "rssi": -85,
-        "frequency_mhz": 2462,
         "is_rtt_responder": false
       },
       {
@@ -19110,48 +17969,6 @@
         "is_rtt_responder": false
       },
       {
-        "bssid": "fc:ec:da:4c:00:7c",
-        "ssid": "\"NCU-CSIE\"",
-        "rssi": -68,
-        "frequency_mhz": 2462,
-        "is_rtt_responder": false
-      },
-      {
-        "bssid": "a6:ad:9f:40:25:c8",
-        "ssid": "\"WIDM_Asus\"",
-        "rssi": -72,
-        "frequency_mhz": 2412,
-        "is_rtt_responder": false
-      },
-      {
-        "bssid": "a0:ad:9f:40:25:c8",
-        "ssid": "",
-        "rssi": -72,
-        "frequency_mhz": 2412,
-        "is_rtt_responder": false
-      },
-      {
-        "bssid": "d6:da:21:c9:aa:a3",
-        "ssid": "",
-        "rssi": -72,
-        "frequency_mhz": 5200,
-        "is_rtt_responder": false
-      },
-      {
-        "bssid": "d6:da:21:a9:aa:a3",
-        "ssid": "",
-        "rssi": -72,
-        "frequency_mhz": 2437,
-        "is_rtt_responder": false
-      },
-      {
-        "bssid": "aa:ad:9f:40:25:c8",
-        "ssid": "\"WIDM_Asus_IoT\"",
-        "rssi": -73,
-        "frequency_mhz": 2412,
-        "is_rtt_responder": false
-      },
-      {
         "bssid": "10:7c:61:43:26:40",
         "ssid": "\"ECcorridor1\"",
         "rssi": -73,
@@ -19201,24 +18018,10 @@
         "is_rtt_responder": false
       },
       {
-        "bssid": "02:ec:da:4c:00:7b",
-        "ssid": "\"NCU-CSIE-802.1X\"",
-        "rssi": -76,
-        "frequency_mhz": 5765,
-        "is_rtt_responder": false
-      },
-      {
         "bssid": "e4:be:ed:94:71:a4",
         "ssid": "\"Pierre_Office\"",
         "rssi": -76,
         "frequency_mhz": 2412,
-        "is_rtt_responder": false
-      },
-      {
-        "bssid": "06:ec:da:4c:00:7b",
-        "ssid": "\"eduroam\"",
-        "rssi": -76,
-        "frequency_mhz": 5765,
         "is_rtt_responder": false
       },
       {
@@ -19250,13 +18053,6 @@
         "is_rtt_responder": false
       },
       {
-        "bssid": "0a:ec:da:4c:00:7b",
-        "ssid": "\"CSIE-Guest\"",
-        "rssi": -77,
-        "frequency_mhz": 5765,
-        "is_rtt_responder": false
-      },
-      {
         "bssid": "72:a7:41:3b:e5:96",
         "ssid": "\"CSIE-Guest\"",
         "rssi": -77,
@@ -19285,31 +18081,10 @@
         "is_rtt_responder": false
       },
       {
-        "bssid": "54:b8:0a:aa:1c:3a",
-        "ssid": "\"SML-5GHz\"",
-        "rssi": -78,
-        "frequency_mhz": 5765,
-        "is_rtt_responder": false
-      },
-      {
-        "bssid": "20:c9:d0:1a:b0:33",
-        "ssid": "\"wifi\"",
-        "rssi": -78,
-        "frequency_mhz": 2412,
-        "is_rtt_responder": false
-      },
-      {
         "bssid": "a0:ad:9f:40:25:c9",
         "ssid": "",
         "rssi": -79,
         "frequency_mhz": 5320,
-        "is_rtt_responder": false
-      },
-      {
-        "bssid": "0e:ec:da:4c:00:7b",
-        "ssid": "",
-        "rssi": -80,
-        "frequency_mhz": 5765,
         "is_rtt_responder": false
       },
       {
@@ -19362,45 +18137,10 @@
         "is_rtt_responder": false
       },
       {
-        "bssid": "8a:82:e2:be:1c:8d",
-        "ssid": "\"ASUS_88\"",
-        "rssi": -83,
-        "frequency_mhz": 5765,
-        "is_rtt_responder": false
-      },
-      {
-        "bssid": "3c:64:cf:a8:ea:33",
-        "ssid": "\"NMID_417_tp_1\"",
-        "rssi": -83,
-        "frequency_mhz": 5765,
-        "is_rtt_responder": false
-      },
-      {
-        "bssid": "50:eb:f6:15:bd:dc",
-        "ssid": "\"wmlab-317\"",
-        "rssi": -83,
-        "frequency_mhz": 5805,
-        "is_rtt_responder": false
-      },
-      {
         "bssid": "a8:63:7d:e7:ca:5e",
         "ssid": "\"Kameikamei\"",
         "rssi": -84,
         "frequency_mhz": 5200,
-        "is_rtt_responder": false
-      },
-      {
-        "bssid": "3c:64:cf:a8:d9:32",
-        "ssid": "\"NMID_417_tp_2\"",
-        "rssi": -84,
-        "frequency_mhz": 5765,
-        "is_rtt_responder": false
-      },
-      {
-        "bssid": "aa:c5:99:65:fc:cd",
-        "ssid": "\"B223\"",
-        "rssi": -84,
-        "frequency_mhz": 5785,
         "is_rtt_responder": false
       },
       {
@@ -19415,13 +18155,6 @@
         "ssid": "\"ROSA_Lab_IoT\"",
         "rssi": -84,
         "frequency_mhz": 5500,
-        "is_rtt_responder": false
-      },
-      {
-        "bssid": "a0:ad:9f:e2:17:d4",
-        "ssid": "",
-        "rssi": -84,
-        "frequency_mhz": 5580,
         "is_rtt_responder": false
       },
       {
@@ -19446,13 +18179,6 @@
         "is_rtt_responder": false
       },
       {
-        "bssid": "b0:82:e2:be:1c:8c",
-        "ssid": "",
-        "rssi": -85,
-        "frequency_mhz": 5765,
-        "is_rtt_responder": false
-      },
-      {
         "bssid": "72:a7:41:4b:ff:aa",
         "ssid": "",
         "rssi": -85,
@@ -19460,24 +18186,10 @@
         "is_rtt_responder": false
       },
       {
-        "bssid": "3e:64:cf:78:ea:34",
-        "ssid": "",
-        "rssi": -85,
-        "frequency_mhz": 5765,
-        "is_rtt_responder": false
-      },
-      {
         "bssid": "a0:40:a0:76:e1:bc",
         "ssid": "\"HSCC-5G\"",
         "rssi": -86,
         "frequency_mhz": 5180,
-        "is_rtt_responder": false
-      },
-      {
-        "bssid": "b0:82:e2:be:14:64",
-        "ssid": "",
-        "rssi": -86,
-        "frequency_mhz": 5600,
         "is_rtt_responder": false
       },
       {
@@ -19502,20 +18214,6 @@
         "is_rtt_responder": false
       },
       {
-        "bssid": "30:c5:99:65:fc:cc",
-        "ssid": "",
-        "rssi": -87,
-        "frequency_mhz": 5785,
-        "is_rtt_responder": false
-      },
-      {
-        "bssid": "b2:82:e2:be:14:65",
-        "ssid": "\"DLMSLAB_B321\"",
-        "rssi": -87,
-        "frequency_mhz": 5600,
-        "is_rtt_responder": false
-      },
-      {
         "bssid": "f0:5c:19:ff:23:f0",
         "ssid": "\"NCUWL\"",
         "rssi": -88,
@@ -19527,13 +18225,6 @@
         "ssid": "",
         "rssi": -88,
         "frequency_mhz": 5660,
-        "is_rtt_responder": false
-      },
-      {
-        "bssid": "04:ba:d6:f9:a1:dc",
-        "ssid": "",
-        "rssi": -89,
-        "frequency_mhz": 5785,
         "is_rtt_responder": false
       },
       {
@@ -19577,13 +18268,6 @@
         "is_rtt_responder": false
       },
       {
-        "bssid": "9a:ad:9f:94:60:71",
-        "ssid": "\"ROSA_Lab\"",
-        "rssi": -62,
-        "frequency_mhz": 2457,
-        "is_rtt_responder": false
-      },
-      {
         "bssid": "cc:28:aa:ae:92:44",
         "ssid": "\"NCUE5\"",
         "rssi": -64,
@@ -19612,13 +18296,6 @@
         "is_rtt_responder": false
       },
       {
-        "bssid": "a6:ad:9f:40:25:c8",
-        "ssid": "\"WIDM_Asus\"",
-        "rssi": -69,
-        "frequency_mhz": 2412,
-        "is_rtt_responder": false
-      },
-      {
         "bssid": "70:a7:41:6b:e5:96",
         "ssid": "\"NCU-CSIE\"",
         "rssi": -69,
@@ -19630,20 +18307,6 @@
         "ssid": "\"OpenWrt\"",
         "rssi": -70,
         "frequency_mhz": 2412,
-        "is_rtt_responder": false
-      },
-      {
-        "bssid": "3c:64:cf:a8:d9:33",
-        "ssid": "\"NMID_417_tp_2\"",
-        "rssi": -71,
-        "frequency_mhz": 2447,
-        "is_rtt_responder": false
-      },
-      {
-        "bssid": "0a:ec:da:4c:00:7c",
-        "ssid": "",
-        "rssi": -71,
-        "frequency_mhz": 2462,
         "is_rtt_responder": false
       },
       {
@@ -19668,38 +18331,10 @@
         "is_rtt_responder": false
       },
       {
-        "bssid": "ba:fb:e4:28:98:76",
-        "ssid": "",
-        "rssi": -72,
-        "frequency_mhz": 2462,
-        "is_rtt_responder": false
-      },
-      {
         "bssid": "fc:ec:da:4c:00:7b",
         "ssid": "\"NCU-CSIE\"",
         "rssi": -72,
         "frequency_mhz": 5765,
-        "is_rtt_responder": false
-      },
-      {
-        "bssid": "06:ec:da:4c:00:7b",
-        "ssid": "\"eduroam\"",
-        "rssi": -73,
-        "frequency_mhz": 5765,
-        "is_rtt_responder": false
-      },
-      {
-        "bssid": "a8:a7:95:59:50:75",
-        "ssid": "\"HP-Print-75-LaserJet Pro MFP\"",
-        "rssi": -74,
-        "frequency_mhz": 2437,
-        "is_rtt_responder": false
-      },
-      {
-        "bssid": "a0:ab:1b:7d:26:a2",
-        "ssid": "\"iVideo\"",
-        "rssi": -74,
-        "frequency_mhz": 2462,
         "is_rtt_responder": false
       },
       {
@@ -19728,20 +18363,6 @@
         "ssid": "\"WIDM_Asus_IoT\"",
         "rssi": -76,
         "frequency_mhz": 5320,
-        "is_rtt_responder": false
-      },
-      {
-        "bssid": "2c:8a:f1:99:6a:4f",
-        "ssid": "",
-        "rssi": -76,
-        "frequency_mhz": 2437,
-        "is_rtt_responder": false
-      },
-      {
-        "bssid": "50:eb:f6:15:bd:dc",
-        "ssid": "\"wmlab-317\"",
-        "rssi": -76,
-        "frequency_mhz": 5805,
         "is_rtt_responder": false
       },
       {
@@ -19815,13 +18436,6 @@
         "is_rtt_responder": false
       },
       {
-        "bssid": "74:bf:b7:00:a9:84",
-        "ssid": "\"208\"",
-        "rssi": -79,
-        "frequency_mhz": 2412,
-        "is_rtt_responder": false
-      },
-      {
         "bssid": "3c:7c:3f:53:47:ec",
         "ssid": "\"A104-1\"",
         "rssi": -80,
@@ -19838,13 +18452,6 @@
       {
         "bssid": "f0:5c:19:ff:23:f3",
         "ssid": "",
-        "rssi": -80,
-        "frequency_mhz": 5660,
-        "is_rtt_responder": false
-      },
-      {
-        "bssid": "f0:5c:19:ff:23:f6",
-        "ssid": "\"eduroam\"",
         "rssi": -80,
         "frequency_mhz": 5660,
         "is_rtt_responder": false
@@ -19906,13 +18513,6 @@
         "is_rtt_responder": false
       },
       {
-        "bssid": "aa:63:7d:c7:ca:5d",
-        "ssid": "",
-        "rssi": -84,
-        "frequency_mhz": 5200,
-        "is_rtt_responder": false
-      },
-      {
         "bssid": "cc:28:aa:3e:bb:a8",
         "ssid": "\"R3-222_6G\"",
         "rssi": -85,
@@ -19944,27 +18544,6 @@
         "bssid": "a8:63:7d:e7:ca:5e",
         "ssid": "\"Kameikamei\"",
         "rssi": -87,
-        "frequency_mhz": 5200,
-        "is_rtt_responder": false
-      },
-      {
-        "bssid": "60:45:cb:cb:01:b4",
-        "ssid": "\"B118_5G\"",
-        "rssi": -87,
-        "frequency_mhz": 5785,
-        "is_rtt_responder": false
-      },
-      {
-        "bssid": "20:c9:d0:1a:b0:34",
-        "ssid": "\"wifi\"",
-        "rssi": -87,
-        "frequency_mhz": 5785,
-        "is_rtt_responder": false
-      },
-      {
-        "bssid": "a0:36:bc:56:08:d4",
-        "ssid": "\"NDJLab-W1\"",
-        "rssi": -88,
         "frequency_mhz": 5200,
         "is_rtt_responder": false
       },
@@ -20009,13 +18588,6 @@
         "is_rtt_responder": false
       },
       {
-        "bssid": "50:eb:f6:15:bd:d8",
-        "ssid": "\"wmlab-317\"",
-        "rssi": -59,
-        "frequency_mhz": 2422,
-        "is_rtt_responder": false
-      },
-      {
         "bssid": "cc:28:aa:ae:92:44",
         "ssid": "\"NCUE5\"",
         "rssi": -66,
@@ -20023,45 +18595,10 @@
         "is_rtt_responder": false
       },
       {
-        "bssid": "a0:ad:9f:e2:17:d0",
-        "ssid": "",
-        "rssi": -66,
-        "frequency_mhz": 2447,
-        "is_rtt_responder": false
-      },
-      {
-        "bssid": "f0:2f:74:42:12:18",
-        "ssid": "\"MIAT\"",
-        "rssi": -67,
-        "frequency_mhz": 2432,
-        "is_rtt_responder": false
-      },
-      {
-        "bssid": "ca:ad:9f:e2:17:d1",
-        "ssid": "\"NDJLab-W2\"",
-        "rssi": -67,
-        "frequency_mhz": 2447,
-        "is_rtt_responder": false
-      },
-      {
-        "bssid": "54:b8:0a:aa:1c:38",
-        "ssid": "\"SML\"",
-        "rssi": -67,
-        "frequency_mhz": 2412,
-        "is_rtt_responder": false
-      },
-      {
         "bssid": "10:7c:61:43:26:40",
         "ssid": "\"ECcorridor1\"",
         "rssi": -68,
         "frequency_mhz": 2457,
-        "is_rtt_responder": false
-      },
-      {
-        "bssid": "ca:ad:9f:e2:17:d2",
-        "ssid": "\"NDJLab-W2_IoT\"",
-        "rssi": -68,
-        "frequency_mhz": 2447,
         "is_rtt_responder": false
       },
       {
@@ -20086,34 +18623,6 @@
         "is_rtt_responder": false
       },
       {
-        "bssid": "be:fb:e4:28:98:76",
-        "ssid": "\"NCU-CSIE\"",
-        "rssi": -70,
-        "frequency_mhz": 2462,
-        "is_rtt_responder": false
-      },
-      {
-        "bssid": "c2:fb:e4:28:98:76",
-        "ssid": "\"NCU-CSIE-802.1X\"",
-        "rssi": -71,
-        "frequency_mhz": 2462,
-        "is_rtt_responder": false
-      },
-      {
-        "bssid": "d6:da:21:a9:aa:a3",
-        "ssid": "",
-        "rssi": -71,
-        "frequency_mhz": 2437,
-        "is_rtt_responder": false
-      },
-      {
-        "bssid": "0a:ec:da:4c:00:7c",
-        "ssid": "",
-        "rssi": -71,
-        "frequency_mhz": 2462,
-        "is_rtt_responder": false
-      },
-      {
         "bssid": "06:ec:da:4c:00:7c",
         "ssid": "\"CSIE-Guest\"",
         "rssi": -71,
@@ -20125,13 +18634,6 @@
         "ssid": "\"406A\"",
         "rssi": -71,
         "frequency_mhz": 2422,
-        "is_rtt_responder": false
-      },
-      {
-        "bssid": "ba:fb:e4:28:98:76",
-        "ssid": "",
-        "rssi": -73,
-        "frequency_mhz": 2462,
         "is_rtt_responder": false
       },
       {
@@ -20170,20 +18672,6 @@
         "is_rtt_responder": false
       },
       {
-        "bssid": "3c:64:cf:a8:d9:33",
-        "ssid": "\"NMID_417_tp_2\"",
-        "rssi": -76,
-        "frequency_mhz": 2447,
-        "is_rtt_responder": false
-      },
-      {
-        "bssid": "b0:be:76:83:06:af",
-        "ssid": "\"TP-Link_Eray_419\"",
-        "rssi": -77,
-        "frequency_mhz": 2437,
-        "is_rtt_responder": false
-      },
-      {
         "bssid": "04:42:1a:19:9d:f0",
         "ssid": "\"Dean\"",
         "rssi": -77,
@@ -20205,38 +18693,10 @@
         "is_rtt_responder": false
       },
       {
-        "bssid": "a0:40:a0:76:e1:ba",
-        "ssid": "\"HSCC\"",
-        "rssi": -78,
-        "frequency_mhz": 2422,
-        "is_rtt_responder": false
-      },
-      {
-        "bssid": "6a:82:e2:be:1c:8a",
-        "ssid": "\"ASUS_88_IoT\"",
-        "rssi": -78,
-        "frequency_mhz": 2442,
-        "is_rtt_responder": false
-      },
-      {
-        "bssid": "6a:82:e2:be:1c:89",
-        "ssid": "\"ASUS_88\"",
-        "rssi": -78,
-        "frequency_mhz": 2442,
-        "is_rtt_responder": false
-      },
-      {
         "bssid": "70:a7:41:6b:e5:96",
         "ssid": "\"NCU-CSIE\"",
         "rssi": -78,
         "frequency_mhz": 5240,
-        "is_rtt_responder": false
-      },
-      {
-        "bssid": "1c:3b:f3:b9:fb:f7",
-        "ssid": "\"A124\"",
-        "rssi": -78,
-        "frequency_mhz": 2457,
         "is_rtt_responder": false
       },
       {
@@ -20251,13 +18711,6 @@
         "ssid": "",
         "rssi": -78,
         "frequency_mhz": 5240,
-        "is_rtt_responder": false
-      },
-      {
-        "bssid": "b0:82:e2:be:1c:88",
-        "ssid": "",
-        "rssi": -78,
-        "frequency_mhz": 2442,
         "is_rtt_responder": false
       },
       {
@@ -20289,24 +18742,10 @@
         "is_rtt_responder": false
       },
       {
-        "bssid": "d6:da:21:c9:aa:a3",
-        "ssid": "",
-        "rssi": -80,
-        "frequency_mhz": 5200,
-        "is_rtt_responder": false
-      },
-      {
         "bssid": "a0:ad:9f:40:25:c9",
         "ssid": "",
         "rssi": -80,
         "frequency_mhz": 5320,
-        "is_rtt_responder": false
-      },
-      {
-        "bssid": "2c:8a:f1:99:6a:4f",
-        "ssid": "",
-        "rssi": -80,
-        "frequency_mhz": 2437,
         "is_rtt_responder": false
       },
       {
@@ -20326,13 +18765,6 @@
       {
         "bssid": "fc:ec:da:4c:00:7b",
         "ssid": "\"NCU-CSIE\"",
-        "rssi": -82,
-        "frequency_mhz": 5765,
-        "is_rtt_responder": false
-      },
-      {
-        "bssid": "12:ec:da:4c:00:7b",
-        "ssid": "",
         "rssi": -82,
         "frequency_mhz": 5765,
         "is_rtt_responder": false
@@ -20401,20 +18833,6 @@
         "is_rtt_responder": false
       },
       {
-        "bssid": "18:31:bf:49:97:ec",
-        "ssid": "\"ASUS_aipr2_5G\"",
-        "rssi": -84,
-        "frequency_mhz": 5785,
-        "is_rtt_responder": false
-      },
-      {
-        "bssid": "02:ec:da:4c:00:7b",
-        "ssid": "\"NCU-CSIE-802.1X\"",
-        "rssi": -85,
-        "frequency_mhz": 5765,
-        "is_rtt_responder": false
-      },
-      {
         "bssid": "72:a7:41:2b:ff:aa",
         "ssid": "\"eduroam\"",
         "rssi": -85,
@@ -20447,13 +18865,6 @@
         "ssid": "\"ROLY-285D0483\"",
         "rssi": -87,
         "frequency_mhz": 5200,
-        "is_rtt_responder": false
-      },
-      {
-        "bssid": "08:62:66:40:c6:fc",
-        "ssid": "\"All_lab_5G\"",
-        "rssi": -87,
-        "frequency_mhz": 5785,
         "is_rtt_responder": false
       },
       {
@@ -20520,13 +18931,6 @@
         "is_rtt_responder": false
       },
       {
-        "bssid": "f0:5c:19:ff:23:f6",
-        "ssid": "\"eduroam\"",
-        "rssi": -89,
-        "frequency_mhz": 5660,
-        "is_rtt_responder": false
-      },
-      {
         "bssid": "f0:5c:19:ff:23:f0",
         "ssid": "\"NCUWL\"",
         "rssi": -90,
@@ -20544,13 +18948,6 @@
         "bssid": "72:ad:9f:e2:17:d5",
         "ssid": "\"NDJLab-W2\"",
         "rssi": -90,
-        "frequency_mhz": 5580,
-        "is_rtt_responder": false
-      },
-      {
-        "bssid": "a0:ad:9f:e2:17:d4",
-        "ssid": "",
-        "rssi": -91,
         "frequency_mhz": 5580,
         "is_rtt_responder": false
       }
@@ -20665,20 +19062,6 @@
         "is_rtt_responder": false
       },
       {
-        "bssid": "6a:82:e2:be:1c:89",
-        "ssid": "\"ASUS_88\"",
-        "rssi": -80,
-        "frequency_mhz": 2442,
-        "is_rtt_responder": false
-      },
-      {
-        "bssid": "a0:40:a0:76:e1:ba",
-        "ssid": "\"HSCC\"",
-        "rssi": -82,
-        "frequency_mhz": 2422,
-        "is_rtt_responder": false
-      },
-      {
         "bssid": "72:a7:41:1b:e5:96",
         "ssid": "\"NCU-CSIE-802.1X\"",
         "rssi": -82,
@@ -20774,13 +19157,6 @@
         "ssid": "\"NCUE5115\"",
         "rssi": -87,
         "frequency_mhz": 5805,
-        "is_rtt_responder": false
-      },
-      {
-        "bssid": "08:62:66:40:c6:fc",
-        "ssid": "\"All_lab_5G\"",
-        "rssi": -87,
-        "frequency_mhz": 5785,
         "is_rtt_responder": false
       },
       {
@@ -20901,13 +19277,6 @@
         "is_rtt_responder": false
       },
       {
-        "bssid": "d4:5d:64:2d:d3:20",
-        "ssid": "\"LCN@NCU\"",
-        "rssi": -67,
-        "frequency_mhz": 2462,
-        "is_rtt_responder": false
-      },
-      {
         "bssid": "14:4d:67:40:e0:e8",
         "ssid": "\"FIB\"",
         "rssi": -68,
@@ -20933,13 +19302,6 @@
         "ssid": "\"GRSL\"",
         "rssi": -70,
         "frequency_mhz": 5200,
-        "is_rtt_responder": false
-      },
-      {
-        "bssid": "a8:5e:45:ad:7f:f9",
-        "ssid": "\"cilab\"",
-        "rssi": -72,
-        "frequency_mhz": 2452,
         "is_rtt_responder": false
       },
       {
@@ -21013,13 +19375,6 @@
         "is_rtt_responder": false
       },
       {
-        "bssid": "e8:9c:25:5c:ce:c0",
-        "ssid": "\"wulab_new\"",
-        "rssi": -78,
-        "frequency_mhz": 2442,
-        "is_rtt_responder": false
-      },
-      {
         "bssid": "74:78:a6:45:a1:f8",
         "ssid": "\"CSRSR-AP\"",
         "rssi": -78,
@@ -21038,20 +19393,6 @@
         "ssid": "\"eduroam\"",
         "rssi": -79,
         "frequency_mhz": 5765,
-        "is_rtt_responder": false
-      },
-      {
-        "bssid": "1a:e8:29:21:ca:9f",
-        "ssid": "",
-        "rssi": -79,
-        "frequency_mhz": 2437,
-        "is_rtt_responder": false
-      },
-      {
-        "bssid": "74:bf:b7:00:a9:84",
-        "ssid": "\"208\"",
-        "rssi": -79,
-        "frequency_mhz": 2412,
         "is_rtt_responder": false
       },
       {
@@ -21207,20 +19548,6 @@
         "rssi": -88,
         "frequency_mhz": 5240,
         "is_rtt_responder": false
-      },
-      {
-        "bssid": "1a:e8:29:12:0e:8e",
-        "ssid": "\"ChanLab-Test\"",
-        "rssi": -89,
-        "frequency_mhz": 5240,
-        "is_rtt_responder": false
-      },
-      {
-        "bssid": "1a:e8:29:22:0e:8e",
-        "ssid": "",
-        "rssi": -90,
-        "frequency_mhz": 5240,
-        "is_rtt_responder": false
       }
     ]
   },
@@ -21316,13 +19643,6 @@
         "ssid": "\"NCUEC\"",
         "rssi": -69,
         "frequency_mhz": 2412,
-        "is_rtt_responder": false
-      },
-      {
-        "bssid": "f0:2f:74:c7:d5:60",
-        "ssid": "\"R3-400\"",
-        "rssi": -70,
-        "frequency_mhz": 2417,
         "is_rtt_responder": false
       },
       {
@@ -21466,13 +19786,6 @@
         "is_rtt_responder": false
       },
       {
-        "bssid": "7a:ad:9f:79:82:31",
-        "ssid": "\"DBSE\"",
-        "rssi": -80,
-        "frequency_mhz": 2447,
-        "is_rtt_responder": false
-      },
-      {
         "bssid": "cc:28:aa:3e:bb:a8",
         "ssid": "\"R3-222_6G\"",
         "rssi": -80,
@@ -21484,13 +19797,6 @@
         "ssid": "\"R3-5G\"",
         "rssi": -80,
         "frequency_mhz": 5745,
-        "is_rtt_responder": false
-      },
-      {
-        "bssid": "02:ec:da:4c:00:b0",
-        "ssid": "\"eduroam\"",
-        "rssi": -80,
-        "frequency_mhz": 2437,
         "is_rtt_responder": false
       },
       {
@@ -21564,13 +19870,6 @@
         "is_rtt_responder": false
       },
       {
-        "bssid": "04:d4:c4:12:f5:74",
-        "ssid": "\"R3407_5G\"",
-        "rssi": -85,
-        "frequency_mhz": 5200,
-        "is_rtt_responder": false
-      },
-      {
         "bssid": "02:ec:da:4b:f5:b9",
         "ssid": "\"NCU-CSIE-802.1X\"",
         "rssi": -85,
@@ -21599,20 +19898,6 @@
         "is_rtt_responder": false
       },
       {
-        "bssid": "ce:28:aa:b6:76:6c",
-        "ssid": "\"ASUS_XX6C\"",
-        "rssi": -86,
-        "frequency_mhz": 5320,
-        "is_rtt_responder": false
-      },
-      {
-        "bssid": "18:e8:29:41:ca:a0",
-        "ssid": "\"NLT-ChanLab\"",
-        "rssi": -86,
-        "frequency_mhz": 5745,
-        "is_rtt_responder": false
-      },
-      {
         "bssid": "0e:ec:da:4b:f5:b9",
         "ssid": "",
         "rssi": -86,
@@ -21624,13 +19909,6 @@
         "ssid": "",
         "rssi": -87,
         "frequency_mhz": 5240,
-        "is_rtt_responder": false
-      },
-      {
-        "bssid": "58:11:22:18:07:9c",
-        "ssid": "\"DPL_5G\"",
-        "rssi": -87,
-        "frequency_mhz": 5805,
         "is_rtt_responder": false
       },
       {
@@ -21659,13 +19937,6 @@
         "ssid": "\"NCU-CSIE-802.1X\"",
         "rssi": -87,
         "frequency_mhz": 6215,
-        "is_rtt_responder": false
-      },
-      {
-        "bssid": "1a:e8:29:11:ca:a0",
-        "ssid": "\"ChanLab-Test\"",
-        "rssi": -87,
-        "frequency_mhz": 5745,
         "is_rtt_responder": false
       },
       {
@@ -21725,27 +19996,6 @@
         "is_rtt_responder": false
       },
       {
-        "bssid": "1a:e8:29:42:0e:8e",
-        "ssid": "\"DNS_filtering\"",
-        "rssi": -88,
-        "frequency_mhz": 5240,
-        "is_rtt_responder": false
-      },
-      {
-        "bssid": "1a:e8:29:41:ca:a0",
-        "ssid": "\"DNS_filtering\"",
-        "rssi": -88,
-        "frequency_mhz": 5745,
-        "is_rtt_responder": false
-      },
-      {
-        "bssid": "1a:e8:29:51:ca:a0",
-        "ssid": "\"NLT-LiaoLab\"",
-        "rssi": -88,
-        "frequency_mhz": 5745,
-        "is_rtt_responder": false
-      },
-      {
         "bssid": "fc:ec:da:48:f8:59",
         "ssid": "\"NCU-CSIE\"",
         "rssi": -88,
@@ -21760,13 +20010,6 @@
         "is_rtt_responder": false
       },
       {
-        "bssid": "1a:e8:29:52:0e:8e",
-        "ssid": "\"NLT-LiaoLab\"",
-        "rssi": -88,
-        "frequency_mhz": 5240,
-        "is_rtt_responder": false
-      },
-      {
         "bssid": "e8:9c:25:5c:ce:c4",
         "ssid": "\"wulab_new\"",
         "rssi": -89,
@@ -21778,13 +20021,6 @@
         "ssid": "\"wifi6e-control\"",
         "rssi": -89,
         "frequency_mhz": 6215,
-        "is_rtt_responder": false
-      },
-      {
-        "bssid": "1a:e8:29:21:ca:a0",
-        "ssid": "",
-        "rssi": -89,
-        "frequency_mhz": 5745,
         "is_rtt_responder": false
       },
       {
@@ -21898,20 +20134,6 @@
         "is_rtt_responder": false
       },
       {
-        "bssid": "0c:ea:14:15:c9:5b",
-        "ssid": "\"NCU-CSIE\"",
-        "rssi": -72,
-        "frequency_mhz": 2412,
-        "is_rtt_responder": false
-      },
-      {
-        "bssid": "1a:ea:14:15:c9:5b",
-        "ssid": "",
-        "rssi": -72,
-        "frequency_mhz": 2412,
-        "is_rtt_responder": false
-      },
-      {
         "bssid": "12:ea:14:15:c9:5b",
         "ssid": "\"eduroam\"",
         "rssi": -73,
@@ -21982,20 +20204,6 @@
         "is_rtt_responder": false
       },
       {
-        "bssid": "a0:63:91:ef:59:c3",
-        "ssid": "\"IISR-ALT\"",
-        "rssi": -77,
-        "frequency_mhz": 2417,
-        "is_rtt_responder": false
-      },
-      {
-        "bssid": "72:a7:41:3b:e5:95",
-        "ssid": "",
-        "rssi": -78,
-        "frequency_mhz": 2412,
-        "is_rtt_responder": false
-      },
-      {
         "bssid": "14:4d:67:40:e0:e4",
         "ssid": "\"FIB\"",
         "rssi": -79,
@@ -22007,13 +20215,6 @@
         "ssid": "\"NCU-CSIE\"",
         "rssi": -79,
         "frequency_mhz": 2437,
-        "is_rtt_responder": false
-      },
-      {
-        "bssid": "a8:5e:45:ad:7f:f8",
-        "ssid": "\"cilab_internal\"",
-        "rssi": -79,
-        "frequency_mhz": 2452,
         "is_rtt_responder": false
       },
       {
@@ -22108,24 +20309,10 @@
         "is_rtt_responder": false
       },
       {
-        "bssid": "a0:ab:1b:7d:2f:1a",
-        "ssid": "\"DBLab\"",
-        "rssi": -81,
-        "frequency_mhz": 2462,
-        "is_rtt_responder": false
-      },
-      {
         "bssid": "a8:63:7d:e7:c3:1f",
         "ssid": "\"305B\"",
         "rssi": -82,
         "frequency_mhz": 5180,
-        "is_rtt_responder": false
-      },
-      {
-        "bssid": "1a:ea:14:15:d1:3b",
-        "ssid": "\"CSIE-Guest\"",
-        "rssi": -83,
-        "frequency_mhz": 5200,
         "is_rtt_responder": false
       },
       {
@@ -22185,13 +20372,6 @@
         "is_rtt_responder": false
       },
       {
-        "bssid": "a0:63:91:ef:59:c2",
-        "ssid": "\"IISR-ALT-5G\"",
-        "rssi": -85,
-        "frequency_mhz": 5765,
-        "is_rtt_responder": false
-      },
-      {
         "bssid": "06:ec:da:4b:f5:b9",
         "ssid": "\"eduroam\"",
         "rssi": -85,
@@ -22217,13 +20397,6 @@
         "ssid": "\"wulab_new\"",
         "rssi": -86,
         "frequency_mhz": 5320,
-        "is_rtt_responder": false
-      },
-      {
-        "bssid": "12:ea:14:15:d1:3b",
-        "ssid": "\"NCU-CSIE-802.1X\"",
-        "rssi": -86,
-        "frequency_mhz": 5200,
         "is_rtt_responder": false
       },
       {
@@ -22262,27 +20435,6 @@
         "is_rtt_responder": false
       },
       {
-        "bssid": "0c:ea:14:15:d1:3b",
-        "ssid": "\"NCU-CSIE\"",
-        "rssi": -87,
-        "frequency_mhz": 5200,
-        "is_rtt_responder": false
-      },
-      {
-        "bssid": "58:11:22:18:07:9c",
-        "ssid": "\"DPL_5G\"",
-        "rssi": -87,
-        "frequency_mhz": 5805,
-        "is_rtt_responder": false
-      },
-      {
-        "bssid": "22:ea:14:15:d1:3b",
-        "ssid": "",
-        "rssi": -87,
-        "frequency_mhz": 5200,
-        "is_rtt_responder": false
-      },
-      {
         "bssid": "8e:e9:31:76:45:9f",
         "ssid": "",
         "rssi": -87,
@@ -22304,13 +20456,6 @@
         "is_rtt_responder": false
       },
       {
-        "bssid": "66:7f:f0:84:13:59",
-        "ssid": "",
-        "rssi": -87,
-        "frequency_mhz": 5220,
-        "is_rtt_responder": false
-      },
-      {
         "bssid": "66:7f:f0:84:13:58",
         "ssid": "\"415 Lab\"",
         "rssi": -87,
@@ -22318,31 +20463,10 @@
         "is_rtt_responder": false
       },
       {
-        "bssid": "a8:5e:45:ad:7f:fd",
-        "ssid": "\"cilab\"",
-        "rssi": -87,
-        "frequency_mhz": 5180,
-        "is_rtt_responder": false
-      },
-      {
         "bssid": "5c:e9:31:76:45:9f",
         "ssid": "\"LSC\"",
         "rssi": -87,
         "frequency_mhz": 5745,
-        "is_rtt_responder": false
-      },
-      {
-        "bssid": "16:ea:14:15:d1:3b",
-        "ssid": "\"eduroam\"",
-        "rssi": -87,
-        "frequency_mhz": 5200,
-        "is_rtt_responder": false
-      },
-      {
-        "bssid": "2c:30:33:e2:4e:8d",
-        "ssid": "\"IISR\"",
-        "rssi": -87,
-        "frequency_mhz": 5180,
         "is_rtt_responder": false
       },
       {
@@ -22381,13 +20505,6 @@
         "is_rtt_responder": false
       },
       {
-        "bssid": "1a:e8:29:21:ca:a0",
-        "ssid": "",
-        "rssi": -88,
-        "frequency_mhz": 5745,
-        "is_rtt_responder": false
-      },
-      {
         "bssid": "40:ae:30:6a:b8:e3",
         "ssid": "\"R3-413\"",
         "rssi": -88,
@@ -22420,13 +20537,6 @@
         "ssid": "\"NCU-CSIE\"",
         "rssi": -89,
         "frequency_mhz": 5240,
-        "is_rtt_responder": false
-      },
-      {
-        "bssid": "1a:e8:29:11:ca:a0",
-        "ssid": "\"ChanLab-Test\"",
-        "rssi": -89,
-        "frequency_mhz": 5745,
         "is_rtt_responder": false
       },
       {
@@ -22519,20 +20629,6 @@
         "is_rtt_responder": false
       },
       {
-        "bssid": "2c:56:dc:fa:13:f0",
-        "ssid": "\"HCH-office\"",
-        "rssi": -70,
-        "frequency_mhz": 2412,
-        "is_rtt_responder": false
-      },
-      {
-        "bssid": "0c:ea:14:15:c9:5b",
-        "ssid": "\"NCU-CSIE\"",
-        "rssi": -71,
-        "frequency_mhz": 2412,
-        "is_rtt_responder": false
-      },
-      {
         "bssid": "16:ea:14:15:c9:5b",
         "ssid": "\"CSIE-Guest\"",
         "rssi": -72,
@@ -22544,13 +20640,6 @@
         "ssid": "\"GRSL\"",
         "rssi": -74,
         "frequency_mhz": 5200,
-        "is_rtt_responder": false
-      },
-      {
-        "bssid": "0a:ec:da:4b:f5:ba",
-        "ssid": "",
-        "rssi": -74,
-        "frequency_mhz": 2462,
         "is_rtt_responder": false
       },
       {
@@ -22571,20 +20660,6 @@
         "bssid": "74:bf:b7:00:a8:01",
         "ssid": "\"dbse106\"",
         "rssi": -75,
-        "frequency_mhz": 2462,
-        "is_rtt_responder": false
-      },
-      {
-        "bssid": "e8:9c:25:5c:ce:c0",
-        "ssid": "\"wulab_new\"",
-        "rssi": -75,
-        "frequency_mhz": 2442,
-        "is_rtt_responder": false
-      },
-      {
-        "bssid": "58:11:22:18:07:98",
-        "ssid": "\"DPL\"",
-        "rssi": -78,
         "frequency_mhz": 2462,
         "is_rtt_responder": false
       },
@@ -22656,13 +20731,6 @@
         "ssid": "\"NCUE5115\"",
         "rssi": -84,
         "frequency_mhz": 5805,
-        "is_rtt_responder": false
-      },
-      {
-        "bssid": "ba:fb:e4:28:a0:d2",
-        "ssid": "",
-        "rssi": -85,
-        "frequency_mhz": 2462,
         "is_rtt_responder": false
       },
       {
@@ -22839,13 +20907,6 @@
         "is_rtt_responder": false
       },
       {
-        "bssid": "a8:5e:45:ad:7f:f8",
-        "ssid": "\"cilab_internal\"",
-        "rssi": -72,
-        "frequency_mhz": 2452,
-        "is_rtt_responder": false
-      },
-      {
         "bssid": "cc:28:aa:ae:92:48",
         "ssid": "\"NCUE5_6G\"",
         "rssi": -73,
@@ -22923,13 +20984,6 @@
         "is_rtt_responder": false
       },
       {
-        "bssid": "a0:ad:9f:79:82:30",
-        "ssid": "",
-        "rssi": -81,
-        "frequency_mhz": 2447,
-        "is_rtt_responder": false
-      },
-      {
         "bssid": "0e:ec:da:4b:f5:b9",
         "ssid": "",
         "rssi": -81,
@@ -22993,24 +21047,10 @@
         "is_rtt_responder": false
       },
       {
-        "bssid": "1a:e8:29:42:0e:8e",
-        "ssid": "\"DNS_filtering\"",
-        "rssi": -86,
-        "frequency_mhz": 5240,
-        "is_rtt_responder": false
-      },
-      {
         "bssid": "74:bf:b7:00:a8:02",
         "ssid": "\"dbse106\"",
         "rssi": -86,
         "frequency_mhz": 5200,
-        "is_rtt_responder": false
-      },
-      {
-        "bssid": "1a:e8:29:12:0e:8e",
-        "ssid": "\"ChanLab-Test\"",
-        "rssi": -86,
-        "frequency_mhz": 5240,
         "is_rtt_responder": false
       },
       {
@@ -23025,13 +21065,6 @@
         "ssid": "\"RD-NAS\"",
         "rssi": -87,
         "frequency_mhz": 5220,
-        "is_rtt_responder": false
-      },
-      {
-        "bssid": "1a:e8:29:52:0e:8e",
-        "ssid": "\"NLT-LiaoLab\"",
-        "rssi": -87,
-        "frequency_mhz": 5240,
         "is_rtt_responder": false
       },
       {
@@ -23437,13 +21470,6 @@
         "is_rtt_responder": false
       },
       {
-        "bssid": "e8:9c:25:66:f9:38",
-        "ssid": "\"A127\"",
-        "rssi": -81,
-        "frequency_mhz": 2422,
-        "is_rtt_responder": false
-      },
-      {
         "bssid": "12:ea:14:15:c9:5b",
         "ssid": "\"eduroam\"",
         "rssi": -81,
@@ -23663,20 +21689,6 @@
         "ssid": "\"RD-NAS\"",
         "rssi": -81,
         "frequency_mhz": 5220,
-        "is_rtt_responder": false
-      },
-      {
-        "bssid": "aa:63:7d:c7:c3:e2",
-        "ssid": "",
-        "rssi": -82,
-        "frequency_mhz": 5220,
-        "is_rtt_responder": false
-      },
-      {
-        "bssid": "10:7c:61:43:25:98",
-        "ssid": "\"NCUEC2_6G\"",
-        "rssi": -83,
-        "frequency_mhz": 6375,
         "is_rtt_responder": false
       },
       {
@@ -24753,13 +22765,6 @@
         "is_rtt_responder": false
       },
       {
-        "bssid": "8e:07:fb:79:db:ed",
-        "ssid": "\"Redmi Note 13 Pro 5G\"",
-        "rssi": -75,
-        "frequency_mhz": 2437,
-        "is_rtt_responder": false
-      },
-      {
         "bssid": "60:a4:b7:7a:24:3c",
         "ssid": "\"TP-Link_Extender\"",
         "rssi": -75,
@@ -24975,13 +22980,6 @@
         "rssi": -88,
         "frequency_mhz": 5745,
         "is_rtt_responder": false
-      },
-      {
-        "bssid": "1c:5f:2b:fc:6d:fa",
-        "ssid": "\"508-1-5G\"",
-        "rssi": -89,
-        "frequency_mhz": 5785,
-        "is_rtt_responder": false
       }
     ]
   },
@@ -25063,13 +23061,6 @@
         "ssid": "\"CSIE-Guest\"",
         "rssi": -68,
         "frequency_mhz": 2437,
-        "is_rtt_responder": false
-      },
-      {
-        "bssid": "6e:d7:9a:77:ac:aa",
-        "ssid": "",
-        "rssi": -69,
-        "frequency_mhz": 2462,
         "is_rtt_responder": false
       },
       {
@@ -25192,13 +23183,6 @@
         "is_rtt_responder": false
       },
       {
-        "bssid": "88:76:b9:49:f6:5c",
-        "ssid": "\"R3-219\"",
-        "rssi": -77,
-        "frequency_mhz": 5765,
-        "is_rtt_responder": false
-      },
-      {
         "bssid": "04:d9:f5:95:f3:1c",
         "ssid": "\"mtlab\"",
         "rssi": -77,
@@ -25217,13 +23201,6 @@
         "ssid": "\"Constantinople\"",
         "rssi": -77,
         "frequency_mhz": 5765,
-        "is_rtt_responder": false
-      },
-      {
-        "bssid": "5c:e9:31:85:a2:42",
-        "ssid": "\"E4-352-5G\"",
-        "rssi": -78,
-        "frequency_mhz": 5805,
         "is_rtt_responder": false
       },
       {
@@ -25328,13 +23305,6 @@
         "bssid": "dc:ea:e7:36:d4:af",
         "ssid": "",
         "rssi": -84,
-        "frequency_mhz": 5765,
-        "is_rtt_responder": false
-      },
-      {
-        "bssid": "2a:c5:c8:da:c3:f7",
-        "ssid": "\"DIRECT-F7-HP 3003dw LJ\"",
-        "rssi": -85,
         "frequency_mhz": 5765,
         "is_rtt_responder": false
       },
@@ -25649,13 +23619,6 @@
         "ssid": "\"dbse106\"",
         "rssi": -79,
         "frequency_mhz": 5200,
-        "is_rtt_responder": false
-      },
-      {
-        "bssid": "88:76:b9:f2:c6:e8",
-        "ssid": "\"E4-152\"",
-        "rssi": -81,
-        "frequency_mhz": 2442,
         "is_rtt_responder": false
       },
       {
@@ -26140,13 +24103,6 @@
         "is_rtt_responder": false
       },
       {
-        "bssid": "d4:5d:64:2e:f3:64",
-        "ssid": "\"R218_5G\"",
-        "rssi": -86,
-        "frequency_mhz": 5745,
-        "is_rtt_responder": false
-      },
-      {
         "bssid": "16:e8:29:c5:cd:2f",
         "ssid": "",
         "rssi": -86,
@@ -26172,13 +24128,6 @@
         "ssid": "\"R3-302-2.4G_IoT\"",
         "rssi": -87,
         "frequency_mhz": 5500,
-        "is_rtt_responder": false
-      },
-      {
-        "bssid": "90:fb:5d:47:70:0e",
-        "ssid": "\"Xiaomi_25EA\"",
-        "rssi": -87,
-        "frequency_mhz": 5180,
         "is_rtt_responder": false
       },
       {

@@ -1,0 +1,18 @@
+{
+  "cleaning_rule_version": "1.0.0",
+  "max_removed_scan_count": 2,
+  "source_file": "eng5_floor1_wifi_fingerprints_org.json",
+  "source_sha256": "54cc57318b9992f74fefa55a1c51ba317cf4592963140bd452bd1566d2678b75",
+  "output_file": "eng5_floor1_wifi_fingerprints.json",
+  "output_sha256": "7b22403761c623f4604d48b5ff2d1c5a956d98a0caf9f4d95817e4b41703c471",
+  "before": {
+    "scans": 89,
+    "bssids": 494,
+    "observations": 3502
+  },
+  "after": {
+    "scans": 89,
+    "bssids": 280,
+    "observations": 3209
+  }
+}
