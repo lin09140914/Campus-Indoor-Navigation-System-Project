@@ -72,7 +72,7 @@ def validate():
         require(math.hypot(x-node['x'], z-node['z']) < .0001, '整合錨點／Graph 座標不同。')
     require(mapped == set(nodes), 'Mapping 未涵蓋所有節點。')
     rf = floor_map[5]['vertical_access']
-    require(graph['vertical_access'] == rf and rf['cross_floor_enabled'] is False and rf['elevator_reachability'] == 'unknown', 'RF 禁止跨層接入狀態遺失。')
+    require(graph['vertical_access'] == rf and rf['cross_floor_enabled'] is False and rf['elevator_reachability'] in ('unknown', 'not_served'), 'RF 禁止跨層接入狀態遺失。')
     enabled, ids, declared_pairs = [], set(), set()
     for connection in config['connections']:
         key = tuple(sorted((connection['a'], connection['b'])))
@@ -84,7 +84,7 @@ def validate():
         if 5 in (a['floor'], b['floor']):
             require(connection['status'] == 'blocked', 'RF 配對必須封鎖。')
         if connection['status'] == 'confirmed':
-            require(connection['same_shaft_confirmed'] is True and connection['access_confirmed'] is True and text(connection['shaft_id']) and connection['evidence'] and text(connection['reviewed_by']) and text(connection['reviewed_at']), '跨層啟用缺少確認紀錄。')
+            require(a.get('public_navigation') is not False and b.get('public_navigation') is not False and connection['same_shaft_confirmed'] is True and connection['access_confirmed'] is True and text(connection['shaft_id']) and connection['evidence'] and text(connection['reviewed_by']) and text(connection['reviewed_at']), '跨層啟用缺少公開通行確認紀錄。')
             require(finite(connection['w']) and connection['w'] > 0 and text(connection['weight_basis']), '跨層測試成本無效。')
             enabled.append(connection)
         else:

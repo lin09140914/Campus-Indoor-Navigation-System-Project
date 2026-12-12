@@ -1,0 +1,823 @@
+{
+  "schema_version": 1,
+  "dataset_id": "eng5-site-2026-12-11",
+  "building_id": "eng5",
+  "reported_by": "金昊",
+  "reported_dates": [
+    "2026-12-04",
+    "2026-12-11"
+  ],
+  "baseline_revision": "ba3599c",
+  "baseline_branch": "master",
+  "source_kind": "user_supplied_annotated_images",
+  "original_images_archived": false,
+  "source_note": "依使用者提供的五張現場確認圖逐項轉錄；原始圖檔未隨倉庫保存，圖面本身不作測量比例依據。",
+  "legend": {
+    "confirmed": "綠：確認",
+    "conditional": "橙：有條件／限時",
+    "locked": "紅：上鎖／不可進入／非一般通行",
+    "unconfirmed_on_site": "灰：現場無法確認",
+    "not_reported": "白：未回報"
+  },
+  "floors": [
+    {
+      "floor": 1,
+      "label": "1F",
+      "observations": [
+        {
+          "marker": "R1",
+          "status": "confirmed",
+          "subject": "A119 北側（離子濺鍍機室）",
+          "result": "同圖面；保留與南側 A119 不同的空間 ID。",
+          "svg_ids": [
+            "room-TEMP-A119-N"
+          ],
+          "node_ids": [
+            "TEMP-A119-N"
+          ]
+        },
+        {
+          "marker": "R2",
+          "status": "confirmed_with_inference",
+          "subject": "A119 南側（材料所所長室）",
+          "result": "外面看不到 A119 門牌（A120 之後直接 A118）；回報者推定只能經 A120 進入，不能視為已進入確認。",
+          "svg_ids": [
+            "room-TEMP-A119-S"
+          ],
+          "node_ids": [
+            "TEMP-A119-S"
+          ]
+        },
+        {
+          "marker": "R3",
+          "status": "confirmed",
+          "subject": "A120 材料所辦公室",
+          "result": "須經 A120 才能進 A119，同圖面。",
+          "svg_ids": [
+            "room-A120"
+          ],
+          "node_ids": [
+            "A120"
+          ]
+        },
+        {
+          "marker": "R4",
+          "status": "confirmed",
+          "subject": "A114 西側（穿透式電顯室一）",
+          "result": "同圖面；保留獨立空間 ID。",
+          "svg_ids": [
+            "room-TEMP-A114-W"
+          ],
+          "node_ids": [
+            "TEMP-A114-W"
+          ]
+        },
+        {
+          "marker": "R5",
+          "status": "confirmed",
+          "subject": "A114 東側（X光粉末繞射室）",
+          "result": "同圖面；保留獨立空間 ID。",
+          "svg_ids": [
+            "room-TEMP-A114-E"
+          ],
+          "node_ids": [
+            "TEMP-A114-E"
+          ]
+        },
+        {
+          "marker": "R6",
+          "status": "conditional",
+          "subject": "A124／A124-1",
+          "result": "同一間、兩個入口；A124-1 的門上鎖，保留 A124 北門。",
+          "svg_ids": [
+            "room-A124"
+          ],
+          "node_ids": [
+            "A124"
+          ]
+        },
+        {
+          "marker": "R7",
+          "status": "non_public",
+          "subject": "B103（經 B105）",
+          "result": "同圖面、須經 B105；教職員室，未進入。",
+          "svg_ids": [
+            "room-B103"
+          ],
+          "node_ids": [
+            "B103"
+          ]
+        },
+        {
+          "marker": "G1",
+          "status": "conditional",
+          "subject": "第一道走廊閘門",
+          "result": "G1～G2 之間 08:00～17:00 開放，其他時段管制；有實體閘門及標示，未上鎖。",
+          "svg_ids": [
+            "door-F1-028"
+          ],
+          "node_ids": []
+        },
+        {
+          "marker": "G2",
+          "status": "conditional",
+          "subject": "第二道走廊閘門",
+          "result": "G2 以西為夜間禁止進出區；標示未寫夜間時段，不推定精確時間。",
+          "svg_ids": [
+            "door-F1-012"
+          ],
+          "node_ids": []
+        },
+        {
+          "marker": "S1",
+          "status": "locked",
+          "subject": "1F 西南側戶外附屬梯",
+          "result": "戶外樓梯，門打不開、無法出去（12/4）。",
+          "svg_ids": [
+            "stair-STAIR-WEST-ANNEX"
+          ],
+          "node_ids": [
+            "F1-STAIR-WEST-ANNEX"
+          ]
+        },
+        {
+          "marker": "E1",
+          "status": "confirmed",
+          "subject": "甲梯（A棟東側樓梯）",
+          "result": "位置同圖面，各層同一座。",
+          "svg_ids": [
+            "stair-STAIR-A"
+          ],
+          "node_ids": [
+            "F1-STAIR-A-EAST"
+          ]
+        },
+        {
+          "marker": "E2",
+          "status": "confirmed",
+          "subject": "乙梯（A棟西側樓梯）",
+          "result": "位置同圖面，各層同一座，入口各層同位置。",
+          "svg_ids": [
+            "stair-STAIR-B"
+          ],
+          "node_ids": [
+            "F1-STAIR-A-WEST"
+          ]
+        },
+        {
+          "marker": "E3",
+          "status": "confirmed",
+          "subject": "丙梯（B棟西側樓梯）",
+          "result": "位置同圖面，1F～3F 同座（12/4）。",
+          "svg_ids": [
+            "stair-STAIR-C"
+          ],
+          "node_ids": [
+            "F1-STAIR-B-WEST"
+          ]
+        },
+        {
+          "marker": "E4",
+          "status": "confirmed",
+          "subject": "東電梯（A棟東側）",
+          "result": "停靠 1～4F，無 B、不到 RF。",
+          "svg_ids": [
+            "elevator-ELEV-A"
+          ],
+          "node_ids": [
+            "F1-ELEV-A-EAST"
+          ]
+        },
+        {
+          "marker": "E5",
+          "status": "conditional",
+          "subject": "西電梯（A棟西側，貨梯）",
+          "result": "停靠 B、1～4F，不到 RF；標示貨梯，一般人能否搭乘待確認。B1 無圖資，不新增地下層節點。",
+          "svg_ids": [
+            "elevator-ELEV-B"
+          ],
+          "node_ids": [
+            "F1-ELEV-A-WEST"
+          ]
+        },
+        {
+          "marker": "D1-1",
+          "status": "locked",
+          "subject": "A區西側入口",
+          "result": "關閉上鎖，位於夜間禁止進出區。",
+          "svg_ids": [
+            "door-F1-009"
+          ],
+          "node_ids": [
+            "ENTRANCE-A-W"
+          ]
+        },
+        {
+          "marker": "D1-2",
+          "status": "conditional",
+          "subject": "A區西北側入口",
+          "result": "白天可開啟，位於夜間禁止進出區；未提供精確時段。",
+          "svg_ids": [
+            "door-F1-008"
+          ],
+          "node_ids": [
+            "ENTRANCE-A-NW"
+          ]
+        },
+        {
+          "marker": "D1-3",
+          "status": "locked",
+          "subject": "A區西南側入口（通往戶外附屬梯）",
+          "result": "關閉上鎖，位於夜間禁止進出區。",
+          "svg_ids": [
+            "door-F1-010"
+          ],
+          "node_ids": [
+            "ENTRANCE-A-SW"
+          ]
+        },
+        {
+          "marker": "D1-4",
+          "status": "not_reported",
+          "subject": "A區大廳北側入口",
+          "result": "未回報。",
+          "svg_ids": [
+            "door-F1-001"
+          ],
+          "node_ids": [
+            "ENTRANCE-A-N"
+          ]
+        },
+        {
+          "marker": "D1-5",
+          "status": "not_reported",
+          "subject": "連接走廊東側入口",
+          "result": "未回報。",
+          "svg_ids": [
+            "door-F1-005"
+          ],
+          "node_ids": [
+            "ENTRANCE-LINK-E"
+          ]
+        },
+        {
+          "marker": "D1-6",
+          "status": "not_reported",
+          "subject": "B區東側入口",
+          "result": "未回報。",
+          "svg_ids": [
+            "door-detail-path810-3"
+          ],
+          "node_ids": [
+            "ENTRANCE-B-E"
+          ]
+        },
+        {
+          "marker": "D1-7",
+          "status": "not_reported",
+          "subject": "B區南側入口",
+          "result": "未回報。",
+          "svg_ids": [
+            "door-F1-070"
+          ],
+          "node_ids": [
+            "ENTRANCE-B-S"
+          ]
+        }
+      ]
+    },
+    {
+      "floor": 2,
+      "label": "2F",
+      "observations": [
+        {
+          "marker": "E1",
+          "status": "confirmed",
+          "subject": "甲梯（A棟東側樓梯）",
+          "result": "位置同圖面，各層同一座。",
+          "svg_ids": [
+            "stair-F2-STAIR-A-EAST"
+          ],
+          "node_ids": [
+            "F2-STAIR-A-EAST"
+          ]
+        },
+        {
+          "marker": "E2",
+          "status": "confirmed",
+          "subject": "乙梯（A棟西側樓梯）",
+          "result": "位置同圖面，各層同一座，入口各層同位置。",
+          "svg_ids": [
+            "stair-F2-STAIR-A-WEST"
+          ],
+          "node_ids": [
+            "F2-STAIR-A-WEST"
+          ]
+        },
+        {
+          "marker": "E3",
+          "status": "confirmed",
+          "subject": "丙梯（B棟西側樓梯）",
+          "result": "位置同圖面，1F～3F 同座（12/4）。",
+          "svg_ids": [
+            "stair-F2-STAIR-B-WEST"
+          ],
+          "node_ids": [
+            "F2-STAIR-B-WEST"
+          ]
+        },
+        {
+          "marker": "E4",
+          "status": "confirmed",
+          "subject": "東電梯（A棟東側）",
+          "result": "停靠 1～4F，無 B、不到 RF。",
+          "svg_ids": [
+            "elevator-F2-ELEV-A-EAST"
+          ],
+          "node_ids": [
+            "F2-ELEV-A-EAST"
+          ]
+        },
+        {
+          "marker": "E5",
+          "status": "conditional",
+          "subject": "西電梯（A棟西側，貨梯）",
+          "result": "停靠 B、1～4F，不到 RF；標示貨梯，一般人能否搭乘待確認。B1 無圖資，不新增地下層節點。",
+          "svg_ids": [
+            "elevator-F2-ELEV-A-WEST"
+          ],
+          "node_ids": [
+            "F2-ELEV-A-WEST"
+          ]
+        },
+        {
+          "marker": "D2-1",
+          "status": "not_reported",
+          "subject": "2F A棟西側對外門",
+          "result": "未回報。",
+          "svg_ids": [
+            "door-F2-043"
+          ],
+          "node_ids": [
+            "F2-EXIT-A-W"
+          ]
+        },
+        {
+          "marker": "D2-2",
+          "status": "not_reported",
+          "subject": "2F B棟東側對外門",
+          "result": "未回報。",
+          "svg_ids": [
+            "door-F2-055"
+          ],
+          "node_ids": [
+            "F2-EXIT-B-E"
+          ]
+        },
+        {
+          "marker": "D2-3",
+          "status": "not_reported",
+          "subject": "2F B棟南側對外門",
+          "result": "未回報。",
+          "svg_ids": [
+            "door-F2-042"
+          ],
+          "node_ids": [
+            "F2-EXIT-B-S"
+          ]
+        }
+      ]
+    },
+    {
+      "floor": 3,
+      "label": "3F",
+      "observations": [
+        {
+          "marker": "R8",
+          "status": "confirmed",
+          "subject": "A306／A306-1",
+          "result": "確認為同一間；使用同一個節點及房間邊界。",
+          "svg_ids": [
+            "room-A306"
+          ],
+          "node_ids": [
+            "A306"
+          ]
+        },
+        {
+          "marker": "R9",
+          "status": "non_public",
+          "subject": "A302",
+          "result": "會議室，門牌標示「網管工作室」，非一般通行；入口在 A302 西側、A301／A302 交界走廊。僅記錄位置說明，不從截圖估算新門口座標。",
+          "svg_ids": [
+            "room-A302",
+            "space-A302-north-annex",
+            "space-A302-south-annex"
+          ],
+          "node_ids": []
+        },
+        {
+          "marker": "R10",
+          "status": "non_public",
+          "subject": "A304 與機房前室",
+          "result": "電腦機房，非一般通行。",
+          "svg_ids": [
+            "room-A304",
+            "room-F3-MACHINE-A304-ACCESS"
+          ],
+          "node_ids": [
+            "A304",
+            "F3-MACHINE-A304-ACCESS"
+          ]
+        },
+        {
+          "marker": "R11",
+          "status": "unconfirmed_on_site",
+          "subject": "A309 東北側小隔間",
+          "result": "無法確認。",
+          "svg_ids": [
+            "space-A309-NE-unlabelled"
+          ],
+          "node_ids": []
+        },
+        {
+          "marker": "E1",
+          "status": "confirmed",
+          "subject": "甲梯（A棟東側樓梯）",
+          "result": "位置同圖面，各層同一座。",
+          "svg_ids": [
+            "stair-F3-STAIR-A-EAST"
+          ],
+          "node_ids": [
+            "F3-STAIR-A-EAST"
+          ]
+        },
+        {
+          "marker": "E2",
+          "status": "confirmed",
+          "subject": "乙梯（A棟西側樓梯）",
+          "result": "位置同圖面，各層同一座，入口各層同位置。",
+          "svg_ids": [
+            "stair-F3-STAIR-A-WEST"
+          ],
+          "node_ids": [
+            "F3-STAIR-A-WEST"
+          ]
+        },
+        {
+          "marker": "E3",
+          "status": "confirmed",
+          "subject": "丙梯（B棟西側樓梯）",
+          "result": "位置同圖面，1F～3F 同座（12/4）。",
+          "svg_ids": [
+            "stair-F3-STAIR-B-WEST"
+          ],
+          "node_ids": [
+            "F3-STAIR-B-WEST"
+          ]
+        },
+        {
+          "marker": "E4",
+          "status": "confirmed",
+          "subject": "東電梯（A棟東側）",
+          "result": "停靠 1～4F，無 B、不到 RF。",
+          "svg_ids": [
+            "elevator-F3-ELEV-A-EAST"
+          ],
+          "node_ids": [
+            "F3-ELEV-A-EAST"
+          ]
+        },
+        {
+          "marker": "E5",
+          "status": "conditional",
+          "subject": "西電梯（A棟西側，貨梯）",
+          "result": "停靠 B、1～4F，不到 RF；標示貨梯，一般人能否搭乘待確認。B1 無圖資，不新增地下層節點。",
+          "svg_ids": [
+            "elevator-F3-ELEV-A-WEST"
+          ],
+          "node_ids": [
+            "F3-ELEV-A-WEST"
+          ]
+        },
+        {
+          "marker": "D3-1",
+          "status": "not_reported",
+          "subject": "3F A棟西側對外門",
+          "result": "未回報。",
+          "svg_ids": [
+            "door-F3-042"
+          ],
+          "node_ids": [
+            "F3-EXIT-A-W"
+          ]
+        },
+        {
+          "marker": "D3-2",
+          "status": "not_reported",
+          "subject": "3F B棟東側對外門",
+          "result": "未回報。",
+          "svg_ids": [
+            "door-F3-054"
+          ],
+          "node_ids": [
+            "F3-EXIT-B-E"
+          ]
+        },
+        {
+          "marker": "D3-3",
+          "status": "not_reported",
+          "subject": "3F B棟南側對外門",
+          "result": "未回報。",
+          "svg_ids": [
+            "door-F3-041"
+          ],
+          "node_ids": [
+            "F3-EXIT-B-S"
+          ]
+        }
+      ]
+    },
+    {
+      "floor": 4,
+      "label": "4F",
+      "observations": [
+        {
+          "marker": "R12",
+          "status": "confirmed",
+          "subject": "A414 東側小隔間",
+          "result": "A414 的儲物走道；不另造房號或導航入口。",
+          "svg_ids": [
+            "space-A414-annex-unlabelled"
+          ],
+          "node_ids": []
+        },
+        {
+          "marker": "R13",
+          "status": "unconfirmed_on_site",
+          "subject": "4F A棟西北未標房號空間",
+          "result": "無法確認。",
+          "svg_ids": [
+            "space-A-north-west-unlabelled"
+          ],
+          "node_ids": []
+        },
+        {
+          "marker": "R14",
+          "status": "unconfirmed_on_site",
+          "subject": "4F A棟北側未標房號空間（內）",
+          "result": "無法確認。",
+          "svg_ids": [
+            "space-A-north-inner-unlabelled"
+          ],
+          "node_ids": []
+        },
+        {
+          "marker": "R15",
+          "status": "unconfirmed_on_site",
+          "subject": "4F A棟北側未標房號空間（前室）",
+          "result": "無法確認。",
+          "svg_ids": [
+            "space-A-north-vestibule-unlabelled"
+          ],
+          "node_ids": []
+        },
+        {
+          "marker": "R16",
+          "status": "unconfirmed_on_site",
+          "subject": "4F A401 東側未標房號空間",
+          "result": "無法確認。",
+          "svg_ids": [
+            "space-A401-east-unlabelled"
+          ],
+          "node_ids": []
+        },
+        {
+          "marker": "E1",
+          "status": "confirmed",
+          "subject": "甲梯（A棟東側樓梯）",
+          "result": "位置同圖面，各層同一座。",
+          "svg_ids": [
+            "stair-F4-STAIR-A-EAST"
+          ],
+          "node_ids": [
+            "F4-STAIR-A-EAST"
+          ]
+        },
+        {
+          "marker": "E2",
+          "status": "confirmed",
+          "subject": "乙梯（A棟西側樓梯）",
+          "result": "位置同圖面，各層同一座，入口各層同位置。",
+          "svg_ids": [
+            "stair-F4-STAIR-A-WEST"
+          ],
+          "node_ids": [
+            "F4-STAIR-A-WEST"
+          ]
+        },
+        {
+          "marker": "E3",
+          "status": "not_reported",
+          "subject": "丙梯（B棟西側樓梯）",
+          "result": "4F 未回報，不由下層推定同座或通行。",
+          "svg_ids": [
+            "stair-F4-STAIR-B-WEST"
+          ],
+          "node_ids": [
+            "F4-STAIR-B-WEST"
+          ]
+        },
+        {
+          "marker": "E4",
+          "status": "confirmed",
+          "subject": "東電梯（A棟東側）",
+          "result": "停靠 1～4F，無 B、不到 RF。",
+          "svg_ids": [
+            "elevator-F4-ELEV-A-EAST"
+          ],
+          "node_ids": [
+            "F4-ELEV-A-EAST"
+          ]
+        },
+        {
+          "marker": "E5",
+          "status": "conditional",
+          "subject": "西電梯（A棟西側，貨梯）",
+          "result": "停靠 B、1～4F，不到 RF；標示貨梯，一般人能否搭乘待確認。B1 無圖資，不新增地下層節點。",
+          "svg_ids": [
+            "elevator-F4-ELEV-A-WEST"
+          ],
+          "node_ids": [
+            "F4-ELEV-A-WEST"
+          ]
+        },
+        {
+          "marker": "D4-1",
+          "status": "not_reported",
+          "subject": "4F A棟西側對外門",
+          "result": "未回報。",
+          "svg_ids": [
+            "door-F4-044"
+          ],
+          "node_ids": [
+            "F4-EXIT-A-W"
+          ]
+        },
+        {
+          "marker": "D4-2",
+          "status": "not_reported",
+          "subject": "4F B棟東側對外門",
+          "result": "未回報。",
+          "svg_ids": [
+            "door-F4-057"
+          ],
+          "node_ids": [
+            "F4-EXIT-B-E"
+          ]
+        }
+      ]
+    },
+    {
+      "floor": 5,
+      "label": "RF（5F）",
+      "observations": [
+        {
+          "marker": "R17",
+          "status": "confirmed",
+          "subject": "RF 西側未命名房間",
+          "result": "智慧營建研究中心；用途確認不代表已確認一般通行權限。",
+          "svg_ids": [
+            "room-F5-RF-A-WEST-ROOM"
+          ],
+          "node_ids": [
+            "F5-RF-A-WEST-ROOM"
+          ]
+        },
+        {
+          "marker": "R18",
+          "status": "non_public",
+          "subject": "RF 西側未命名小空間",
+          "result": "是房間，但看起來不供進入。",
+          "svg_ids": [
+            "space-RF-west-inner-unlabelled",
+            "door-F5-003"
+          ],
+          "node_ids": []
+        },
+        {
+          "marker": "R19",
+          "status": "unconfirmed_on_site",
+          "subject": "RF 電梯機房",
+          "result": "無法確認。",
+          "svg_ids": [
+            "room-F5-RF-MACHINE"
+          ],
+          "node_ids": [
+            "F5-RF-MACHINE"
+          ]
+        },
+        {
+          "marker": "R20",
+          "status": "unconfirmed_on_site",
+          "subject": "RF 東側北邊未命名空間",
+          "result": "無法確認。",
+          "svg_ids": [
+            "space-RF-east-north-unlabelled"
+          ],
+          "node_ids": []
+        },
+        {
+          "marker": "X1",
+          "status": "locked",
+          "subject": "RF 東側梯廳另一側的門",
+          "result": "打不開；東側樓梯只到旁邊一小段梯廳。",
+          "svg_ids": [
+            "door-F5-009"
+          ],
+          "node_ids": []
+        },
+        {
+          "marker": "C1",
+          "status": "locked",
+          "subject": "RF 西區與東區之間",
+          "result": "西、東兩側屋頂門都打不開，兩區之間無法通行。",
+          "svg_ids": [],
+          "node_ids": []
+        },
+        {
+          "marker": "E1",
+          "status": "confirmed",
+          "subject": "甲梯（A棟東側樓梯）",
+          "result": "位置同圖面；上到 RF 只通往旁邊一小段梯廳。",
+          "svg_ids": [
+            "stair-F5-STAIR-A-EAST"
+          ],
+          "node_ids": [
+            "F5-STAIR-A-EAST"
+          ]
+        },
+        {
+          "marker": "E2",
+          "status": "confirmed",
+          "subject": "乙梯（A棟西側樓梯）",
+          "result": "位置同圖面，各層同一座，入口各層同位置。",
+          "svg_ids": [
+            "stair-F5-STAIR-A-WEST"
+          ],
+          "node_ids": [
+            "F5-STAIR-A-WEST"
+          ]
+        },
+        {
+          "marker": "E3",
+          "status": "not_reported",
+          "subject": "丙梯（B棟西側樓梯）",
+          "result": "RF 未回報，不由下層推定同座或通行。",
+          "svg_ids": [
+            "stair-F5-STAIR-B-WEST"
+          ],
+          "node_ids": [
+            "F5-STAIR-B-WEST"
+          ]
+        },
+        {
+          "marker": "D5-1",
+          "status": "locked",
+          "subject": "RF 西側屋頂門",
+          "result": "上鎖，西側屋頂無法進入。",
+          "svg_ids": [
+            "door-F5-006"
+          ],
+          "node_ids": [
+            "F5-RF-EXIT-A-W"
+          ]
+        },
+        {
+          "marker": "D5-2",
+          "status": "prohibited_alarm",
+          "subject": "RF 東側樓梯旁屋頂門",
+          "result": "標示禁止開啟，連動警報系統。",
+          "svg_ids": [
+            "door-F5-007"
+          ],
+          "node_ids": [
+            "F5-RF-EXIT-A-E"
+          ]
+        },
+        {
+          "marker": "D5-3",
+          "status": "not_reported",
+          "subject": "RF B棟屋頂門",
+          "result": "未回報。",
+          "svg_ids": [
+            "door-F5-008"
+          ],
+          "node_ids": [
+            "F5-RF-EXIT-B-W"
+          ]
+        }
+      ]
+    }
+  ]
+}

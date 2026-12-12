@@ -4,6 +4,7 @@ import path from 'node:path';
 import crypto from 'node:crypto';
 import { fileURLToPath } from 'node:url';
 import { svgToDraft } from './map-coordinate-transform.mjs';
+import { applySiteSurvey } from './site-survey-policy.mjs';
 
 const root = fileURLToPath(new URL('../', import.meta.url));
 export const draftDir = path.join(root, 'data/drafts/floor-1');
@@ -24,7 +25,7 @@ export function synchronizeAnchors(input, sourceText) {
   svgInput.draftTransform = null;
   const graph = buildGraph(svgInput, source);
   const escape = value => String(value).replaceAll('&', '&amp;').replaceAll('"', '&quot;').replaceAll('<', '&lt;');
-  const anchors = graph.nodes.map(n => `    <circle id="${anchorId(n.id)}" data-node-id="${escape(n.id)}" cx="${n.x}" cy="${n.z}" r="0.8" />`).join('\n');
+  const anchors = graph.nodes.map(n => `    <circle id="${anchorId(n.id)}" data-node-id="${escape(n.id)}" cx="${n.x}" cy="${n.z}" r="0.8"${n.access_status ? ` data-access-status="${escape(n.access_status)}" data-public-navigation="${n.public_navigation}"` : ''} />`).join('\n');
   const pattern = /  <g id="nav-anchors"[^>]*?\/>|  <g id="nav-anchors"[^>]*>[\s\S]*?<\/g>/;
   if (!pattern.test(source)) throw new Error('找不到 nav-anchors 圖層。');
   source = source.replace(pattern, `  <g id="nav-anchors" xmlns:inkscape="http://www.inkscape.org/namespaces/inkscape" inkscape:groupmode="layer" inkscape:label="08 導航錨點（Graph 對應）" display="none" data-graph="../drafts/floor-${input.floor ?? 1}/graph.json">\n${anchors}\n  </g>`);
@@ -176,7 +177,9 @@ export function buildGraph(input, sourceText) {
   }
   if (graph.vertical_access) {
     const access = graph.vertical_access;
-    if (floor !== 5 || access.floor !== floor || access.cross_floor_enabled !== false || access.status !== 'pending_site_confirmation' || access.elevator_reachability !== 'unknown') throw new Error('待確認跨層通行狀態無效；須經現勘審查才能啟用。');
+    const validStatus = (access.status === 'pending_site_confirmation' && access.elevator_reachability === 'unknown') ||
+      (access.status === 'site_confirmed_restricted' && access.elevator_reachability === 'not_served' && access.evidence?.length);
+    if (floor !== 5 || access.floor !== floor || access.cross_floor_enabled !== false || !validStatus) throw new Error('待確認跨層通行狀態無效；須經現勘審查才能啟用。');
     if (graph.nodes.some(n => n.type === 'elev')) throw new Error('RF 電梯停靠尚未確認，不得建立電梯導航節點。');
   }
   // 預設要求連通；原圖分離的屋頂區域須明列目的地分區，不能為通過檢查而補造通道。
@@ -207,7 +210,7 @@ export function buildGraph(input, sourceText) {
   } else if (components.length !== 1) {
     throw new Error(`不連通的節點：${components.slice(1).flat().join(', ')}`);
   }
-  return graph;
+  return applySiteSurvey(graph, input.siteSurvey, svgPositions);
 }
 
 export function renderRoomsCsv(input) {
@@ -224,6 +227,11 @@ export function renderOutputs(input, graph) {
     ...input.entrances.map(e => ({ id: `L_${e.id}`, name: e.label, floor, node_id: e.id, category: 'entrance' })),
     ...(input.facilities ?? []).map(f => ({ id: `L_${f.id}`, name: f.label, floor, node_id: f.id, category: f.type })),
     ...(input.roomAliases ?? []).map(r => ({ id: `L_${r.id}`, name: r.label, floor, node_id: r.nodeId, category: 'room' }))] };
+  if (graph.site_access) for (const location of destinations.locations) {
+    const node = graph.nodes.find(n => n.id === location.node_id);
+    if (node.access_status) Object.assign(location, { access_status: node.access_status,
+      public_navigation: node.public_navigation, survey_evidence: node.survey_evidence });
+  }
   // 未測量／未定案的 Floor 只能作為 pending 模板，不冒充正式 floors.json。
   const floors = { ...common, coordinate_system_id: graph.coordinate_system_id, status: 'pending-measurement-and-integration',
     ...(graph.coordinate_reference ? { coordinate_reference: graph.coordinate_reference } : {}),

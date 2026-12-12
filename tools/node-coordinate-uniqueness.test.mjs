@@ -31,7 +31,9 @@ test('all eight reviewed collisions keep semantic IDs, original coordinates and 
     assert.equal(node.type, kept.includes('STAIR') ? 'stair' : 'door');
     assert.ok(mapping.some(e => e.node_id === kept && source.includes(`id="${e.svg_anchor_id}"`)));
     assert.ok(destinations.some(d => d.node_id === kept));
-    const actual = graph.edges.filter(e => e.a === kept || e.b === kept).map(e => e.a === kept ? e.b : e.a).sort();
+    const geometryInput = json(`data/drafts/floor-${floor}/annotations.json`);
+    const geometry = buildGraph({ ...geometryInput, siteSurvey: null }, source);
+    const actual = geometry.edges.filter(e => e.a === kept || e.b === kept).map(e => e.a === kept ? e.b : e.a).sort();
     assert.deepEqual(actual, neighbors);
   }
 });
@@ -74,15 +76,15 @@ test('a via point exactly at its facility or door is merged without creating a z
   assert.ok(graph.edges.every(e => e.w > 0 && e.a !== e.b));
 });
 
-test('unconfirmed RF service is exported consistently and the generator rejects invented elevator nodes', () => {
+test('confirmed RF non-service is exported consistently and invented elevator nodes are rejected', () => {
   const input = json('data/drafts/floor-5/annotations.json');
   const graph = buildGraph(input, read(input.source.path));
   const pending = json('data/drafts/floor-5/floors.pending.json').floors[0];
   assert.deepEqual(pending.vertical_access, graph.vertical_access);
-  assert.equal(graph.vertical_access.elevator_reachability, 'unknown');
+  assert.equal(graph.vertical_access.elevator_reachability, 'not_served');
   assert.equal(graph.vertical_access.cross_floor_enabled, false);
-  assert.equal(graph.vertical_access.status, 'pending_site_confirmation');
-  assert.ok(read(input.source.path).includes('data-elevator-reachability="unknown"'));
+  assert.equal(graph.vertical_access.status, 'site_confirmed_restricted');
+  assert.ok(read(input.source.path).includes('data-elevator-reachability="not_served"'));
   const missing = structuredClone(input); delete missing.verticalAccess;
   assert.throws(() => buildGraph(missing, read(missing.source.path)), /RF 必須保留/);
   input.facilities.push({ id: 'F5-UNCONFIRMED-ELEVATOR', type: 'elev', label: 'unconfirmed', at: [890, 250], via: [[892.72, 264.107]] });
