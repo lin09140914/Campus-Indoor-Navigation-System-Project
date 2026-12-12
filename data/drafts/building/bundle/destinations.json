@@ -1,6 +1,6 @@
 {
   "building_id": "eng5",
-  "map_version": "2026-12-05-eng5-building-integration-draft1",
+  "map_version": "2026-12-11-eng5-building-site-draft1",
   "locations": [
     {
       "id": "L_A129",
@@ -32,10 +32,15 @@
     },
     {
       "id": "L_TEMP-A119-N",
-      "name": "A119 北側（房號待確認）",
+      "name": "A119 北側（離子濺鍍機室）",
       "floor": 1,
       "node_id": "TEMP-A119-N",
-      "category": "room"
+      "category": "room",
+      "access_status": "confirmed",
+      "public_navigation": true,
+      "survey_evidence": [
+        "data/site-surveys/eng5/2026-12-11/findings.json#F1-R1"
+      ]
     },
     {
       "id": "L_A117",
@@ -95,10 +100,15 @@
     },
     {
       "id": "L_A124",
-      "name": "A124（與 A124-1 的分區待確認）",
+      "name": "A124／A124-1（同室，使用北門）",
       "floor": 1,
       "node_id": "A124",
-      "category": "room"
+      "category": "room",
+      "access_status": "conditional",
+      "public_navigation": true,
+      "survey_evidence": [
+        "data/site-surveys/eng5/2026-12-11/findings.json#F1-R6"
+      ]
     },
     {
       "id": "L_A122",
@@ -112,14 +122,24 @@
       "name": "A120 材料所辦公室",
       "floor": 1,
       "node_id": "A120",
-      "category": "room"
+      "category": "room",
+      "access_status": "confirmed",
+      "public_navigation": true,
+      "survey_evidence": [
+        "data/site-surveys/eng5/2026-12-11/findings.json#F1-R3"
+      ]
     },
     {
       "id": "L_TEMP-A119-S",
-      "name": "A119 南側（房號待確認）",
+      "name": "A119 南側（材料所所長室，經 A120；未進入確認）",
       "floor": 1,
       "node_id": "TEMP-A119-S",
-      "category": "room"
+      "category": "room",
+      "access_status": "confirmed_with_inference",
+      "public_navigation": false,
+      "survey_evidence": [
+        "data/site-surveys/eng5/2026-12-11/findings.json#F1-R2"
+      ]
     },
     {
       "id": "L_A118",
@@ -137,10 +157,15 @@
     },
     {
       "id": "L_TEMP-A114-W",
-      "name": "A114 西側（房號待確認）",
+      "name": "A114 西側（穿透式電顯室一）",
       "floor": 1,
       "node_id": "TEMP-A114-W",
-      "category": "room"
+      "category": "room",
+      "access_status": "confirmed",
+      "public_navigation": true,
+      "survey_evidence": [
+        "data/site-surveys/eng5/2026-12-11/findings.json#F1-R4"
+      ]
     },
     {
       "id": "L_A112",
@@ -151,10 +176,15 @@
     },
     {
       "id": "L_TEMP-A114-E",
-      "name": "A114 東側（房號待確認）",
+      "name": "A114 東側（X光粉末繞射室）",
       "floor": 1,
       "node_id": "TEMP-A114-E",
-      "category": "room"
+      "category": "room",
+      "access_status": "confirmed",
+      "public_navigation": true,
+      "survey_evidence": [
+        "data/site-surveys/eng5/2026-12-11/findings.json#F1-R5"
+      ]
     },
     {
       "id": "L_A108",
@@ -221,10 +251,15 @@
     },
     {
       "id": "L_B103",
-      "name": "B103（經 B105 進入）",
+      "name": "B103 教職員室（非一般通行，經 B105）",
       "floor": 1,
       "node_id": "B103",
-      "category": "room"
+      "category": "room",
+      "access_status": "non_public",
+      "public_navigation": false,
+      "survey_evidence": [
+        "data/site-surveys/eng5/2026-12-11/findings.json#F1-R7"
+      ]
     },
     {
       "id": "L_B101",
@@ -294,91 +329,168 @@
       "name": "A 區西側入口",
       "floor": 1,
       "node_id": "ENTRANCE-A-W",
-      "category": "entrance"
+      "category": "entrance",
+      "access_status": "locked",
+      "public_navigation": false,
+      "survey_evidence": [
+        "data/site-surveys/eng5/2026-12-11/findings.json#F1-D1-1"
+      ]
     },
     {
       "id": "L_ENTRANCE-A-NW",
       "name": "A 區西北側入口",
       "floor": 1,
       "node_id": "ENTRANCE-A-NW",
-      "category": "entrance"
+      "category": "entrance",
+      "access_status": "conditional",
+      "public_navigation": false,
+      "survey_evidence": [
+        "data/site-surveys/eng5/2026-12-11/findings.json#F1-D1-2"
+      ]
     },
     {
       "id": "L_ENTRANCE-A-SW",
       "name": "A 區西南側入口",
       "floor": 1,
       "node_id": "ENTRANCE-A-SW",
-      "category": "entrance"
+      "category": "entrance",
+      "access_status": "locked",
+      "public_navigation": false,
+      "survey_evidence": [
+        "data/site-surveys/eng5/2026-12-11/findings.json#F1-D1-3"
+      ]
     },
     {
       "id": "L_ENTRANCE-A-N",
       "name": "A 區大廳北側入口",
       "floor": 1,
       "node_id": "ENTRANCE-A-N",
-      "category": "entrance"
+      "category": "entrance",
+      "access_status": "not_reported",
+      "public_navigation": false,
+      "survey_evidence": [
+        "data/site-surveys/eng5/2026-12-11/findings.json#F1-D1-4"
+      ]
     },
     {
       "id": "L_ENTRANCE-LINK-E",
       "name": "連接走廊東側入口",
       "floor": 1,
       "node_id": "ENTRANCE-LINK-E",
-      "category": "entrance"
+      "category": "entrance",
+      "access_status": "not_reported",
+      "public_navigation": false,
+      "survey_evidence": [
+        "data/site-surveys/eng5/2026-12-11/findings.json#F1-D1-5"
+      ]
     },
     {
       "id": "L_ENTRANCE-B-E",
       "name": "B 區東側入口",
       "floor": 1,
       "node_id": "ENTRANCE-B-E",
-      "category": "entrance"
+      "category": "entrance",
+      "access_status": "not_reported",
+      "public_navigation": false,
+      "survey_evidence": [
+        "data/site-surveys/eng5/2026-12-11/findings.json#F1-D1-6"
+      ]
     },
     {
       "id": "L_ENTRANCE-B-S",
       "name": "B 區南側入口",
       "floor": 1,
       "node_id": "ENTRANCE-B-S",
-      "category": "entrance"
+      "category": "entrance",
+      "access_status": "not_reported",
+      "public_navigation": false,
+      "survey_evidence": [
+        "data/site-surveys/eng5/2026-12-11/findings.json#F1-D1-7"
+      ]
     },
     {
       "id": "L_F1-STAIR-A-EAST",
       "name": "1F A棟東側樓梯（甲梯）",
       "floor": 1,
       "node_id": "F1-STAIR-A-EAST",
-      "category": "stair"
+      "category": "stair",
+      "access_status": "confirmed",
+      "public_navigation": true,
+      "survey_evidence": [
+        "data/site-surveys/eng5/2026-12-11/findings.json#F1-E1"
+      ]
     },
     {
       "id": "L_F1-STAIR-A-WEST",
-      "name": "1F A棟西側樓梯外側平台（乙梯，入口待確認）",
+      "name": "1F A棟西側樓梯（乙梯，入口位置現勘確認）",
       "floor": 1,
       "node_id": "F1-STAIR-A-WEST",
-      "category": "stair"
+      "category": "stair",
+      "access_status": "confirmed",
+      "public_navigation": true,
+      "survey_evidence": [
+        "data/site-surveys/eng5/2026-12-11/findings.json#F1-E2"
+      ]
     },
     {
       "id": "L_F1-STAIR-B-WEST",
       "name": "1F B棟西側樓梯（丙梯）",
       "floor": 1,
       "node_id": "F1-STAIR-B-WEST",
-      "category": "stair"
+      "category": "stair",
+      "access_status": "confirmed",
+      "public_navigation": true,
+      "survey_evidence": [
+        "data/site-surveys/eng5/2026-12-11/findings.json#F1-E3"
+      ]
     },
     {
       "id": "L_F1-STAIR-WEST-ANNEX",
       "name": "1F 西南側附屬樓梯（通行待確認）",
       "floor": 1,
       "node_id": "F1-STAIR-WEST-ANNEX",
-      "category": "stair"
+      "category": "stair",
+      "access_status": "locked",
+      "public_navigation": false,
+      "survey_evidence": [
+        "data/site-surveys/eng5/2026-12-11/findings.json#F1-S1"
+      ]
     },
     {
       "id": "L_F1-ELEV-A-EAST",
       "name": "1F A棟東側電梯",
       "floor": 1,
       "node_id": "F1-ELEV-A-EAST",
-      "category": "elev"
+      "category": "elev",
+      "access_status": "confirmed",
+      "public_navigation": true,
+      "survey_evidence": [
+        "data/site-surveys/eng5/2026-12-11/findings.json#F1-E4"
+      ]
     },
     {
       "id": "L_F1-ELEV-A-WEST",
-      "name": "1F A棟西側電梯",
+      "name": "1F A棟西側貨梯（一般乘客權限待確認）",
       "floor": 1,
       "node_id": "F1-ELEV-A-WEST",
-      "category": "elev"
+      "category": "elev",
+      "access_status": "conditional",
+      "public_navigation": false,
+      "survey_evidence": [
+        "data/site-surveys/eng5/2026-12-11/findings.json#F1-E5"
+      ]
+    },
+    {
+      "id": "L_A124-1",
+      "name": "A124-1（與 A124 同室，南門上鎖）",
+      "floor": 1,
+      "node_id": "A124",
+      "category": "room",
+      "access_status": "conditional",
+      "public_navigation": true,
+      "survey_evidence": [
+        "data/site-surveys/eng5/2026-12-11/findings.json#F1-R6"
+      ]
     },
     {
       "id": "L_A211",
@@ -595,56 +707,96 @@
       "name": "2F A棟西側對外門（用途待確認）",
       "floor": 2,
       "node_id": "F2-EXIT-A-W",
-      "category": "entrance"
+      "category": "entrance",
+      "access_status": "not_reported",
+      "public_navigation": false,
+      "survey_evidence": [
+        "data/site-surveys/eng5/2026-12-11/findings.json#F2-D2-1"
+      ]
     },
     {
       "id": "L_F2-EXIT-B-E",
       "name": "2F B棟東側對外門（用途待確認）",
       "floor": 2,
       "node_id": "F2-EXIT-B-E",
-      "category": "entrance"
+      "category": "entrance",
+      "access_status": "not_reported",
+      "public_navigation": false,
+      "survey_evidence": [
+        "data/site-surveys/eng5/2026-12-11/findings.json#F2-D2-2"
+      ]
     },
     {
       "id": "L_F2-EXIT-B-S",
       "name": "2F B棟南側對外門（用途待確認）",
       "floor": 2,
       "node_id": "F2-EXIT-B-S",
-      "category": "entrance"
+      "category": "entrance",
+      "access_status": "not_reported",
+      "public_navigation": false,
+      "survey_evidence": [
+        "data/site-surveys/eng5/2026-12-11/findings.json#F2-D2-3"
+      ]
     },
     {
       "id": "L_F2-STAIR-A-EAST",
       "name": "2F A棟東側樓梯（甲梯）",
       "floor": 2,
       "node_id": "F2-STAIR-A-EAST",
-      "category": "stair"
+      "category": "stair",
+      "access_status": "confirmed",
+      "public_navigation": true,
+      "survey_evidence": [
+        "data/site-surveys/eng5/2026-12-11/findings.json#F2-E1"
+      ]
     },
     {
       "id": "L_F2-STAIR-A-WEST",
-      "name": "2F A棟西側樓梯外側平台（乙梯，入口待確認）",
+      "name": "2F A棟西側樓梯（乙梯，入口位置現勘確認）",
       "floor": 2,
       "node_id": "F2-STAIR-A-WEST",
-      "category": "stair"
+      "category": "stair",
+      "access_status": "confirmed",
+      "public_navigation": true,
+      "survey_evidence": [
+        "data/site-surveys/eng5/2026-12-11/findings.json#F2-E2"
+      ]
     },
     {
       "id": "L_F2-STAIR-B-WEST",
       "name": "2F B棟西側樓梯（丙梯）",
       "floor": 2,
       "node_id": "F2-STAIR-B-WEST",
-      "category": "stair"
+      "category": "stair",
+      "access_status": "confirmed",
+      "public_navigation": true,
+      "survey_evidence": [
+        "data/site-surveys/eng5/2026-12-11/findings.json#F2-E3"
+      ]
     },
     {
       "id": "L_F2-ELEV-A-EAST",
       "name": "2F A棟東側電梯",
       "floor": 2,
       "node_id": "F2-ELEV-A-EAST",
-      "category": "elev"
+      "category": "elev",
+      "access_status": "confirmed",
+      "public_navigation": true,
+      "survey_evidence": [
+        "data/site-surveys/eng5/2026-12-11/findings.json#F2-E4"
+      ]
     },
     {
       "id": "L_F2-ELEV-A-WEST",
-      "name": "2F A棟西側電梯",
+      "name": "2F A棟西側貨梯（一般乘客權限待確認）",
       "floor": 2,
       "node_id": "F2-ELEV-A-WEST",
-      "category": "elev"
+      "category": "elev",
+      "access_status": "conditional",
+      "public_navigation": false,
+      "survey_evidence": [
+        "data/site-surveys/eng5/2026-12-11/findings.json#F2-E5"
+      ]
     },
     {
       "id": "L_A309",
@@ -700,7 +852,12 @@
       "name": "A306",
       "floor": 3,
       "node_id": "A306",
-      "category": "room"
+      "category": "room",
+      "access_status": "confirmed",
+      "public_navigation": true,
+      "survey_evidence": [
+        "data/site-surveys/eng5/2026-12-11/findings.json#F3-R8"
+      ]
     },
     {
       "id": "L_A308",
@@ -739,17 +896,27 @@
     },
     {
       "id": "L_F3-MACHINE-A304-ACCESS",
-      "name": "A棟3F 機房前室（通行待確認）",
+      "name": "電腦機房前室（非一般通行）",
       "floor": 3,
       "node_id": "F3-MACHINE-A304-ACCESS",
-      "category": "room"
+      "category": "room",
+      "access_status": "non_public",
+      "public_navigation": false,
+      "survey_evidence": [
+        "data/site-surveys/eng5/2026-12-11/findings.json#F3-R10"
+      ]
     },
     {
       "id": "L_A304",
-      "name": "A304",
+      "name": "A304 電腦機房（非一般通行）",
       "floor": 3,
       "node_id": "A304",
-      "category": "room"
+      "category": "room",
+      "access_status": "non_public",
+      "public_navigation": false,
+      "survey_evidence": [
+        "data/site-surveys/eng5/2026-12-11/findings.json#F3-R10"
+      ]
     },
     {
       "id": "L_B315",
@@ -868,63 +1035,108 @@
       "name": "3F A棟西側對外門（用途待確認）",
       "floor": 3,
       "node_id": "F3-EXIT-A-W",
-      "category": "entrance"
+      "category": "entrance",
+      "access_status": "not_reported",
+      "public_navigation": false,
+      "survey_evidence": [
+        "data/site-surveys/eng5/2026-12-11/findings.json#F3-D3-1"
+      ]
     },
     {
       "id": "L_F3-EXIT-B-E",
       "name": "3F B棟東側對外門（用途待確認）",
       "floor": 3,
       "node_id": "F3-EXIT-B-E",
-      "category": "entrance"
+      "category": "entrance",
+      "access_status": "not_reported",
+      "public_navigation": false,
+      "survey_evidence": [
+        "data/site-surveys/eng5/2026-12-11/findings.json#F3-D3-2"
+      ]
     },
     {
       "id": "L_F3-EXIT-B-S",
       "name": "3F B棟南側對外門（用途待確認）",
       "floor": 3,
       "node_id": "F3-EXIT-B-S",
-      "category": "entrance"
+      "category": "entrance",
+      "access_status": "not_reported",
+      "public_navigation": false,
+      "survey_evidence": [
+        "data/site-surveys/eng5/2026-12-11/findings.json#F3-D3-3"
+      ]
     },
     {
       "id": "L_F3-STAIR-A-EAST",
       "name": "3F A棟東側樓梯（甲梯）",
       "floor": 3,
       "node_id": "F3-STAIR-A-EAST",
-      "category": "stair"
+      "category": "stair",
+      "access_status": "confirmed",
+      "public_navigation": true,
+      "survey_evidence": [
+        "data/site-surveys/eng5/2026-12-11/findings.json#F3-E1"
+      ]
     },
     {
       "id": "L_F3-STAIR-A-WEST",
-      "name": "3F A棟西側樓梯外側平台（乙梯，入口待確認）",
+      "name": "3F A棟西側樓梯（乙梯，入口位置現勘確認）",
       "floor": 3,
       "node_id": "F3-STAIR-A-WEST",
-      "category": "stair"
+      "category": "stair",
+      "access_status": "confirmed",
+      "public_navigation": true,
+      "survey_evidence": [
+        "data/site-surveys/eng5/2026-12-11/findings.json#F3-E2"
+      ]
     },
     {
       "id": "L_F3-STAIR-B-WEST",
       "name": "3F B棟西側樓梯（丙梯）",
       "floor": 3,
       "node_id": "F3-STAIR-B-WEST",
-      "category": "stair"
+      "category": "stair",
+      "access_status": "confirmed",
+      "public_navigation": true,
+      "survey_evidence": [
+        "data/site-surveys/eng5/2026-12-11/findings.json#F3-E3"
+      ]
     },
     {
       "id": "L_F3-ELEV-A-EAST",
       "name": "3F A棟東側電梯",
       "floor": 3,
       "node_id": "F3-ELEV-A-EAST",
-      "category": "elev"
+      "category": "elev",
+      "access_status": "confirmed",
+      "public_navigation": true,
+      "survey_evidence": [
+        "data/site-surveys/eng5/2026-12-11/findings.json#F3-E4"
+      ]
     },
     {
       "id": "L_F3-ELEV-A-WEST",
-      "name": "3F A棟西側電梯",
+      "name": "3F A棟西側貨梯（一般乘客權限待確認）",
       "floor": 3,
       "node_id": "F3-ELEV-A-WEST",
-      "category": "elev"
+      "category": "elev",
+      "access_status": "conditional",
+      "public_navigation": false,
+      "survey_evidence": [
+        "data/site-surveys/eng5/2026-12-11/findings.json#F3-E5"
+      ]
     },
     {
       "id": "L_A306-1",
-      "name": "A306-1（暫與 A306 共用未分隔區域）",
+      "name": "A306-1（與 A306 同一間，現勘確認）",
       "floor": 3,
       "node_id": "A306",
-      "category": "room"
+      "category": "room",
+      "access_status": "confirmed",
+      "public_navigation": true,
+      "survey_evidence": [
+        "data/site-surveys/eng5/2026-12-11/findings.json#F3-R8"
+      ]
     },
     {
       "id": "L_A417",
@@ -1183,105 +1395,180 @@
       "name": "4F A棟西側對外門（用途待確認）",
       "floor": 4,
       "node_id": "F4-EXIT-A-W",
-      "category": "entrance"
+      "category": "entrance",
+      "access_status": "not_reported",
+      "public_navigation": false,
+      "survey_evidence": [
+        "data/site-surveys/eng5/2026-12-11/findings.json#F4-D4-1"
+      ]
     },
     {
       "id": "L_F4-EXIT-B-E",
       "name": "4F B棟東側對外門（用途待確認）",
       "floor": 4,
       "node_id": "F4-EXIT-B-E",
-      "category": "entrance"
+      "category": "entrance",
+      "access_status": "not_reported",
+      "public_navigation": false,
+      "survey_evidence": [
+        "data/site-surveys/eng5/2026-12-11/findings.json#F4-D4-2"
+      ]
     },
     {
       "id": "L_F4-STAIR-A-EAST",
       "name": "4F A棟東側樓梯（甲梯）",
       "floor": 4,
       "node_id": "F4-STAIR-A-EAST",
-      "category": "stair"
+      "category": "stair",
+      "access_status": "confirmed",
+      "public_navigation": true,
+      "survey_evidence": [
+        "data/site-surveys/eng5/2026-12-11/findings.json#F4-E1"
+      ]
     },
     {
       "id": "L_F4-STAIR-A-WEST",
-      "name": "4F A棟西側樓梯外側平台（乙梯，入口待確認）",
+      "name": "4F A棟西側樓梯（乙梯，入口位置現勘確認）",
       "floor": 4,
       "node_id": "F4-STAIR-A-WEST",
-      "category": "stair"
+      "category": "stair",
+      "access_status": "confirmed",
+      "public_navigation": true,
+      "survey_evidence": [
+        "data/site-surveys/eng5/2026-12-11/findings.json#F4-E2"
+      ]
     },
     {
       "id": "L_F4-STAIR-B-WEST",
       "name": "4F B棟西側樓梯（丙梯）",
       "floor": 4,
       "node_id": "F4-STAIR-B-WEST",
-      "category": "stair"
+      "category": "stair",
+      "access_status": "not_reported",
+      "public_navigation": false,
+      "survey_evidence": [
+        "data/site-surveys/eng5/2026-12-11/findings.json#F4-E3"
+      ]
     },
     {
       "id": "L_F4-ELEV-A-EAST",
       "name": "4F A棟東側電梯",
       "floor": 4,
       "node_id": "F4-ELEV-A-EAST",
-      "category": "elev"
+      "category": "elev",
+      "access_status": "confirmed",
+      "public_navigation": true,
+      "survey_evidence": [
+        "data/site-surveys/eng5/2026-12-11/findings.json#F4-E4"
+      ]
     },
     {
       "id": "L_F4-ELEV-A-WEST",
-      "name": "4F A棟西側電梯",
+      "name": "4F A棟西側貨梯（一般乘客權限待確認）",
       "floor": 4,
       "node_id": "F4-ELEV-A-WEST",
-      "category": "elev"
+      "category": "elev",
+      "access_status": "conditional",
+      "public_navigation": false,
+      "survey_evidence": [
+        "data/site-surveys/eng5/2026-12-11/findings.json#F4-E5"
+      ]
     },
     {
       "id": "L_F5-RF-A-WEST-ROOM",
-      "name": "RF 西側未命名房間（暫編）",
+      "name": "RF 智慧營建研究中心（通行權限待確認）",
       "floor": 5,
       "node_id": "F5-RF-A-WEST-ROOM",
-      "category": "room"
+      "category": "room",
+      "access_status": "confirmed",
+      "public_navigation": false,
+      "survey_evidence": [
+        "data/site-surveys/eng5/2026-12-11/findings.json#F5-R17"
+      ]
     },
     {
       "id": "L_F5-RF-MACHINE",
       "name": "RF 電梯機房（通行待確認）",
       "floor": 5,
       "node_id": "F5-RF-MACHINE",
-      "category": "room"
+      "category": "room",
+      "access_status": "unconfirmed_on_site",
+      "public_navigation": false,
+      "survey_evidence": [
+        "data/site-surveys/eng5/2026-12-11/findings.json#F5-R19"
+      ]
     },
     {
       "id": "L_F5-RF-EXIT-A-W",
       "name": "RF 西側屋頂門（用途待確認）",
       "floor": 5,
       "node_id": "F5-RF-EXIT-A-W",
-      "category": "entrance"
+      "category": "entrance",
+      "access_status": "locked",
+      "public_navigation": false,
+      "survey_evidence": [
+        "data/site-surveys/eng5/2026-12-11/findings.json#F5-D5-1"
+      ]
     },
     {
       "id": "L_F5-RF-EXIT-A-E",
       "name": "RF 東側樓梯旁屋頂門（用途待確認）",
       "floor": 5,
       "node_id": "F5-RF-EXIT-A-E",
-      "category": "entrance"
+      "category": "entrance",
+      "access_status": "prohibited_alarm",
+      "public_navigation": false,
+      "survey_evidence": [
+        "data/site-surveys/eng5/2026-12-11/findings.json#F5-D5-2"
+      ]
     },
     {
       "id": "L_F5-RF-EXIT-B-W",
       "name": "RF B棟屋頂門（用途待確認）",
       "floor": 5,
       "node_id": "F5-RF-EXIT-B-W",
-      "category": "entrance"
+      "category": "entrance",
+      "access_status": "not_reported",
+      "public_navigation": false,
+      "survey_evidence": [
+        "data/site-surveys/eng5/2026-12-11/findings.json#F5-D5-3"
+      ]
     },
     {
       "id": "L_F5-STAIR-A-EAST",
       "name": "RF A棟東側樓梯（候選）",
       "floor": 5,
       "node_id": "F5-STAIR-A-EAST",
-      "category": "stair"
+      "category": "stair",
+      "access_status": "confirmed",
+      "public_navigation": true,
+      "survey_evidence": [
+        "data/site-surveys/eng5/2026-12-11/findings.json#F5-E1"
+      ]
     },
     {
       "id": "L_F5-STAIR-A-WEST",
-      "name": "RF A棟西側樓梯外側平台（入口待確認）",
+      "name": "RF A棟西側樓梯（乙梯，入口位置現勘確認）",
       "floor": 5,
       "node_id": "F5-STAIR-A-WEST",
-      "category": "stair"
+      "category": "stair",
+      "access_status": "confirmed",
+      "public_navigation": true,
+      "survey_evidence": [
+        "data/site-surveys/eng5/2026-12-11/findings.json#F5-E2"
+      ]
     },
     {
       "id": "L_F5-STAIR-B-WEST",
       "name": "RF B棟西側樓梯（候選）",
       "floor": 5,
       "node_id": "F5-STAIR-B-WEST",
-      "category": "stair"
+      "category": "stair",
+      "access_status": "not_reported",
+      "public_navigation": false,
+      "survey_evidence": [
+        "data/site-surveys/eng5/2026-12-11/findings.json#F5-E3"
+      ]
     }
   ]
 }

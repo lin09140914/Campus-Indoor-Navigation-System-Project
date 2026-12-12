@@ -1,6 +1,6 @@
 {
   "building_id": "eng5",
-  "map_version": "2026-12-05-eng5-node-dedup-draft1",
+  "map_version": "2026-12-11-eng5-site-confirmation-draft1",
   "locations": [
     {
       "id": "L_A211",
@@ -217,56 +217,96 @@
       "name": "2F A棟西側對外門（用途待確認）",
       "floor": 2,
       "node_id": "F2-EXIT-A-W",
-      "category": "entrance"
+      "category": "entrance",
+      "access_status": "not_reported",
+      "public_navigation": false,
+      "survey_evidence": [
+        "data/site-surveys/eng5/2026-12-11/findings.json#F2-D2-1"
+      ]
     },
     {
       "id": "L_F2-EXIT-B-E",
       "name": "2F B棟東側對外門（用途待確認）",
       "floor": 2,
       "node_id": "F2-EXIT-B-E",
-      "category": "entrance"
+      "category": "entrance",
+      "access_status": "not_reported",
+      "public_navigation": false,
+      "survey_evidence": [
+        "data/site-surveys/eng5/2026-12-11/findings.json#F2-D2-2"
+      ]
     },
     {
       "id": "L_F2-EXIT-B-S",
       "name": "2F B棟南側對外門（用途待確認）",
       "floor": 2,
       "node_id": "F2-EXIT-B-S",
-      "category": "entrance"
+      "category": "entrance",
+      "access_status": "not_reported",
+      "public_navigation": false,
+      "survey_evidence": [
+        "data/site-surveys/eng5/2026-12-11/findings.json#F2-D2-3"
+      ]
     },
     {
       "id": "L_F2-STAIR-A-EAST",
       "name": "2F A棟東側樓梯（甲梯）",
       "floor": 2,
       "node_id": "F2-STAIR-A-EAST",
-      "category": "stair"
+      "category": "stair",
+      "access_status": "confirmed",
+      "public_navigation": true,
+      "survey_evidence": [
+        "data/site-surveys/eng5/2026-12-11/findings.json#F2-E1"
+      ]
     },
     {
       "id": "L_F2-STAIR-A-WEST",
-      "name": "2F A棟西側樓梯外側平台（乙梯，入口待確認）",
+      "name": "2F A棟西側樓梯（乙梯，入口位置現勘確認）",
       "floor": 2,
       "node_id": "F2-STAIR-A-WEST",
-      "category": "stair"
+      "category": "stair",
+      "access_status": "confirmed",
+      "public_navigation": true,
+      "survey_evidence": [
+        "data/site-surveys/eng5/2026-12-11/findings.json#F2-E2"
+      ]
     },
     {
       "id": "L_F2-STAIR-B-WEST",
       "name": "2F B棟西側樓梯（丙梯）",
       "floor": 2,
       "node_id": "F2-STAIR-B-WEST",
-      "category": "stair"
+      "category": "stair",
+      "access_status": "confirmed",
+      "public_navigation": true,
+      "survey_evidence": [
+        "data/site-surveys/eng5/2026-12-11/findings.json#F2-E3"
+      ]
     },
     {
       "id": "L_F2-ELEV-A-EAST",
       "name": "2F A棟東側電梯",
       "floor": 2,
       "node_id": "F2-ELEV-A-EAST",
-      "category": "elev"
+      "category": "elev",
+      "access_status": "confirmed",
+      "public_navigation": true,
+      "survey_evidence": [
+        "data/site-surveys/eng5/2026-12-11/findings.json#F2-E4"
+      ]
     },
     {
       "id": "L_F2-ELEV-A-WEST",
-      "name": "2F A棟西側電梯",
+      "name": "2F A棟西側貨梯（一般乘客權限待確認）",
       "floor": 2,
       "node_id": "F2-ELEV-A-WEST",
-      "category": "elev"
+      "category": "elev",
+      "access_status": "conditional",
+      "public_navigation": false,
+      "survey_evidence": [
+        "data/site-surveys/eng5/2026-12-11/findings.json#F2-E5"
+      ]
     }
   ]
 }

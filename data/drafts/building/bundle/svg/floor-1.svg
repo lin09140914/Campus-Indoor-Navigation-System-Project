@@ -7,14 +7,14 @@
   width="1122.6667"
   height="793.62665"
   viewBox="0 0 1122.6667 793.62665"
-  data-building-id="eng5"
+  data-building-id="eng5" data-site-survey="data/site-surveys/eng5/2026-12-11/findings.json"
   data-floor="1"
-  data-map-version="2026-12-05-eng5-building-integration-draft1"
+  data-map-version="2026-12-11-eng5-building-site-draft1"
   data-coordinate-status="origin-defined-scale-pending"
   aria-labelledby="floor-1-title floor-1-description"
   data-origin-reference="ENG5_ORIGIN_F1_VIEWBOX_TOP_LEFT">
   <title id="floor-1-title">工程五館 1F：分類後平面圖草稿</title>
-  <desc id="floor-1-description">原圖座標未換算公尺。分層圖面與本層樓梯／電梯候選接點同步；建築 ID、實際尺寸、設施進出動線及跨層同座關係待確認。</desc>
+  <desc id="floor-1-description">世界原點、比例與高度維持草稿設定；通行與同座狀態依金昊現勘紀錄，限時／上鎖／非一般通行區不得視為全天開放。</desc>
   <metadata id="floor-1-metadata">{"status":"draft","building_id_status":"provisional","coordinate_space":"svg-viewBox","calibration_status":"unmeasured","source_commit":"392b0d4","source_layer":"Clean_Floorplan","source_sha256":"b63594505390f315afedf742ac6c1271f852be1e77f7fcb71f77a490339d97ce","notes":["保留原圖空間布局與門口缺口，不使用遮色塊製造門口。","Native text replaces outlined labels; geometry is not a site measurement."],"geometry_status":"closed-wall-outlines-draft","wall_width_status":"original-graphic-line-width-not-measured","schema_reference":{"version":"V1.1","git_commit":"89a6ae3fdbabdfc38f989d07330c1d40a63ad304","path":"docs/interfaces/schemas/Data_Specification.md"},"facility_graph_status":"floor-only-candidate-access-points","cross_floor_status":"same-shaft-unconfirmed-no-cross-floor-edges","coordinate_reference":{"reference_id":"ENG5_ORIGIN_F1_VIEWBOX_TOP_LEFT","status":"origin_defined_scale_pending","registry_path":"data/drafts/eng5-coordinate-reference.json","definition_path":"docs/maps/eng5-coordinate-reference.md"},"draft_transform":{"origin_u_svg":0,"origin_v_svg":0,"rotation_deg":0,"unit":"svg-unit"}}</metadata>
   <!--01 走廊地板-->
   <g id="corridors" inkscape:groupmode="layer" inkscape:label="01 走廊地板" fill="#fff7e7" stroke="none">
@@ -46,7 +46,7 @@
       <title>A121 掃描式電子顯微鏡室（二）</title>
       <polygon id="room-A121-floor" points="269.68,141.54667 323.6,141.54667 323.6,177.14667 269.68,177.14667" />
     </g>
-    <g id="room-TEMP-A119-N" data-room-id="TEMP-A119-N" data-label="A119" data-geometry-status="traced-not-measured" data-id-status="provisional">
+    <g id="room-TEMP-A119-N" data-room-id="TEMP-A119-N" data-label="A119" data-geometry-status="traced-not-measured" data-id-status="provisional" data-site-status="confirmed" data-survey-ref="F1-R1" data-site-note="同圖面；保留與南側 A119 不同的空間 ID。">
       <title>A119 北側（房號待確認）</title>
       <polygon id="room-TEMP-A119-N-floor" points="346.24,124.18667 385.44,124.18667 385.44,177.14667 346.24,177.14667" />
     </g>
@@ -82,7 +82,7 @@
       <title>A101 檔案室</title>
       <polygon id="room-A101-floor" points="772.24,151.62667 810.48,151.62667 810.48,177.14667 772.24,177.14667" />
     </g>
-    <g id="room-A124" data-room-id="A124" data-label="A124" data-geometry-status="traced-not-measured">
+    <g id="room-A124" data-room-id="A124" data-label="A124" data-geometry-status="traced-not-measured" data-site-status="conditional" data-survey-ref="F1-R6" data-site-note="同一間、兩個入口；A124-1 的門上鎖，保留 A124 北門。">
       <title>A124（與 A124-1 的分區待確認）</title>
       <polygon id="room-A124-floor" points="110.64,228.18667 150.4,228.18667 150.4,308.66667 110.64,308.66667" />
     </g>
@@ -90,11 +90,11 @@
       <title>A122 熱分析儀室</title>
       <polygon id="room-A122-floor" points="150.4,228.18667 190.16,228.18667 190.16,268.42667 150.4,268.42667" />
     </g>
-    <g id="room-A120" data-room-id="A120" data-label="A120" data-geometry-status="traced-not-measured">
+    <g id="room-A120" data-room-id="A120" data-label="A120" data-geometry-status="traced-not-measured" data-site-status="confirmed" data-survey-ref="F1-R3" data-site-note="須經 A120 才能進 A119，同圖面。">
       <title>A120 材料所辦公室</title>
       <polygon id="room-A120-floor" points="190.16,228.18667 229.92,228.18667 229.92,268.42667 190.16,268.42667" />
     </g>
-    <g id="room-TEMP-A119-S" data-room-id="TEMP-A119-S" data-label="A119" data-geometry-status="traced-not-measured" data-id-status="provisional">
+    <g id="room-TEMP-A119-S" data-room-id="TEMP-A119-S" data-label="A119" data-geometry-status="traced-not-measured" data-id-status="provisional" data-site-status="confirmed_with_inference" data-survey-ref="F1-R2" data-site-note="外面看不到 A119 門牌（A120 之後直接 A118）；回報者推定只能經 A120 進入，不能視為已進入確認。">
       <title>A119 南側（房號待確認）</title>
       <polygon id="room-TEMP-A119-S-floor" points="229.92,228.18667 269.68,228.18667 269.68,268.42667 229.92,268.42667" />
     </g>
@@ -106,7 +106,7 @@
       <title>A116 穿透式電子顯微鏡室（二）</title>
       <polygon id="room-A116-floor" points="307.92,228.18667 346.24,228.18667 346.24,308.66667 307.92,308.66667" />
     </g>
-    <g id="room-TEMP-A114-W" data-room-id="TEMP-A114-W" data-label="A114" data-geometry-status="traced-not-measured" data-id-status="provisional">
+    <g id="room-TEMP-A114-W" data-room-id="TEMP-A114-W" data-label="A114" data-geometry-status="traced-not-measured" data-id-status="provisional" data-site-status="confirmed" data-survey-ref="F1-R4" data-site-note="同圖面；保留獨立空間 ID。">
       <title>A114 西側（房號待確認）</title>
       <polygon id="room-TEMP-A114-W-floor" points="346.24,228.18667 385.44,228.18667 385.44,281.14667 346.24,281.14667" />
     </g>
@@ -114,7 +114,7 @@
       <title>A112</title>
       <polygon id="room-A112-floor" points="385.44,228.18667 424.72,228.18667 424.72,268.42667 385.44,268.42667" />
     </g>
-    <g id="room-TEMP-A114-E" data-room-id="TEMP-A114-E" data-label="A114" data-geometry-status="traced-not-measured" data-id-status="provisional">
+    <g id="room-TEMP-A114-E" data-room-id="TEMP-A114-E" data-label="A114" data-geometry-status="traced-not-measured" data-id-status="provisional" data-site-status="confirmed" data-survey-ref="F1-R5" data-site-note="同圖面；保留獨立空間 ID。">
       <title>A114 東側（房號待確認）</title>
       <polygon id="room-TEMP-A114-E-floor" points="424.72,228.18667 471.84,228.18667 471.84,308.66667 424.72,308.66667" />
     </g>
@@ -154,7 +154,7 @@
       <title>B105 資訊電機學院</title>
       <polygon id="room-B105-floor" points="905.68,489.22667 994,489.22667 994,540.26667 905.68,540.26667" />
     </g>
-    <g id="room-B103" data-room-id="B103" data-label="B103" data-geometry-status="traced-not-measured">
+    <g id="room-B103" data-room-id="B103" data-label="B103" data-geometry-status="traced-not-measured" data-site-status="non_public" data-survey-ref="F1-R7" data-site-note="同圖面、須經 B105；教職員室，未進入。">
       <title>B103（經 B105 進入）</title>
       <polygon id="room-B103-floor" points="994,489.22667 1038.24,489.22667 1038.24,540.26667 994,540.26667" />
     </g>
@@ -464,7 +464,7 @@
   </g>
   <!--04 樓梯-->
   <g id="stairs" inkscape:groupmode="layer" inkscape:label="04 樓梯" fill="none" stroke="#536776" stroke-width="0.5" stroke-linecap="round" stroke-linejoin="round">
-    <g id="stair-STAIR-A" data-connector-id="STAIR-A" data-id-status="provisional" data-node-id="F1-STAIR-A-EAST" data-connector-status="cross-floor-unconfirmed">
+    <g id="stair-STAIR-A" data-connector-id="STAIR-A" data-id-status="provisional" data-node-id="F1-STAIR-A-EAST" data-connector-status="same-shaft-site-confirmed" data-site-status="confirmed" data-survey-ref="F1-E1" data-site-note="位置同圖面，各層同一座。" data-public-navigation="true">
       <rect id="stair-STAIR-A-floor" x="819.36" y="271.86667" width="47.04" height="50.48" fill="#eef2f5" stroke="none" />
       <path id="stair-STAIR-A-detail-001" d="M 842.88,273.307 L 842.88,308.667" data-source-id="path375-7" />
       <path id="stair-STAIR-A-detail-002" d="M 842.88,278.107 L 860.64,278.107" data-source-id="path377-1" />
@@ -491,7 +491,7 @@
       <path id="stair-STAIR-A-detail-023" d="M 842.88,308.187 L 860.64,308.187" data-source-id="path401-2" />
       <title id="title-F1-STAIR-A-EAST">1F A棟東側樓梯（甲梯）：依 1F 圖面建立的本層候選接點；實際平台進出動線、使用權限及跨層同座關係待確認，未建立跨層邊。</title>
     </g>
-    <g id="stair-STAIR-B" data-connector-id="STAIR-B" data-id-status="provisional" data-node-id="F1-STAIR-A-WEST" data-connector-status="cross-floor-unconfirmed">
+    <g id="stair-STAIR-B" data-connector-id="STAIR-B" data-id-status="provisional" data-node-id="F1-STAIR-A-WEST" data-connector-status="same-shaft-site-confirmed" data-site-status="confirmed" data-survey-ref="F1-E2" data-site-note="位置同圖面，各層同一座，入口各層同位置。" data-public-navigation="true">
       <rect id="stair-STAIR-B-floor" x="36.08" y="251.70667" width="35.28" height="60.96" fill="#eef2f5" stroke="none" />
       <path id="stair-STAIR-B-detail-001" d="M 71.36,251.707 L 36.08,251.707" data-source-id="path584-8" />
       <path id="stair-STAIR-B-detail-002" d="M 71.36,268.107 L 53.68,268.107 L 53.68,296.267 L 71.36,296.267" data-source-id="path585-1" />
@@ -560,7 +560,7 @@
       <title id="title-F1-STAIR-A-WEST">1F A棟西側樓梯外側平台（乙梯，入口待確認）：依 1F 圖面建立的本層候選接點；實際平台進出動線、使用權限及跨層同座關係待確認，未建立跨層邊。 原圖缺少明確進出口，僅接至外側平台，保留原牆體。</title>
       <rect id="stair-STAIR-B-landing" x="71.36" y="251.70667" width="39.28" height="60.96" fill="none" stroke="none" data-role="candidate-landing-access-unconfirmed" />
     </g>
-    <g id="stair-STAIR-C" data-connector-id="STAIR-C" data-id-status="provisional" data-node-id="F1-STAIR-B-WEST" data-connector-status="cross-floor-unconfirmed">
+    <g id="stair-STAIR-C" data-connector-id="STAIR-C" data-id-status="provisional" data-node-id="F1-STAIR-B-WEST" data-connector-status="same-shaft-site-confirmed" data-site-status="confirmed" data-survey-ref="F1-E3" data-site-note="位置同圖面，1F～3F 同座（12/4）。" data-public-navigation="true">
       <rect id="stair-STAIR-C-floor" x="819.36" y="492.02667" width="47.04" height="48.24" fill="#eef2f5" stroke="none" />
       <path id="stair-STAIR-C-detail-001" d="M 839.84,540.267 L 842.88,540.267" data-source-id="path335-5" />
       <path id="stair-STAIR-C-detail-002" d="M 860.64,540.267 L 866.4,540.267" data-source-id="path336-2" />
@@ -579,7 +579,7 @@
       <path id="stair-STAIR-C-detail-015" d="M 825.2,540.267 L 825.2,492.027 L 860.64,492.027 L 860.64,505.627" data-source-id="path362-1" />
       <title id="title-F1-STAIR-B-WEST">1F B棟西側樓梯（丙梯）：依 1F 圖面建立的本層候選接點；實際平台進出動線、使用權限及跨層同座關係待確認，未建立跨層邊。</title>
     </g>
-    <g id="stair-STAIR-WEST-ANNEX" data-connector-id="STAIR-WEST-ANNEX" data-id-status="provisional" data-node-id="F1-STAIR-WEST-ANNEX" data-connector-status="cross-floor-unconfirmed">
+    <g id="stair-STAIR-WEST-ANNEX" data-connector-id="STAIR-WEST-ANNEX" data-id-status="provisional" data-node-id="F1-STAIR-WEST-ANNEX" data-connector-status="site-access-restricted" data-site-status="locked" data-survey-ref="F1-S1" data-site-note="戶外樓梯，門打不開、無法出去（12/4）。" data-public-navigation="false">
       <rect id="stair-STAIR-WEST-ANNEX-floor" x="110.64" y="326.74667" width="58.88" height="40.8" fill="#eef2f5" stroke="none" />
       <path id="stair-STAIR-WEST-ANNEX-detail-001" d="M 112.72,344.507 L 148.08,344.507" data-source-id="path540-4" />
       <path id="stair-STAIR-WEST-ANNEX-detail-002" d="M 110.64,326.747 L 169.52,326.747" data-source-id="path541-8" />
@@ -611,7 +611,7 @@
   </g>
   <!--05 電梯-->
   <g id="elevators" inkscape:groupmode="layer" inkscape:label="05 電梯" fill="none" stroke="#466970" stroke-width="0.5" stroke-linecap="round" stroke-linejoin="round">
-    <g id="elevator-ELEV-A" data-connector-id="ELEV-A" data-id-status="provisional" data-node-id="F1-ELEV-A-EAST" data-connector-status="cross-floor-unconfirmed">
+    <g id="elevator-ELEV-A" data-connector-id="ELEV-A" data-id-status="provisional" data-node-id="F1-ELEV-A-EAST" data-connector-status="same-shaft-site-confirmed" data-site-status="confirmed" data-survey-ref="F1-E4" data-site-note="停靠 1～4F，無 B、不到 RF。" data-public-navigation="true">
       <rect id="elevator-ELEV-A-floor" x="829" y="228.18667" width="33.48" height="29.44" fill="#ebf3f4" stroke="none" />
       <path id="elevator-ELEV-A-detail-001" d="M 860.64,228.187 L 860.64,235.707" data-source-id="path443-3" />
       <path id="elevator-ELEV-A-detail-002" d="M 858.64,237.627 L 859.36,237.467 L 860,237.067 L 860.4,236.427 L 860.56,235.707" data-source-id="path444-9" />
@@ -627,7 +627,7 @@
       <path id="elevator-ELEV-A-detail-014" d="M 831.6,255.147 L 831.6,230.587" data-source-id="path460-6" />
       <title id="title-F1-ELEV-A-EAST">1F A棟東側電梯：依 1F 圖面建立的本層候選接點；實際平台進出動線、使用權限及跨層同座關係待確認，未建立跨層邊。</title>
     </g>
-    <g id="elevator-ELEV-B" data-connector-id="ELEV-B" data-id-status="provisional" data-node-id="F1-ELEV-A-WEST" data-connector-status="cross-floor-unconfirmed">
+    <g id="elevator-ELEV-B" data-connector-id="ELEV-B" data-id-status="provisional" data-node-id="F1-ELEV-A-WEST" data-connector-status="public-access-unconfirmed" data-site-status="conditional" data-survey-ref="F1-E5" data-site-note="停靠 B、1～4F，不到 RF；標示貨梯，一般人能否搭乘待確認。B1 無圖資，不新增地下層節點。" data-public-navigation="false">
       <rect id="elevator-ELEV-B-floor" x="36.08" y="222.26667" width="35.28" height="29.44" fill="#ebf3f4" stroke="none" />
       <path id="elevator-ELEV-B-detail-001" d="M 36.08,222.267 L 71.36,222.267 L 71.36,229.867" data-source-id="path534-6" />
       <path id="elevator-ELEV-B-detail-002" d="M 71.36,244.107 L 71.2,243.387 L 70.8,242.747 L 70.16,242.347 L 69.44,242.187" data-source-id="path536-2" />
@@ -644,7 +644,7 @@
   </g>
   <!--06 門扇與開門方向（不屬於牆體）-->
   <g id="doors" inkscape:groupmode="layer" inkscape:label="06 門扇與開門方向（不屬於牆體）" fill="none" stroke="#a56b25" stroke-width="0.5" stroke-linecap="round" stroke-linejoin="round">
-    <g id="door-F1-001" data-opening-axis="0" data-opening-fixed="177.14684" data-opening-min="926.32" data-opening-max="944">
+    <g id="door-F1-001" data-opening-axis="0" data-opening-fixed="177.14684" data-opening-min="926.32" data-opening-max="944" data-site-status="not_reported" data-survey-ref="F1-D1-4" data-site-note="未回報。">
       <path id="door-F1-001-swing-001" d="M 935.12,177.147 L 935.04,175.787 C 934.416,171.98 931.487,169.051 927.68,168.427 L 926.32,168.347" data-source-id="path431-8" data-role="swing" />
       <path id="door-F1-001-leaf-001" d="M 926.32,177.147 L 926.32,168.267" data-source-id="path433-6" data-role="leaf" />
       <path id="door-F1-001-swing-002" d="M 944,168.347 L 942.64,168.427 C 938.833,169.051 935.904,171.98 935.28,175.787 L 935.2,177.147" data-source-id="path432-2" data-role="swing" />
@@ -666,7 +666,7 @@
       <path id="door-F1-004-swing-001" d="M 914.48,418.827 L 914.4,417.467 C 913.776,413.66 910.847,410.731 907.04,410.107 L 905.68,410.027" data-source-id="path462-2" data-role="swing" />
       <path id="door-F1-004-leaf-001" d="M 905.68,418.827 L 914.56,418.827" data-source-id="path461-4" data-role="leaf" />
     </g>
-    <g id="door-F1-005" data-opening-axis="1" data-opening-fixed="905.68" data-opening-min="391.30667" data-opening-max="400.107">
+    <g id="door-F1-005" data-opening-axis="1" data-opening-fixed="905.68" data-opening-min="391.30667" data-opening-max="400.107" data-site-status="not_reported" data-survey-ref="F1-D1-5" data-site-note="未回報。">
       <path id="door-F1-005-swing-001" d="M 905.68,400.107 L 907.04,400.027 C 910.847,399.403 913.776,396.473 914.4,392.667 L 914.48,391.307" data-source-id="path466-6" data-role="swing" />
       <path id="door-F1-005-leaf-001" d="M 905.68,391.307 L 914.56,391.307" data-source-id="path465-2" data-role="leaf" />
     </g>
@@ -678,19 +678,19 @@
       <path id="door-F1-007-swing-001" d="M 810.48,454.987 L 809.12,455.067 C 805.313,455.691 802.384,458.62 801.76,462.427 L 801.68,463.787" data-source-id="path472-3" data-role="swing" />
       <path id="door-F1-007-leaf-001" d="M 810.48,463.787 L 801.68,463.787" data-source-id="path471-9" data-role="leaf" />
     </g>
-    <g id="door-F1-008" data-opening-axis="0" data-opening-fixed="164.34683" data-opening-min="82.16" data-opening-max="99.84">
+    <g id="door-F1-008" data-opening-axis="0" data-opening-fixed="164.34683" data-opening-min="82.16" data-opening-max="99.84" data-site-status="conditional" data-survey-ref="F1-D1-2" data-site-note="白天可開啟，位於夜間禁止進出區；未提供精確時段。">
       <path id="door-F1-008-swing-001" d="M 90.96,164.347 L 90.88,162.987 C 90.256,159.18 87.3267,156.251 83.52,155.627 L 82.16,155.547" data-source-id="path577-2" data-role="swing" />
       <path id="door-F1-008-leaf-001" d="M 82.16,164.347 L 82.16,155.547" data-source-id="path579-2" data-role="leaf" />
       <path id="door-F1-008-swing-002" d="M 99.84,155.547 L 98.48,155.627 C 94.6733,156.251 91.744,159.18 91.12,162.987 L 91.04,164.347" data-source-id="path578-2" data-role="swing" />
       <path id="door-F1-008-leaf-002" d="M 99.84,164.347 L 99.84,155.547" data-source-id="path576-1" data-role="leaf" />
     </g>
-    <g id="door-F1-009" data-opening-axis="1" data-opening-fixed="49.76" data-opening-min="194.82667" data-opening-max="212.42667">
+    <g id="door-F1-009" data-opening-axis="1" data-opening-fixed="49.76" data-opening-min="194.82667" data-opening-max="212.42667" data-site-status="locked" data-survey-ref="F1-D1-1" data-site-note="關閉上鎖，位於夜間禁止進出區。">
       <path id="door-F1-009-swing-001" d="M 49.76,203.627 L 48.4,203.707 C 44.5933,204.331 41.664,207.26 41.04,211.067 L 40.96,212.427" data-source-id="path581-5" data-role="swing" />
       <path id="door-F1-009-leaf-001" d="M 49.76,212.427 L 40.96,212.427" data-source-id="path583-8" data-role="leaf" />
       <path id="door-F1-009-swing-002" d="M 40.96,194.827 L 41.04,196.187 C 41.664,199.993 44.5933,202.923 48.4,203.547 L 49.76,203.627" data-source-id="path582-1" data-role="swing" />
       <path id="door-F1-009-leaf-002" d="M 49.76,194.827 L 40.96,194.827" data-source-id="path580-0" data-role="leaf" />
     </g>
-    <g id="door-F1-010" data-opening-axis="0" data-opening-fixed="321.38684" data-opening-min="82.16" data-opening-max="99.84">
+    <g id="door-F1-010" data-opening-axis="0" data-opening-fixed="321.38684" data-opening-min="82.16" data-opening-max="99.84" data-site-status="locked" data-survey-ref="F1-D1-3" data-site-note="關閉上鎖，位於夜間禁止進出區。">
       <path id="door-F1-010-swing-001" d="M 82.16,330.187 L 83.52,330.107 C 87.3267,329.483 90.256,326.553 90.88,322.747 L 90.96,321.387" data-source-id="path588-5" data-role="swing" />
       <path id="door-F1-010-leaf-001" d="M 82.16,321.387 L 82.16,330.267" data-source-id="path590-0" data-role="leaf" />
       <path id="door-F1-010-swing-002" d="M 91.04,321.387 L 91.12,322.747 C 91.744,326.553 94.6733,329.483 98.48,330.107 L 99.84,330.187" data-source-id="path589-5" data-role="swing" />
@@ -700,7 +700,7 @@
       <path id="door-F1-011-swing-001" d="M 122.08,320.747 L 122,319.147 C 121.024,313.885 117.501,310.363 112.24,309.387 L 110.64,309.307" data-source-id="path592-2" data-role="swing" />
       <path id="door-F1-011-leaf-001" d="M 110.64,320.747 L 122.16,320.747" data-source-id="path591-1" data-role="leaf" />
     </g>
-    <g id="door-F1-012" data-opening-axis="1" data-opening-fixed="118.48" data-opening-min="193.78667" data-opening-max="211.46667">
+    <g id="door-F1-012" data-opening-axis="1" data-opening-fixed="118.48" data-opening-min="193.78667" data-opening-max="211.46667" data-site-status="conditional" data-survey-ref="F1-G2" data-site-note="G2 以西為夜間禁止進出區；標示未寫夜間時段，不推定精確時間。">
       <path id="door-F1-012-swing-001" d="M 127.28,211.467 L 127.2,210.107 C 126.576,206.3 123.647,203.371 119.84,202.747 L 118.48,202.667" data-source-id="path594-8" data-role="swing" />
       <path id="door-F1-012-leaf-001" d="M 118.48,211.467 L 127.36,211.467" data-source-id="path596-2" data-role="leaf" />
       <path id="door-F1-012-swing-002" d="M 118.48,202.587 L 119.84,202.507 C 123.647,201.883 126.576,198.953 127.2,195.147 L 127.28,193.787" data-source-id="path595-7" data-role="swing" />
@@ -774,7 +774,7 @@
       <path id="door-F1-027-swing-001" d="M 614.16,257.147 L 612.8,257.227 C 608.993,257.851 606.064,260.78 605.44,264.587 L 605.36,265.947" data-source-id="path715-3" data-role="swing" />
       <path id="door-F1-027-leaf-001" d="M 614.16,265.947 L 605.36,265.947" data-source-id="path714-6" data-role="leaf" />
     </g>
-    <g id="door-F1-028" data-opening-axis="1" data-opening-fixed="507.68" data-opening-min="193.78667" data-opening-max="211.46667">
+    <g id="door-F1-028" data-opening-axis="1" data-opening-fixed="507.68" data-opening-min="193.78667" data-opening-max="211.46667" data-site-status="conditional" data-survey-ref="F1-G1" data-site-note="G1～G2 之間 08:00～17:00 開放，其他時段管制；有實體閘門及標示，未上鎖。">
       <path id="door-F1-028-swing-001" d="M 507.68,202.667 L 506.32,202.747 C 502.513,203.371 499.584,206.3 498.96,210.107 L 498.88,211.467" data-source-id="path718-0" data-role="swing" />
       <path id="door-F1-028-leaf-001" d="M 507.68,211.467 L 498.88,211.467" data-source-id="path720-2" data-role="leaf" />
       <path id="door-F1-028-swing-002" d="M 498.88,193.787 L 498.96,195.147 C 499.584,198.953 502.513,201.883 506.32,202.507 L 507.68,202.587" data-source-id="path719-6" data-role="swing" />
@@ -962,7 +962,7 @@
       <path id="door-B102-main-swing-001" d="M 1044.64,577.547 L 1046,577.467 C 1049.81,576.843 1052.74,573.913 1053.36,570.107 L 1053.44,568.747" data-source-id="path807-3" data-role="swing" />
       <path id="door-B102-main-leaf-001" d="M 1044.64,568.747 L 1044.64,577.547" data-source-id="path808-7" data-role="leaf" />
     </g>
-    <g id="door-F1-070" data-opening-axis="0" data-opening-fixed="646.26684" data-opening-min="869.84" data-opening-max="887.52">
+    <g id="door-F1-070" data-opening-axis="0" data-opening-fixed="646.26684" data-opening-min="869.84" data-opening-max="887.52" data-site-status="not_reported" data-survey-ref="F1-D1-7" data-site-note="未回報。">
       <path id="door-F1-070-swing-001" d="M 878.72,646.267 L 878.8,647.627 C 879.424,651.433 882.353,654.363 886.16,654.987 L 887.52,655.067" data-source-id="path813-4" data-role="swing" />
       <path id="door-F1-070-leaf-001" d="M 887.52,646.267 L 887.52,655.147" data-source-id="path812-0" data-role="leaf" />
       <path id="door-F1-070-swing-002" d="M 869.84,655.067 L 871.2,654.987 C 875.007,654.363 877.936,651.433 878.56,647.627 L 878.64,646.267" data-source-id="path815-8" data-role="swing" />
@@ -1017,7 +1017,7 @@
     <g id="door-detail-path809-1">
       <path id="door-reference-001" d="M 1082.4,545.707 L 1091.2,545.707" data-source-id="path809-1" data-role="leaf" />
     </g>
-    <g id="door-detail-path810-3" data-opening-axis="1" data-opening-fixed="1082.4" data-opening-min="545.70667" data-opening-max="563.30667">
+    <g id="door-detail-path810-3" data-opening-axis="1" data-opening-fixed="1082.4" data-opening-min="545.70667" data-opening-max="563.30667" data-site-status="not_reported" data-survey-ref="F1-D1-6" data-site-note="未回報。">
       <path id="door-reference-002" d="M 1091.2,563.307 L 1091.12,561.947 C 1090.5,558.14 1087.57,555.211 1083.76,554.587 L 1082.4,554.507 L 1083.76,554.427 C 1087.57,553.803 1090.5,550.873 1091.12,547.067 L 1091.2,545.707" data-source-id="path810-3" data-role="swing" />
     </g>
     <g id="door-detail-path811-3">
@@ -1125,7 +1125,7 @@
     <circle id="anchor-A123-door" data-node-id="A123#door" cx="254.6" cy="177.14684" r="0.8" />
     <circle id="anchor-A121" data-node-id="A121" cx="295" cy="160" r="0.8" />
     <circle id="anchor-A121-door" data-node-id="A121#door" cx="284.76" cy="177.14684" r="0.8" />
-    <circle id="anchor-TEMP-A119-N" data-node-id="TEMP-A119-N" cx="364.5" cy="150" r="0.8" />
+    <circle id="anchor-TEMP-A119-N" data-node-id="TEMP-A119-N" cx="364.5" cy="150" r="0.8" data-access-status="confirmed" data-public-navigation="true" />
     <circle id="anchor-TEMP-A119-N-door" data-node-id="TEMP-A119-N#door" cx="378.96" cy="177.14684" r="0.8" />
     <circle id="anchor-A117" data-node-id="A117" cx="405" cy="135" r="0.8" />
     <circle id="anchor-A117-door" data-node-id="A117#door" cx="392" cy="177.14684" r="0.8" />
@@ -1143,23 +1143,23 @@
     <circle id="anchor-A109-door" data-node-id="A109#door" cx="697.92" cy="170.42683" r="0.8" />
     <circle id="anchor-A101" data-node-id="A101" cx="790" cy="164" r="0.8" />
     <circle id="anchor-A101-door" data-node-id="A101#door" cx="771.92" cy="170.42683" r="0.8" />
-    <circle id="anchor-A124" data-node-id="A124" cx="131" cy="255" r="0.8" />
+    <circle id="anchor-A124" data-node-id="A124" cx="131" cy="255" r="0.8" data-access-status="conditional" data-public-navigation="true" />
     <circle id="anchor-A124-door" data-node-id="A124#door" cx="128.84" cy="228.18684" r="0.8" />
     <circle id="anchor-A122" data-node-id="A122" cx="170" cy="245" r="0.8" />
     <circle id="anchor-A122-door" data-node-id="A122#door" cx="156.96" cy="228.18684" r="0.8" />
-    <circle id="anchor-A120" data-node-id="A120" cx="209" cy="245" r="0.8" />
+    <circle id="anchor-A120" data-node-id="A120" cx="209" cy="245" r="0.8" data-access-status="confirmed" data-public-navigation="true" />
     <circle id="anchor-A120-door" data-node-id="A120#door" cx="203" cy="228.18684" r="0.8" />
-    <circle id="anchor-TEMP-A119-S" data-node-id="TEMP-A119-S" cx="248.5" cy="245" r="0.8" />
-    <circle id="anchor-TEMP-A119-S-door" data-node-id="TEMP-A119-S#door" cx="229.92" cy="234.66683" r="0.8" />
+    <circle id="anchor-TEMP-A119-S" data-node-id="TEMP-A119-S" cx="248.5" cy="245" r="0.8" data-access-status="confirmed_with_inference" data-public-navigation="false" />
+    <circle id="anchor-TEMP-A119-S-door" data-node-id="TEMP-A119-S#door" cx="229.92" cy="234.66683" r="0.8" data-access-status="confirmed_with_inference" data-public-navigation="false" />
     <circle id="anchor-A118" data-node-id="A118" cx="288" cy="245" r="0.8" />
     <circle id="anchor-A118-door" data-node-id="A118#door" cx="301.36" cy="228.18684" r="0.8" />
     <circle id="anchor-A116" data-node-id="A116" cx="327" cy="265" r="0.8" />
     <circle id="anchor-A116-door" data-node-id="A116#door" cx="314.48" cy="228.18684" r="0.8" />
-    <circle id="anchor-TEMP-A114-W" data-node-id="TEMP-A114-W" cx="365" cy="252.5" r="0.8" />
+    <circle id="anchor-TEMP-A114-W" data-node-id="TEMP-A114-W" cx="365" cy="252.5" r="0.8" data-access-status="confirmed" data-public-navigation="true" />
     <circle id="anchor-TEMP-A114-W-door" data-node-id="TEMP-A114-W#door" cx="356.4" cy="228.18684" r="0.8" />
     <circle id="anchor-A112" data-node-id="A112" cx="404.5" cy="246.5" r="0.8" />
     <circle id="anchor-A112-door" data-node-id="A112#door" cx="396.12" cy="228.18684" r="0.8" />
-    <circle id="anchor-TEMP-A114-E" data-node-id="TEMP-A114-E" cx="447" cy="265" r="0.8" />
+    <circle id="anchor-TEMP-A114-E" data-node-id="TEMP-A114-E" cx="447" cy="265" r="0.8" data-access-status="confirmed" data-public-navigation="true" />
     <circle id="anchor-TEMP-A114-E-door" data-node-id="TEMP-A114-E#door" cx="440.92" cy="228.18684" r="0.8" />
     <circle id="anchor-A108" data-node-id="A108" cx="485" cy="265" r="0.8" />
     <circle id="anchor-A108-door" data-node-id="A108#door" cx="482.44" cy="228.18684" r="0.8" />
@@ -1179,8 +1179,8 @@
     <circle id="anchor-B107-door" data-node-id="B107#door" cx="783.04" cy="540.26684" r="0.8" />
     <circle id="anchor-B105" data-node-id="B105" cx="950" cy="512.5" r="0.8" />
     <circle id="anchor-B105-door" data-node-id="B105#door" cx="916.56" cy="540.26684" r="0.8" />
-    <circle id="anchor-B103" data-node-id="B103" cx="1015" cy="512.5" r="0.8" />
-    <circle id="anchor-B103-door" data-node-id="B103#door" cx="994" cy="526.50683" r="0.8" />
+    <circle id="anchor-B103" data-node-id="B103" cx="1015" cy="512.5" r="0.8" data-access-status="non_public" data-public-navigation="false" />
+    <circle id="anchor-B103-door" data-node-id="B103#door" cx="994" cy="526.50683" r="0.8" data-access-status="non_public" data-public-navigation="false" />
     <circle id="anchor-B101" data-node-id="B101" cx="1060" cy="512.5" r="0.8" />
     <circle id="anchor-B101-door" data-node-id="B101#door" cx="1070.8" cy="540.26684" r="0.8" />
     <circle id="anchor-B116" data-node-id="B116" cx="654" cy="593.5" r="0.8" />
@@ -1199,19 +1199,19 @@
     <circle id="anchor-B104-door" data-node-id="B104#door" cx="1004.88" cy="568.74683" r="0.8" />
     <circle id="anchor-B102" data-node-id="B102" cx="1060" cy="593.5" r="0.8" />
     <circle id="anchor-B102-door" data-node-id="B102#door" cx="1049.04" cy="568.74683" r="0.8" />
-    <circle id="anchor-ENTRANCE-A-W" data-node-id="ENTRANCE-A-W" cx="49.76" cy="203.62667" r="0.8" />
-    <circle id="anchor-ENTRANCE-A-NW" data-node-id="ENTRANCE-A-NW" cx="91" cy="164.34683" r="0.8" />
-    <circle id="anchor-ENTRANCE-A-SW" data-node-id="ENTRANCE-A-SW" cx="91" cy="321.38684" r="0.8" />
-    <circle id="anchor-ENTRANCE-A-N" data-node-id="ENTRANCE-A-N" cx="935.16" cy="177.14684" r="0.8" />
-    <circle id="anchor-ENTRANCE-LINK-E" data-node-id="ENTRANCE-LINK-E" cx="905.68" cy="395.70684" r="0.8" />
-    <circle id="anchor-ENTRANCE-B-E" data-node-id="ENTRANCE-B-E" cx="1082.4" cy="554.50667" r="0.8" />
-    <circle id="anchor-ENTRANCE-B-S" data-node-id="ENTRANCE-B-S" cx="878.68" cy="646.26684" r="0.8" />
-    <circle id="anchor-F1-STAIR-A-EAST" data-node-id="F1-STAIR-A-EAST" cx="842" cy="280" r="0.8" />
-    <circle id="anchor-F1-STAIR-A-WEST" data-node-id="F1-STAIR-A-WEST" cx="90" cy="282" r="0.8" />
-    <circle id="anchor-F1-STAIR-B-WEST" data-node-id="F1-STAIR-B-WEST" cx="833" cy="532" r="0.8" />
-    <circle id="anchor-F1-STAIR-WEST-ANNEX" data-node-id="F1-STAIR-WEST-ANNEX" cx="115" cy="347" r="0.8" />
-    <circle id="anchor-F1-ELEV-A-EAST" data-node-id="F1-ELEV-A-EAST" cx="846.6" cy="242.90667" r="0.8" />
-    <circle id="anchor-F1-ELEV-A-WEST" data-node-id="F1-ELEV-A-WEST" cx="56" cy="236.98667" r="0.8" />
+    <circle id="anchor-ENTRANCE-A-W" data-node-id="ENTRANCE-A-W" cx="49.76" cy="203.62667" r="0.8" data-access-status="locked" data-public-navigation="false" />
+    <circle id="anchor-ENTRANCE-A-NW" data-node-id="ENTRANCE-A-NW" cx="91" cy="164.34683" r="0.8" data-access-status="conditional" data-public-navigation="false" />
+    <circle id="anchor-ENTRANCE-A-SW" data-node-id="ENTRANCE-A-SW" cx="91" cy="321.38684" r="0.8" data-access-status="locked" data-public-navigation="false" />
+    <circle id="anchor-ENTRANCE-A-N" data-node-id="ENTRANCE-A-N" cx="935.16" cy="177.14684" r="0.8" data-access-status="not_reported" data-public-navigation="false" />
+    <circle id="anchor-ENTRANCE-LINK-E" data-node-id="ENTRANCE-LINK-E" cx="905.68" cy="395.70684" r="0.8" data-access-status="not_reported" data-public-navigation="false" />
+    <circle id="anchor-ENTRANCE-B-E" data-node-id="ENTRANCE-B-E" cx="1082.4" cy="554.50667" r="0.8" data-access-status="not_reported" data-public-navigation="false" />
+    <circle id="anchor-ENTRANCE-B-S" data-node-id="ENTRANCE-B-S" cx="878.68" cy="646.26684" r="0.8" data-access-status="not_reported" data-public-navigation="false" />
+    <circle id="anchor-F1-STAIR-A-EAST" data-node-id="F1-STAIR-A-EAST" cx="842" cy="280" r="0.8" data-access-status="confirmed" data-public-navigation="true" />
+    <circle id="anchor-F1-STAIR-A-WEST" data-node-id="F1-STAIR-A-WEST" cx="90" cy="282" r="0.8" data-access-status="confirmed" data-public-navigation="true" />
+    <circle id="anchor-F1-STAIR-B-WEST" data-node-id="F1-STAIR-B-WEST" cx="833" cy="532" r="0.8" data-access-status="confirmed" data-public-navigation="true" />
+    <circle id="anchor-F1-STAIR-WEST-ANNEX" data-node-id="F1-STAIR-WEST-ANNEX" cx="115" cy="347" r="0.8" data-access-status="locked" data-public-navigation="false" />
+    <circle id="anchor-F1-ELEV-A-EAST" data-node-id="F1-ELEV-A-EAST" cx="846.6" cy="242.90667" r="0.8" data-access-status="confirmed" data-public-navigation="true" />
+    <circle id="anchor-F1-ELEV-A-WEST" data-node-id="F1-ELEV-A-WEST" cx="56" cy="236.98667" r="0.8" data-access-status="conditional" data-public-navigation="false" />
   </g>
   <!--09 房號與文字-->
   <g id="labels" inkscape:groupmode="layer" inkscape:label="09 房號與文字" fill="#202a30" stroke="none" font-family="Microsoft JhengHei, Noto Sans CJK TC, sans-serif" text-anchor="middle" font-size="4">

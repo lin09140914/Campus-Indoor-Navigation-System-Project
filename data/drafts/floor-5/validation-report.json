@@ -1,5 +1,5 @@
 {
-  "map_version": "2026-12-05-eng5-node-dedup-draft1",
+  "map_version": "2026-12-11-eng5-site-confirmation-draft1",
   "building_id": "eng5",
   "schema_version": "V1.1",
   "schema_git_commit": "89a6ae3fdbabdfc38f989d07330c1d40a63ad304",
@@ -22,7 +22,7 @@
     "closed_wall_objects": 34,
     "door_openings": 10,
     "nodes": 28,
-    "edges": 26,
+    "edges": 16,
     "anchors": 28
   },
   "checks": [
@@ -41,7 +41,9 @@
     "shared_origin_registration",
     "drawing_control_point_correspondence",
     "declared_navigation_components",
-    "rf_cross_floor_access_blocked_pending_site_confirmation"
+    "rf_cross_floor_access_blocked",
+    "site_blocked_nodes_have_no_edges",
+    "conditional_and_locked_gates_not_crossed"
   ],
   "pending": [
     "Graph x/z 與 Edge w 仍為 SVG 圖面單位，未符合第 3 節的世界座標／等效公尺。",
@@ -51,51 +53,114 @@
     "正式原點依 PR #15 已定案；實測比例、上層圖面現場對齊及 A129 控制點實體對應仍待確認。",
     "封閉牆體的寬度僅由原圖線寬展開，實際牆厚尚未確認。",
     "仍有待確認的地點暫名：F5-RF-A-WEST-ROOM, F5-RF-MACHINE。",
-    "本層存在分離導航區域，兩區間通路尚未確認：RF 原圖西側與東側區域分離，兩區之間屋頂通路未確認。",
-    "RF 電梯是否停靠仍待現勘；目前禁止跨層接入 RF，不能將未確認解讀為無法抵達。",
+    "本層存在分離導航區域：依現勘採保守公開通行設定；上鎖、非一般通行、未回報及限時通道不作靜態可通行邊。",
+    "RF 電梯已確認不到 RF，屋頂門封鎖；維持禁止跨層接入。",
     "樓梯／電梯接點僅為本層候選位置；進出動線及跨層同座關係待確認。"
   ],
   "navigation_components": {
-    "status": "drawing-separated-access-unconfirmed",
-    "reason": "RF 原圖西側與東側區域分離，兩區之間屋頂通路未確認。",
+    "status": "site-restricted-public-draft",
+    "reason": "依現勘採保守公開通行設定；上鎖、非一般通行、未回報及限時通道不作靜態可通行邊。",
     "groups": [
       {
-        "id": "RF-west",
-        "node_count": 9,
+        "id": "F5-PUBLIC-1",
+        "node_count": 6,
         "terminal_ids": [
-          "F5-RF-A-WEST-ROOM",
-          "F5-STAIR-A-WEST",
+          "F5-STAIR-A-WEST"
+        ]
+      },
+      {
+        "id": "F5-PUBLIC-2",
+        "node_count": 11,
+        "terminal_ids": []
+      },
+      {
+        "id": "F5-PUBLIC-3",
+        "node_count": 2,
+        "terminal_ids": [
+          "F5-STAIR-A-EAST"
+        ]
+      },
+      {
+        "id": "F5-PUBLIC-4",
+        "node_count": 1,
+        "terminal_ids": []
+      },
+      {
+        "id": "F5-PUBLIC-5",
+        "node_count": 1,
+        "terminal_ids": [
+          "F5-RF-A-WEST-ROOM"
+        ]
+      },
+      {
+        "id": "F5-PUBLIC-6",
+        "node_count": 1,
+        "terminal_ids": []
+      },
+      {
+        "id": "F5-PUBLIC-7",
+        "node_count": 1,
+        "terminal_ids": [
+          "F5-RF-MACHINE"
+        ]
+      },
+      {
+        "id": "F5-PUBLIC-8",
+        "node_count": 1,
+        "terminal_ids": []
+      },
+      {
+        "id": "F5-PUBLIC-9",
+        "node_count": 1,
+        "terminal_ids": [
           "F5-RF-EXIT-A-W"
         ]
       },
       {
-        "id": "RF-east",
-        "node_count": 19,
+        "id": "F5-PUBLIC-10",
+        "node_count": 1,
         "terminal_ids": [
-          "F5-RF-MACHINE",
-          "F5-STAIR-A-EAST",
-          "F5-STAIR-B-WEST",
-          "F5-RF-EXIT-A-E",
+          "F5-RF-EXIT-A-E"
+        ]
+      },
+      {
+        "id": "F5-PUBLIC-11",
+        "node_count": 1,
+        "terminal_ids": [
           "F5-RF-EXIT-B-W"
+        ]
+      },
+      {
+        "id": "F5-PUBLIC-12",
+        "node_count": 1,
+        "terminal_ids": [
+          "F5-STAIR-B-WEST"
         ]
       }
     ]
   },
   "vertical_access": {
     "floor": 5,
-    "status": "pending_site_confirmation",
-    "elevator_reachability": "unknown",
+    "status": "site_confirmed_restricted",
+    "elevator_reachability": "not_served",
     "cross_floor_enabled": false,
-    "reason": "RF 圖號 29-6 僅見虛線井道與電梯機房，無法判定實際停靠樓層；使用者於 2026-12-05 確認尚未現勘，暫停跨層接入 RF。",
+    "reason": "現勘確認東、西電梯皆不到 RF；甲梯僅到小段梯廳，乙梯入口同座；兩側屋頂門上鎖／警報門，維持禁止跨層接入。",
     "evidence": [
-      "原始 PDF 第 6 頁／圖號 29-6（RF）",
-      "2026-12-05 使用者回覆：尚未確認，先標記待現勘並禁止跨層接入 RF"
+      "data/site-surveys/eng5/2026-12-11/findings.json#F1-E4",
+      "data/site-surveys/eng5/2026-12-11/findings.json#F1-E5",
+      "data/site-surveys/eng5/2026-12-11/findings.json#F5-E1",
+      "data/site-surveys/eng5/2026-12-11/findings.json#F5-E2",
+      "data/site-surveys/eng5/2026-12-11/findings.json#F5-D5-1",
+      "data/site-surveys/eng5/2026-12-11/findings.json#F5-D5-2"
     ],
     "required_confirmation": [
-      "東／西側各座電梯實際可停靠樓層",
-      "RF 乘客門與候梯平台位置",
-      "可用入口及門禁狀態",
-      "各樓層是否為同一座電梯"
+      "RF 梯廳及目的地可供一般人使用的範圍",
+      "丙梯 RF 同座與通行狀態"
     ]
+  },
+  "site_access": {
+    "profile": "conservative_public",
+    "source_path": "data/site-surveys/eng5/2026-12-11/findings.json",
+    "excluded_edges": 10
   }
 }

@@ -1,5 +1,5 @@
 {
-  "map_version": "2026-12-05-eng5-node-dedup-draft1",
+  "map_version": "2026-12-11-eng5-site-confirmation-draft1",
   "building_id": "eng5",
   "schema_version": "V1.1",
   "schema_git_commit": "89a6ae3fdbabdfc38f989d07330c1d40a63ad304",
@@ -21,7 +21,7 @@
     "closed_wall_objects": 204,
     "door_openings": 82,
     "nodes": 157,
-    "edges": 159,
+    "edges": 143,
     "anchors": 157
   },
   "checks": [
@@ -38,7 +38,10 @@
     "same_map_version",
     "source_hash",
     "shared_origin_registration",
-    "drawing_control_point_correspondence"
+    "drawing_control_point_correspondence",
+    "declared_navigation_components",
+    "site_blocked_nodes_have_no_edges",
+    "conditional_and_locked_gates_not_crossed"
   ],
   "pending": [
     "Graph x/z 與 Edge w 仍為 SVG 圖面單位，未符合第 3 節的世界座標／等效公尺。",
@@ -47,6 +50,170 @@
     "正式原點依 PR #15 已定案；實測比例、上層圖面現場對齊及 A129 控制點實體對應仍待確認。",
     "封閉牆體的寬度僅由原圖線寬展開，實際牆厚尚未確認。",
     "仍有待確認的地點暫名：TEMP-A119-N, TEMP-A119-S, TEMP-A114-W, TEMP-A114-E。",
-    "樓梯／電梯接點僅為本層候選位置；進出動線及跨層同座關係待確認。"
-  ]
+    "本層存在分離導航區域：依現勘採保守公開通行設定；上鎖、非一般通行、未回報及限時通道不作靜態可通行邊。"
+  ],
+  "navigation_components": {
+    "status": "site-restricted-public-draft",
+    "reason": "依現勘採保守公開通行設定；上鎖、非一般通行、未回報及限時通道不作靜態可通行邊。",
+    "groups": [
+      {
+        "id": "F1-PUBLIC-1",
+        "node_count": 10,
+        "terminal_ids": [
+          "A129",
+          "F1-STAIR-A-WEST"
+        ]
+      },
+      {
+        "id": "F1-PUBLIC-2",
+        "node_count": 49,
+        "terminal_ids": [
+          "A108",
+          "A112",
+          "A115",
+          "A115-1",
+          "A116",
+          "A117",
+          "A118",
+          "A120",
+          "A121",
+          "A122",
+          "A123",
+          "A124",
+          "A125",
+          "TEMP-A114-E",
+          "TEMP-A114-W",
+          "TEMP-A119-N"
+        ]
+      },
+      {
+        "id": "F1-PUBLIC-3",
+        "node_count": 83,
+        "terminal_ids": [
+          "A101",
+          "A102",
+          "A103",
+          "A104",
+          "A106",
+          "A107",
+          "A109",
+          "A111",
+          "B101",
+          "B102",
+          "B104",
+          "B105",
+          "B106",
+          "B107",
+          "B108",
+          "B109",
+          "B110",
+          "B111",
+          "B112",
+          "B113",
+          "B114",
+          "B116",
+          "F1-ELEV-A-EAST",
+          "F1-STAIR-A-EAST",
+          "F1-STAIR-B-WEST"
+        ]
+      },
+      {
+        "id": "F1-PUBLIC-4",
+        "node_count": 2,
+        "terminal_ids": []
+      },
+      {
+        "id": "F1-PUBLIC-5",
+        "node_count": 1,
+        "terminal_ids": [
+          "TEMP-A119-S"
+        ]
+      },
+      {
+        "id": "F1-PUBLIC-6",
+        "node_count": 1,
+        "terminal_ids": []
+      },
+      {
+        "id": "F1-PUBLIC-7",
+        "node_count": 1,
+        "terminal_ids": [
+          "B103"
+        ]
+      },
+      {
+        "id": "F1-PUBLIC-8",
+        "node_count": 1,
+        "terminal_ids": []
+      },
+      {
+        "id": "F1-PUBLIC-9",
+        "node_count": 1,
+        "terminal_ids": [
+          "ENTRANCE-A-W"
+        ]
+      },
+      {
+        "id": "F1-PUBLIC-10",
+        "node_count": 1,
+        "terminal_ids": [
+          "ENTRANCE-A-NW"
+        ]
+      },
+      {
+        "id": "F1-PUBLIC-11",
+        "node_count": 1,
+        "terminal_ids": [
+          "ENTRANCE-A-SW"
+        ]
+      },
+      {
+        "id": "F1-PUBLIC-12",
+        "node_count": 1,
+        "terminal_ids": [
+          "ENTRANCE-A-N"
+        ]
+      },
+      {
+        "id": "F1-PUBLIC-13",
+        "node_count": 1,
+        "terminal_ids": [
+          "ENTRANCE-LINK-E"
+        ]
+      },
+      {
+        "id": "F1-PUBLIC-14",
+        "node_count": 1,
+        "terminal_ids": [
+          "ENTRANCE-B-E"
+        ]
+      },
+      {
+        "id": "F1-PUBLIC-15",
+        "node_count": 1,
+        "terminal_ids": [
+          "ENTRANCE-B-S"
+        ]
+      },
+      {
+        "id": "F1-PUBLIC-16",
+        "node_count": 1,
+        "terminal_ids": [
+          "F1-STAIR-WEST-ANNEX"
+        ]
+      },
+      {
+        "id": "F1-PUBLIC-17",
+        "node_count": 1,
+        "terminal_ids": [
+          "F1-ELEV-A-WEST"
+        ]
+      }
+    ]
+  },
+  "site_access": {
+    "profile": "conservative_public",
+    "source_path": "data/site-surveys/eng5/2026-12-11/findings.json",
+    "excluded_edges": 16
+  }
 }

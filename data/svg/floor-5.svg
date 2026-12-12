@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<svg xmlns="http://www.w3.org/2000/svg" xmlns:inkscape="http://www.inkscape.org/namespaces/inkscape" version="1.1" id="floor-5" width="1122.6667" height="793.62665" viewBox="0 0 1122.6667 793.62665" data-building-id="eng5" data-floor="5" data-map-version="2026-12-05-eng5-node-dedup-draft1" data-coordinate-status="unmeasured" data-origin-reference="ENG5_ORIGIN_F1_VIEWBOX_TOP_LEFT" data-floor-label="RF（5F）" data-elevator-reachability="unknown" data-cross-floor-enabled="false">
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:inkscape="http://www.inkscape.org/namespaces/inkscape" version="1.1" id="floor-5" width="1122.6667" height="793.62665" viewBox="0 0 1122.6667 793.62665" data-building-id="eng5" data-site-survey="data/site-surveys/eng5/2026-12-11/findings.json" data-floor="5" data-map-version="2026-12-11-eng5-site-confirmation-draft1" data-coordinate-status="unmeasured" data-origin-reference="ENG5_ORIGIN_F1_VIEWBOX_TOP_LEFT" data-floor-label="RF（5F）" data-elevator-reachability="not_served" data-cross-floor-enabled="false">
   <title id="floor-5-title">工程五館 RF（5F） 分層導航草稿</title>
-  <desc id="floor-5-description">世界原點依 1F viewBox 左上角；本層僅圖面對齊，比例、樓高、通行與同座關係待確認。</desc>
+  <desc id="floor-5-description">世界原點、比例與高度維持草稿設定；通行與同座狀態依金昊現勘紀錄，限時／上鎖／非一般通行區不得視為全天開放。</desc>
   <metadata id="floor-5-metadata">{"status":"draft","source_file":"Engineering5_5F_working.svg","source_sha256":"a89df8b502b9d9279bf09f35b0c0f3361f07ec7c85130046d69bd8e4e7cc57ab","source_pdf_page":6,"source_drawing":"29-6 / RF","schema_reference":"docs/interfaces/schemas/Data_Specification.md V1.1","normalization":"Original PDF page SVG coordinates; per-object transforms flattened. Draft registration stored separately; no metric scale assumed."}</metadata>
   <!--01 走廊與平台地板-->
   <g id="corridors" inkscape:groupmode="layer" inkscape:label="01 走廊與平台地板" fill="#fff7e7" stroke="none">
@@ -13,16 +13,16 @@
   </g>
   <!--02 房間與獨立空間-->
   <g id="rooms" inkscape:groupmode="layer" inkscape:label="02 房間與獨立空間" fill="#f4f8fb" stroke="none">
-    <g id="room-F5-RF-A-WEST-ROOM" data-room-id="F5-RF-A-WEST-ROOM" data-geometry-status="traced-not-measured">
+    <g id="room-F5-RF-A-WEST-ROOM" data-room-id="F5-RF-A-WEST-ROOM" data-geometry-status="traced-not-measured" data-site-status="confirmed" data-survey-ref="F5-R17" data-site-note="智慧營建研究中心；用途確認不代表已確認一般通行權限。">
       <polygon id="room-F5-RF-A-WEST-ROOM-floor" points="50,165.387 121.68,165.387 121.68,222.027 50,222.027" />
     </g>
-    <g id="room-F5-RF-MACHINE" data-room-id="F5-RF-MACHINE" data-geometry-status="traced-not-measured">
+    <g id="room-F5-RF-MACHINE" data-room-id="F5-RF-MACHINE" data-geometry-status="traced-not-measured" data-site-status="unconfirmed_on_site" data-survey-ref="F5-R19" data-site-note="無法確認。">
       <polygon id="room-F5-RF-MACHINE-floor" points="810.72,176.907 905.92,176.907 905.92,257.387 860.8,257.387 860.8,227.947 810.72,227.947" />
     </g>
-    <g id="space-RF-east-north-unlabelled" data-id-status="provisional" data-navigation-status="not-a-confirmed-destination">
+    <g id="space-RF-east-north-unlabelled" data-id-status="provisional" data-navigation-status="not-a-confirmed-destination" data-site-status="unconfirmed_on_site" data-survey-ref="F5-R20" data-site-note="無法確認。">
       <rect id="space-RF-east-north-unlabelled-floor" x="810.72" y="137.627" width="95.2" height="39.28" />
     </g>
-    <g id="space-RF-west-inner-unlabelled" data-id-status="provisional" data-navigation-status="not-a-confirmed-destination">
+    <g id="space-RF-west-inner-unlabelled" data-id-status="provisional" data-navigation-status="not-a-confirmed-destination" data-site-status="non_public" data-survey-ref="F5-R18" data-site-note="是房間，但看起來不供進入。">
       <rect id="space-RF-west-inner-unlabelled-floor" x="71.6" y="222.027" width="30.8" height="45.92" />
     </g>
   </g>
@@ -65,7 +65,7 @@
   </g>
   <!--04 樓梯-->
   <g id="stairs" inkscape:groupmode="layer" inkscape:label="04 樓梯" fill="none" stroke="#536776" stroke-width=".5">
-    <g id="stair-F5-STAIR-A-EAST" data-node-id="F5-STAIR-A-EAST" data-connector-status="cross-floor-unconfirmed">
+    <g id="stair-F5-STAIR-A-EAST" data-node-id="F5-STAIR-A-EAST" data-connector-status="same-shaft-site-confirmed" data-site-status="confirmed" data-survey-ref="F5-E1" data-site-note="位置同圖面；上到 RF 只通往旁邊一小段梯廳。" data-public-navigation="true">
       <rect id="F5-STAIR-A-EAST-floor" x="819.52" y="270.987" width="47.12" height="51.2" fill="#e9f1f3" stroke="none" />
       <path id="detail-path58" d="M 843.12,273.067 L 843.12,308.427" data-source-id="path58" />
       <path id="detail-path59" d="M 860.8,270.987 L 860.8,319.227" data-source-id="path59" />
@@ -94,7 +94,7 @@
       <path id="facility-boundary-3" d="M 819.52,270.987 L 825.36,270.987" data-source-id="path70" />
       <path id="facility-boundary-4" d="M 866.64,270.987 L 860.8,270.987" data-source-id="path83" />
     </g>
-    <g id="stair-F5-STAIR-A-WEST" data-node-id="F5-STAIR-A-WEST" data-connector-status="cross-floor-unconfirmed">
+    <g id="stair-F5-STAIR-A-WEST" data-node-id="F5-STAIR-A-WEST" data-connector-status="same-shaft-site-confirmed" data-site-status="confirmed" data-survey-ref="F5-E2" data-site-note="位置同圖面，各層同一座，入口各層同位置。" data-public-navigation="true">
       <rect id="F5-STAIR-A-WEST-floor" x="36.32" y="251.467" width="35.28" height="60.96" fill="#e9f1f3" stroke="none" />
       <rect id="F5-STAIR-A-WEST-landing" x="71.6" y="279.147" width="50.08" height="36" fill="none" stroke="none" data-role="candidate-landing-access-unconfirmed" />
       <path id="detail-path281" d="M 70.64,267.947 L 70.64,251.467" data-source-id="path281" />
@@ -165,7 +165,7 @@
       <path id="facility-boundary-5" d="M 71.6,251.467 L 36.32,251.467" data-source-id="path278" />
       <path id="facility-boundary-6" d="M 71.6,312.427 L 36.32,312.427" data-source-id="path280" />
     </g>
-    <g id="stair-F5-STAIR-B-WEST" data-node-id="F5-STAIR-B-WEST" data-connector-status="cross-floor-unconfirmed">
+    <g id="stair-F5-STAIR-B-WEST" data-node-id="F5-STAIR-B-WEST" data-connector-status="same-shaft-and-site-access-unconfirmed" data-site-status="not_reported" data-survey-ref="F5-E3" data-site-note="RF 未回報，不由下層推定同座或通行。" data-public-navigation="false">
       <rect id="F5-STAIR-B-WEST-floor" x="819.52" y="488.987" width="47.12" height="51.04" fill="#e9f1f3" stroke="none" />
       <path id="detail-path12" d="M 843.12,540.027 L 843.12,502.587" data-source-id="path12" />
       <path id="detail-path13" d="M 860.8,540.027 L 860.8,491.787" data-source-id="path13" />
@@ -237,7 +237,7 @@
       <path id="door-path402-swing" d="M 895.76,248.667 C 891.953,249.291 889.024,252.22 888.4,256.027 L 888.32,257.387" data-role="swing" data-source-id="path402" />
       <path id="door-path403" d="M 897.12,257.387 L 897.12,248.587" data-role="leaf" data-source-id="path403" />
     </g>
-    <g id="door-F5-003" data-opening-axis="0" data-opening-fixed="267.947" data-opening-min="91.52" data-opening-max="100.32">
+    <g id="door-F5-003" data-opening-axis="0" data-opening-fixed="267.947" data-opening-min="91.52" data-opening-max="100.32" data-site-status="non_public" data-survey-ref="F5-R18" data-site-note="是房間，但看起來不供進入。">
       <path id="door-path378-leaf" d="M 100.32,259.147 L 98.96,259.227" data-role="leaf" data-source-id="path378" />
       <path id="door-path378-swing" d="M 98.96,259.227 C 95.1533,259.851 92.224,262.78 91.6,266.587 L 91.52,267.947" data-role="swing" data-source-id="path378" />
       <path id="door-path379" d="M 100.32,267.947 L 100.32,259.067" data-role="leaf" data-source-id="path379" />
@@ -252,22 +252,22 @@
       <path id="door-path385-swing" d="M 890.8,490.347 C 891.424,494.153 894.353,497.083 898.16,497.707 L 899.52,497.787" data-role="swing" data-source-id="path385" />
       <path id="door-path386" d="M 899.52,488.987 L 899.52,497.867" data-role="leaf" data-source-id="path386" />
     </g>
-    <g id="door-F5-006" data-opening-axis="1" data-opening-fixed="121.68" data-opening-min="300.267" data-opening-max="309.067">
+    <g id="door-F5-006" data-opening-axis="1" data-opening-fixed="121.68" data-opening-min="300.267" data-opening-max="309.067" data-site-status="locked" data-survey-ref="F5-D5-1" data-site-note="上鎖，西側屋頂無法進入。">
       <path id="door-path891-leaf" d="M 130.48,309.067 L 130.4,307.707" data-role="leaf" data-source-id="path891" />
       <path id="door-path891-swing" d="M 130.4,307.707 C 129.776,303.9 126.847,300.971 123.04,300.347 L 121.68,300.267" data-role="swing" data-source-id="path891" />
       <path id="door-path892" d="M 121.68,309.067 L 130.48,309.067" data-role="leaf" data-source-id="path892" />
     </g>
-    <g id="door-F5-007" data-opening-axis="1" data-opening-fixed="810.72" data-opening-min="259.707" data-opening-max="268.507">
+    <g id="door-F5-007" data-opening-axis="1" data-opening-fixed="810.72" data-opening-min="259.707" data-opening-max="268.507" data-site-status="prohibited_alarm" data-survey-ref="F5-D5-2" data-site-note="標示禁止開啟，連動警報系統。">
       <path id="door-path398-leaf" d="M 801.92,259.707 L 802,261.067" data-role="leaf" data-source-id="path398" />
       <path id="door-path398-swing" d="M 802,261.067 C 802.624,264.873 805.553,267.803 809.36,268.427 L 810.72,268.507" data-role="swing" data-source-id="path398" />
       <path id="door-path399" d="M 810.72,259.707 L 801.92,259.707" data-role="leaf" data-source-id="path399" />
     </g>
-    <g id="door-F5-008" data-opening-axis="1" data-opening-fixed="810.72" data-opening-min="550.507" data-opening-max="559.307">
+    <g id="door-F5-008" data-opening-axis="1" data-opening-fixed="810.72" data-opening-min="550.507" data-opening-max="559.307" data-site-status="not_reported" data-survey-ref="F5-D5-3" data-site-note="未回報。">
       <path id="door-path356-leaf" d="M 801.92,550.507 L 802,551.867" data-role="leaf" data-source-id="path356" />
       <path id="door-path356-swing" d="M 802,551.867 C 802.624,555.673 805.553,558.603 809.36,559.227 L 810.72,559.307" data-role="swing" data-source-id="path356" />
       <path id="door-path357" d="M 810.72,550.507 L 801.92,550.507" data-role="leaf" data-source-id="path357" />
     </g>
-    <g id="door-F5-009" data-opening-axis="1" data-opening-fixed="866.64" data-opening-min="259.707" data-opening-max="268.507">
+    <g id="door-F5-009" data-opening-axis="1" data-opening-fixed="866.64" data-opening-min="259.707" data-opening-max="268.507" data-site-status="locked" data-survey-ref="F5-X1" data-site-note="打不開；東側樓梯只到旁邊一小段梯廳。">
       <path id="door-path400-leaf" d="M 866.64,268.507 L 868,268.427" data-role="leaf" data-source-id="path400" />
       <path id="door-path400-swing" d="M 868,268.427 C 871.807,267.803 874.736,264.873 875.36,261.067 L 875.44,259.707" data-role="swing" data-source-id="path400" />
       <path id="door-path401" d="M 866.64,259.707 L 875.52,259.707" data-role="leaf" data-source-id="path401" />
@@ -496,20 +496,20 @@
     <circle id="anchor-F5-C-016" data-node-id="F5-C-016" cx="855" cy="554.907" r="0.8" />
     <circle id="anchor-F5-C-017" data-node-id="F5-C-017" cx="855" cy="562.187" r="0.8" />
     <circle id="anchor-F5-C-018" data-node-id="F5-C-018" cx="866.64" cy="562.187" r="0.8" />
-    <circle id="anchor-F5-RF-A-WEST-ROOM" data-node-id="F5-RF-A-WEST-ROOM" cx="85.84" cy="193.707" r="0.8" />
-    <circle id="anchor-F5-RF-A-WEST-ROOM-door" data-node-id="F5-RF-A-WEST-ROOM#door" cx="110.32" cy="222.027" r="0.8" />
-    <circle id="anchor-F5-RF-MACHINE" data-node-id="F5-RF-MACHINE" cx="890" cy="210" r="0.8" />
-    <circle id="anchor-F5-RF-MACHINE-door" data-node-id="F5-RF-MACHINE#door" cx="892.72" cy="257.387" r="0.8" />
-    <circle id="anchor-F5-RF-EXIT-A-W" data-node-id="F5-RF-EXIT-A-W" cx="121.68" cy="304.667" r="0.8" />
-    <circle id="anchor-F5-RF-EXIT-A-E" data-node-id="F5-RF-EXIT-A-E" cx="810.72" cy="264.107" r="0.8" />
-    <circle id="anchor-F5-RF-EXIT-B-W" data-node-id="F5-RF-EXIT-B-W" cx="810.72" cy="554.907" r="0.8" />
-    <circle id="anchor-F5-STAIR-A-EAST" data-node-id="F5-STAIR-A-EAST" cx="833" cy="280" r="0.8" />
-    <circle id="anchor-F5-STAIR-A-WEST" data-node-id="F5-STAIR-A-WEST" cx="90" cy="282" r="0.8" />
-    <circle id="anchor-F5-STAIR-B-WEST" data-node-id="F5-STAIR-B-WEST" cx="833" cy="532" r="0.8" />
+    <circle id="anchor-F5-RF-A-WEST-ROOM" data-node-id="F5-RF-A-WEST-ROOM" cx="85.84" cy="193.707" r="0.8" data-access-status="confirmed" data-public-navigation="false" />
+    <circle id="anchor-F5-RF-A-WEST-ROOM-door" data-node-id="F5-RF-A-WEST-ROOM#door" cx="110.32" cy="222.027" r="0.8" data-access-status="confirmed" data-public-navigation="false" />
+    <circle id="anchor-F5-RF-MACHINE" data-node-id="F5-RF-MACHINE" cx="890" cy="210" r="0.8" data-access-status="unconfirmed_on_site" data-public-navigation="false" />
+    <circle id="anchor-F5-RF-MACHINE-door" data-node-id="F5-RF-MACHINE#door" cx="892.72" cy="257.387" r="0.8" data-access-status="unconfirmed_on_site" data-public-navigation="false" />
+    <circle id="anchor-F5-RF-EXIT-A-W" data-node-id="F5-RF-EXIT-A-W" cx="121.68" cy="304.667" r="0.8" data-access-status="locked" data-public-navigation="false" />
+    <circle id="anchor-F5-RF-EXIT-A-E" data-node-id="F5-RF-EXIT-A-E" cx="810.72" cy="264.107" r="0.8" data-access-status="prohibited_alarm" data-public-navigation="false" />
+    <circle id="anchor-F5-RF-EXIT-B-W" data-node-id="F5-RF-EXIT-B-W" cx="810.72" cy="554.907" r="0.8" data-access-status="not_reported" data-public-navigation="false" />
+    <circle id="anchor-F5-STAIR-A-EAST" data-node-id="F5-STAIR-A-EAST" cx="833" cy="280" r="0.8" data-access-status="confirmed" data-public-navigation="true" />
+    <circle id="anchor-F5-STAIR-A-WEST" data-node-id="F5-STAIR-A-WEST" cx="90" cy="282" r="0.8" data-access-status="confirmed" data-public-navigation="true" />
+    <circle id="anchor-F5-STAIR-B-WEST" data-node-id="F5-STAIR-B-WEST" cx="833" cy="532" r="0.8" data-access-status="not_reported" data-public-navigation="false" />
   </g>
   <!--09 可編輯文字-->
   <g id="labels" inkscape:groupmode="layer" inkscape:label="09 可編輯文字" fill="#203246" stroke="none" font-family="Microsoft JhengHei, sans-serif" text-anchor="middle" font-size="6">
-    <text id="label-F5-RF-A-WEST-ROOM" x="85" y="190" font-size="4">未命名房間</text>
+    <text id="label-F5-RF-A-WEST-ROOM" x="85" y="190" font-size="4">智慧營建研究中心</text>
     <text id="label-F5-RF-MACHINE" x="883" y="195" font-size="4">電梯機房</text>
     <text id="label-F5-STAIR-A-EAST" x="843.08" y="296.587" font-size="4">樓梯</text>
     <text id="label-F5-STAIR-A-WEST" x="53.96" y="281.947" font-size="4">樓梯</text>
@@ -517,7 +517,7 @@
     <text id="label-floor-5" x="532" y="390" font-size="24">RF（5F）</text>
     <text id="label-origin-F5" x="4" y="12" font-size="4" text-anchor="start" fill="#a42468">O：1F 原點水平投影（高度未測）</text>
     <text id="label-registration-F5" x="814.72" y="221.94667" font-size="4" text-anchor="start" fill="#a42468">R：圖面對齊控制點</text>
-    <text id="label-RF-disconnected" x="532" y="410" font-size="7" fill="#956000">西側／東側通路未確認，兩區分開導航</text>
-    <text id="label-RF-shaft" x="845" y="244" font-size="3.5">井道（停靠待確認）</text>
+    <text id="label-RF-disconnected" x="532" y="410" font-size="7" fill="#956000">屋頂門封閉，東西區無法通行</text>
+    <text id="label-RF-shaft" x="845" y="244" font-size="3.5">井道（電梯不到 RF）</text>
   </g>
 </svg>

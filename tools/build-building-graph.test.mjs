@@ -3,9 +3,23 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import { loadBuildingInputs, assembleBuilding, validateBuildingDocuments, renderBuildingOutputs, buildingReport, requireVersionBump } from './build-building-graph.mjs';
 import { findBuildingDraftRoute } from './building-route-check.mjs';
+import { buildGraph, renderOutputs } from './build-floor1-graph.mjs';
 
 const baseline=loadBuildingInputs();
-const fresh=()=>structuredClone(baseline);
+// Original unrestricted geometry and hypothetical confirmations are fixtures only.
+// Actual published public routes are tested against the real baseline separately.
+const fresh=()=>{
+  const input=structuredClone(baseline);
+  for(const c of input.config.connections)if(c.status!=='blocked')Object.assign(c,{status:'pending',shaft_id:null,same_shaft_confirmed:false,access_confirmed:false,w:null,weight_basis:null});
+  for(const source of input.sources){
+    const annotations=JSON.parse(fs.readFileSync(new URL(`../data/drafts/floor-${source.graph.floor}/annotations.json`,import.meta.url),'utf8'));
+    annotations.siteSurvey=null;
+    source.graph=buildGraph(annotations,source.svg);
+    const output=renderOutputs(annotations,source.graph);
+    source.destinations=JSON.parse(output['destinations.json']);
+  }
+  return input;
+};
 function confirm(config, predicate=()=>true){
   for(const connection of config.connections.filter(c=>c.status==='pending'&&predicate(c))){
     // Synthetic confirmation and costs exist only in memory for tests, never in the real pairing table.
@@ -30,13 +44,14 @@ function distances(graph,from,mode){
   return distance;
 }
 
-test('real building bundle merges every source without enabling pending candidates or changing dimensions',()=>{
-  const input=fresh(),before=structuredClone(input.sources),bundle=build(input),report=buildingReport(bundle);
-  assert.equal(bundle.graph.nodes.length,540);assert.equal(bundle.graph.edges.length,550);
-  assert.equal(bundle.mapping.entries.length,540);assert.equal(bundle.destinations.locations.length,183);
-  assert.equal(bundle.manifest.enabled_connections.length,0);assert.equal(bundle.manifest.pending_connections.length,15);assert.equal(bundle.manifest.blocked_connections.length,3);
-  assert.equal(report.connected_components.length,6);assert.equal(report.cross_floor_readiness,'awaiting_confirmation');
-  assert.ok(!report.representative_floor_reachability.some(r=>r.reachable));
+test('real surveyed bundle enables only confirmed public pairs and preserves dimensions',()=>{
+  const input=structuredClone(baseline),before=structuredClone(input.sources),bundle=build(input),report=buildingReport(bundle);
+  assert.equal(bundle.graph.nodes.length,540);assert.equal(bundle.graph.edges.length,516);
+  assert.equal(bundle.mapping.entries.length,540);assert.equal(bundle.destinations.locations.length,184);
+  assert.equal(bundle.manifest.enabled_connections.length,11);assert.equal(bundle.manifest.pending_connections.length,4);assert.equal(bundle.manifest.blocked_connections.length,3);
+  assert.ok(report.connected_components.length>6);assert.equal(report.cross_floor_readiness,'partial');
+  assert.ok(report.representative_floor_reachability.some(r=>r.reachable));
+  assert.ok(!report.representative_floor_reachability.some(r=>(r.from_floor===5||r.to_floor===5)&&r.reachable));
   assert.deepEqual(input.sources,before);
   for(let i=0;i<5;i++){
     const source=before[i].floors.floors[0],floor=bundle.floors.floors[i];

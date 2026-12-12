@@ -1,55 +1,286 @@
 {
   "building_id": "eng5",
-  "map_version": "2026-12-05-eng5-building-integration-draft1",
+  "map_version": "2026-12-11-eng5-building-site-draft1",
   "structure": "pass",
-  "cross_floor_readiness": "awaiting_confirmation",
+  "cross_floor_readiness": "partial",
   "rf_cross_floor_access": "blocked",
   "unit": "svg-unit",
   "counts": {
     "nodes": 540,
-    "edges": 550,
+    "edges": 516,
     "mapping": 540,
-    "destinations": 183,
-    "enabled_cross_floor_edges": 0,
-    "pending_pairs": 15,
+    "destinations": 184,
+    "enabled_cross_floor_edges": 11,
+    "pending_pairs": 4,
     "blocked_pairs": 3
   },
   "connected_components": [
     {
       "floors": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "node_count": 432
+    },
+    {
+      "floors": [
         1
       ],
-      "node_count": 157
+      "node_count": 49
+    },
+    {
+      "floors": [
+        1
+      ],
+      "node_count": 2
+    },
+    {
+      "floors": [
+        1
+      ],
+      "node_count": 1
+    },
+    {
+      "floors": [
+        1
+      ],
+      "node_count": 1
+    },
+    {
+      "floors": [
+        1
+      ],
+      "node_count": 1
+    },
+    {
+      "floors": [
+        1
+      ],
+      "node_count": 1
+    },
+    {
+      "floors": [
+        1
+      ],
+      "node_count": 1
+    },
+    {
+      "floors": [
+        1
+      ],
+      "node_count": 1
+    },
+    {
+      "floors": [
+        1
+      ],
+      "node_count": 1
+    },
+    {
+      "floors": [
+        1
+      ],
+      "node_count": 1
+    },
+    {
+      "floors": [
+        1
+      ],
+      "node_count": 1
+    },
+    {
+      "floors": [
+        1
+      ],
+      "node_count": 1
+    },
+    {
+      "floors": [
+        1
+      ],
+      "node_count": 1
+    },
+    {
+      "floors": [
+        1
+      ],
+      "node_count": 1
+    },
+    {
+      "floors": [
+        1
+      ],
+      "node_count": 1
     },
     {
       "floors": [
         2
       ],
-      "node_count": 113
+      "node_count": 1
+    },
+    {
+      "floors": [
+        2
+      ],
+      "node_count": 1
+    },
+    {
+      "floors": [
+        2
+      ],
+      "node_count": 1
+    },
+    {
+      "floors": [
+        2
+      ],
+      "node_count": 1
     },
     {
       "floors": [
         3
       ],
-      "node_count": 116
+      "node_count": 1
+    },
+    {
+      "floors": [
+        3
+      ],
+      "node_count": 1
+    },
+    {
+      "floors": [
+        3
+      ],
+      "node_count": 1
+    },
+    {
+      "floors": [
+        3
+      ],
+      "node_count": 1
+    },
+    {
+      "floors": [
+        3
+      ],
+      "node_count": 1
+    },
+    {
+      "floors": [
+        3
+      ],
+      "node_count": 1
+    },
+    {
+      "floors": [
+        3
+      ],
+      "node_count": 1
+    },
+    {
+      "floors": [
+        3
+      ],
+      "node_count": 1
     },
     {
       "floors": [
         4
       ],
-      "node_count": 126
+      "node_count": 1
+    },
+    {
+      "floors": [
+        4
+      ],
+      "node_count": 1
+    },
+    {
+      "floors": [
+        4
+      ],
+      "node_count": 1
+    },
+    {
+      "floors": [
+        4
+      ],
+      "node_count": 1
     },
     {
       "floors": [
         5
       ],
-      "node_count": 9
+      "node_count": 6
     },
     {
       "floors": [
         5
       ],
-      "node_count": 19
+      "node_count": 11
+    },
+    {
+      "floors": [
+        5
+      ],
+      "node_count": 2
+    },
+    {
+      "floors": [
+        5
+      ],
+      "node_count": 1
+    },
+    {
+      "floors": [
+        5
+      ],
+      "node_count": 1
+    },
+    {
+      "floors": [
+        5
+      ],
+      "node_count": 1
+    },
+    {
+      "floors": [
+        5
+      ],
+      "node_count": 1
+    },
+    {
+      "floors": [
+        5
+      ],
+      "node_count": 1
+    },
+    {
+      "floors": [
+        5
+      ],
+      "node_count": 1
+    },
+    {
+      "floors": [
+        5
+      ],
+      "node_count": 1
+    },
+    {
+      "floors": [
+        5
+      ],
+      "node_count": 1
+    },
+    {
+      "floors": [
+        5
+      ],
+      "node_count": 1
     }
   ],
   "representative_floor_reachability": [
@@ -57,19 +288,19 @@
       "from_floor": 1,
       "to_floor": 2,
       "mode": "any",
-      "reachable": false
+      "reachable": true
     },
     {
       "from_floor": 1,
       "to_floor": 3,
       "mode": "any",
-      "reachable": false
+      "reachable": true
     },
     {
       "from_floor": 1,
       "to_floor": 4,
       "mode": "any",
-      "reachable": false
+      "reachable": true
     },
     {
       "from_floor": 1,
@@ -81,19 +312,19 @@
       "from_floor": 2,
       "to_floor": 1,
       "mode": "any",
-      "reachable": false
+      "reachable": true
     },
     {
       "from_floor": 2,
       "to_floor": 3,
       "mode": "any",
-      "reachable": false
+      "reachable": true
     },
     {
       "from_floor": 2,
       "to_floor": 4,
       "mode": "any",
-      "reachable": false
+      "reachable": true
     },
     {
       "from_floor": 2,
@@ -105,19 +336,19 @@
       "from_floor": 3,
       "to_floor": 1,
       "mode": "any",
-      "reachable": false
+      "reachable": true
     },
     {
       "from_floor": 3,
       "to_floor": 2,
       "mode": "any",
-      "reachable": false
+      "reachable": true
     },
     {
       "from_floor": 3,
       "to_floor": 4,
       "mode": "any",
-      "reachable": false
+      "reachable": true
     },
     {
       "from_floor": 3,
@@ -129,19 +360,19 @@
       "from_floor": 4,
       "to_floor": 1,
       "mode": "any",
-      "reachable": false
+      "reachable": true
     },
     {
       "from_floor": 4,
       "to_floor": 2,
       "mode": "any",
-      "reachable": false
+      "reachable": true
     },
     {
       "from_floor": 4,
       "to_floor": 3,
       "mode": "any",
-      "reachable": false
+      "reachable": true
     },
     {
       "from_floor": 4,
@@ -177,19 +408,19 @@
       "from_floor": 1,
       "to_floor": 2,
       "mode": "stair",
-      "reachable": false
+      "reachable": true
     },
     {
       "from_floor": 1,
       "to_floor": 3,
       "mode": "stair",
-      "reachable": false
+      "reachable": true
     },
     {
       "from_floor": 1,
       "to_floor": 4,
       "mode": "stair",
-      "reachable": false
+      "reachable": true
     },
     {
       "from_floor": 1,
@@ -201,19 +432,19 @@
       "from_floor": 2,
       "to_floor": 1,
       "mode": "stair",
-      "reachable": false
+      "reachable": true
     },
     {
       "from_floor": 2,
       "to_floor": 3,
       "mode": "stair",
-      "reachable": false
+      "reachable": true
     },
     {
       "from_floor": 2,
       "to_floor": 4,
       "mode": "stair",
-      "reachable": false
+      "reachable": true
     },
     {
       "from_floor": 2,
@@ -225,19 +456,19 @@
       "from_floor": 3,
       "to_floor": 1,
       "mode": "stair",
-      "reachable": false
+      "reachable": true
     },
     {
       "from_floor": 3,
       "to_floor": 2,
       "mode": "stair",
-      "reachable": false
+      "reachable": true
     },
     {
       "from_floor": 3,
       "to_floor": 4,
       "mode": "stair",
-      "reachable": false
+      "reachable": true
     },
     {
       "from_floor": 3,
@@ -249,19 +480,19 @@
       "from_floor": 4,
       "to_floor": 1,
       "mode": "stair",
-      "reachable": false
+      "reachable": true
     },
     {
       "from_floor": 4,
       "to_floor": 2,
       "mode": "stair",
-      "reachable": false
+      "reachable": true
     },
     {
       "from_floor": 4,
       "to_floor": 3,
       "mode": "stair",
-      "reachable": false
+      "reachable": true
     },
     {
       "from_floor": 4,
@@ -327,13 +558,13 @@
       "from_floor": 2,
       "to_floor": 3,
       "mode": "elev",
-      "reachable": false
+      "reachable": true
     },
     {
       "from_floor": 2,
       "to_floor": 4,
       "mode": "elev",
-      "reachable": false
+      "reachable": true
     },
     {
       "from_floor": 2,
@@ -351,13 +582,13 @@
       "from_floor": 3,
       "to_floor": 2,
       "mode": "elev",
-      "reachable": false
+      "reachable": true
     },
     {
       "from_floor": 3,
       "to_floor": 4,
       "mode": "elev",
-      "reachable": false
+      "reachable": true
     },
     {
       "from_floor": 3,
@@ -375,13 +606,13 @@
       "from_floor": 4,
       "to_floor": 2,
       "mode": "elev",
-      "reachable": false
+      "reachable": true
     },
     {
       "from_floor": 4,
       "to_floor": 3,
       "mode": "elev",
-      "reachable": false
+      "reachable": true
     },
     {
       "from_floor": 4,
@@ -415,8 +646,9 @@
     }
   ],
   "notes": [
-    "結構通過不代表已完成跨層接線；未確認配對不產生邊。",
-    "尺寸、比例、牆厚及樓高維持來源設定，成本仍為圖面測試單位。",
-    "樓層矩陣只抽查每層代表節點；RF 西、東兩區仍分離，不能視為整層互通。"
+    "僅啟用現勘確認的公開通行配對；貨梯乘客權限、丙梯 3F→4F 待確認。",
+    "尺寸、比例、牆厚及樓高維持來源設定；每層 100 SVG 單位為使用者同意的暫定功能測試成本，非公尺。",
+    "靜態公開 Graph 封鎖限時閘門；未回報入口、上鎖及非一般通行區不可導航。",
+    "樓層矩陣只抽查每層代表節點；RF 仍禁止跨層接入，兩座電梯已確認不到 RF。"
   ]
 }
