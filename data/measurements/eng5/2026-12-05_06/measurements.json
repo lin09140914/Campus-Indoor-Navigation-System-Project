@@ -1,0 +1,3320 @@
+{
+  "schema_version": 1,
+  "dataset_id": "eng5-field-2026-12-05_06",
+  "building_id": "eng5",
+  "building_id_status": "provisional",
+  "measurement_dates": [
+    "2026-12-05",
+    "2026-12-06"
+  ],
+  "individual_record_dates": "not_provided",
+  "measured_by": null,
+  "original_unit": "cm",
+  "blank_values": "not_measured_or_not_provided_as_reported_in_source",
+  "status": "imported_pending_review",
+  "source": {
+    "document": "source.md",
+    "original_filename": "實地測量.md",
+    "sha256": "bcff7e704f223c3adf5a8eea7d93c5a40326fc51db2dd05ed07337b1b567701f"
+  },
+  "integration_policy": {
+    "applied_to_svg": false,
+    "applied_to_graph": false,
+    "applied_to_floors": false,
+    "auto_confirm_cross_floor_connections": false,
+    "rf_cross_floor_enabled": false
+  },
+  "representation_policy": "保留來源的同型代表假設；不將代表樣本當作其他樓層的獨立實測。",
+  "photo_policy": "只保存來源列出的照片檔名；照片未隨本次文件匯入，也不放入 Git。",
+  "counts_by_category": {
+    "scale_reference": 8,
+    "floor_height": 4,
+    "stair_flight": 12,
+    "stair_landing": 8,
+    "corridor": 6,
+    "door": 14,
+    "wall": 8,
+    "control_point": 4
+  },
+  "records": [
+    {
+      "id": "ENG5-M001",
+      "source_line": 20,
+      "section": "1. 圖面比例",
+      "subsection": null,
+      "reported_fields": [
+        {
+          "heading": "樓層",
+          "value": "1F"
+        },
+        {
+          "heading": "項目",
+          "value": "廁所寬度"
+        },
+        {
+          "heading": "起點",
+          "value": "廁所左側柱子牆角"
+        },
+        {
+          "heading": "終點",
+          "value": "男廁右側轉角"
+        },
+        {
+          "heading": "量測紀錄",
+          "value": "30 × 10 + 4 + 9.2"
+        },
+        {
+          "heading": "結果 (cm)",
+          "value": "313.2"
+        },
+        {
+          "heading": "照片",
+          "value": "廁所寬度一樓.jpg"
+        }
+      ],
+      "review_status": "reported_pending_review",
+      "review_flags": [
+        "svg_endpoints_not_registered",
+        "reference_span_is_not_restroom_interior_width",
+        "floor_1_start_definition_differs_from_other_floors"
+      ],
+      "photo_reference": "廁所寬度一樓.jpg",
+      "photo_status": "referenced_not_imported",
+      "category": "scale_reference",
+      "floor": 1,
+      "measurement_scope": "reported_floor_specific",
+      "item": "廁所寬度",
+      "start": "廁所左側柱子牆角",
+      "end": "男廁右側轉角",
+      "method": "tile_count_plus_end_offsets",
+      "reported_value_cm": 313.2,
+      "value_m": 3.132,
+      "arithmetic_check": {
+        "expression": "30 × 10 + 4 + 9.2",
+        "calculated_cm": 313.2,
+        "matches_reported_result": true
+      }
+    },
+    {
+      "id": "ENG5-M002",
+      "source_line": 21,
+      "section": "1. 圖面比例",
+      "subsection": null,
+      "reported_fields": [
+        {
+          "heading": "樓層",
+          "value": "1F"
+        },
+        {
+          "heading": "項目",
+          "value": "電梯寬度"
+        },
+        {
+          "heading": "起點",
+          "value": "A 棟東側電梯外牆左側牆角"
+        },
+        {
+          "heading": "終點",
+          "value": "A 棟東側電梯外牆右側牆角"
+        },
+        {
+          "heading": "量測紀錄",
+          "value": "60 × 4 + 40"
+        },
+        {
+          "heading": "結果 (cm)",
+          "value": "280"
+        },
+        {
+          "heading": "照片",
+          "value": ""
+        }
+      ],
+      "review_status": "reported_pending_review",
+      "review_flags": [
+        "svg_endpoints_not_registered",
+        "elevator_exterior_wall_width_not_passenger_door_width"
+      ],
+      "photo_reference": null,
+      "photo_status": "not_provided",
+      "category": "scale_reference",
+      "floor": 1,
+      "measurement_scope": "reported_floor_specific",
+      "item": "電梯寬度",
+      "start": "A 棟東側電梯外牆左側牆角",
+      "end": "A 棟東側電梯外牆右側牆角",
+      "method": "tile_count_plus_end_offsets",
+      "reported_value_cm": 280.0,
+      "value_m": 2.8,
+      "arithmetic_check": {
+        "expression": "60 × 4 + 40",
+        "calculated_cm": 280.0,
+        "matches_reported_result": true
+      }
+    },
+    {
+      "id": "ENG5-M003",
+      "source_line": 22,
+      "section": "1. 圖面比例",
+      "subsection": null,
+      "reported_fields": [
+        {
+          "heading": "樓層",
+          "value": "2F"
+        },
+        {
+          "heading": "項目",
+          "value": "廁所寬度"
+        },
+        {
+          "heading": "起點",
+          "value": "A207 門框右緣"
+        },
+        {
+          "heading": "終點",
+          "value": "男廁右側轉角"
+        },
+        {
+          "heading": "量測紀錄",
+          "value": "30 × 13 + 6 + 13.5"
+        },
+        {
+          "heading": "結果 (cm)",
+          "value": "409.5"
+        },
+        {
+          "heading": "照片",
+          "value": "廁所寬度二樓.jpg"
+        }
+      ],
+      "review_status": "reported_pending_review",
+      "review_flags": [
+        "svg_endpoints_not_registered",
+        "reference_span_is_not_restroom_interior_width"
+      ],
+      "photo_reference": "廁所寬度二樓.jpg",
+      "photo_status": "referenced_not_imported",
+      "category": "scale_reference",
+      "floor": 2,
+      "measurement_scope": "reported_floor_specific",
+      "item": "廁所寬度",
+      "start": "A207 門框右緣",
+      "end": "男廁右側轉角",
+      "method": "tile_count_plus_end_offsets",
+      "reported_value_cm": 409.5,
+      "value_m": 4.095,
+      "arithmetic_check": {
+        "expression": "30 × 13 + 6 + 13.5",
+        "calculated_cm": 409.5,
+        "matches_reported_result": true
+      }
+    },
+    {
+      "id": "ENG5-M004",
+      "source_line": 23,
+      "section": "1. 圖面比例",
+      "subsection": null,
+      "reported_fields": [
+        {
+          "heading": "樓層",
+          "value": "2F"
+        },
+        {
+          "heading": "項目",
+          "value": "電梯寬度"
+        },
+        {
+          "heading": "起點",
+          "value": "A 棟東側電梯外牆左側牆角"
+        },
+        {
+          "heading": "終點",
+          "value": "A 棟東側電梯外牆右側牆角"
+        },
+        {
+          "heading": "量測紀錄",
+          "value": "60 × 4 + 40（電梯總寬，左側牆角到右側牆角）"
+        },
+        {
+          "heading": "結果 (cm)",
+          "value": "280"
+        },
+        {
+          "heading": "照片",
+          "value": "A棟東側電梯二樓.jpg"
+        }
+      ],
+      "review_status": "reported_pending_review",
+      "review_flags": [
+        "svg_endpoints_not_registered",
+        "elevator_exterior_wall_width_not_passenger_door_width"
+      ],
+      "photo_reference": "A棟東側電梯二樓.jpg",
+      "photo_status": "referenced_not_imported",
+      "category": "scale_reference",
+      "floor": 2,
+      "measurement_scope": "reported_floor_specific",
+      "item": "電梯寬度",
+      "start": "A 棟東側電梯外牆左側牆角",
+      "end": "A 棟東側電梯外牆右側牆角",
+      "method": "tile_count_plus_end_offsets",
+      "reported_value_cm": 280.0,
+      "value_m": 2.8,
+      "arithmetic_check": {
+        "expression": "60 × 4 + 40",
+        "calculated_cm": 280.0,
+        "matches_reported_result": true
+      }
+    },
+    {
+      "id": "ENG5-M005",
+      "source_line": 24,
+      "section": "1. 圖面比例",
+      "subsection": null,
+      "reported_fields": [
+        {
+          "heading": "樓層",
+          "value": "3F"
+        },
+        {
+          "heading": "項目",
+          "value": "廁所寬度"
+        },
+        {
+          "heading": "起點",
+          "value": "A305 門框右緣"
+        },
+        {
+          "heading": "終點",
+          "value": "男廁右側轉角"
+        },
+        {
+          "heading": "量測紀錄",
+          "value": "完整地磚 30 × 13 + 6.2 + 13 + 0.2"
+        },
+        {
+          "heading": "結果 (cm)",
+          "value": "409.4"
+        },
+        {
+          "heading": "照片",
+          "value": "廁所寬度三樓.jpg"
+        }
+      ],
+      "review_status": "reported_pending_review",
+      "review_flags": [
+        "svg_endpoints_not_registered",
+        "reference_span_is_not_restroom_interior_width"
+      ],
+      "photo_reference": "廁所寬度三樓.jpg",
+      "photo_status": "referenced_not_imported",
+      "category": "scale_reference",
+      "floor": 3,
+      "measurement_scope": "reported_floor_specific",
+      "item": "廁所寬度",
+      "start": "A305 門框右緣",
+      "end": "男廁右側轉角",
+      "method": "tile_count_plus_end_offsets",
+      "reported_value_cm": 409.4,
+      "value_m": 4.094,
+      "arithmetic_check": {
+        "expression": "30 × 13 + 6.2 + 13 + 0.2",
+        "calculated_cm": 409.4,
+        "matches_reported_result": true
+      }
+    },
+    {
+      "id": "ENG5-M006",
+      "source_line": 25,
+      "section": "1. 圖面比例",
+      "subsection": null,
+      "reported_fields": [
+        {
+          "heading": "樓層",
+          "value": "3F"
+        },
+        {
+          "heading": "項目",
+          "value": "電梯寬度"
+        },
+        {
+          "heading": "起點",
+          "value": "A 棟東側電梯外牆左側牆角"
+        },
+        {
+          "heading": "終點",
+          "value": "A 棟東側電梯外牆右側牆角"
+        },
+        {
+          "heading": "量測紀錄",
+          "value": "60 × 4 + 40"
+        },
+        {
+          "heading": "結果 (cm)",
+          "value": "280"
+        },
+        {
+          "heading": "照片",
+          "value": ""
+        }
+      ],
+      "review_status": "reported_pending_review",
+      "review_flags": [
+        "svg_endpoints_not_registered",
+        "elevator_exterior_wall_width_not_passenger_door_width"
+      ],
+      "photo_reference": null,
+      "photo_status": "not_provided",
+      "category": "scale_reference",
+      "floor": 3,
+      "measurement_scope": "reported_floor_specific",
+      "item": "電梯寬度",
+      "start": "A 棟東側電梯外牆左側牆角",
+      "end": "A 棟東側電梯外牆右側牆角",
+      "method": "tile_count_plus_end_offsets",
+      "reported_value_cm": 280.0,
+      "value_m": 2.8,
+      "arithmetic_check": {
+        "expression": "60 × 4 + 40",
+        "calculated_cm": 280.0,
+        "matches_reported_result": true
+      }
+    },
+    {
+      "id": "ENG5-M007",
+      "source_line": 26,
+      "section": "1. 圖面比例",
+      "subsection": null,
+      "reported_fields": [
+        {
+          "heading": "樓層",
+          "value": "4F"
+        },
+        {
+          "heading": "項目",
+          "value": "廁所寬度"
+        },
+        {
+          "heading": "起點",
+          "value": "A407 門框右緣"
+        },
+        {
+          "heading": "終點",
+          "value": "男廁右側轉角"
+        },
+        {
+          "heading": "量測紀錄",
+          "value": "30 × 13 + 15"
+        },
+        {
+          "heading": "結果 (cm)",
+          "value": "405"
+        },
+        {
+          "heading": "照片",
+          "value": ""
+        }
+      ],
+      "review_status": "reported_pending_review",
+      "review_flags": [
+        "svg_endpoints_not_registered",
+        "reference_span_is_not_restroom_interior_width"
+      ],
+      "photo_reference": null,
+      "photo_status": "not_provided",
+      "category": "scale_reference",
+      "floor": 4,
+      "measurement_scope": "reported_floor_specific",
+      "item": "廁所寬度",
+      "start": "A407 門框右緣",
+      "end": "男廁右側轉角",
+      "method": "tile_count_plus_end_offsets",
+      "reported_value_cm": 405.0,
+      "value_m": 4.05,
+      "arithmetic_check": {
+        "expression": "30 × 13 + 15",
+        "calculated_cm": 405.0,
+        "matches_reported_result": true
+      }
+    },
+    {
+      "id": "ENG5-M008",
+      "source_line": 27,
+      "section": "1. 圖面比例",
+      "subsection": null,
+      "reported_fields": [
+        {
+          "heading": "樓層",
+          "value": "4F"
+        },
+        {
+          "heading": "項目",
+          "value": "電梯寬度"
+        },
+        {
+          "heading": "起點",
+          "value": "A 棟東側電梯外牆左側牆角"
+        },
+        {
+          "heading": "終點",
+          "value": "A 棟東側電梯外牆右側牆角"
+        },
+        {
+          "heading": "量測紀錄",
+          "value": "60 × 4 + 40"
+        },
+        {
+          "heading": "結果 (cm)",
+          "value": "280"
+        },
+        {
+          "heading": "照片",
+          "value": ""
+        }
+      ],
+      "review_status": "reported_pending_review",
+      "review_flags": [
+        "svg_endpoints_not_registered",
+        "elevator_exterior_wall_width_not_passenger_door_width"
+      ],
+      "photo_reference": null,
+      "photo_status": "not_provided",
+      "category": "scale_reference",
+      "floor": 4,
+      "measurement_scope": "reported_floor_specific",
+      "item": "電梯寬度",
+      "start": "A 棟東側電梯外牆左側牆角",
+      "end": "A 棟東側電梯外牆右側牆角",
+      "method": "tile_count_plus_end_offsets",
+      "reported_value_cm": 280.0,
+      "value_m": 2.8,
+      "arithmetic_check": {
+        "expression": "60 × 4 + 40",
+        "calculated_cm": 280.0,
+        "matches_reported_result": true
+      }
+    },
+    {
+      "id": "ENG5-M009",
+      "source_line": 33,
+      "section": "2. 樓層高度（地坪到地坪）",
+      "subsection": null,
+      "reported_fields": [
+        {
+          "heading": "區間",
+          "value": "1F→2F"
+        },
+        {
+          "heading": "量測位置",
+          "value": ""
+        },
+        {
+          "heading": "量測紀錄",
+          "value": ""
+        },
+        {
+          "heading": "實測 (cm)",
+          "value": "416"
+        },
+        {
+          "heading": "估測參考：丙梯",
+          "value": "24 × 17.4 = 417.6"
+        },
+        {
+          "heading": "估測參考：乙梯",
+          "value": "23 × 18 = 414.0"
+        }
+      ],
+      "review_status": "reported_pending_review",
+      "review_flags": [
+        "measurement_location_and_method_missing",
+        "estimated_reference_is_not_formal_height"
+      ],
+      "photo_reference": null,
+      "photo_status": "not_provided",
+      "category": "floor_height",
+      "interval": "1F→2F",
+      "measurement_location": null,
+      "measurement_method": null,
+      "reported_value_cm": 416.0,
+      "value_m": 4.16,
+      "estimated_references": [
+        {
+          "label": "估測參考：丙梯",
+          "raw": "24 × 17.4 = 417.6",
+          "calculated_cm": 417.6,
+          "difference_from_reported_cm": 1.6
+        },
+        {
+          "label": "估測參考：乙梯",
+          "raw": "23 × 18 = 414.0",
+          "calculated_cm": 414.0,
+          "difference_from_reported_cm": -2.0
+        }
+      ]
+    },
+    {
+      "id": "ENG5-M010",
+      "source_line": 34,
+      "section": "2. 樓層高度（地坪到地坪）",
+      "subsection": null,
+      "reported_fields": [
+        {
+          "heading": "區間",
+          "value": "2F→3F"
+        },
+        {
+          "heading": "量測位置",
+          "value": ""
+        },
+        {
+          "heading": "量測紀錄",
+          "value": ""
+        },
+        {
+          "heading": "實測 (cm)",
+          "value": "416"
+        },
+        {
+          "heading": "估測參考：丙梯",
+          "value": "24 × 17.4 = 417.6"
+        },
+        {
+          "heading": "估測參考：乙梯",
+          "value": "23 × 18 = 414.0"
+        }
+      ],
+      "review_status": "reported_pending_review",
+      "review_flags": [
+        "measurement_location_and_method_missing",
+        "estimated_reference_is_not_formal_height"
+      ],
+      "photo_reference": null,
+      "photo_status": "not_provided",
+      "category": "floor_height",
+      "interval": "2F→3F",
+      "measurement_location": null,
+      "measurement_method": null,
+      "reported_value_cm": 416.0,
+      "value_m": 4.16,
+      "estimated_references": [
+        {
+          "label": "估測參考：丙梯",
+          "raw": "24 × 17.4 = 417.6",
+          "calculated_cm": 417.6,
+          "difference_from_reported_cm": 1.6
+        },
+        {
+          "label": "估測參考：乙梯",
+          "raw": "23 × 18 = 414.0",
+          "calculated_cm": 414.0,
+          "difference_from_reported_cm": -2.0
+        }
+      ]
+    },
+    {
+      "id": "ENG5-M011",
+      "source_line": 35,
+      "section": "2. 樓層高度（地坪到地坪）",
+      "subsection": null,
+      "reported_fields": [
+        {
+          "heading": "區間",
+          "value": "3F→4F"
+        },
+        {
+          "heading": "量測位置",
+          "value": ""
+        },
+        {
+          "heading": "量測紀錄",
+          "value": ""
+        },
+        {
+          "heading": "實測 (cm)",
+          "value": "416"
+        },
+        {
+          "heading": "估測參考：丙梯",
+          "value": "24 × 17.4 = 417.6"
+        },
+        {
+          "heading": "估測參考：乙梯",
+          "value": "23 × 18 = 414.0"
+        }
+      ],
+      "review_status": "reported_pending_review",
+      "review_flags": [
+        "measurement_location_and_method_missing",
+        "estimated_reference_is_not_formal_height"
+      ],
+      "photo_reference": null,
+      "photo_status": "not_provided",
+      "category": "floor_height",
+      "interval": "3F→4F",
+      "measurement_location": null,
+      "measurement_method": null,
+      "reported_value_cm": 416.0,
+      "value_m": 4.16,
+      "estimated_references": [
+        {
+          "label": "估測參考：丙梯",
+          "raw": "24 × 17.4 = 417.6",
+          "calculated_cm": 417.6,
+          "difference_from_reported_cm": 1.6
+        },
+        {
+          "label": "估測參考：乙梯",
+          "raw": "23 × 18 = 414.0",
+          "calculated_cm": 414.0,
+          "difference_from_reported_cm": -2.0
+        }
+      ]
+    },
+    {
+      "id": "ENG5-M012",
+      "source_line": 36,
+      "section": "2. 樓層高度（地坪到地坪）",
+      "subsection": null,
+      "reported_fields": [
+        {
+          "heading": "區間",
+          "value": "4F→RF"
+        },
+        {
+          "heading": "量測位置",
+          "value": ""
+        },
+        {
+          "heading": "量測紀錄",
+          "value": ""
+        },
+        {
+          "heading": "實測 (cm)",
+          "value": "416"
+        },
+        {
+          "heading": "估測參考：丙梯",
+          "value": "24 × 17.4 = 417.6"
+        },
+        {
+          "heading": "估測參考：乙梯",
+          "value": "23 × 18 = 414.0"
+        }
+      ],
+      "review_status": "reported_pending_review",
+      "review_flags": [
+        "measurement_location_and_method_missing",
+        "estimated_reference_is_not_formal_height"
+      ],
+      "photo_reference": null,
+      "photo_status": "not_provided",
+      "category": "floor_height",
+      "interval": "4F→RF",
+      "measurement_location": null,
+      "measurement_method": null,
+      "reported_value_cm": 416.0,
+      "value_m": 4.16,
+      "estimated_references": [
+        {
+          "label": "估測參考：丙梯",
+          "raw": "24 × 17.4 = 417.6",
+          "calculated_cm": 417.6,
+          "difference_from_reported_cm": 1.6
+        },
+        {
+          "label": "估測參考：乙梯",
+          "raw": "23 × 18 = 414.0",
+          "calculated_cm": 414.0,
+          "difference_from_reported_cm": -2.0
+        }
+      ]
+    },
+    {
+      "id": "ENG5-M013",
+      "source_line": 50,
+      "section": "3. 樓梯尺寸",
+      "subsection": "甲梯：A 棟東側樓梯（STAIR-A-EAST）",
+      "reported_fields": [
+        {
+          "heading": "區間",
+          "value": "1F→2F"
+        },
+        {
+          "heading": "階數",
+          "value": "11 + 平台 + 11 + 樓地板"
+        },
+        {
+          "heading": "踏高",
+          "value": "17.4"
+        },
+        {
+          "heading": "踏深",
+          "value": "26.6"
+        },
+        {
+          "heading": "照片",
+          "value": ""
+        }
+      ],
+      "review_status": "reported_pending_review",
+      "review_flags": [
+        "rise_count_derived_from_source_notation",
+        "not_a_same_shaft_or_access_confirmation"
+      ],
+      "photo_reference": null,
+      "photo_status": "not_provided",
+      "reported_facility_label": "STAIR-A-EAST",
+      "category": "stair_flight",
+      "interval": "1F→2F",
+      "step_notation": "11 + 平台 + 11 + 樓地板",
+      "riser_height": {
+        "reported_value_cm": 17.4,
+        "value_m": 0.174
+      },
+      "tread_depth": {
+        "reported_value_cm": 26.6,
+        "value_m": 0.266
+      },
+      "reported_treads_by_flight": [
+        11,
+        11
+      ],
+      "derived_riser_count": 24,
+      "derived_rise_total_cm": 417.6,
+      "derived_rise_total_m": 4.176,
+      "difference_from_reported_floor_height_cm": 1.6
+    },
+    {
+      "id": "ENG5-M014",
+      "source_line": 51,
+      "section": "3. 樓梯尺寸",
+      "subsection": "甲梯：A 棟東側樓梯（STAIR-A-EAST）",
+      "reported_fields": [
+        {
+          "heading": "區間",
+          "value": "2F→3F"
+        },
+        {
+          "heading": "階數",
+          "value": "11 + 平台 + 11 + 樓地板"
+        },
+        {
+          "heading": "踏高",
+          "value": "17.4"
+        },
+        {
+          "heading": "踏深",
+          "value": "26.6"
+        },
+        {
+          "heading": "照片",
+          "value": ""
+        }
+      ],
+      "review_status": "reported_pending_review",
+      "review_flags": [
+        "rise_count_derived_from_source_notation",
+        "not_a_same_shaft_or_access_confirmation"
+      ],
+      "photo_reference": null,
+      "photo_status": "not_provided",
+      "reported_facility_label": "STAIR-A-EAST",
+      "category": "stair_flight",
+      "interval": "2F→3F",
+      "step_notation": "11 + 平台 + 11 + 樓地板",
+      "riser_height": {
+        "reported_value_cm": 17.4,
+        "value_m": 0.174
+      },
+      "tread_depth": {
+        "reported_value_cm": 26.6,
+        "value_m": 0.266
+      },
+      "reported_treads_by_flight": [
+        11,
+        11
+      ],
+      "derived_riser_count": 24,
+      "derived_rise_total_cm": 417.6,
+      "derived_rise_total_m": 4.176,
+      "difference_from_reported_floor_height_cm": 1.6
+    },
+    {
+      "id": "ENG5-M015",
+      "source_line": 52,
+      "section": "3. 樓梯尺寸",
+      "subsection": "甲梯：A 棟東側樓梯（STAIR-A-EAST）",
+      "reported_fields": [
+        {
+          "heading": "區間",
+          "value": "3F→4F"
+        },
+        {
+          "heading": "階數",
+          "value": "11 + 平台 + 11 + 樓地板"
+        },
+        {
+          "heading": "踏高",
+          "value": "17.4"
+        },
+        {
+          "heading": "踏深",
+          "value": "26.6"
+        },
+        {
+          "heading": "照片",
+          "value": ""
+        }
+      ],
+      "review_status": "reported_pending_review",
+      "review_flags": [
+        "rise_count_derived_from_source_notation",
+        "not_a_same_shaft_or_access_confirmation"
+      ],
+      "photo_reference": null,
+      "photo_status": "not_provided",
+      "reported_facility_label": "STAIR-A-EAST",
+      "category": "stair_flight",
+      "interval": "3F→4F",
+      "step_notation": "11 + 平台 + 11 + 樓地板",
+      "riser_height": {
+        "reported_value_cm": 17.4,
+        "value_m": 0.174
+      },
+      "tread_depth": {
+        "reported_value_cm": 26.6,
+        "value_m": 0.266
+      },
+      "reported_treads_by_flight": [
+        11,
+        11
+      ],
+      "derived_riser_count": 24,
+      "derived_rise_total_cm": 417.6,
+      "derived_rise_total_m": 4.176,
+      "difference_from_reported_floor_height_cm": 1.6
+    },
+    {
+      "id": "ENG5-M016",
+      "source_line": 53,
+      "section": "3. 樓梯尺寸",
+      "subsection": "甲梯：A 棟東側樓梯（STAIR-A-EAST）",
+      "reported_fields": [
+        {
+          "heading": "區間",
+          "value": "4F→RF"
+        },
+        {
+          "heading": "階數",
+          "value": "12 + 平台 + 10 + 樓地板"
+        },
+        {
+          "heading": "踏高",
+          "value": "17.4"
+        },
+        {
+          "heading": "踏深",
+          "value": "26.6"
+        },
+        {
+          "heading": "照片",
+          "value": ""
+        }
+      ],
+      "review_status": "reported_pending_review",
+      "review_flags": [
+        "rise_count_derived_from_source_notation",
+        "not_a_same_shaft_or_access_confirmation"
+      ],
+      "photo_reference": null,
+      "photo_status": "not_provided",
+      "reported_facility_label": "STAIR-A-EAST",
+      "category": "stair_flight",
+      "interval": "4F→RF",
+      "step_notation": "12 + 平台 + 10 + 樓地板",
+      "riser_height": {
+        "reported_value_cm": 17.4,
+        "value_m": 0.174
+      },
+      "tread_depth": {
+        "reported_value_cm": 26.6,
+        "value_m": 0.266
+      },
+      "reported_treads_by_flight": [
+        12,
+        10
+      ],
+      "derived_riser_count": 24,
+      "derived_rise_total_cm": 417.6,
+      "derived_rise_total_m": 4.176,
+      "difference_from_reported_floor_height_cm": 1.6
+    },
+    {
+      "id": "ENG5-M017",
+      "source_line": 57,
+      "section": "3. 樓梯尺寸",
+      "subsection": "甲梯：A 棟東側樓梯（STAIR-A-EAST）",
+      "reported_fields": [
+        {
+          "heading": "平台",
+          "value": "平台寬"
+        },
+        {
+          "heading": "量測紀錄",
+          "value": "14 × 20 + 28.5"
+        },
+        {
+          "heading": "結果 (cm)",
+          "value": "308.5"
+        }
+      ],
+      "review_status": "reported_pending_review",
+      "review_flags": [
+        "measured_floor_not_specified"
+      ],
+      "photo_reference": null,
+      "photo_status": "not_provided",
+      "reported_facility_label": "STAIR-A-EAST",
+      "category": "stair_landing",
+      "measurement_scope": "facility_level_not_assigned_to_specific_floor",
+      "item": "平台寬",
+      "reported_value_cm": 308.5,
+      "value_m": 3.085,
+      "arithmetic_check": {
+        "expression": "14 × 20 + 28.5",
+        "calculated_cm": 308.5,
+        "matches_reported_result": true
+      }
+    },
+    {
+      "id": "ENG5-M018",
+      "source_line": 58,
+      "section": "3. 樓梯尺寸",
+      "subsection": "甲梯：A 棟東側樓梯（STAIR-A-EAST）",
+      "reported_fields": [
+        {
+          "heading": "平台",
+          "value": "平台長"
+        },
+        {
+          "heading": "量測紀錄",
+          "value": "7 × 20 + 4.5 + 27"
+        },
+        {
+          "heading": "結果 (cm)",
+          "value": "171.5"
+        }
+      ],
+      "review_status": "reported_pending_review",
+      "review_flags": [
+        "measured_floor_not_specified"
+      ],
+      "photo_reference": null,
+      "photo_status": "not_provided",
+      "reported_facility_label": "STAIR-A-EAST",
+      "category": "stair_landing",
+      "measurement_scope": "facility_level_not_assigned_to_specific_floor",
+      "item": "平台長",
+      "reported_value_cm": 171.5,
+      "value_m": 1.715,
+      "arithmetic_check": {
+        "expression": "7 × 20 + 4.5 + 27",
+        "calculated_cm": 171.5,
+        "matches_reported_result": true
+      }
+    },
+    {
+      "id": "ENG5-M019",
+      "source_line": 64,
+      "section": "3. 樓梯尺寸",
+      "subsection": "乙梯：A 棟西側樓梯（STAIR-A-WEST）",
+      "reported_fields": [
+        {
+          "heading": "區間",
+          "value": "1F→2F"
+        },
+        {
+          "heading": "階數",
+          "value": "6 + 平台1 + 9 + 平台2 + 5 + 樓地板"
+        },
+        {
+          "heading": "踏高",
+          "value": "18"
+        },
+        {
+          "heading": "踏深",
+          "value": "26.5"
+        },
+        {
+          "heading": "照片",
+          "value": ""
+        }
+      ],
+      "review_status": "reported_pending_review",
+      "review_flags": [
+        "rise_count_derived_from_source_notation",
+        "not_a_same_shaft_or_access_confirmation"
+      ],
+      "photo_reference": null,
+      "photo_status": "not_provided",
+      "reported_facility_label": "STAIR-A-WEST",
+      "category": "stair_flight",
+      "interval": "1F→2F",
+      "step_notation": "6 + 平台1 + 9 + 平台2 + 5 + 樓地板",
+      "riser_height": {
+        "reported_value_cm": 18.0,
+        "value_m": 0.18
+      },
+      "tread_depth": {
+        "reported_value_cm": 26.5,
+        "value_m": 0.265
+      },
+      "reported_treads_by_flight": [
+        6,
+        9,
+        5
+      ],
+      "derived_riser_count": 23,
+      "derived_rise_total_cm": 414.0,
+      "derived_rise_total_m": 4.14,
+      "difference_from_reported_floor_height_cm": -2.0
+    },
+    {
+      "id": "ENG5-M020",
+      "source_line": 65,
+      "section": "3. 樓梯尺寸",
+      "subsection": "乙梯：A 棟西側樓梯（STAIR-A-WEST）",
+      "reported_fields": [
+        {
+          "heading": "區間",
+          "value": "2F→3F"
+        },
+        {
+          "heading": "階數",
+          "value": "6 + 平台1 + 9 + 平台2 + 5 + 樓地板"
+        },
+        {
+          "heading": "踏高",
+          "value": "18"
+        },
+        {
+          "heading": "踏深",
+          "value": "26.5"
+        },
+        {
+          "heading": "照片",
+          "value": ""
+        }
+      ],
+      "review_status": "reported_pending_review",
+      "review_flags": [
+        "rise_count_derived_from_source_notation",
+        "not_a_same_shaft_or_access_confirmation"
+      ],
+      "photo_reference": null,
+      "photo_status": "not_provided",
+      "reported_facility_label": "STAIR-A-WEST",
+      "category": "stair_flight",
+      "interval": "2F→3F",
+      "step_notation": "6 + 平台1 + 9 + 平台2 + 5 + 樓地板",
+      "riser_height": {
+        "reported_value_cm": 18.0,
+        "value_m": 0.18
+      },
+      "tread_depth": {
+        "reported_value_cm": 26.5,
+        "value_m": 0.265
+      },
+      "reported_treads_by_flight": [
+        6,
+        9,
+        5
+      ],
+      "derived_riser_count": 23,
+      "derived_rise_total_cm": 414.0,
+      "derived_rise_total_m": 4.14,
+      "difference_from_reported_floor_height_cm": -2.0
+    },
+    {
+      "id": "ENG5-M021",
+      "source_line": 66,
+      "section": "3. 樓梯尺寸",
+      "subsection": "乙梯：A 棟西側樓梯（STAIR-A-WEST）",
+      "reported_fields": [
+        {
+          "heading": "區間",
+          "value": "3F→4F"
+        },
+        {
+          "heading": "階數",
+          "value": "6 + 平台1 + 9 + 平台2 + 5 + 樓地板"
+        },
+        {
+          "heading": "踏高",
+          "value": "18"
+        },
+        {
+          "heading": "踏深",
+          "value": "26.5"
+        },
+        {
+          "heading": "照片",
+          "value": ""
+        }
+      ],
+      "review_status": "reported_pending_review",
+      "review_flags": [
+        "rise_count_derived_from_source_notation",
+        "not_a_same_shaft_or_access_confirmation"
+      ],
+      "photo_reference": null,
+      "photo_status": "not_provided",
+      "reported_facility_label": "STAIR-A-WEST",
+      "category": "stair_flight",
+      "interval": "3F→4F",
+      "step_notation": "6 + 平台1 + 9 + 平台2 + 5 + 樓地板",
+      "riser_height": {
+        "reported_value_cm": 18.0,
+        "value_m": 0.18
+      },
+      "tread_depth": {
+        "reported_value_cm": 26.5,
+        "value_m": 0.265
+      },
+      "reported_treads_by_flight": [
+        6,
+        9,
+        5
+      ],
+      "derived_riser_count": 23,
+      "derived_rise_total_cm": 414.0,
+      "derived_rise_total_m": 4.14,
+      "difference_from_reported_floor_height_cm": -2.0
+    },
+    {
+      "id": "ENG5-M022",
+      "source_line": 67,
+      "section": "3. 樓梯尺寸",
+      "subsection": "乙梯：A 棟西側樓梯（STAIR-A-WEST）",
+      "reported_fields": [
+        {
+          "heading": "區間",
+          "value": "4F→RF"
+        },
+        {
+          "heading": "階數",
+          "value": "6 + 平台1 + 9 + 平台2 + 5 + 樓地板"
+        },
+        {
+          "heading": "踏高",
+          "value": "18"
+        },
+        {
+          "heading": "踏深",
+          "value": "26.6"
+        },
+        {
+          "heading": "照片",
+          "value": "乙梯4F-RF.jpg"
+        }
+      ],
+      "review_status": "reported_pending_review",
+      "review_flags": [
+        "rise_count_derived_from_source_notation",
+        "not_a_same_shaft_or_access_confirmation"
+      ],
+      "photo_reference": "乙梯4F-RF.jpg",
+      "photo_status": "referenced_not_imported",
+      "reported_facility_label": "STAIR-A-WEST",
+      "category": "stair_flight",
+      "interval": "4F→RF",
+      "step_notation": "6 + 平台1 + 9 + 平台2 + 5 + 樓地板",
+      "riser_height": {
+        "reported_value_cm": 18.0,
+        "value_m": 0.18
+      },
+      "tread_depth": {
+        "reported_value_cm": 26.6,
+        "value_m": 0.266
+      },
+      "reported_treads_by_flight": [
+        6,
+        9,
+        5
+      ],
+      "derived_riser_count": 23,
+      "derived_rise_total_cm": 414.0,
+      "derived_rise_total_m": 4.14,
+      "difference_from_reported_floor_height_cm": -2.0
+    },
+    {
+      "id": "ENG5-M023",
+      "source_line": 71,
+      "section": "3. 樓梯尺寸",
+      "subsection": "乙梯：A 棟西側樓梯（STAIR-A-WEST）",
+      "reported_fields": [
+        {
+          "heading": "平台",
+          "value": "平台1 長"
+        },
+        {
+          "heading": "量測紀錄",
+          "value": "20 × 7 + 15"
+        },
+        {
+          "heading": "結果 (cm)",
+          "value": "155"
+        }
+      ],
+      "review_status": "reported_pending_review",
+      "review_flags": [
+        "measured_floor_not_specified"
+      ],
+      "photo_reference": null,
+      "photo_status": "not_provided",
+      "reported_facility_label": "STAIR-A-WEST",
+      "category": "stair_landing",
+      "measurement_scope": "facility_level_not_assigned_to_specific_floor",
+      "item": "平台1 長",
+      "reported_value_cm": 155.0,
+      "value_m": 1.55,
+      "arithmetic_check": {
+        "expression": "20 × 7 + 15",
+        "calculated_cm": 155.0,
+        "matches_reported_result": true
+      }
+    },
+    {
+      "id": "ENG5-M024",
+      "source_line": 72,
+      "section": "3. 樓梯尺寸",
+      "subsection": "乙梯：A 棟西側樓梯（STAIR-A-WEST）",
+      "reported_fields": [
+        {
+          "heading": "平台",
+          "value": "平台1 寬"
+        },
+        {
+          "heading": "量測紀錄",
+          "value": "20 × 6 + 21.5 + 15.5"
+        },
+        {
+          "heading": "結果 (cm)",
+          "value": "157"
+        }
+      ],
+      "review_status": "reported_pending_review",
+      "review_flags": [
+        "measured_floor_not_specified"
+      ],
+      "photo_reference": null,
+      "photo_status": "not_provided",
+      "reported_facility_label": "STAIR-A-WEST",
+      "category": "stair_landing",
+      "measurement_scope": "facility_level_not_assigned_to_specific_floor",
+      "item": "平台1 寬",
+      "reported_value_cm": 157.0,
+      "value_m": 1.57,
+      "arithmetic_check": {
+        "expression": "20 × 6 + 21.5 + 15.5",
+        "calculated_cm": 157.0,
+        "matches_reported_result": true
+      }
+    },
+    {
+      "id": "ENG5-M025",
+      "source_line": 73,
+      "section": "3. 樓梯尺寸",
+      "subsection": "乙梯：A 棟西側樓梯（STAIR-A-WEST）",
+      "reported_fields": [
+        {
+          "heading": "平台",
+          "value": "平台2 長"
+        },
+        {
+          "heading": "量測紀錄",
+          "value": "20 × 7 + 28"
+        },
+        {
+          "heading": "結果 (cm)",
+          "value": "168"
+        }
+      ],
+      "review_status": "reported_pending_review",
+      "review_flags": [
+        "measured_floor_not_specified"
+      ],
+      "photo_reference": null,
+      "photo_status": "not_provided",
+      "reported_facility_label": "STAIR-A-WEST",
+      "category": "stair_landing",
+      "measurement_scope": "facility_level_not_assigned_to_specific_floor",
+      "item": "平台2 長",
+      "reported_value_cm": 168.0,
+      "value_m": 1.68,
+      "arithmetic_check": {
+        "expression": "20 × 7 + 28",
+        "calculated_cm": 168.0,
+        "matches_reported_result": true
+      }
+    },
+    {
+      "id": "ENG5-M026",
+      "source_line": 74,
+      "section": "3. 樓梯尺寸",
+      "subsection": "乙梯：A 棟西側樓梯（STAIR-A-WEST）",
+      "reported_fields": [
+        {
+          "heading": "平台",
+          "value": "平台2 寬"
+        },
+        {
+          "heading": "量測紀錄",
+          "value": "20 × 7 + 14"
+        },
+        {
+          "heading": "結果 (cm)",
+          "value": "154"
+        }
+      ],
+      "review_status": "reported_pending_review",
+      "review_flags": [
+        "measured_floor_not_specified"
+      ],
+      "photo_reference": null,
+      "photo_status": "not_provided",
+      "reported_facility_label": "STAIR-A-WEST",
+      "category": "stair_landing",
+      "measurement_scope": "facility_level_not_assigned_to_specific_floor",
+      "item": "平台2 寬",
+      "reported_value_cm": 154.0,
+      "value_m": 1.54,
+      "arithmetic_check": {
+        "expression": "20 × 7 + 14",
+        "calculated_cm": 154.0,
+        "matches_reported_result": true
+      }
+    },
+    {
+      "id": "ENG5-M027",
+      "source_line": 80,
+      "section": "3. 樓梯尺寸",
+      "subsection": "丙梯：B 棟西側樓梯（STAIR-B-WEST）",
+      "reported_fields": [
+        {
+          "heading": "區間",
+          "value": "1F→2F"
+        },
+        {
+          "heading": "階數",
+          "value": "11 + 平台 + 11 + 樓地板"
+        },
+        {
+          "heading": "踏高",
+          "value": "17.4"
+        },
+        {
+          "heading": "踏深",
+          "value": "26.6"
+        },
+        {
+          "heading": "照片",
+          "value": ""
+        }
+      ],
+      "review_status": "reported_pending_review",
+      "review_flags": [
+        "rise_count_derived_from_source_notation",
+        "not_a_same_shaft_or_access_confirmation"
+      ],
+      "photo_reference": null,
+      "photo_status": "not_provided",
+      "reported_facility_label": "STAIR-B-WEST",
+      "category": "stair_flight",
+      "interval": "1F→2F",
+      "step_notation": "11 + 平台 + 11 + 樓地板",
+      "riser_height": {
+        "reported_value_cm": 17.4,
+        "value_m": 0.174
+      },
+      "tread_depth": {
+        "reported_value_cm": 26.6,
+        "value_m": 0.266
+      },
+      "reported_treads_by_flight": [
+        11,
+        11
+      ],
+      "derived_riser_count": 24,
+      "derived_rise_total_cm": 417.6,
+      "derived_rise_total_m": 4.176,
+      "difference_from_reported_floor_height_cm": 1.6
+    },
+    {
+      "id": "ENG5-M028",
+      "source_line": 81,
+      "section": "3. 樓梯尺寸",
+      "subsection": "丙梯：B 棟西側樓梯（STAIR-B-WEST）",
+      "reported_fields": [
+        {
+          "heading": "區間",
+          "value": "2F→3F"
+        },
+        {
+          "heading": "階數",
+          "value": "11 + 平台 + 11 + 樓地板"
+        },
+        {
+          "heading": "踏高",
+          "value": "17.4"
+        },
+        {
+          "heading": "踏深",
+          "value": "26.6"
+        },
+        {
+          "heading": "照片",
+          "value": ""
+        }
+      ],
+      "review_status": "reported_pending_review",
+      "review_flags": [
+        "rise_count_derived_from_source_notation",
+        "not_a_same_shaft_or_access_confirmation"
+      ],
+      "photo_reference": null,
+      "photo_status": "not_provided",
+      "reported_facility_label": "STAIR-B-WEST",
+      "category": "stair_flight",
+      "interval": "2F→3F",
+      "step_notation": "11 + 平台 + 11 + 樓地板",
+      "riser_height": {
+        "reported_value_cm": 17.4,
+        "value_m": 0.174
+      },
+      "tread_depth": {
+        "reported_value_cm": 26.6,
+        "value_m": 0.266
+      },
+      "reported_treads_by_flight": [
+        11,
+        11
+      ],
+      "derived_riser_count": 24,
+      "derived_rise_total_cm": 417.6,
+      "derived_rise_total_m": 4.176,
+      "difference_from_reported_floor_height_cm": 1.6
+    },
+    {
+      "id": "ENG5-M029",
+      "source_line": 82,
+      "section": "3. 樓梯尺寸",
+      "subsection": "丙梯：B 棟西側樓梯（STAIR-B-WEST）",
+      "reported_fields": [
+        {
+          "heading": "區間",
+          "value": "3F→4F"
+        },
+        {
+          "heading": "階數",
+          "value": "11 + 平台 + 11 + 樓地板"
+        },
+        {
+          "heading": "踏高",
+          "value": "17.4"
+        },
+        {
+          "heading": "踏深",
+          "value": "26.6"
+        },
+        {
+          "heading": "照片",
+          "value": ""
+        }
+      ],
+      "review_status": "reported_pending_review",
+      "review_flags": [
+        "rise_count_derived_from_source_notation",
+        "not_a_same_shaft_or_access_confirmation"
+      ],
+      "photo_reference": null,
+      "photo_status": "not_provided",
+      "reported_facility_label": "STAIR-B-WEST",
+      "category": "stair_flight",
+      "interval": "3F→4F",
+      "step_notation": "11 + 平台 + 11 + 樓地板",
+      "riser_height": {
+        "reported_value_cm": 17.4,
+        "value_m": 0.174
+      },
+      "tread_depth": {
+        "reported_value_cm": 26.6,
+        "value_m": 0.266
+      },
+      "reported_treads_by_flight": [
+        11,
+        11
+      ],
+      "derived_riser_count": 24,
+      "derived_rise_total_cm": 417.6,
+      "derived_rise_total_m": 4.176,
+      "difference_from_reported_floor_height_cm": 1.6
+    },
+    {
+      "id": "ENG5-M030",
+      "source_line": 83,
+      "section": "3. 樓梯尺寸",
+      "subsection": "丙梯：B 棟西側樓梯（STAIR-B-WEST）",
+      "reported_fields": [
+        {
+          "heading": "區間",
+          "value": "4F→RF"
+        },
+        {
+          "heading": "階數",
+          "value": "12 + 平台 + 10 + 樓地板"
+        },
+        {
+          "heading": "踏高",
+          "value": "17.4"
+        },
+        {
+          "heading": "踏深",
+          "value": "26.6"
+        },
+        {
+          "heading": "照片",
+          "value": ""
+        }
+      ],
+      "review_status": "reported_pending_review",
+      "review_flags": [
+        "rise_count_derived_from_source_notation",
+        "not_a_same_shaft_or_access_confirmation"
+      ],
+      "photo_reference": null,
+      "photo_status": "not_provided",
+      "reported_facility_label": "STAIR-B-WEST",
+      "category": "stair_flight",
+      "interval": "4F→RF",
+      "step_notation": "12 + 平台 + 10 + 樓地板",
+      "riser_height": {
+        "reported_value_cm": 17.4,
+        "value_m": 0.174
+      },
+      "tread_depth": {
+        "reported_value_cm": 26.6,
+        "value_m": 0.266
+      },
+      "reported_treads_by_flight": [
+        12,
+        10
+      ],
+      "derived_riser_count": 24,
+      "derived_rise_total_cm": 417.6,
+      "derived_rise_total_m": 4.176,
+      "difference_from_reported_floor_height_cm": 1.6
+    },
+    {
+      "id": "ENG5-M031",
+      "source_line": 87,
+      "section": "3. 樓梯尺寸",
+      "subsection": "丙梯：B 棟西側樓梯（STAIR-B-WEST）",
+      "reported_fields": [
+        {
+          "heading": "平台",
+          "value": "平台長"
+        },
+        {
+          "heading": "量測紀錄",
+          "value": "14 × 20 + 30.5"
+        },
+        {
+          "heading": "結果 (cm)",
+          "value": "310.5"
+        }
+      ],
+      "review_status": "reported_pending_review",
+      "review_flags": [
+        "measured_floor_not_specified"
+      ],
+      "photo_reference": null,
+      "photo_status": "not_provided",
+      "reported_facility_label": "STAIR-B-WEST",
+      "category": "stair_landing",
+      "measurement_scope": "facility_level_not_assigned_to_specific_floor",
+      "item": "平台長",
+      "reported_value_cm": 310.5,
+      "value_m": 3.105,
+      "arithmetic_check": {
+        "expression": "14 × 20 + 30.5",
+        "calculated_cm": 310.5,
+        "matches_reported_result": true
+      }
+    },
+    {
+      "id": "ENG5-M032",
+      "source_line": 88,
+      "section": "3. 樓梯尺寸",
+      "subsection": "丙梯：B 棟西側樓梯（STAIR-B-WEST）",
+      "reported_fields": [
+        {
+          "heading": "平台",
+          "value": "平台寬"
+        },
+        {
+          "heading": "量測紀錄",
+          "value": "7 × 20 + 16.5 + 27"
+        },
+        {
+          "heading": "結果 (cm)",
+          "value": "183.5"
+        }
+      ],
+      "review_status": "reported_pending_review",
+      "review_flags": [
+        "measured_floor_not_specified"
+      ],
+      "photo_reference": null,
+      "photo_status": "not_provided",
+      "reported_facility_label": "STAIR-B-WEST",
+      "category": "stair_landing",
+      "measurement_scope": "facility_level_not_assigned_to_specific_floor",
+      "item": "平台寬",
+      "reported_value_cm": 183.5,
+      "value_m": 1.835,
+      "arithmetic_check": {
+        "expression": "7 × 20 + 16.5 + 27",
+        "calculated_cm": 183.5,
+        "matches_reported_result": true
+      }
+    },
+    {
+      "id": "ENG5-M033",
+      "source_line": 99,
+      "section": "4. 通道尺寸",
+      "subsection": "走廊",
+      "reported_fields": [
+        {
+          "heading": "位置",
+          "value": "教室區走廊（corridor-A-main）"
+        },
+        {
+          "heading": "代表樓層",
+          "value": "2F"
+        },
+        {
+          "heading": "項目",
+          "value": "走廊寬"
+        },
+        {
+          "heading": "量測紀錄",
+          "value": "30 × 11 + 26.5 + 28"
+        },
+        {
+          "heading": "結果 (cm)",
+          "value": "384.5"
+        },
+        {
+          "heading": "照片",
+          "value": "走廊寬與最窄處二樓.jpg"
+        }
+      ],
+      "review_status": "reported_pending_review",
+      "review_flags": [
+        "other_floors_same_type_assumed_not_independently_measured"
+      ],
+      "photo_reference": "走廊寬與最窄處二樓.jpg",
+      "photo_status": "referenced_not_imported",
+      "category": "corridor",
+      "floor": 2,
+      "measurement_scope": "representative_floor_only",
+      "location": "教室區走廊（corridor-A-main）",
+      "item": "走廊寬",
+      "method": "tile_count_plus_end_offsets",
+      "reported_value_cm": 384.5,
+      "value_m": 3.845,
+      "arithmetic_check": {
+        "expression": "30 × 11 + 26.5 + 28",
+        "calculated_cm": 384.5,
+        "matches_reported_result": true
+      }
+    },
+    {
+      "id": "ENG5-M034",
+      "source_line": 100,
+      "section": "4. 通道尺寸",
+      "subsection": "走廊",
+      "reported_fields": [
+        {
+          "heading": "位置",
+          "value": "教室區走廊（corridor-A-main）"
+        },
+        {
+          "heading": "代表樓層",
+          "value": "2F"
+        },
+        {
+          "heading": "項目",
+          "value": "最窄處"
+        },
+        {
+          "heading": "量測紀錄",
+          "value": "30 × 9 + 12 + 12"
+        },
+        {
+          "heading": "結果 (cm)",
+          "value": "294"
+        },
+        {
+          "heading": "照片",
+          "value": "走廊寬與最窄處二樓.jpg"
+        }
+      ],
+      "review_status": "reported_pending_review",
+      "review_flags": [
+        "other_floors_same_type_assumed_not_independently_measured"
+      ],
+      "photo_reference": "走廊寬與最窄處二樓.jpg",
+      "photo_status": "referenced_not_imported",
+      "category": "corridor",
+      "floor": 2,
+      "measurement_scope": "representative_floor_only",
+      "location": "教室區走廊（corridor-A-main）",
+      "item": "最窄處",
+      "method": "tile_count_plus_end_offsets",
+      "reported_value_cm": 294.0,
+      "value_m": 2.94,
+      "arithmetic_check": {
+        "expression": "30 × 9 + 12 + 12",
+        "calculated_cm": 294.0,
+        "matches_reported_result": true
+      }
+    },
+    {
+      "id": "ENG5-M035",
+      "source_line": 101,
+      "section": "4. 通道尺寸",
+      "subsection": "走廊",
+      "reported_fields": [
+        {
+          "heading": "位置",
+          "value": "教授辦公室走廊（corridor-B-main）"
+        },
+        {
+          "heading": "代表樓層",
+          "value": "2F"
+        },
+        {
+          "heading": "項目",
+          "value": "走廊寬"
+        },
+        {
+          "heading": "量測紀錄",
+          "value": "30 × 5 + 22 + 20.7"
+        },
+        {
+          "heading": "結果 (cm)",
+          "value": "192.7"
+        },
+        {
+          "heading": "照片",
+          "value": "教授辦公室走廊二樓.jpg"
+        }
+      ],
+      "review_status": "reported_pending_review",
+      "review_flags": [
+        "other_floors_same_type_assumed_not_independently_measured"
+      ],
+      "photo_reference": "教授辦公室走廊二樓.jpg",
+      "photo_status": "referenced_not_imported",
+      "category": "corridor",
+      "floor": 2,
+      "measurement_scope": "representative_floor_only",
+      "location": "教授辦公室走廊（corridor-B-main）",
+      "item": "走廊寬",
+      "method": "tile_count_plus_end_offsets",
+      "reported_value_cm": 192.7,
+      "value_m": 1.927,
+      "arithmetic_check": {
+        "expression": "30 × 5 + 22 + 20.7",
+        "calculated_cm": 192.7,
+        "matches_reported_result": true
+      }
+    },
+    {
+      "id": "ENG5-M036",
+      "source_line": 102,
+      "section": "4. 通道尺寸",
+      "subsection": "走廊",
+      "reported_fields": [
+        {
+          "heading": "位置",
+          "value": "教授辦公室走廊（corridor-B-main）"
+        },
+        {
+          "heading": "代表樓層",
+          "value": "2F"
+        },
+        {
+          "heading": "項目",
+          "value": "最窄處"
+        },
+        {
+          "heading": "量測紀錄",
+          "value": "無最窄處"
+        },
+        {
+          "heading": "結果 (cm)",
+          "value": "—"
+        },
+        {
+          "heading": "照片",
+          "value": "教授辦公室走廊二樓.jpg"
+        }
+      ],
+      "review_status": "reported_pending_review",
+      "review_flags": [
+        "other_floors_same_type_assumed_not_independently_measured"
+      ],
+      "photo_reference": "教授辦公室走廊二樓.jpg",
+      "photo_status": "referenced_not_imported",
+      "category": "corridor",
+      "floor": 2,
+      "measurement_scope": "representative_floor_only",
+      "location": "教授辦公室走廊（corridor-B-main）",
+      "item": "最窄處",
+      "method": "tile_count_plus_end_offsets",
+      "reported_value_cm": null,
+      "value_m": null,
+      "observation": "no_separate_narrowest_section_reported"
+    },
+    {
+      "id": "ENG5-M037",
+      "source_line": 103,
+      "section": "4. 通道尺寸",
+      "subsection": "走廊",
+      "reported_fields": [
+        {
+          "heading": "位置",
+          "value": "連結走廊（corridor-AB-link）"
+        },
+        {
+          "heading": "代表樓層",
+          "value": "2F"
+        },
+        {
+          "heading": "項目",
+          "value": "走廊寬"
+        },
+        {
+          "heading": "量測紀錄",
+          "value": "50 × 3 + 21.5 + 67"
+        },
+        {
+          "heading": "結果 (cm)",
+          "value": "238.5"
+        },
+        {
+          "heading": "照片",
+          "value": "連結走廊二樓.jpg"
+        }
+      ],
+      "review_status": "reported_pending_review",
+      "review_flags": [
+        "other_floors_same_type_assumed_not_independently_measured"
+      ],
+      "photo_reference": "連結走廊二樓.jpg",
+      "photo_status": "referenced_not_imported",
+      "category": "corridor",
+      "floor": 2,
+      "measurement_scope": "representative_floor_only",
+      "location": "連結走廊（corridor-AB-link）",
+      "item": "走廊寬",
+      "method": "tile_count_plus_end_offsets",
+      "reported_value_cm": 238.5,
+      "value_m": 2.385,
+      "arithmetic_check": {
+        "expression": "50 × 3 + 21.5 + 67",
+        "calculated_cm": 238.5,
+        "matches_reported_result": true
+      }
+    },
+    {
+      "id": "ENG5-M038",
+      "source_line": 104,
+      "section": "4. 通道尺寸",
+      "subsection": "走廊",
+      "reported_fields": [
+        {
+          "heading": "位置",
+          "value": "連結走廊（corridor-AB-link）"
+        },
+        {
+          "heading": "代表樓層",
+          "value": "2F"
+        },
+        {
+          "heading": "項目",
+          "value": "最窄處"
+        },
+        {
+          "heading": "量測紀錄",
+          "value": "50 × 3 + 21.5 + 22.6"
+        },
+        {
+          "heading": "結果 (cm)",
+          "value": "194.1"
+        },
+        {
+          "heading": "照片",
+          "value": "連結走廊二樓.jpg"
+        }
+      ],
+      "review_status": "reported_pending_review",
+      "review_flags": [
+        "other_floors_same_type_assumed_not_independently_measured"
+      ],
+      "photo_reference": "連結走廊二樓.jpg",
+      "photo_status": "referenced_not_imported",
+      "category": "corridor",
+      "floor": 2,
+      "measurement_scope": "representative_floor_only",
+      "location": "連結走廊（corridor-AB-link）",
+      "item": "最窄處",
+      "method": "tile_count_plus_end_offsets",
+      "reported_value_cm": 194.1,
+      "value_m": 1.941,
+      "arithmetic_check": {
+        "expression": "50 × 3 + 21.5 + 22.6",
+        "calculated_cm": 194.1,
+        "matches_reported_result": true
+      }
+    },
+    {
+      "id": "ENG5-M039",
+      "source_line": 114,
+      "section": "4. 通道尺寸",
+      "subsection": "重要門口",
+      "reported_fields": [
+        {
+          "heading": "門的類型",
+          "value": "教室／辦公室門"
+        },
+        {
+          "heading": "單扇／雙扇",
+          "value": "單扇"
+        },
+        {
+          "heading": "代表範圍",
+          "value": "各層同型房門"
+        },
+        {
+          "heading": "量測的門（樓層、位置）",
+          "value": "2F A206"
+        },
+        {
+          "heading": "門口淨寬 (cm)",
+          "value": "91.2"
+        },
+        {
+          "heading": "門檻／高差 (cm)",
+          "value": "0（無門檻）"
+        },
+        {
+          "heading": "照片",
+          "value": "單扇門(A206).jpg"
+        }
+      ],
+      "review_status": "reported_pending_review",
+      "review_flags": [
+        "dimension_record_does_not_confirm_public_access_or_served_floors"
+      ],
+      "photo_reference": "單扇門(A206).jpg",
+      "photo_status": "referenced_not_imported",
+      "category": "door",
+      "location": "2F A206",
+      "door_type": "教室／辦公室門",
+      "leaf_configuration": "單扇",
+      "reported_representative_scope": "各層同型房門",
+      "floor": 2,
+      "clear_width": {
+        "reported_value_cm": 91.2,
+        "value_m": 0.912
+      },
+      "threshold_or_level_difference": {
+        "reported_value_cm": 0.0,
+        "value_m": 0.0
+      },
+      "measurement_scope": "reported_door_or_representative_sample"
+    },
+    {
+      "id": "ENG5-M040",
+      "source_line": 115,
+      "section": "4. 通道尺寸",
+      "subsection": "重要門口",
+      "reported_fields": [
+        {
+          "heading": "門的類型",
+          "value": "教室／辦公室門"
+        },
+        {
+          "heading": "單扇／雙扇",
+          "value": "單扇"
+        },
+        {
+          "heading": "代表範圍",
+          "value": "各層同型房門"
+        },
+        {
+          "heading": "量測的門（樓層、位置）",
+          "value": "2F A210"
+        },
+        {
+          "heading": "門口淨寬 (cm)",
+          "value": "90"
+        },
+        {
+          "heading": "門檻／高差 (cm)",
+          "value": "0（無門檻）"
+        },
+        {
+          "heading": "照片",
+          "value": ""
+        }
+      ],
+      "review_status": "reported_pending_review",
+      "review_flags": [
+        "dimension_record_does_not_confirm_public_access_or_served_floors"
+      ],
+      "photo_reference": null,
+      "photo_status": "not_provided",
+      "category": "door",
+      "location": "2F A210",
+      "door_type": "教室／辦公室門",
+      "leaf_configuration": "單扇",
+      "reported_representative_scope": "各層同型房門",
+      "floor": 2,
+      "clear_width": {
+        "reported_value_cm": 90.0,
+        "value_m": 0.9
+      },
+      "threshold_or_level_difference": {
+        "reported_value_cm": 0.0,
+        "value_m": 0.0
+      },
+      "measurement_scope": "reported_door_or_representative_sample"
+    },
+    {
+      "id": "ENG5-M041",
+      "source_line": 116,
+      "section": "4. 通道尺寸",
+      "subsection": "重要門口",
+      "reported_fields": [
+        {
+          "heading": "門的類型",
+          "value": "教室／辦公室門"
+        },
+        {
+          "heading": "單扇／雙扇",
+          "value": "單扇"
+        },
+        {
+          "heading": "代表範圍",
+          "value": "各層同型房門"
+        },
+        {
+          "heading": "量測的門（樓層、位置）",
+          "value": "2F A213"
+        },
+        {
+          "heading": "門口淨寬 (cm)",
+          "value": "90.6"
+        },
+        {
+          "heading": "門檻／高差 (cm)",
+          "value": "0（無門檻）"
+        },
+        {
+          "heading": "照片",
+          "value": ""
+        }
+      ],
+      "review_status": "reported_pending_review",
+      "review_flags": [
+        "dimension_record_does_not_confirm_public_access_or_served_floors"
+      ],
+      "photo_reference": null,
+      "photo_status": "not_provided",
+      "category": "door",
+      "location": "2F A213",
+      "door_type": "教室／辦公室門",
+      "leaf_configuration": "單扇",
+      "reported_representative_scope": "各層同型房門",
+      "floor": 2,
+      "clear_width": {
+        "reported_value_cm": 90.6,
+        "value_m": 0.906
+      },
+      "threshold_or_level_difference": {
+        "reported_value_cm": 0.0,
+        "value_m": 0.0
+      },
+      "measurement_scope": "reported_door_or_representative_sample"
+    },
+    {
+      "id": "ENG5-M042",
+      "source_line": 117,
+      "section": "4. 通道尺寸",
+      "subsection": "重要門口",
+      "reported_fields": [
+        {
+          "heading": "門的類型",
+          "value": "教室／辦公室門"
+        },
+        {
+          "heading": "單扇／雙扇",
+          "value": "單扇"
+        },
+        {
+          "heading": "代表範圍",
+          "value": "各層同型房門"
+        },
+        {
+          "heading": "量測的門（樓層、位置）",
+          "value": "1F A129"
+        },
+        {
+          "heading": "門口淨寬 (cm)",
+          "value": "90.8"
+        },
+        {
+          "heading": "門檻／高差 (cm)",
+          "value": "0（無門檻）"
+        },
+        {
+          "heading": "照片",
+          "value": ""
+        }
+      ],
+      "review_status": "reported_pending_review",
+      "review_flags": [
+        "dimension_record_does_not_confirm_public_access_or_served_floors"
+      ],
+      "photo_reference": null,
+      "photo_status": "not_provided",
+      "category": "door",
+      "location": "1F A129",
+      "door_type": "教室／辦公室門",
+      "leaf_configuration": "單扇",
+      "reported_representative_scope": "各層同型房門",
+      "floor": 1,
+      "clear_width": {
+        "reported_value_cm": 90.8,
+        "value_m": 0.908
+      },
+      "threshold_or_level_difference": {
+        "reported_value_cm": 0.0,
+        "value_m": 0.0
+      },
+      "measurement_scope": "reported_door_or_representative_sample"
+    },
+    {
+      "id": "ENG5-M043",
+      "source_line": 118,
+      "section": "4. 通道尺寸",
+      "subsection": "重要門口",
+      "reported_fields": [
+        {
+          "heading": "門的類型",
+          "value": "教室／辦公室門"
+        },
+        {
+          "heading": "單扇／雙扇",
+          "value": "雙扇"
+        },
+        {
+          "heading": "代表範圍",
+          "value": "各層同型房門"
+        },
+        {
+          "heading": "量測的門（樓層、位置）",
+          "value": "2F A207"
+        },
+        {
+          "heading": "門口淨寬 (cm)",
+          "value": "30 × 5 + 19.8 = 169.8"
+        },
+        {
+          "heading": "門檻／高差 (cm)",
+          "value": "0（無門檻）"
+        },
+        {
+          "heading": "照片",
+          "value": "雙扇門(A207).jpg"
+        }
+      ],
+      "review_status": "reported_pending_review",
+      "review_flags": [
+        "dimension_record_does_not_confirm_public_access_or_served_floors"
+      ],
+      "photo_reference": "雙扇門(A207).jpg",
+      "photo_status": "referenced_not_imported",
+      "category": "door",
+      "location": "2F A207",
+      "door_type": "教室／辦公室門",
+      "leaf_configuration": "雙扇",
+      "reported_representative_scope": "各層同型房門",
+      "floor": 2,
+      "clear_width": {
+        "reported_value_cm": 169.8,
+        "value_m": 1.698
+      },
+      "threshold_or_level_difference": {
+        "reported_value_cm": 0.0,
+        "value_m": 0.0
+      },
+      "measurement_scope": "reported_door_or_representative_sample",
+      "arithmetic_check": {
+        "expression": "30 × 5 + 19.8 ",
+        "calculated_cm": 169.8,
+        "matches_reported_result": true
+      }
+    },
+    {
+      "id": "ENG5-M044",
+      "source_line": 119,
+      "section": "4. 通道尺寸",
+      "subsection": "重要門口",
+      "reported_fields": [
+        {
+          "heading": "門的類型",
+          "value": "教室／辦公室門"
+        },
+        {
+          "heading": "單扇／雙扇",
+          "value": "雙扇"
+        },
+        {
+          "heading": "代表範圍",
+          "value": ""
+        },
+        {
+          "heading": "量測的門（樓層、位置）",
+          "value": "2F A208"
+        },
+        {
+          "heading": "門口淨寬 (cm)",
+          "value": "86 × 2 = 172"
+        },
+        {
+          "heading": "門檻／高差 (cm)",
+          "value": "0（無門檻）"
+        },
+        {
+          "heading": "照片",
+          "value": ""
+        }
+      ],
+      "review_status": "reported_pending_review",
+      "review_flags": [
+        "dimension_record_does_not_confirm_public_access_or_served_floors"
+      ],
+      "photo_reference": null,
+      "photo_status": "not_provided",
+      "category": "door",
+      "location": "2F A208",
+      "door_type": "教室／辦公室門",
+      "leaf_configuration": "雙扇",
+      "reported_representative_scope": null,
+      "floor": 2,
+      "clear_width": {
+        "reported_value_cm": 172.0,
+        "value_m": 1.72
+      },
+      "threshold_or_level_difference": {
+        "reported_value_cm": 0.0,
+        "value_m": 0.0
+      },
+      "measurement_scope": "reported_door_or_representative_sample",
+      "arithmetic_check": {
+        "expression": "86 × 2 ",
+        "calculated_cm": 172.0,
+        "matches_reported_result": true
+      }
+    },
+    {
+      "id": "ENG5-M045",
+      "source_line": 120,
+      "section": "4. 通道尺寸",
+      "subsection": "重要門口",
+      "reported_fields": [
+        {
+          "heading": "門的類型",
+          "value": "樓梯間入口"
+        },
+        {
+          "heading": "單扇／雙扇",
+          "value": ""
+        },
+        {
+          "heading": "代表範圍",
+          "value": "各層同型樓梯間"
+        },
+        {
+          "heading": "量測的門（樓層、位置）",
+          "value": "2F 丙梯樓梯間入口（往下方向）"
+        },
+        {
+          "heading": "門口淨寬 (cm)",
+          "value": "138"
+        },
+        {
+          "heading": "門檻／高差 (cm)",
+          "value": "0（無門檻）"
+        },
+        {
+          "heading": "照片",
+          "value": ""
+        }
+      ],
+      "review_status": "reported_pending_review",
+      "review_flags": [
+        "dimension_record_does_not_confirm_public_access_or_served_floors"
+      ],
+      "photo_reference": null,
+      "photo_status": "not_provided",
+      "category": "door",
+      "location": "2F 丙梯樓梯間入口（往下方向）",
+      "door_type": "樓梯間入口",
+      "leaf_configuration": null,
+      "reported_representative_scope": "各層同型樓梯間",
+      "floor": 2,
+      "clear_width": {
+        "reported_value_cm": 138.0,
+        "value_m": 1.38
+      },
+      "threshold_or_level_difference": {
+        "reported_value_cm": 0.0,
+        "value_m": 0.0
+      },
+      "measurement_scope": "reported_door_or_representative_sample"
+    },
+    {
+      "id": "ENG5-M046",
+      "source_line": 121,
+      "section": "4. 通道尺寸",
+      "subsection": "重要門口",
+      "reported_fields": [
+        {
+          "heading": "門的類型",
+          "value": "建築主要出入口"
+        },
+        {
+          "heading": "單扇／雙扇",
+          "value": "雙扇"
+        },
+        {
+          "heading": "代表範圍",
+          "value": "僅此門"
+        },
+        {
+          "heading": "量測的門（樓層、位置）",
+          "value": "1F A 棟大門（ENTRANCE-A-N）"
+        },
+        {
+          "heading": "門口淨寬 (cm)",
+          "value": "91 × 2 = 182"
+        },
+        {
+          "heading": "門檻／高差 (cm)",
+          "value": "0（無門檻）"
+        },
+        {
+          "heading": "照片",
+          "value": ""
+        }
+      ],
+      "review_status": "reported_pending_review",
+      "review_flags": [
+        "dimension_record_does_not_confirm_public_access_or_served_floors"
+      ],
+      "photo_reference": null,
+      "photo_status": "not_provided",
+      "category": "door",
+      "location": "1F A 棟大門（ENTRANCE-A-N）",
+      "door_type": "建築主要出入口",
+      "leaf_configuration": "雙扇",
+      "reported_representative_scope": "僅此門",
+      "floor": 1,
+      "clear_width": {
+        "reported_value_cm": 182.0,
+        "value_m": 1.82
+      },
+      "threshold_or_level_difference": {
+        "reported_value_cm": 0.0,
+        "value_m": 0.0
+      },
+      "measurement_scope": "reported_door_or_representative_sample",
+      "arithmetic_check": {
+        "expression": "91 × 2 ",
+        "calculated_cm": 182.0,
+        "matches_reported_result": true
+      }
+    },
+    {
+      "id": "ENG5-M047",
+      "source_line": 122,
+      "section": "4. 通道尺寸",
+      "subsection": "重要門口",
+      "reported_fields": [
+        {
+          "heading": "門的類型",
+          "value": "建築對外門"
+        },
+        {
+          "heading": "單扇／雙扇",
+          "value": "雙扇"
+        },
+        {
+          "heading": "代表範圍",
+          "value": "僅此門"
+        },
+        {
+          "heading": "量測的門（樓層、位置）",
+          "value": "1F A 棟底端乙梯附近對外門（ENTRANCE-A-NW，靠北側）"
+        },
+        {
+          "heading": "門口淨寬 (cm)",
+          "value": "91 × 2 = 182"
+        },
+        {
+          "heading": "門檻／高差 (cm)",
+          "value": "0（無門檻）"
+        },
+        {
+          "heading": "照片",
+          "value": "乙梯旁對外門一樓.jpg"
+        }
+      ],
+      "review_status": "reported_pending_review",
+      "review_flags": [
+        "dimension_record_does_not_confirm_public_access_or_served_floors"
+      ],
+      "photo_reference": "乙梯旁對外門一樓.jpg",
+      "photo_status": "referenced_not_imported",
+      "category": "door",
+      "location": "1F A 棟底端乙梯附近對外門（ENTRANCE-A-NW，靠北側）",
+      "door_type": "建築對外門",
+      "leaf_configuration": "雙扇",
+      "reported_representative_scope": "僅此門",
+      "floor": 1,
+      "clear_width": {
+        "reported_value_cm": 182.0,
+        "value_m": 1.82
+      },
+      "threshold_or_level_difference": {
+        "reported_value_cm": 0.0,
+        "value_m": 0.0
+      },
+      "measurement_scope": "reported_door_or_representative_sample",
+      "arithmetic_check": {
+        "expression": "91 × 2 ",
+        "calculated_cm": 182.0,
+        "matches_reported_result": true
+      }
+    },
+    {
+      "id": "ENG5-M048",
+      "source_line": 123,
+      "section": "4. 通道尺寸",
+      "subsection": "重要門口",
+      "reported_fields": [
+        {
+          "heading": "門的類型",
+          "value": "建築對外門"
+        },
+        {
+          "heading": "單扇／雙扇",
+          "value": "雙扇"
+        },
+        {
+          "heading": "代表範圍",
+          "value": "兩扇同型"
+        },
+        {
+          "heading": "量測的門（樓層、位置）",
+          "value": "1F B 棟兩個對外門（ENTRANCE-B-E、ENTRANCE-B-S）"
+        },
+        {
+          "heading": "門口淨寬 (cm)",
+          "value": "各 90 × 2 = 180"
+        },
+        {
+          "heading": "門檻／高差 (cm)",
+          "value": "0（無門檻）"
+        },
+        {
+          "heading": "照片",
+          "value": ""
+        }
+      ],
+      "review_status": "reported_pending_review",
+      "review_flags": [
+        "dimension_record_does_not_confirm_public_access_or_served_floors"
+      ],
+      "photo_reference": null,
+      "photo_status": "not_provided",
+      "category": "door",
+      "location": "1F B 棟兩個對外門（ENTRANCE-B-E、ENTRANCE-B-S）",
+      "door_type": "建築對外門",
+      "leaf_configuration": "雙扇",
+      "reported_representative_scope": "兩扇同型",
+      "floor": 1,
+      "clear_width": {
+        "reported_value_cm": 180.0,
+        "value_m": 1.8
+      },
+      "threshold_or_level_difference": {
+        "reported_value_cm": 0.0,
+        "value_m": 0.0
+      },
+      "measurement_scope": "reported_door_or_representative_sample"
+    },
+    {
+      "id": "ENG5-M049",
+      "source_line": 124,
+      "section": "4. 通道尺寸",
+      "subsection": "重要門口",
+      "reported_fields": [
+        {
+          "heading": "門的類型",
+          "value": "電梯乘客出入口"
+        },
+        {
+          "heading": "單扇／雙扇",
+          "value": "雙扇（中間往兩邊開）"
+        },
+        {
+          "heading": "代表範圍",
+          "value": "A 棟東側電梯，1F～4F 各層"
+        },
+        {
+          "heading": "量測的門（樓層、位置）",
+          "value": "2F A 棟東側電梯"
+        },
+        {
+          "heading": "門口淨寬 (cm)",
+          "value": "45 × 2 = 90"
+        },
+        {
+          "heading": "門檻／高差 (cm)",
+          "value": "0（無門檻）"
+        },
+        {
+          "heading": "照片",
+          "value": "A棟東側電梯二樓.jpg"
+        }
+      ],
+      "review_status": "reported_pending_review",
+      "review_flags": [
+        "dimension_record_does_not_confirm_public_access_or_served_floors"
+      ],
+      "photo_reference": "A棟東側電梯二樓.jpg",
+      "photo_status": "referenced_not_imported",
+      "category": "door",
+      "location": "2F A 棟東側電梯",
+      "door_type": "電梯乘客出入口",
+      "leaf_configuration": "雙扇（中間往兩邊開）",
+      "reported_representative_scope": "A 棟東側電梯，1F～4F 各層",
+      "floor": 2,
+      "clear_width": {
+        "reported_value_cm": 90.0,
+        "value_m": 0.9
+      },
+      "threshold_or_level_difference": {
+        "reported_value_cm": 0.0,
+        "value_m": 0.0
+      },
+      "measurement_scope": "reported_door_or_representative_sample",
+      "arithmetic_check": {
+        "expression": "45 × 2 ",
+        "calculated_cm": 90.0,
+        "matches_reported_result": true
+      }
+    },
+    {
+      "id": "ENG5-M050",
+      "source_line": 125,
+      "section": "4. 通道尺寸",
+      "subsection": "重要門口",
+      "reported_fields": [
+        {
+          "heading": "門的類型",
+          "value": "電梯乘客出入口"
+        },
+        {
+          "heading": "單扇／雙扇",
+          "value": "雙扇（往一邊開）"
+        },
+        {
+          "heading": "代表範圍",
+          "value": "A 棟西側電梯（ELEV-A-WEST），1F～4F 各層"
+        },
+        {
+          "heading": "量測的門（樓層、位置）",
+          "value": "1F A 棟西側電梯"
+        },
+        {
+          "heading": "門口淨寬 (cm)",
+          "value": "139.2"
+        },
+        {
+          "heading": "門檻／高差 (cm)",
+          "value": "0（無門檻）"
+        },
+        {
+          "heading": "照片",
+          "value": "A棟西側電梯一樓.jpg"
+        }
+      ],
+      "review_status": "reported_pending_review",
+      "review_flags": [
+        "dimension_record_does_not_confirm_public_access_or_served_floors"
+      ],
+      "photo_reference": "A棟西側電梯一樓.jpg",
+      "photo_status": "referenced_not_imported",
+      "category": "door",
+      "location": "1F A 棟西側電梯",
+      "door_type": "電梯乘客出入口",
+      "leaf_configuration": "雙扇（往一邊開）",
+      "reported_representative_scope": "A 棟西側電梯（ELEV-A-WEST），1F～4F 各層",
+      "floor": 1,
+      "clear_width": {
+        "reported_value_cm": 139.2,
+        "value_m": 1.392
+      },
+      "threshold_or_level_difference": {
+        "reported_value_cm": 0.0,
+        "value_m": 0.0
+      },
+      "measurement_scope": "reported_door_or_representative_sample"
+    },
+    {
+      "id": "ENG5-M051",
+      "source_line": 126,
+      "section": "4. 通道尺寸",
+      "subsection": "重要門口",
+      "reported_fields": [
+        {
+          "heading": "門的類型",
+          "value": "主要走廊隔門（門禁）"
+        },
+        {
+          "heading": "單扇／雙扇",
+          "value": "雙扇"
+        },
+        {
+          "heading": "代表範圍",
+          "value": "僅此門"
+        },
+        {
+          "heading": "量測的門（樓層、位置）",
+          "value": "1F A 棟主走廊西段，乙梯旁（SVG：door-F1-012）"
+        },
+        {
+          "heading": "門口淨寬 (cm)",
+          "value": "84 × 2 = 168"
+        },
+        {
+          "heading": "門檻／高差 (cm)",
+          "value": "0（無門檻）"
+        },
+        {
+          "heading": "照片",
+          "value": "乙梯旁門禁門一樓.jpg"
+        }
+      ],
+      "review_status": "reported_pending_review",
+      "review_flags": [
+        "dimension_record_does_not_confirm_public_access_or_served_floors"
+      ],
+      "photo_reference": "乙梯旁門禁門一樓.jpg",
+      "photo_status": "referenced_not_imported",
+      "category": "door",
+      "location": "1F A 棟主走廊西段，乙梯旁（SVG：door-F1-012）",
+      "door_type": "主要走廊隔門（門禁）",
+      "leaf_configuration": "雙扇",
+      "reported_representative_scope": "僅此門",
+      "floor": 1,
+      "clear_width": {
+        "reported_value_cm": 168.0,
+        "value_m": 1.68
+      },
+      "threshold_or_level_difference": {
+        "reported_value_cm": 0.0,
+        "value_m": 0.0
+      },
+      "measurement_scope": "reported_door_or_representative_sample",
+      "arithmetic_check": {
+        "expression": "84 × 2 ",
+        "calculated_cm": 168.0,
+        "matches_reported_result": true
+      }
+    },
+    {
+      "id": "ENG5-M052",
+      "source_line": 127,
+      "section": "4. 通道尺寸",
+      "subsection": "重要門口",
+      "reported_fields": [
+        {
+          "heading": "門的類型",
+          "value": "主要走廊隔門（門禁）"
+        },
+        {
+          "heading": "單扇／雙扇",
+          "value": "雙扇"
+        },
+        {
+          "heading": "代表範圍",
+          "value": "僅此門"
+        },
+        {
+          "heading": "量測的門（樓層、位置）",
+          "value": "1F A 棟主走廊東段，A111 附近（SVG：door-F1-028）"
+        },
+        {
+          "heading": "門口淨寬 (cm)",
+          "value": "84 × 2 = 168"
+        },
+        {
+          "heading": "門檻／高差 (cm)",
+          "value": "0（無門檻）"
+        },
+        {
+          "heading": "照片",
+          "value": "A111附近門禁門一樓.jpg"
+        }
+      ],
+      "review_status": "reported_pending_review",
+      "review_flags": [
+        "dimension_record_does_not_confirm_public_access_or_served_floors"
+      ],
+      "photo_reference": "A111附近門禁門一樓.jpg",
+      "photo_status": "referenced_not_imported",
+      "category": "door",
+      "location": "1F A 棟主走廊東段，A111 附近（SVG：door-F1-028）",
+      "door_type": "主要走廊隔門（門禁）",
+      "leaf_configuration": "雙扇",
+      "reported_representative_scope": "僅此門",
+      "floor": 1,
+      "clear_width": {
+        "reported_value_cm": 168.0,
+        "value_m": 1.68
+      },
+      "threshold_or_level_difference": {
+        "reported_value_cm": 0.0,
+        "value_m": 0.0
+      },
+      "measurement_scope": "reported_door_or_representative_sample",
+      "arithmetic_check": {
+        "expression": "84 × 2 ",
+        "calculated_cm": 168.0,
+        "matches_reported_result": true
+      }
+    },
+    {
+      "id": "ENG5-M053",
+      "source_line": 133,
+      "section": "5. 牆厚",
+      "subsection": null,
+      "reported_fields": [
+        {
+          "heading": "樓層",
+          "value": "1F"
+        },
+        {
+          "heading": "哪一面牆（兩側空間）",
+          "value": "男廁門洞所在的牆（男廁與走廊之間）"
+        },
+        {
+          "heading": "量測位置",
+          "value": "男廁門洞，從門框外緣量到內側磁磚面（含門框、磁磚）"
+        },
+        {
+          "heading": "結果 (cm)",
+          "value": "21.2"
+        },
+        {
+          "heading": "照片",
+          "value": "廁所牆厚一樓.jpg"
+        }
+      ],
+      "review_status": "reported_pending_review",
+      "review_flags": [
+        "not_uniform_structural_wall_thickness"
+      ],
+      "photo_reference": "廁所牆厚一樓.jpg",
+      "photo_status": "referenced_not_imported",
+      "category": "wall",
+      "floor": 1,
+      "location": "男廁門洞所在的牆（男廁與走廊之間）",
+      "measurement_location": "男廁門洞，從門框外緣量到內側磁磚面（含門框、磁磚）",
+      "thickness_scope": "includes_frame_and_tile",
+      "reported_value_cm": 21.2,
+      "value_m": 0.212
+    },
+    {
+      "id": "ENG5-M054",
+      "source_line": 134,
+      "section": "5. 牆厚",
+      "subsection": null,
+      "reported_fields": [
+        {
+          "heading": "樓層",
+          "value": "2F"
+        },
+        {
+          "heading": "哪一面牆（兩側空間）",
+          "value": "男廁門洞所在的牆（男廁與走廊之間）"
+        },
+        {
+          "heading": "量測位置",
+          "value": "男廁門洞"
+        },
+        {
+          "heading": "結果 (cm)",
+          "value": "21"
+        },
+        {
+          "heading": "照片",
+          "value": "廁所牆厚二樓.jpg"
+        }
+      ],
+      "review_status": "reported_pending_review",
+      "review_flags": [
+        "not_uniform_structural_wall_thickness"
+      ],
+      "photo_reference": "廁所牆厚二樓.jpg",
+      "photo_status": "referenced_not_imported",
+      "category": "wall",
+      "floor": 2,
+      "location": "男廁門洞所在的牆（男廁與走廊之間）",
+      "measurement_location": "男廁門洞",
+      "thickness_scope": "not_specified",
+      "reported_value_cm": 21.0,
+      "value_m": 0.21
+    },
+    {
+      "id": "ENG5-M055",
+      "source_line": 135,
+      "section": "5. 牆厚",
+      "subsection": null,
+      "reported_fields": [
+        {
+          "heading": "樓層",
+          "value": "3F"
+        },
+        {
+          "heading": "哪一面牆（兩側空間）",
+          "value": "男廁門洞所在的牆（男廁與走廊之間）"
+        },
+        {
+          "heading": "量測位置",
+          "value": "男廁門洞"
+        },
+        {
+          "heading": "結果 (cm)",
+          "value": "21.3"
+        },
+        {
+          "heading": "照片",
+          "value": "廁所牆厚三樓.jpg"
+        }
+      ],
+      "review_status": "reported_pending_review",
+      "review_flags": [
+        "not_uniform_structural_wall_thickness"
+      ],
+      "photo_reference": "廁所牆厚三樓.jpg",
+      "photo_status": "referenced_not_imported",
+      "category": "wall",
+      "floor": 3,
+      "location": "男廁門洞所在的牆（男廁與走廊之間）",
+      "measurement_location": "男廁門洞",
+      "thickness_scope": "not_specified",
+      "reported_value_cm": 21.3,
+      "value_m": 0.213
+    },
+    {
+      "id": "ENG5-M056",
+      "source_line": 136,
+      "section": "5. 牆厚",
+      "subsection": null,
+      "reported_fields": [
+        {
+          "heading": "樓層",
+          "value": "2F"
+        },
+        {
+          "heading": "哪一面牆（兩側空間）",
+          "value": "A203 與走廊之間的牆"
+        },
+        {
+          "heading": "量測位置",
+          "value": "A203 教室門洞"
+        },
+        {
+          "heading": "結果 (cm)",
+          "value": "22"
+        },
+        {
+          "heading": "照片",
+          "value": ""
+        }
+      ],
+      "review_status": "reported_pending_review",
+      "review_flags": [
+        "not_uniform_structural_wall_thickness"
+      ],
+      "photo_reference": null,
+      "photo_status": "not_provided",
+      "category": "wall",
+      "floor": 2,
+      "location": "A203 與走廊之間的牆",
+      "measurement_location": "A203 教室門洞",
+      "thickness_scope": "not_specified",
+      "reported_value_cm": 22.0,
+      "value_m": 0.22
+    },
+    {
+      "id": "ENG5-M057",
+      "source_line": 137,
+      "section": "5. 牆厚",
+      "subsection": null,
+      "reported_fields": [
+        {
+          "heading": "樓層",
+          "value": "2F"
+        },
+        {
+          "heading": "哪一面牆（兩側空間）",
+          "value": "A204 與走廊之間的牆"
+        },
+        {
+          "heading": "量測位置",
+          "value": "A204 教室門洞"
+        },
+        {
+          "heading": "結果 (cm)",
+          "value": "21"
+        },
+        {
+          "heading": "照片",
+          "value": ""
+        }
+      ],
+      "review_status": "reported_pending_review",
+      "review_flags": [
+        "not_uniform_structural_wall_thickness"
+      ],
+      "photo_reference": null,
+      "photo_status": "not_provided",
+      "category": "wall",
+      "floor": 2,
+      "location": "A204 與走廊之間的牆",
+      "measurement_location": "A204 教室門洞",
+      "thickness_scope": "not_specified",
+      "reported_value_cm": 21.0,
+      "value_m": 0.21
+    },
+    {
+      "id": "ENG5-M058",
+      "source_line": 138,
+      "section": "5. 牆厚",
+      "subsection": null,
+      "reported_fields": [
+        {
+          "heading": "樓層",
+          "value": "2F"
+        },
+        {
+          "heading": "哪一面牆（兩側空間）",
+          "value": "A205 與走廊之間的牆"
+        },
+        {
+          "heading": "量測位置",
+          "value": "A205 教室門洞"
+        },
+        {
+          "heading": "結果 (cm)",
+          "value": "22"
+        },
+        {
+          "heading": "照片",
+          "value": ""
+        }
+      ],
+      "review_status": "reported_pending_review",
+      "review_flags": [
+        "not_uniform_structural_wall_thickness"
+      ],
+      "photo_reference": null,
+      "photo_status": "not_provided",
+      "category": "wall",
+      "floor": 2,
+      "location": "A205 與走廊之間的牆",
+      "measurement_location": "A205 教室門洞",
+      "thickness_scope": "not_specified",
+      "reported_value_cm": 22.0,
+      "value_m": 0.22
+    },
+    {
+      "id": "ENG5-M059",
+      "source_line": 139,
+      "section": "5. 牆厚",
+      "subsection": null,
+      "reported_fields": [
+        {
+          "heading": "樓層",
+          "value": "2F"
+        },
+        {
+          "heading": "哪一面牆（兩側空間）",
+          "value": "A208 與走廊之間的牆"
+        },
+        {
+          "heading": "量測位置",
+          "value": "A208 教室門洞"
+        },
+        {
+          "heading": "結果 (cm)",
+          "value": "21"
+        },
+        {
+          "heading": "照片",
+          "value": ""
+        }
+      ],
+      "review_status": "reported_pending_review",
+      "review_flags": [
+        "not_uniform_structural_wall_thickness"
+      ],
+      "photo_reference": null,
+      "photo_status": "not_provided",
+      "category": "wall",
+      "floor": 2,
+      "location": "A208 與走廊之間的牆",
+      "measurement_location": "A208 教室門洞",
+      "thickness_scope": "not_specified",
+      "reported_value_cm": 21.0,
+      "value_m": 0.21
+    },
+    {
+      "id": "ENG5-M060",
+      "source_line": 140,
+      "section": "5. 牆厚",
+      "subsection": null,
+      "reported_fields": [
+        {
+          "heading": "樓層",
+          "value": "2F"
+        },
+        {
+          "heading": "哪一面牆（兩側空間）",
+          "value": "A211 與走廊之間的牆"
+        },
+        {
+          "heading": "量測位置",
+          "value": "A211 教室門洞"
+        },
+        {
+          "heading": "結果 (cm)",
+          "value": "22"
+        },
+        {
+          "heading": "照片",
+          "value": ""
+        }
+      ],
+      "review_status": "reported_pending_review",
+      "review_flags": [
+        "not_uniform_structural_wall_thickness"
+      ],
+      "photo_reference": null,
+      "photo_status": "not_provided",
+      "category": "wall",
+      "floor": 2,
+      "location": "A211 與走廊之間的牆",
+      "measurement_location": "A211 教室門洞",
+      "thickness_scope": "not_specified",
+      "reported_value_cm": 22.0,
+      "value_m": 0.22
+    },
+    {
+      "id": "ENG5-M061",
+      "source_line": 146,
+      "section": "6. 對齊控制點",
+      "subsection": null,
+      "reported_fields": [
+        {
+          "heading": "樓層",
+          "value": "1F"
+        },
+        {
+          "heading": "控制點",
+          "value": "A129 東南外角"
+        },
+        {
+          "heading": "位置",
+          "value": "A129 門那一面與左側磁磚牆的轉角（登記的控制點 R 是西北角，現場看不到）"
+        },
+        {
+          "heading": "照片",
+          "value": "控制點一樓.jpg"
+        },
+        {
+          "heading": "取哪個面／角",
+          "value": "外牆角，取地面處"
+        }
+      ],
+      "review_status": "reported_pending_review",
+      "review_flags": [
+        "svg_point_correspondence_not_verified",
+        "southeast_field_corner_is_not_registered_northwest_control"
+      ],
+      "photo_reference": "控制點一樓.jpg",
+      "photo_status": "referenced_not_imported",
+      "category": "control_point",
+      "floor": 1,
+      "reported_control_label": "A129 東南外角",
+      "location": "A129 門那一面與左側磁磚牆的轉角（登記的控制點 R 是西北角，現場看不到）",
+      "physical_reference": "外牆角，取地面處",
+      "svg_coordinates": null
+    },
+    {
+      "id": "ENG5-M062",
+      "source_line": 147,
+      "section": "6. 對齊控制點",
+      "subsection": null,
+      "reported_fields": [
+        {
+          "heading": "樓層",
+          "value": "2F"
+        },
+        {
+          "heading": "控制點",
+          "value": "A213 東南外角"
+        },
+        {
+          "heading": "位置",
+          "value": "同 1F 位置"
+        },
+        {
+          "heading": "照片",
+          "value": "控制點二樓.jpg"
+        },
+        {
+          "heading": "取哪個面／角",
+          "value": "外牆角，取地面處"
+        }
+      ],
+      "review_status": "reported_pending_review",
+      "review_flags": [
+        "svg_point_correspondence_not_verified",
+        "southeast_field_corner_is_not_registered_northwest_control"
+      ],
+      "photo_reference": "控制點二樓.jpg",
+      "photo_status": "referenced_not_imported",
+      "category": "control_point",
+      "floor": 2,
+      "reported_control_label": "A213 東南外角",
+      "location": "同 1F 位置",
+      "physical_reference": "外牆角，取地面處",
+      "svg_coordinates": null
+    },
+    {
+      "id": "ENG5-M063",
+      "source_line": 148,
+      "section": "6. 對齊控制點",
+      "subsection": null,
+      "reported_fields": [
+        {
+          "heading": "樓層",
+          "value": "3F"
+        },
+        {
+          "heading": "控制點",
+          "value": "A313 東南外角"
+        },
+        {
+          "heading": "位置",
+          "value": "同 1F 位置"
+        },
+        {
+          "heading": "照片",
+          "value": "控制點三樓.jpg"
+        },
+        {
+          "heading": "取哪個面／角",
+          "value": "外牆角，取地面處"
+        }
+      ],
+      "review_status": "reported_pending_review",
+      "review_flags": [
+        "svg_point_correspondence_not_verified",
+        "southeast_field_corner_is_not_registered_northwest_control"
+      ],
+      "photo_reference": "控制點三樓.jpg",
+      "photo_status": "referenced_not_imported",
+      "category": "control_point",
+      "floor": 3,
+      "reported_control_label": "A313 東南外角",
+      "location": "同 1F 位置",
+      "physical_reference": "外牆角，取地面處",
+      "svg_coordinates": null
+    },
+    {
+      "id": "ENG5-M064",
+      "source_line": 149,
+      "section": "6. 對齊控制點",
+      "subsection": null,
+      "reported_fields": [
+        {
+          "heading": "樓層",
+          "value": "4F"
+        },
+        {
+          "heading": "控制點",
+          "value": "A-wing-NW（4F SVG 標示的 R 點）"
+        },
+        {
+          "heading": "位置",
+          "value": "A 棟長翼西北外牆轉角，從 4F 西側休息區窗戶可見"
+        },
+        {
+          "heading": "照片",
+          "value": "控制點四樓.jpg"
+        },
+        {
+          "heading": "取哪個面／角",
+          "value": "外牆角，從窗內拍攝"
+        }
+      ],
+      "review_status": "reported_pending_review",
+      "review_flags": [
+        "svg_point_correspondence_not_verified"
+      ],
+      "photo_reference": "控制點四樓.jpg",
+      "photo_status": "referenced_not_imported",
+      "category": "control_point",
+      "floor": 4,
+      "reported_control_label": "A-wing-NW（4F SVG 標示的 R 點）",
+      "location": "A 棟長翼西北外牆轉角，從 4F 西側休息區窗戶可見",
+      "physical_reference": "外牆角，從窗內拍攝",
+      "svg_coordinates": null
+    }
+  ]
+}
