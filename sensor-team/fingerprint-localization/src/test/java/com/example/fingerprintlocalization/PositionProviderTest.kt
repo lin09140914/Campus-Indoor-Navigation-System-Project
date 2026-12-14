@@ -131,40 +131,15 @@ class PositionProviderTest {
     }
 
     @Test
-    fun serializesLocalizationResultAndPassesThroughOptionalMetadata() = runBlocking {
-        val provider = PositionProvider({ WifiScan.Success(scan) }) { references }
-        val started = Instant.now()
-        val defaultFix = (provider.getCurrentPosition() as PositionResult.Success).localization
-        val finished = Instant.now()
-        val json = Json.parseToJsonElement(Json.encodeToString(defaultFix)).jsonObject
-        assertEquals(
-            setOf("building_id", "map_version", "coordinate_system_id", "position", "confidence", "timestamp"),
-            json.keys,
-        )
-        assertEquals("\"eng5\"", json.getValue("building_id").toString())
-        assertEquals("\"1.1\"", json.getValue("map_version").toString())
-        assertEquals("\"1.1\"", json.getValue("coordinate_system_id").toString())
-        val position = json.getValue("position").jsonObject
-        assertEquals(setOf("x", "z", "floor"), position.keys)
-        assertEquals("20.0", position.getValue("x").toString())
-        assertEquals("40.0", position.getValue("z").toString())
-        assertEquals("1", position.getValue("floor").toString())
-        assertEquals("0.0", json.getValue("confidence").toString())
-        val timestamp = json.getValue("timestamp").jsonPrimitive.content
-        assertTrue(timestamp.endsWith("Z"))
-        assertTrue(Instant.parse(timestamp) in started..finished)
-
-        val partial = (provider.getCurrentPosition(PositionOptions(mapVersion = "draft / 2")) as PositionResult.Success)
-            .localization
-        assertEquals(defaultFix.copy(mapVersion = "draft / 2", timestamp = partial.timestamp), partial)
-
-        val custom = (provider.getCurrentPosition(PositionOptions("B / 2", "", "svg:local")) as PositionResult.Success)
-            .localization
-        assertEquals(
-            defaultFix.copy(buildingId = "B / 2", mapVersion = "", coordinateSystemId = "svg:local",
-                timestamp = custom.timestamp),
-            custom,
-        )
+    fun usesCheckedNavigationGraphVersionForPositionResult() = runBlocking {
+        val provider = PositionProvider({ WifiScan.Success(scan) },
+            now = fixedClock, outputMapVersion = "reviewed-graph-version") { references }
+        val result = (provider.getCurrentPosition() as PositionResult.Success).position
+        assertEquals("reviewed-graph-version", result.mapVersion)
+        assertEquals(Floor1Map.BUILDING_ID, result.buildingId)
+        assertEquals(Floor1Map.COORDINATE_SYSTEM_ID, result.coordinateSystemId)
+        assertEquals(20.0, result.position.x, 1e-8)
+        assertEquals(40.0, result.position.z, 1e-8)
     }
 
     @Test
@@ -228,10 +203,11 @@ class PositionProviderTest {
         val header = text.substring(text.indexOf("<svg")).substringBefore(">")
         assertTrue(header.contains("data-building-id=\"${Floor1Map.BUILDING_ID}\""))
         assertTrue(header.contains("data-floor=\"${Floor1Map.FLOOR}\""))
-        assertTrue(header.contains("data-map-version=\"${Floor1Map.MAP_VERSION}\""))
+        assertTrue(header.contains("data-map-version=\"${PositionProvider.NAVIGATION_SOURCE_MAP_VERSION}\""))
         val graphJson = Json.parseToJsonElement(graph.readText()).jsonObject
         assertEquals(Floor1Map.BUILDING_ID, graphJson.getValue("building_id").jsonPrimitive.content)
-        assertEquals(Floor1Map.MAP_VERSION, graphJson.getValue("map_version").jsonPrimitive.content)
+        assertEquals(PositionProvider.NAVIGATION_SOURCE_MAP_VERSION,
+            graphJson.getValue("map_version").jsonPrimitive.content)
         assertEquals(Floor1Map.COORDINATE_SYSTEM_ID, graphJson.getValue("coordinate_system_id").jsonPrimitive.content)
         assertEquals(Floor1Map.UNIT, graphJson.getValue("unit").jsonPrimitive.content)
     }

@@ -9,20 +9,16 @@ import com.example.fingerprintlocalization.Position
 // Turns a Localization result into the start for findRouteDetailed(), in the main app only
 // (nothing here depends on app/src/debug).
 internal object LocatedStart {
-    // map_version written by the localization library. Its 1F x/z values were compared with the
-    // building Graph: all 157 floor-1 nodes have the same id, x and z, so only the version label
-    // differs. TEMPORARY: remove this adapter when localization uses the Graph's map_version.
-    private const val LOCALIZATION_MAP_VERSION = "2026-12-05-eng5-node-dedup-draft1"
-
     fun toRouteStart(position: Position, graph: RouteGraph): RouteStart {
         val start = RouteJson.decodeStart(position.toJson())
-        require(start.mapVersion == LOCALIZATION_MAP_VERSION) { "Unknown localization map version" }
         require(
             start.buildingId == graph.buildingId &&
+                start.mapVersion == graph.mapVersion &&
                 start.coordinateSystemId == graph.coordinateSystemId &&
-                start.position.floor == 1
+                start.position.floor == 1 &&
+                position.unit == graph.unit
         ) { "Localization result does not fit the building Graph" }
-        return start.copy(mapVersion = graph.mapVersion)
+        return start
     }
 
     fun positionMessage(reason: RoutePositionError): String = when (reason) {

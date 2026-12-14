@@ -92,18 +92,26 @@ class RouteGeometry private constructor(private val graph:RouteGraph,private val
     val omittedCurvedRegions:Int, val approximatedCurvedRegions:Int) {
     internal fun requireMatches(g:RouteGraph) {
         require(graph.buildingId==g.buildingId && graph.mapVersion==g.mapVersion && graph.coordinateSystemId==g.coordinateSystemId &&
-            graph.unit==g.unit && graph.status==g.status && floors.keys==g.nodes.map { it.floor }.toSet()) { "Geometry / Graph metadata mismatch" }
+            graph.unit==g.unit && graph.status==g.status && graph.siteAccess==g.siteAccess &&
+            floors.keys==g.nodes.map { it.floor }.toSet()) { "Geometry / Graph metadata mismatch" }
     }
     internal fun clear(a:RouteNode,b:RouteNode):Boolean {
         require(a.floor==b.floor)
         return floors.getValue(a.floor).clear(P(a.x,a.z),P(b.x,b.z))
     }
-    internal fun match(position:RoutePosition,nodes:Collection<RouteNode>):RouteNode? {
+    private val graphNodes = graph.nodes.associateBy { it.id }
+    private fun accessClear(a:P,b:P,blocked:List<RouteEdge>):Boolean =
+        blocked.none { edge ->
+            val from=graphNodes.getValue(edge.a); val to=graphNodes.getValue(edge.b)
+            intersects(a,b,P(from.x,from.z),P(to.x,to.z))
+        }
+    internal fun match(position:RoutePosition,nodes:Collection<RouteNode>,blocked:List<RouteEdge> = emptyList()):RouteNode? {
         val floor=floors[position.floor] ?: return null
         val p=P(position.x,position.z)
+        val gates=blocked.filter { graphNodes.getValue(it.a).floor==position.floor }
         return nodes.asSequence().filter { it.floor==position.floor }
             .sortedWith(compareBy<RouteNode> { hypot(it.x-p.x,it.z-p.z) }.thenBy { it.id })
-            .firstOrNull { floor.walkable(p,P(it.x,it.z)) }
+            .firstOrNull { floor.walkable(p,P(it.x,it.z)) && accessClear(p,P(it.x,it.z),gates) }
     }
     internal fun validPosition(position:RoutePosition):Boolean {
         val f=floors[position.floor] ?: return false
@@ -113,14 +121,16 @@ class RouteGeometry private constructor(private val graph:RouteGraph,private val
     /** Fallback: only a declared opening belonging to the unique containing room.
      * Do not snap to another room through a wall. The unmodelled in-room path is not rendered.
      */
-    internal fun matchRoomDoor(position:RoutePosition,nodes:Collection<RouteNode>):RouteNode? {
+    internal fun matchRoomDoor(position:RoutePosition,nodes:Collection<RouteNode>,
+                               blocked:List<RouteEdge> = emptyList()):RouteNode? {
         val f=floors[position.floor] ?: return null
         val p=P(position.x,position.z)
         if (!f.walkable(p,p)) return null
         val room=f.rooms.entries.filter { (_,polys)->polys.any { it.contains(p) } }.singleOrNull()?.key ?: return null
         val openings=f.openings.filter { it.roomId==room }
+        val gates=blocked.filter { graphNodes.getValue(it.a).floor==position.floor }
         return nodes.asSequence().filter { it.floor==position.floor && it.type=="door" }
-            .filter { n -> val q=P(n.x,n.z); f.clear(q,q) && openings.any { it.contains(q) } }
+            .filter { n -> val q=P(n.x,n.z); f.clear(q,q) && accessClear(p,q,gates) && openings.any { it.contains(q) } }
             .minWithOrNull(compareBy<RouteNode>{hypot(it.x-p.x,it.z-p.z)}.thenBy{it.id})
     }
     companion object {

@@ -26,6 +26,7 @@ import com.example.fingerprintlocalization.PositionProvider
 import com.example.fingerprintlocalization.PositionResult
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.launch
+import org.json.JSONObject
 
 private sealed interface LocateState {
     data object Idle : LocateState
@@ -47,19 +48,37 @@ private fun failureMessage(reason: PositionError): String = when (reason) {
 }
 
 // Calls the Localization team's PositionProvider.getCurrentPosition() and shows the result.
-// A successful result is passed to the route planner through onLocated; failures go back to the demo start.
+// The result is passed to the route planner only after the packaged Graph provenance is checked.
 @Composable
-fun LocationPanel(onLocated: (Position?) -> Unit = {}) {
+fun LocationPanel(onLocateStart: () -> Unit = {}, onLocated: (Position?) -> Unit = {}) {
     val context = LocalContext.current
     val scope = rememberCoroutineScope()
-    val provider = remember(context) { PositionProvider.create(context) }
+    val provider = remember(context) {
+        runCatching {
+            val graph = context.assets.open("navigation/graph.json").bufferedReader().use { JSONObject(it.readText()) }
+            val manifest = context.assets.open("navigation/manifest.json").bufferedReader().use { JSONObject(it.readText()) }
+            require(graph.getString("building_id") == manifest.getString("building_id") &&
+                graph.getString("map_version") == manifest.getString("map_version") &&
+                graph.getString("coordinate_system_id") == "eng5_LOCAL_PENDING")
+            val sources = manifest.getJSONArray("sources")
+            val first = (0 until sources.length()).map { sources.getJSONObject(it) }.single { it.getInt("floor") == 1 }
+            require(first.getString("source_map_version") == PositionProvider.NAVIGATION_SOURCE_MAP_VERSION)
+            PositionProvider.create(context, outputMapVersion = graph.getString("map_version"))
+        }
+    }
     var state by remember { mutableStateOf<LocateState>(LocateState.Idle) }
 
     fun locate() {
+        val ready = provider.getOrNull()
+        if (ready == null) {
+            onLocated(null)
+            state = LocateState.Failed(PositionError.DATASET)
+            return
+        }
         state = LocateState.Locating
         scope.launch {
             state = try {
-                when (val result = provider.getCurrentPosition()) {
+                when (val result = ready.getCurrentPosition()) {
                     is PositionResult.Success -> {
                         onLocated(result.position)
                         LocateState.Found(result.position)
@@ -92,6 +111,7 @@ fun LocationPanel(onLocated: (Position?) -> Unit = {}) {
     Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
         OutlinedButton(
             onClick = {
+                onLocateStart()
                 val granted = ContextCompat.checkSelfPermission(
                     context, Manifest.permission.ACCESS_FINE_LOCATION
                 ) == PackageManager.PERMISSION_GRANTED

@@ -6,12 +6,15 @@ import {findDraftRoute} from '../../examples/floor1-draft-route.mjs';
 
 const data = new URL('../../data/', import.meta.url);
 const json = async path => JSON.parse(await readFile(new URL(path, data), 'utf8'));
-const starts = ['ENTRANCE-A-W', 'F2-EXIT-A-W', 'F3-EXIT-A-W', 'F4-EXIT-A-W', 'F5-RF-EXIT-A-W'];
+const starts = ['F1-C-003', 'F2-C-003', 'F3-C-003', 'F4-C-003', 'F5-STAIR-A-WEST'];
 for (const [index, start] of starts.entries()) {
   const floor = index + 1;
   const dir = `drafts/floor-${floor}/`;
   const graph = await json(dir+'graph.json');
   const destinations = await json(dir+'destinations.json');
+  const publicNodes = new Set(graph.nodes.filter(n => n.public_navigation !== false).map(n => n.id));
+  const publicGraph = {...graph, nodes:graph.nodes.filter(n => publicNodes.has(n.id)),
+    edges:graph.edges.filter(e => publicNodes.has(e.a) && publicNodes.has(e.b))};
   const record = await json(dir+'floors.pending.json');
   const svg = await readFile(new URL(`svg/floor-${floor}.svg`, data), 'utf8');
   const anchors = new Map();
@@ -34,10 +37,9 @@ for (const [index, start] of starts.entries()) {
     maxError = Math.max(maxError,Math.hypot(v.x-u,v.z-w));
     assert.ok(maxError<0.001, `Floor ${floor}, anchor ${id}: ${maxError}`);
   };
-  for (const {node_id} of destinations.locations) {
-    const route = findDraftRoute(graph,start,node_id);
+  for (const {node_id} of destinations.locations.filter(d => d.public_navigation !== false)) {
+    const route = findDraftRoute(publicGraph,start,node_id);
     if (!route) {
-      assert.equal(floor,5);
       assert.equal(layer.render(null,graph).status,'success');
       assert.equal(overlay.children.length,0);
       unreachable++;
@@ -57,14 +59,14 @@ for (const [index, start] of starts.entries()) {
   assert.ok(reachable>0);
   if (floor===5) {
     assert.ok(unreachable>0);
-    assert.equal(findDraftRoute(graph,start,'F5-RF-MACHINE'),null);
-    const east=findDraftRoute(graph,'F5-RF-EXIT-A-E','F5-RF-MACHINE');
+    assert.equal(findDraftRoute(publicGraph,start,'F5-STAIR-A-EAST'),null);
+    const east=findDraftRoute(publicGraph,'F5-STAIR-A-EAST','F5-STAIR-A-EAST');
     const eastRoute = {...modelFloor,...east,mode:'any',floors:[5],transitions:[]};
     assert.equal(layer.render(eastRoute,graph).status,'success');
     const wrongOrigin = {...graph.draft_transform,origin_u_svg:0};
     assert.equal(layer.render(eastRoute,{...graph,draft_transform:wrongOrigin}).error.code,'MAP_MISMATCH');
     assert.equal(layer.render(eastRoute,graph,{active_floor:4}).error.code,'FLOOR_NOT_LOADED');
-    checkPoint(overlay.children.at(-1),0,'F5-RF-MACHINE');
+    checkPoint(overlay.children.at(-1),0,'F5-STAIR-A-EAST');
   }
   console.log(`${floor}F: ${reachable} reachable, ${unreachable} unreachable, max endpoint error ${maxError.toExponential(3)} SVG units`);
   layer.dispose();

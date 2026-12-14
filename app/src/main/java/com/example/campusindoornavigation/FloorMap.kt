@@ -68,14 +68,15 @@ fun FloorMap(modifier: Modifier = Modifier, request: NavigationRequest? = null, 
     val plannedRoute = remember(routing, request) { lazy { request?.let { routing.value.plan(it) } ?: PlannedRoute("null", null) } }
     var routeStatus by remember(request, floor, attempt) { mutableStateOf("") }
     val startFloor = request?.startFloor ?: floor
-    val isLocated = request?.located != null
+    val isLocated = request?.startMode == NavigationStartMode.LOCATED
     val startKind = if (isLocated) "起點" else "示範起點"
     val startLabel = when {
         isLocated -> "定位位置（匹配到最近路網節點）"
-        startFloor == 1 -> "1F 西側入口"
-        else -> "${floorLabel(startFloor)} 西側對外門"
+        startFloor == 5 -> "RF 公開樓梯口"
+        else -> "${floorLabel(startFloor)} 公開走廊"
     }
-    val mapHint = "$startKind：$startLabel。可在目的地選單選擇樓層。"
+    val mapHint = if (request == null) "請先定位並選擇目的地，或明確選擇示範導航。"
+        else "$startKind：$startLabel。可在目的地選單選擇樓層。"
 
     Column(modifier) {
         when (val current = state) {
@@ -154,11 +155,12 @@ private class BuildingRouting(assets: AssetManager) {
         }
         RoutePlanner(destinations, allowDraftSvgUnits = true, geometry = RouteGeometry.fromSvg(graph, svgs))
     }
-    val roofDestinations = destinations.locations.filter { it.floor == 5 }.map { it.id }.toSet()
+    val roofDestinations = destinations.locations.filter { it.floor == 5 && it.publicNavigation }.map { it.id }.toSet()
 
-    // A located request starts from the Localization result; otherwise the labelled demo start is used.
+    // The request explicitly selects a located or demo start; no failure falls back to demo.
     fun plan(request: NavigationRequest): PlannedRoute {
-        val position = request.located ?: return PlannedRoute(route(request), null)
+        if (request.startMode == NavigationStartMode.DEMO) return PlannedRoute(route(request), null)
+        val position = requireNotNull(request.located)
         return try {
             val start = LocatedStart.toRouteStart(position, graph)
             when (val result = locatedPlanner.findRouteDetailed(graph, start, request.destinationId, request.mode)) {
@@ -176,12 +178,8 @@ private class BuildingRouting(assets: AssetManager) {
 
     private fun route(request: NavigationRequest): String {
         val floor = request.startFloor
-        val startId = when (floor) {
-            1 -> "ENTRANCE-A-W"
-            5 -> "F5-RF-EXIT-A-W"
-            else -> "F${floor}-EXIT-A-W"
-        }
-        val entrance = graph.nodes.single { it.id == startId && it.floor == floor }
+        val startId = if (floor == 5) "F5-STAIR-A-WEST" else "F${floor}-C-003"
+        val entrance = graph.nodes.single { it.id == startId && it.floor == floor && it.publicNavigation }
         val start = RouteStart(graph.buildingId, graph.mapVersion, graph.coordinateSystemId,
             RoutePosition(entrance.x, entrance.z, entrance.floor), 1.0, Instant.now().toString())
         return RouteJson.encodeRoute(planner.findRoute(graph, start, request.destinationId, request.mode))

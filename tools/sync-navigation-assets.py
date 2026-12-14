@@ -12,7 +12,7 @@ ROOT = Path(__file__).resolve().parents[1]
 ASSETS = ROOT / "app/src/main/assets/navigation"
 BUNDLE = "data/drafts/building/bundle"
 # Update this revision deliberately when adopting a new reviewed map-team delivery.
-MAP_REVISION = "cba2c5dfaca0f742cf67e7eae68be9f9bb071b76"
+MAP_REVISION = "43eebce74afbb37d7e46feaefe82b2dd42736083"
 
 
 def official_files():
