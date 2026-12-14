@@ -47,9 +47,9 @@ private fun failureMessage(reason: PositionError): String = when (reason) {
 }
 
 // Calls the Localization team's PositionProvider.getCurrentPosition() and shows the result.
-// The route still starts from the labelled demo start point (see FloorMap.kt).
+// A successful result is passed to the route planner through onLocated; failures go back to the demo start.
 @Composable
-fun LocationPanel() {
+fun LocationPanel(onLocated: (Position?) -> Unit = {}) {
     val context = LocalContext.current
     val scope = rememberCoroutineScope()
     val provider = remember(context) { PositionProvider.create(context) }
@@ -60,12 +60,19 @@ fun LocationPanel() {
         scope.launch {
             state = try {
                 when (val result = provider.getCurrentPosition()) {
-                    is PositionResult.Success -> LocateState.Found(result.position)
-                    is PositionResult.Failure -> LocateState.Failed(result.reason)
+                    is PositionResult.Success -> {
+                        onLocated(result.position)
+                        LocateState.Found(result.position)
+                    }
+                    is PositionResult.Failure -> {
+                        onLocated(null)
+                        LocateState.Failed(result.reason)
+                    }
                 }
             } catch (cancelled: CancellationException) {
                 throw cancelled
             } catch (error: Exception) {
+                onLocated(null)
                 LocateState.Failed(PositionError.SCAN_UNAVAILABLE)
             }
         }
@@ -77,6 +84,7 @@ fun LocationPanel() {
         if (granted[Manifest.permission.ACCESS_FINE_LOCATION] == true) {
             locate()
         } else {
+            onLocated(null)
             state = LocateState.Failed(PositionError.PERMISSION)
         }
     }
@@ -106,7 +114,7 @@ fun LocationPanel() {
                     style = MaterialTheme.typography.bodySmall
                 )
                 Text(
-                    "目前路線仍從示範起點計算。\nRoutes still start from the demo start point.",
+                    "路線將從定位位置開始（僅 1F）。\nRoutes now start from your located position (1F only).",
                     style = MaterialTheme.typography.bodySmall
                 )
             }

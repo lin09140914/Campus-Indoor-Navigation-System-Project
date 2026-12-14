@@ -33,6 +33,7 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.unit.dp
+import com.example.fingerprintlocalization.Position
 import kotlinx.serialization.json.Json
 import kotlinx.serialization.json.buildJsonObject
 import kotlinx.serialization.json.int
@@ -46,7 +47,13 @@ data class Destination(val id: String, val name: String, val floor: Int)
 
 // The two values the UI chooses for findRoute(graph, start, destination_id, mode).
 // destinationId is the Location id (for example L_A125), not the Graph node ID.
-data class NavigationRequest(val destinationId: String, val mode: String, val startFloor: Int = 1) {
+// located: the Localization result to start from; null means the labelled demo start point.
+data class NavigationRequest(
+    val destinationId: String,
+    val mode: String,
+    val startFloor: Int = 1,
+    val located: Position? = null
+) {
     fun toJson(): String = buildJsonObject {
         put("destination_id", destinationId)
         put("mode", mode)
@@ -105,7 +112,10 @@ fun NavigationScreen(onRequestChange: (NavigationRequest?) -> Unit = {}) {
     var startFloor by rememberSaveable { mutableIntStateOf(1) }
     var destinationFloor by remember { mutableIntStateOf(1) }
     val selected = destinations.find { it.id == selectedId }
-    val request = selected?.let { NavigationRequest(it.id, mode, startFloor) }
+    var located by remember { mutableStateOf<Position?>(null) }
+    val request = selected?.let {
+        NavigationRequest(it.id, mode, if (located != null) 1 else startFloor, located)
+    }
 
     LaunchedEffect(request) { onRequestChange(request) }
 
@@ -188,7 +198,7 @@ fun NavigationScreen(onRequestChange: (NavigationRequest?) -> Unit = {}) {
             }
         }
 
-        LocationPanel()
+        LocationPanel(onLocated = { located = it })
 
         Text(
             request?.toJson() ?: "請先選擇目的地 Please choose a destination"
