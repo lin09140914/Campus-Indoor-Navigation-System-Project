@@ -15,19 +15,32 @@ object RouteJson {
         require(!it.isString) { "$key must be an integer" }; it.int
     }
     private fun JsonObject.optional(key: String): String? = if (key in this) str(key) else null
+    private fun JsonObject.flag(key: String): Boolean =
+        this[key]?.jsonPrimitive?.booleanOrNull ?: if (key !in this) true else error("$key must be a boolean")
     private fun JsonObject.objects(key: String) = getValue(key).jsonArray.map { it.jsonObject }
-    private fun JsonObject.node() = RouteNode(str("id"), num("x"), num("z"), int("floor"), str("type"))
+    private fun JsonObject.node() = RouteNode(str("id"), num("x"), num("z"), int("floor"), str("type"),
+        flag("public_navigation"))
+    private fun JsonObject.edge() = RouteEdge(str("a"), str("b"), num("w"), str("kind"))
 
     fun decodeGraph(text: String): RouteGraph = root(text).run {
         RouteGraph(str("building_id"), str("map_version"), str("coordinate_system_id"),
             objects("nodes").map { it.node() },
-            objects("edges").map { RouteEdge(it.str("a"), it.str("b"), it.num("w"), it.str("kind")) },
-            optional("unit"), optional("status"))
+            objects("edges").map { it.edge() },
+            optional("unit"), optional("status"),
+            this["site_access"]?.jsonObject?.let { access ->
+                val floors = if ("floors" in access) access.objects("floors") else listOf(access)
+                RouteSiteAccess(access.str("profile"), floors.flatMap { floor ->
+                    floor.objects("excluded_edges").map { it.edge() }
+                }, floors.flatMap { floor ->
+                    floor.objects("node_rules").filter { !it.flag("public_navigation") }.map { it.str("node_id") }
+                }.toSet())
+            })
     }
 
     fun decodeDestinations(text: String): RouteDestinations = root(text).run {
         RouteDestinations(str("building_id"), str("map_version"), objects("locations").map {
-            RouteLocation(it.str("id"), it.str("name"), it.int("floor"), it.str("node_id"), it.str("category"))
+            RouteLocation(it.str("id"), it.str("name"), it.int("floor"), it.str("node_id"), it.str("category"),
+                it.flag("public_navigation"))
         })
     }
 

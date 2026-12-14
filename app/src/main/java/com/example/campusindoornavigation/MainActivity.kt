@@ -37,6 +37,7 @@ import com.example.fingerprintlocalization.Position
 import kotlinx.serialization.json.Json
 import kotlinx.serialization.json.buildJsonObject
 import kotlinx.serialization.json.int
+import kotlinx.serialization.json.boolean
 import kotlinx.serialization.json.jsonArray
 import kotlinx.serialization.json.jsonObject
 import kotlinx.serialization.json.jsonPrimitive
@@ -47,13 +48,16 @@ data class Destination(val id: String, val name: String, val floor: Int)
 
 // The two values the UI chooses for findRoute(graph, start, destination_id, mode).
 // destinationId is the Location id (for example L_A125), not the Graph node ID.
-// located: the Localization result to start from; null means the labelled demo start point.
+enum class NavigationStartMode { LOCATED, DEMO }
+
 data class NavigationRequest(
     val destinationId: String,
     val mode: String,
+    val startMode: NavigationStartMode,
     val startFloor: Int = 1,
     val located: Position? = null
 ) {
+    init { require((startMode == NavigationStartMode.LOCATED) == (located != null)) }
     fun toJson(): String = buildJsonObject {
         put("destination_id", destinationId)
         put("mode", mode)
@@ -84,9 +88,10 @@ class MainActivity : ComponentActivity() {
 
 internal fun floorLabel(floor: Int) = if (floor == 5) "RF（5F）" else "${floor}F"
 
-private fun parseDestinations(text: String): List<Destination> =
-    Json.parseToJsonElement(text).jsonObject.getValue("locations").jsonArray.map {
+internal fun parseDestinations(text: String): List<Destination> =
+    Json.parseToJsonElement(text).jsonObject.getValue("locations").jsonArray.mapNotNull {
         val item = it.jsonObject
+        if (item["public_navigation"]?.jsonPrimitive?.boolean == false) return@mapNotNull null
         Destination(
             id = item.getValue("id").jsonPrimitive.content,
             name = item.getValue("name").jsonPrimitive.content,
@@ -113,8 +118,14 @@ fun NavigationScreen(onRequestChange: (NavigationRequest?) -> Unit = {}) {
     var destinationFloor by remember { mutableIntStateOf(1) }
     val selected = destinations.find { it.id == selectedId }
     var located by remember { mutableStateOf<Position?>(null) }
+    var startMode by rememberSaveable { mutableStateOf(NavigationStartMode.LOCATED) }
     val request = selected?.let {
-        NavigationRequest(it.id, mode, if (located != null) 1 else startFloor, located)
+        when (startMode) {
+            NavigationStartMode.LOCATED -> located?.let { position ->
+                NavigationRequest(it.id, mode, NavigationStartMode.LOCATED, 1, position)
+            }
+            NavigationStartMode.DEMO -> NavigationRequest(it.id, mode, NavigationStartMode.DEMO, startFloor)
+        }
     }
 
     LaunchedEffect(request) { onRequestChange(request) }
@@ -198,7 +209,33 @@ fun NavigationScreen(onRequestChange: (NavigationRequest?) -> Unit = {}) {
             }
         }
 
-        LocationPanel(onLocated = { located = it })
+        Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+            FilterChip(
+                selected = startMode == NavigationStartMode.LOCATED,
+                onClick = { startMode = NavigationStartMode.LOCATED },
+                label = { Text("自動定位") }
+            )
+            FilterChip(
+                selected = startMode == NavigationStartMode.DEMO,
+                onClick = {
+                    located = null
+                    startMode = NavigationStartMode.DEMO
+                    startFloor = selectedFloor
+                },
+                label = { Text("示範導航") }
+            )
+        }
+        if (startMode == NavigationStartMode.DEMO) {
+            Text("示範起點：${floorLabel(startFloor)} ${if (startFloor == 5) "公開樓梯口" else "公開走廊"}；切換顯示樓層不會改變本次起點。")
+        }
+
+        LocationPanel(
+            onLocateStart = {
+                startMode = NavigationStartMode.LOCATED
+                located = null
+            },
+            onLocated = { located = it }
+        )
 
         Text(
             request?.toJson() ?: "請先選擇目的地 Please choose a destination"
