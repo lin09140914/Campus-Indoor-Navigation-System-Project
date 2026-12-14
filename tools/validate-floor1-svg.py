@@ -121,7 +121,7 @@ def validate(strict=False, report_path=None, floor_number=1):
                 region_polygon(el)
     require(layers['labels'].findall(SVG + 'text'), 'labels 必須保留可編輯的 text。')
     if graph.get('vertical_access'):
-        require(root.get('data-elevator-reachability') == 'unknown' and root.get('data-cross-floor-enabled') == 'false', 'SVG 未標示 RF 停靠待確認及禁止跨層接入。')
+        require(root.get('data-elevator-reachability') == graph['vertical_access']['elevator_reachability'] and root.get('data-cross-floor-enabled') == 'false', 'SVG 未標示 RF 電梯停靠狀態及禁止跨層接入。')
         require(not list(layers['elevators']), 'RF 停靠待確認時不得冒填可用電梯物件。')
     require(not layers['labels'].findall('.//' + SVG + 'path'), 'labels 不應殘留文字描邊。')
     # 依封閉牆體的邊界與內部檢查開口，不能只檢查原中心線。
@@ -183,6 +183,17 @@ def validate(strict=False, report_path=None, floor_number=1):
     # 將全部 Graph 線段投回 SVG；目前路網不應穿越任何實際牆線。
     anchor_positions = {entry['node_id']: (float(by_id[entry['svg_anchor_id']].get('cx')),
                                          float(by_id[entry['svg_anchor_id']].get('cy'))) for entry in mapping['entries']}
+    if graph.get('site_access'):
+        for gate in graph['site_access']['conditional_passages']:
+            for edge in graph['edges']:
+                a, b = anchor_positions[edge['a']], anchor_positions[edge['b']]
+                if a[0] == b[0]:
+                    crossed = a[0] == gate['fixed'] and max(a[1], b[1]) >= gate['min'] and min(a[1], b[1]) <= gate['max']
+                else:
+                    t = (gate['fixed'] - a[0]) / (b[0] - a[0])
+                    y = a[1] + t * (b[1] - a[1])
+                    crossed = 0 <= t <= 1 and gate['min'] <= y <= gate['max']
+                require(not crossed, f'公開路網穿越現勘限制門：{gate["id"]}')
     for facility in annotations.get('facilities', []):
         node = nodes[facility['id']]
         require(node['type'] == facility['type'], f'設施 Node 類型錯誤：{facility["id"]}')
@@ -210,9 +221,10 @@ def validate(strict=False, report_path=None, floor_number=1):
     if any(node.get('connector_status') == 'same-shaft-and-site-access-unconfirmed' for node in nodes.values()):
         pending.append('樓梯／電梯接點僅為本層候選位置；進出動線及跨層同座關係待確認。')
     if annotations.get('roomAliases'):
-        pending.append('同一未分隔區域的多個房號暫共用節點，空間分界尚待確認。')
+        if not graph.get('site_access'):
+            pending.append('同一未分隔區域的多個房號暫共用節點，空間分界尚待確認。')
     if annotations.get('unroutedRooms'):
-        pending.append('部分房間僅保留 SVG，與主走廊的連接未確認，尚未納入 Graph：' + ', '.join(r['id'] for r in annotations['unroutedRooms']) + '。')
+        pending.append('部分房間僅保留 SVG，不納入公開 Graph（現勘非一般通行或缺少入口座標）：' + ', '.join(r['id'] for r in annotations['unroutedRooms']) + '。')
     report = {
         'map_version': graph['map_version'], 'building_id': graph['building_id'],
         'schema_version': 'V1.1', 'schema_git_commit': '89a6ae3fdbabdfc38f989d07330c1d40a63ad304',
@@ -234,7 +246,11 @@ def validate(strict=False, report_path=None, floor_number=1):
         report['checks'].append('declared_navigation_components')
     if graph.get('vertical_access'):
         report['vertical_access'] = graph['vertical_access']
-        report['checks'].append('rf_cross_floor_access_blocked_pending_site_confirmation')
+        report['checks'].append('rf_cross_floor_access_blocked')
+    if graph.get('site_access'):
+        report['site_access'] = {'profile': graph['site_access']['profile'], 'source_path': graph['site_access']['source_path'],
+                                 'excluded_edges': len(graph['site_access']['excluded_edges'])}
+        report['checks'].extend(['site_blocked_nodes_have_no_edges', 'conditional_and_locked_gates_not_crossed'])
     if report_path:
         Path(report_path).write_text(json.dumps(report, ensure_ascii=False, indent=2) + '\n', encoding='utf-8')
     print(f'草稿一致性通過：{len(layers)} 圖層、{len(wall_paths)} 封閉牆體、{len(openings)} 門口、{len(anchors)} 錨點。')

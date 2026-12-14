@@ -2,7 +2,7 @@
   "version": 1,
   "building_id": "eng5",
   "coordinate_system_id": "eng5_LOCAL_PENDING",
-  "map_version": "2026-12-05-eng5-building-integration-draft1",
+  "map_version": "2026-12-11-eng5-building-site-draft1",
   "floors": [
     1,
     2,
@@ -14,7 +14,8 @@
     "unit": "svg-unit",
     "status": "integration_test_only",
     "rule": "explicit_positive_weight_ge_xz_distance",
-    "note": "沿用現有單層圖面距離；跨層成本由路徑組確認測試設定後逐筆填寫，不能當實測公尺或自行填樓高。"
+    "note": "使用者同意每跨一層暫用 max(100, 兩端 XZ 距離) SVG 單位；僅功能測試，非實測距離、樓高或正式導航成本。",
+    "provisional_cost_per_floor_svg": 100
   },
   "connections": [
     {
@@ -22,128 +23,152 @@
       "a": "F1-STAIR-A-EAST",
       "b": "F2-STAIR-A-EAST",
       "kind": "stair",
-      "status": "pending",
-      "shaft_id": null,
-      "same_shaft_confirmed": false,
-      "access_confirmed": false,
-      "w": null,
-      "weight_basis": null,
-      "reviewed_by": null,
-      "reviewed_at": null,
-      "evidence": [],
-      "note": "A棟東側甲梯的圖面候選配對，尚未確認同座與實際通行；西側樓梯目前僅有外側平台接點，不能據此啟用跨層邊。"
+      "status": "confirmed",
+      "shaft_id": "ENG5-STAIR-A-EAST",
+      "same_shaft_confirmed": true,
+      "access_confirmed": true,
+      "w": 100,
+      "weight_basis": "user_authorized_provisional_100_svg_per_adjacent_floor_ge_xz_distance",
+      "reviewed_by": "金昊",
+      "reviewed_at": "2026-12-11",
+      "evidence": [
+        "data/site-surveys/eng5/2026-12-11/findings.json#F1-E1",
+        "data/site-surveys/eng5/2026-12-11/findings.json#F2-E1"
+      ],
+      "note": "金昊現勘確認同座及入口；使用者授權暫定功能測試成本，非實測距離。"
     },
     {
       "id": "PAIR-STAIR-A-EAST-F2-F3",
       "a": "F2-STAIR-A-EAST",
       "b": "F3-STAIR-A-EAST",
       "kind": "stair",
-      "status": "pending",
-      "shaft_id": null,
-      "same_shaft_confirmed": false,
-      "access_confirmed": false,
-      "w": null,
-      "weight_basis": null,
-      "reviewed_by": null,
-      "reviewed_at": null,
-      "evidence": [],
-      "note": "A棟東側甲梯的圖面候選配對，尚未確認同座與實際通行；西側樓梯目前僅有外側平台接點，不能據此啟用跨層邊。"
+      "status": "confirmed",
+      "shaft_id": "ENG5-STAIR-A-EAST",
+      "same_shaft_confirmed": true,
+      "access_confirmed": true,
+      "w": 100,
+      "weight_basis": "user_authorized_provisional_100_svg_per_adjacent_floor_ge_xz_distance",
+      "reviewed_by": "金昊",
+      "reviewed_at": "2026-12-11",
+      "evidence": [
+        "data/site-surveys/eng5/2026-12-11/findings.json#F2-E1",
+        "data/site-surveys/eng5/2026-12-11/findings.json#F3-E1"
+      ],
+      "note": "金昊現勘確認同座及入口；使用者授權暫定功能測試成本，非實測距離。"
     },
     {
       "id": "PAIR-STAIR-A-EAST-F3-F4",
       "a": "F3-STAIR-A-EAST",
       "b": "F4-STAIR-A-EAST",
       "kind": "stair",
-      "status": "pending",
-      "shaft_id": null,
-      "same_shaft_confirmed": false,
-      "access_confirmed": false,
-      "w": null,
-      "weight_basis": null,
-      "reviewed_by": null,
-      "reviewed_at": null,
-      "evidence": [],
-      "note": "A棟東側甲梯的圖面候選配對，尚未確認同座與實際通行；西側樓梯目前僅有外側平台接點，不能據此啟用跨層邊。"
+      "status": "confirmed",
+      "shaft_id": "ENG5-STAIR-A-EAST",
+      "same_shaft_confirmed": true,
+      "access_confirmed": true,
+      "w": 100,
+      "weight_basis": "user_authorized_provisional_100_svg_per_adjacent_floor_ge_xz_distance",
+      "reviewed_by": "金昊",
+      "reviewed_at": "2026-12-11",
+      "evidence": [
+        "data/site-surveys/eng5/2026-12-11/findings.json#F3-E1",
+        "data/site-surveys/eng5/2026-12-11/findings.json#F4-E1"
+      ],
+      "note": "金昊現勘確認同座及入口；使用者授權暫定功能測試成本，非實測距離。"
     },
     {
       "id": "PAIR-STAIR-A-WEST-F1-F2",
       "a": "F1-STAIR-A-WEST",
       "b": "F2-STAIR-A-WEST",
       "kind": "stair",
-      "status": "pending",
-      "shaft_id": null,
-      "same_shaft_confirmed": false,
-      "access_confirmed": false,
-      "w": null,
-      "weight_basis": null,
-      "reviewed_by": null,
-      "reviewed_at": null,
-      "evidence": [],
-      "note": "A棟西側乙梯外側平台的圖面候選配對，尚未確認同座與實際通行；西側樓梯目前僅有外側平台接點，不能據此啟用跨層邊。"
+      "status": "confirmed",
+      "shaft_id": "ENG5-STAIR-A-WEST",
+      "same_shaft_confirmed": true,
+      "access_confirmed": true,
+      "w": 100,
+      "weight_basis": "user_authorized_provisional_100_svg_per_adjacent_floor_ge_xz_distance",
+      "reviewed_by": "金昊",
+      "reviewed_at": "2026-12-11",
+      "evidence": [
+        "data/site-surveys/eng5/2026-12-11/findings.json#F1-E2",
+        "data/site-surveys/eng5/2026-12-11/findings.json#F2-E2"
+      ],
+      "note": "金昊現勘確認同座及入口；使用者授權暫定功能測試成本，非實測距離。"
     },
     {
       "id": "PAIR-STAIR-A-WEST-F2-F3",
       "a": "F2-STAIR-A-WEST",
       "b": "F3-STAIR-A-WEST",
       "kind": "stair",
-      "status": "pending",
-      "shaft_id": null,
-      "same_shaft_confirmed": false,
-      "access_confirmed": false,
-      "w": null,
-      "weight_basis": null,
-      "reviewed_by": null,
-      "reviewed_at": null,
-      "evidence": [],
-      "note": "A棟西側乙梯外側平台的圖面候選配對，尚未確認同座與實際通行；西側樓梯目前僅有外側平台接點，不能據此啟用跨層邊。"
+      "status": "confirmed",
+      "shaft_id": "ENG5-STAIR-A-WEST",
+      "same_shaft_confirmed": true,
+      "access_confirmed": true,
+      "w": 100,
+      "weight_basis": "user_authorized_provisional_100_svg_per_adjacent_floor_ge_xz_distance",
+      "reviewed_by": "金昊",
+      "reviewed_at": "2026-12-11",
+      "evidence": [
+        "data/site-surveys/eng5/2026-12-11/findings.json#F2-E2",
+        "data/site-surveys/eng5/2026-12-11/findings.json#F3-E2"
+      ],
+      "note": "金昊現勘確認同座及入口；使用者授權暫定功能測試成本，非實測距離。"
     },
     {
       "id": "PAIR-STAIR-A-WEST-F3-F4",
       "a": "F3-STAIR-A-WEST",
       "b": "F4-STAIR-A-WEST",
       "kind": "stair",
-      "status": "pending",
-      "shaft_id": null,
-      "same_shaft_confirmed": false,
-      "access_confirmed": false,
-      "w": null,
-      "weight_basis": null,
-      "reviewed_by": null,
-      "reviewed_at": null,
-      "evidence": [],
-      "note": "A棟西側乙梯外側平台的圖面候選配對，尚未確認同座與實際通行；西側樓梯目前僅有外側平台接點，不能據此啟用跨層邊。"
+      "status": "confirmed",
+      "shaft_id": "ENG5-STAIR-A-WEST",
+      "same_shaft_confirmed": true,
+      "access_confirmed": true,
+      "w": 100,
+      "weight_basis": "user_authorized_provisional_100_svg_per_adjacent_floor_ge_xz_distance",
+      "reviewed_by": "金昊",
+      "reviewed_at": "2026-12-11",
+      "evidence": [
+        "data/site-surveys/eng5/2026-12-11/findings.json#F3-E2",
+        "data/site-surveys/eng5/2026-12-11/findings.json#F4-E2"
+      ],
+      "note": "金昊現勘確認同座及入口；使用者授權暫定功能測試成本，非實測距離。"
     },
     {
       "id": "PAIR-STAIR-B-WEST-F1-F2",
       "a": "F1-STAIR-B-WEST",
       "b": "F2-STAIR-B-WEST",
       "kind": "stair",
-      "status": "pending",
-      "shaft_id": null,
-      "same_shaft_confirmed": false,
-      "access_confirmed": false,
-      "w": null,
-      "weight_basis": null,
-      "reviewed_by": null,
-      "reviewed_at": null,
-      "evidence": [],
-      "note": "B棟西側丙梯的圖面候選配對，尚未確認同座與實際通行；西側樓梯目前僅有外側平台接點，不能據此啟用跨層邊。"
+      "status": "confirmed",
+      "shaft_id": "ENG5-STAIR-B-WEST",
+      "same_shaft_confirmed": true,
+      "access_confirmed": true,
+      "w": 100,
+      "weight_basis": "user_authorized_provisional_100_svg_per_adjacent_floor_ge_xz_distance",
+      "reviewed_by": "金昊",
+      "reviewed_at": "2026-12-11",
+      "evidence": [
+        "data/site-surveys/eng5/2026-12-11/findings.json#F1-E3",
+        "data/site-surveys/eng5/2026-12-11/findings.json#F2-E3"
+      ],
+      "note": "金昊現勘確認同座及入口；使用者授權暫定功能測試成本，非實測距離。"
     },
     {
       "id": "PAIR-STAIR-B-WEST-F2-F3",
       "a": "F2-STAIR-B-WEST",
       "b": "F3-STAIR-B-WEST",
       "kind": "stair",
-      "status": "pending",
-      "shaft_id": null,
-      "same_shaft_confirmed": false,
-      "access_confirmed": false,
-      "w": null,
-      "weight_basis": null,
-      "reviewed_by": null,
-      "reviewed_at": null,
-      "evidence": [],
-      "note": "B棟西側丙梯的圖面候選配對，尚未確認同座與實際通行；西側樓梯目前僅有外側平台接點，不能據此啟用跨層邊。"
+      "status": "confirmed",
+      "shaft_id": "ENG5-STAIR-B-WEST",
+      "same_shaft_confirmed": true,
+      "access_confirmed": true,
+      "w": 100,
+      "weight_basis": "user_authorized_provisional_100_svg_per_adjacent_floor_ge_xz_distance",
+      "reviewed_by": "金昊",
+      "reviewed_at": "2026-12-11",
+      "evidence": [
+        "data/site-surveys/eng5/2026-12-11/findings.json#F2-E3",
+        "data/site-surveys/eng5/2026-12-11/findings.json#F3-E3"
+      ],
+      "note": "金昊現勘確認同座及入口；使用者授權暫定功能測試成本，非實測距離。"
     },
     {
       "id": "PAIR-STAIR-B-WEST-F3-F4",
@@ -156,58 +181,71 @@
       "access_confirmed": false,
       "w": null,
       "weight_basis": null,
-      "reviewed_by": null,
-      "reviewed_at": null,
-      "evidence": [],
-      "note": "B棟西側丙梯的圖面候選配對，尚未確認同座與實際通行；西側樓梯目前僅有外側平台接點，不能據此啟用跨層邊。"
+      "reviewed_by": "金昊",
+      "reviewed_at": "2026-12-11",
+      "evidence": [
+        "data/site-surveys/eng5/2026-12-11/findings.json#F3-E3",
+        "data/site-surveys/eng5/2026-12-11/findings.json#F4-E3"
+      ],
+      "note": "丙梯只確認 1F～3F 同座，4F 未回報，不能推定 3F→4F。",
+      "reported_same_shaft_confirmed": false
     },
     {
       "id": "PAIR-ELEV-A-EAST-F1-F2",
       "a": "F1-ELEV-A-EAST",
       "b": "F2-ELEV-A-EAST",
       "kind": "elev",
-      "status": "pending",
-      "shaft_id": null,
-      "same_shaft_confirmed": false,
-      "access_confirmed": false,
-      "w": null,
-      "weight_basis": null,
-      "reviewed_by": null,
-      "reviewed_at": null,
-      "evidence": [],
-      "note": "A棟東側電梯的圖面候選配對，尚未確認同座與實際通行；西側樓梯目前僅有外側平台接點，不能據此啟用跨層邊。"
+      "status": "confirmed",
+      "shaft_id": "ENG5-ELEV-A-EAST",
+      "same_shaft_confirmed": true,
+      "access_confirmed": true,
+      "w": 100,
+      "weight_basis": "user_authorized_provisional_100_svg_per_adjacent_floor_ge_xz_distance",
+      "reviewed_by": "金昊",
+      "reviewed_at": "2026-12-11",
+      "evidence": [
+        "data/site-surveys/eng5/2026-12-11/findings.json#F1-E4",
+        "data/site-surveys/eng5/2026-12-11/findings.json#F2-E4"
+      ],
+      "note": "金昊現勘確認同座及入口；使用者授權暫定功能測試成本，非實測距離。"
     },
     {
       "id": "PAIR-ELEV-A-EAST-F2-F3",
       "a": "F2-ELEV-A-EAST",
       "b": "F3-ELEV-A-EAST",
       "kind": "elev",
-      "status": "pending",
-      "shaft_id": null,
-      "same_shaft_confirmed": false,
-      "access_confirmed": false,
-      "w": null,
-      "weight_basis": null,
-      "reviewed_by": null,
-      "reviewed_at": null,
-      "evidence": [],
-      "note": "A棟東側電梯的圖面候選配對，尚未確認同座與實際通行；西側樓梯目前僅有外側平台接點，不能據此啟用跨層邊。"
+      "status": "confirmed",
+      "shaft_id": "ENG5-ELEV-A-EAST",
+      "same_shaft_confirmed": true,
+      "access_confirmed": true,
+      "w": 100,
+      "weight_basis": "user_authorized_provisional_100_svg_per_adjacent_floor_ge_xz_distance",
+      "reviewed_by": "金昊",
+      "reviewed_at": "2026-12-11",
+      "evidence": [
+        "data/site-surveys/eng5/2026-12-11/findings.json#F2-E4",
+        "data/site-surveys/eng5/2026-12-11/findings.json#F3-E4"
+      ],
+      "note": "金昊現勘確認同座及入口；使用者授權暫定功能測試成本，非實測距離。"
     },
     {
       "id": "PAIR-ELEV-A-EAST-F3-F4",
       "a": "F3-ELEV-A-EAST",
       "b": "F4-ELEV-A-EAST",
       "kind": "elev",
-      "status": "pending",
-      "shaft_id": null,
-      "same_shaft_confirmed": false,
-      "access_confirmed": false,
-      "w": null,
-      "weight_basis": null,
-      "reviewed_by": null,
-      "reviewed_at": null,
-      "evidence": [],
-      "note": "A棟東側電梯的圖面候選配對，尚未確認同座與實際通行；西側樓梯目前僅有外側平台接點，不能據此啟用跨層邊。"
+      "status": "confirmed",
+      "shaft_id": "ENG5-ELEV-A-EAST",
+      "same_shaft_confirmed": true,
+      "access_confirmed": true,
+      "w": 100,
+      "weight_basis": "user_authorized_provisional_100_svg_per_adjacent_floor_ge_xz_distance",
+      "reviewed_by": "金昊",
+      "reviewed_at": "2026-12-11",
+      "evidence": [
+        "data/site-surveys/eng5/2026-12-11/findings.json#F3-E4",
+        "data/site-surveys/eng5/2026-12-11/findings.json#F4-E4"
+      ],
+      "note": "金昊現勘確認同座及入口；使用者授權暫定功能測試成本，非實測距離。"
     },
     {
       "id": "PAIR-ELEV-A-WEST-F1-F2",
@@ -220,10 +258,14 @@
       "access_confirmed": false,
       "w": null,
       "weight_basis": null,
-      "reviewed_by": null,
-      "reviewed_at": null,
-      "evidence": [],
-      "note": "A棟西側電梯的圖面候選配對，尚未確認同座與實際通行；西側樓梯目前僅有外側平台接點，不能據此啟用跨層邊。"
+      "reviewed_by": "金昊",
+      "reviewed_at": "2026-12-11",
+      "evidence": [
+        "data/site-surveys/eng5/2026-12-11/findings.json#F1-E5",
+        "data/site-surveys/eng5/2026-12-11/findings.json#F2-E5"
+      ],
+      "note": "同座及 B、1～4F 停靠已回報，但貨梯一般乘客權限未確認，暫不作公開通行連線。",
+      "reported_same_shaft_confirmed": true
     },
     {
       "id": "PAIR-ELEV-A-WEST-F2-F3",
@@ -236,10 +278,14 @@
       "access_confirmed": false,
       "w": null,
       "weight_basis": null,
-      "reviewed_by": null,
-      "reviewed_at": null,
-      "evidence": [],
-      "note": "A棟西側電梯的圖面候選配對，尚未確認同座與實際通行；西側樓梯目前僅有外側平台接點，不能據此啟用跨層邊。"
+      "reviewed_by": "金昊",
+      "reviewed_at": "2026-12-11",
+      "evidence": [
+        "data/site-surveys/eng5/2026-12-11/findings.json#F2-E5",
+        "data/site-surveys/eng5/2026-12-11/findings.json#F3-E5"
+      ],
+      "note": "同座及 B、1～4F 停靠已回報，但貨梯一般乘客權限未確認，暫不作公開通行連線。",
+      "reported_same_shaft_confirmed": true
     },
     {
       "id": "PAIR-ELEV-A-WEST-F3-F4",
@@ -252,10 +298,14 @@
       "access_confirmed": false,
       "w": null,
       "weight_basis": null,
-      "reviewed_by": null,
-      "reviewed_at": null,
-      "evidence": [],
-      "note": "A棟西側電梯的圖面候選配對，尚未確認同座與實際通行；西側樓梯目前僅有外側平台接點，不能據此啟用跨層邊。"
+      "reviewed_by": "金昊",
+      "reviewed_at": "2026-12-11",
+      "evidence": [
+        "data/site-surveys/eng5/2026-12-11/findings.json#F3-E5",
+        "data/site-surveys/eng5/2026-12-11/findings.json#F4-E5"
+      ],
+      "note": "同座及 B、1～4F 停靠已回報，但貨梯一般乘客權限未確認，暫不作公開通行連線。",
+      "reported_same_shaft_confirmed": true
     },
     {
       "id": "BLOCKED-STAIR-A-EAST-F4-RF",
@@ -268,10 +318,14 @@
       "access_confirmed": false,
       "w": null,
       "weight_basis": null,
-      "reviewed_by": null,
-      "reviewed_at": null,
-      "evidence": [],
-      "note": "A棟東側甲梯的 RF 通行尚未現勘；依既有設定禁止任何跨層接入 RF。"
+      "reviewed_by": "金昊",
+      "reviewed_at": "2026-12-11",
+      "evidence": [
+        "data/site-surveys/eng5/2026-12-11/findings.json#F4-E1",
+        "data/site-surveys/eng5/2026-12-11/findings.json#F5-E1"
+      ],
+      "note": "RF 維持禁止跨層接入；已確認電梯不到 RF，屋頂門上鎖／連動警報；丙梯 RF 未回報。",
+      "reported_same_shaft_confirmed": true
     },
     {
       "id": "BLOCKED-STAIR-A-WEST-F4-RF",
@@ -284,10 +338,14 @@
       "access_confirmed": false,
       "w": null,
       "weight_basis": null,
-      "reviewed_by": null,
-      "reviewed_at": null,
-      "evidence": [],
-      "note": "A棟西側乙梯外側平台的 RF 通行尚未現勘；依既有設定禁止任何跨層接入 RF。"
+      "reviewed_by": "金昊",
+      "reviewed_at": "2026-12-11",
+      "evidence": [
+        "data/site-surveys/eng5/2026-12-11/findings.json#F4-E2",
+        "data/site-surveys/eng5/2026-12-11/findings.json#F5-E2"
+      ],
+      "note": "RF 維持禁止跨層接入；已確認電梯不到 RF，屋頂門上鎖／連動警報；丙梯 RF 未回報。",
+      "reported_same_shaft_confirmed": true
     },
     {
       "id": "BLOCKED-STAIR-B-WEST-F4-RF",
@@ -300,10 +358,14 @@
       "access_confirmed": false,
       "w": null,
       "weight_basis": null,
-      "reviewed_by": null,
-      "reviewed_at": null,
-      "evidence": [],
-      "note": "B棟西側丙梯的 RF 通行尚未現勘；依既有設定禁止任何跨層接入 RF。"
+      "reviewed_by": "金昊",
+      "reviewed_at": "2026-12-11",
+      "evidence": [
+        "data/site-surveys/eng5/2026-12-11/findings.json#F4-E3",
+        "data/site-surveys/eng5/2026-12-11/findings.json#F5-E3"
+      ],
+      "note": "RF 維持禁止跨層接入；已確認電梯不到 RF，屋頂門上鎖／連動警報；丙梯 RF 未回報。",
+      "reported_same_shaft_confirmed": false
     }
   ],
   "notes": [

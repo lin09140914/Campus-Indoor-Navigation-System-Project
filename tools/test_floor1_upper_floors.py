@@ -61,6 +61,7 @@ class UpperFloorTests(unittest.TestCase):
         docs[0]['nodes'].append(duplicate)
         docs[1]['entries'].append(dict(node_id=duplicate['id'], floor=3, svg_anchor_id='anchor-other-floor-same-xz'))
         docs[3]['floors'].append(dict(docs[3]['floors'][0], floor=3, label='3F'))
+        docs[0]['navigation_components']['groups'].append(dict(id='OTHER-FLOOR', node_ids=[duplicate['id']], terminal_ids=[]))
         self.assertTrue(validate_contract(*docs))
 
     def test_rf_pending_status_blocks_both_stair_and_elevator_cross_floor_edges(self):

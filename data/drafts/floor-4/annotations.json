@@ -3,7 +3,7 @@
   "floor": 4,
   "floorLabel": "4F",
   "buildingId": "eng5",
-  "mapVersion": "2026-12-05-eng5-node-dedup-draft1",
+  "mapVersion": "2026-12-11-eng5-site-confirmation-draft1",
   "coordinateSystemId": "eng5_LOCAL_PENDING",
   "measurementPolicy": {
     "status": "deferred_by_user",
@@ -18,7 +18,7 @@
   },
   "source": {
     "path": "data/svg/floor-4.svg",
-    "sha256": "38b021c0d6f9d64609a8305d79a00986d4097aec1004caa27d872d698fb67fe7",
+    "sha256": "a9478219812fd923b61fe4ce9e629aa9583bf13052be3f96fa2eaf3e28c373f3",
     "viewBox": [
       0,
       0,
@@ -56,15 +56,14 @@
     "definition_path": "docs/maps/eng5-floors4-5-draft.md"
   },
   "issues": [
-    "未標房號的隔間只保留 SVG 空間，不補造 A415 等房號。",
-    "A414 東側小隔間另保留；房間用途及通行權限待現勘。",
-    "4F B棟南側原圖沒有對外門，不沿用 2F／3F 的出口。",
-    "比例、樓高及實際牆厚未測；ID eng5 暫用。",
-    "樓梯／電梯皆未配對同座，不建跨樓層邊。"
+    "現勘資料：data/site-surveys/eng5/2026-12-11/findings.json，由金昊於 12/4、12/11 回報；確認／有條件／上鎖／無法確認／未回報分開記錄。",
+    "尺寸、比例、牆厚、樓高及原點轉換維持原值；沒有從截圖估算座標。",
+    "本層 Graph 使用保守公開通行設定：上鎖、非一般通行、未回報入口及限時閘門無可通行邊；不表示實體門已被移除。",
+    "1F～4F 已確認的樓梯／東電梯由全棟 assembly 串接；西貨梯乘客權限、丙梯 3F→4F 待確認；RF 維持禁止跨層接入。"
   ],
   "omitted": [
-    "消防設備原圖符號及圖例不納入導航目的地。",
-    "未標房號或無確認入口的區域保留 SVG，不臆造房號／路線。"
+    "未命名或無確認入口的空間仍保留 SVG，不臆造房號／座標。",
+    "跨層邊僅由全棟組裝流程產生；本層資料不自行加入跨層邊。"
   ],
   "corridors": [
     {
@@ -1627,12 +1626,13 @@
           203
         ]
       ],
-      "note": "本層圖面候選接點；現場入口、通行權限與其他樓層同座關係待確認，無跨層邊。"
+      "note": "位置同圖面，各層同一座。",
+      "svgGroupId": "stair-F4-STAIR-A-EAST"
     },
     {
       "id": "F4-STAIR-A-WEST",
       "type": "stair",
-      "label": "4F A棟西側樓梯外側平台（乙梯，入口待確認）",
+      "label": "4F A棟西側樓梯（乙梯，入口位置現勘確認）",
       "boundary": [
         36.08,
         251.707,
@@ -1659,7 +1659,8 @@
           203
         ]
       ],
-      "note": "本層圖面候選接點；現場入口、通行權限與其他樓層同座關係待確認，無跨層邊。"
+      "note": "位置同圖面，各層同一座，入口各層同位置。",
+      "svgGroupId": "stair-F4-STAIR-A-WEST"
     },
     {
       "id": "F4-STAIR-B-WEST",
@@ -1681,7 +1682,8 @@
           554.507
         ]
       ],
-      "note": "本層圖面候選接點；現場入口、通行權限與其他樓層同座關係待確認，無跨層邊。"
+      "note": "4F 未回報，不由下層推定同座或通行。",
+      "svgGroupId": "stair-F4-STAIR-B-WEST"
     },
     {
       "id": "F4-ELEV-A-EAST",
@@ -1711,12 +1713,13 @@
           203
         ]
       ],
-      "note": "本層圖面候選接點；現場入口、通行權限與其他樓層同座關係待確認，無跨層邊。"
+      "note": "停靠 1～4F，無 B、不到 RF。",
+      "svgGroupId": "elevator-F4-ELEV-A-EAST"
     },
     {
       "id": "F4-ELEV-A-WEST",
       "type": "elev",
-      "label": "4F A棟西側電梯",
+      "label": "4F A棟西側貨梯（一般乘客權限待確認）",
       "boundary": [
         36.08,
         222.267,
@@ -1741,7 +1744,8 @@
           203
         ]
       ],
-      "note": "本層圖面候選接點；現場入口、通行權限與其他樓層同座關係待確認，無跨層邊。"
+      "note": "停靠 B、1～4F，不到 RF；標示貨梯，一般人能否搭乘待確認。B1 無圖資，不新增地下層節點。",
+      "svgGroupId": "elevator-F4-ELEV-A-WEST"
     }
   ],
   "entrances": [
@@ -1769,5 +1773,100 @@
         554.507
       ]
     }
-  ]
+  ],
+  "siteSurvey": {
+    "profile": "conservative_public",
+    "reviewed_by": "金昊",
+    "reviewed_at": "2026-12-11",
+    "source_path": "data/site-surveys/eng5/2026-12-11/findings.json",
+    "evidence": [
+      "data/site-surveys/eng5/2026-12-11/findings.json#F4-R12",
+      "data/site-surveys/eng5/2026-12-11/findings.json#F4-R13",
+      "data/site-surveys/eng5/2026-12-11/findings.json#F4-R14",
+      "data/site-surveys/eng5/2026-12-11/findings.json#F4-R15",
+      "data/site-surveys/eng5/2026-12-11/findings.json#F4-R16",
+      "data/site-surveys/eng5/2026-12-11/findings.json#F4-E1",
+      "data/site-surveys/eng5/2026-12-11/findings.json#F4-E2",
+      "data/site-surveys/eng5/2026-12-11/findings.json#F4-E3",
+      "data/site-surveys/eng5/2026-12-11/findings.json#F4-E4",
+      "data/site-surveys/eng5/2026-12-11/findings.json#F4-E5",
+      "data/site-surveys/eng5/2026-12-11/findings.json#F4-D4-1",
+      "data/site-surveys/eng5/2026-12-11/findings.json#F4-D4-2"
+    ],
+    "node_rules": [
+      {
+        "node_id": "F4-STAIR-A-EAST",
+        "status": "confirmed",
+        "public_navigation": true,
+        "reason": "位置同圖面，各層同一座。",
+        "evidence": [
+          "data/site-surveys/eng5/2026-12-11/findings.json#F4-E1"
+        ],
+        "shaft_id": "ENG5-STAIR-A-EAST",
+        "connector_status": "same-shaft-site-confirmed"
+      },
+      {
+        "node_id": "F4-STAIR-A-WEST",
+        "status": "confirmed",
+        "public_navigation": true,
+        "reason": "位置同圖面，各層同一座，入口各層同位置。",
+        "evidence": [
+          "data/site-surveys/eng5/2026-12-11/findings.json#F4-E2"
+        ],
+        "shaft_id": "ENG5-STAIR-A-WEST",
+        "connector_status": "same-shaft-site-confirmed"
+      },
+      {
+        "node_id": "F4-STAIR-B-WEST",
+        "status": "not_reported",
+        "public_navigation": false,
+        "reason": "4F 未回報，不由下層推定同座或通行。",
+        "evidence": [
+          "data/site-surveys/eng5/2026-12-11/findings.json#F4-E3"
+        ],
+        "connector_status": "same-shaft-and-site-access-unconfirmed"
+      },
+      {
+        "node_id": "F4-ELEV-A-EAST",
+        "status": "confirmed",
+        "public_navigation": true,
+        "reason": "停靠 1～4F，無 B、不到 RF。",
+        "evidence": [
+          "data/site-surveys/eng5/2026-12-11/findings.json#F4-E4"
+        ],
+        "shaft_id": "ENG5-ELEV-A-EAST",
+        "connector_status": "same-shaft-site-confirmed"
+      },
+      {
+        "node_id": "F4-ELEV-A-WEST",
+        "status": "conditional",
+        "public_navigation": false,
+        "reason": "停靠 B、1～4F，不到 RF；標示貨梯，一般人能否搭乘待確認。B1 無圖資，不新增地下層節點。",
+        "evidence": [
+          "data/site-surveys/eng5/2026-12-11/findings.json#F4-E5"
+        ],
+        "shaft_id": "ENG5-ELEV-A-WEST",
+        "connector_status": "public-access-unconfirmed"
+      },
+      {
+        "node_id": "F4-EXIT-A-W",
+        "status": "not_reported",
+        "public_navigation": false,
+        "reason": "未回報。",
+        "evidence": [
+          "data/site-surveys/eng5/2026-12-11/findings.json#F4-D4-1"
+        ]
+      },
+      {
+        "node_id": "F4-EXIT-B-E",
+        "status": "not_reported",
+        "public_navigation": false,
+        "reason": "未回報。",
+        "evidence": [
+          "data/site-surveys/eng5/2026-12-11/findings.json#F4-D4-2"
+        ]
+      }
+    ],
+    "conditional_passages": []
+  }
 }
