@@ -59,6 +59,7 @@ class PositionProvider internal constructor(
     private val traceDirectory: File? = null,
     private val reportWriteError: (Exception) -> Unit = {},
     private val now: () -> Instant = Instant::now,
+    private val saveScanDiagnostics: Boolean = true,
     loadDataset: () -> FingerprintDataset,
 ) {
     private val matcher by lazy {
@@ -77,7 +78,7 @@ class PositionProvider internal constructor(
         val directory = traceDirectory ?: return result
         val file = withContext(Dispatchers.IO) {
             val positionFile = saveTrace { trace.save(directory, result) }
-            saveTrace { trace.saveScanDiagnostics(directory) }
+            if (saveScanDiagnostics) saveTrace { trace.saveScanDiagnostics(directory) }
             positionFile
         }
         return when (result) {

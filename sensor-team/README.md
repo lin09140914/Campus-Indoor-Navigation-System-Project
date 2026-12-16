@@ -9,7 +9,7 @@ Run the `sensor-team` configuration in Android Studio, or build and install the 
 
 The positioning code, fingerprint dataset and location permissions live in the shared Android library [`fingerprint-localization/`](fingerprint-localization/README.md) (Gradle module `:fingerprint-localization`). This standalone test app and the main app `:app` both depend on it. Change the algorithm there; this app keeps only its own map, dialogs and CSV export.
 
-Launch **Sensor Team** on an API 29 or newer device. Turn on Wi-Fi and device location, then allow precise location when prompted. The 1F map requests an initial fix, and **Locate** requests another scan. Wi-Fi association and internet access are optional. A failed scan or match displays a dialog and retains the last successful marker.
+Launch **Sensor Team** on an API 29 or newer device. In a debug build, tap **Locate** to start a live scan. A release build also requests an initial fix when the 1F map loads. For live scans, turn on Wi-Fi and device location, then allow precise location when prompted. Wi-Fi association and internet access are optional. A failed scan or match displays a dialog and retains the last successful marker.
 
 This app packages `data/svg/floor-1.svg` from the repository root (`sensor-team/build.gradle.kts`). The library packages `sensor-data/wifi-fingerprint/raw/eng5_floor1_wifi_fingerprints.json` (`sensor-team/fingerprint-localization/build.gradle.kts`). Place the fingerprint JSON at the same repository-relative path before building on another checkout. An APK built without the file can still display the map and reports the missing dataset when you request a position.
 
@@ -79,6 +79,12 @@ See how to connect the Wi-Fi positioning provider to the main Android app in the
 Each completed provider call writes a UTF-8 CSV to the app's private `files/position-traces/` directory. The `result` row records the final SVG coordinates or failure stage and reason. The `raw`, `normalized`, and `neighbor` rows contain the live RSSI readings, the Z-scores used for matching, and the ranked references with scores and weights.
 
 After a manual **Locate** request, choose **Export CSVs** to save one ZIP containing `position-<request_id>.csv` and `wifi-scan-<request_id>.csv`. Use the positioning CSV for App replay. The scan CSV contains every Android scan result before the freshness filter, including BSSID, RSSI in dBm, frequency in MHz, and `ScanResult.timestamp - startedUs` in microseconds. Negative values mark observations last seen before the request started. A request with no scan results produces a scan CSV with only its header. Cancelling export leaves both files in the app.
+
+### Offline position replay
+
+In the Sensor Team debug build, extract `position-<request_id>.csv` from a live export ZIP and choose it with **Replay CSV**. Replay works with Wi-Fi off and location permission denied. It reads the saved raw BSSID and RSSI observations, applies the currently packaged allowlist, recomputes Z-scores and reruns weighted KNN. A trace from a failed field request can be replayed if it contains raw observations. A successful replay updates the existing 1F map marker.
+
+Choose **Export Replay CSV** to save the new replay trace as one `position-<request_id>.csv`. This action leaves the imported file and the latest manual **Locate** ZIP available independently.
 
 For a debug build, list the private traces and copy a selected file to your computer:
 

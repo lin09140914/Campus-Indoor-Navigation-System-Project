@@ -2,6 +2,8 @@ package com.example.fingerprintlocalization
 
 import kotlinx.coroutines.runBlocking
 import org.junit.Assert.assertEquals
+import org.junit.Assert.assertNotEquals
+import org.junit.Assert.assertThrows
 import org.junit.Rule
 import org.junit.Test
 import org.junit.rules.TemporaryFolder
@@ -44,5 +46,48 @@ class PositionTraceReplayTest {
         }
         assertEquals(List(scan.size + 1) { "true" } + "false",
             rows.filter { ",raw," in it }.map { it.substringAfterLast(',') })
+    }
+
+    @Test
+    fun offlineReplayReevaluatesAFieldFailureAndWritesOnlyTheNewPositionTrace() = runBlocking {
+        val fieldDir = temporary.newFolder()
+        val excluded = WifiObservation("bb:00:00:00:00:00", -10)
+        val fieldResult = PositionProvider({ WifiScan.Success(scan + excluded) }, fieldDir) {
+            dataset.copy(allowlist = setOf(excluded.bssid))
+        }.getCurrentPosition() as PositionResult.Failure
+        val source = checkNotNull(fieldResult.trace)
+        val csv = source.readText()
+        assertThrows(IllegalArgumentException::class.java) { PositionTraceReplay.fromCsv(csv) { dataset } }
+
+        val replayDir = temporary.newFolder()
+        val replay = PositionTraceReplay.forOfflineTest(csv, replayDir) { dataset }
+            .getCurrentPosition() as PositionResult.Success
+        val live = PositionProvider({ WifiScan.Success(scan) }) { dataset }
+            .getCurrentPosition() as PositionResult.Success
+        assertEquals(live.position.copy(timestamp = replay.position.timestamp), replay.position)
+        val replayTrace = checkNotNull(replay.trace)
+        assertNotEquals(source.name, replayTrace.name)
+        assertEquals(listOf(replayTrace.name), replayDir.list()?.toList())
+        assertEquals(csv, source.readText())
+    }
+
+    @Test
+    fun offlineReplayReportsInsufficientSignalsAndRejectsInvalidInput() = runBlocking {
+        val fieldDir = temporary.newFolder()
+        val fieldResult = PositionProvider({ WifiScan.Success(scan.take(1)) }, fieldDir) { dataset }
+            .getCurrentPosition() as PositionResult.Failure
+        val csv = checkNotNull(fieldResult.trace).readText()
+        val replayDir = temporary.newFolder()
+        val replay = PositionTraceReplay.forOfflineTest(csv, replayDir) { dataset }
+            .getCurrentPosition() as PositionResult.Failure
+        assertEquals(PositionError.INSUFFICIENT_SIGNALS, replay.reason)
+        assertEquals(listOf(checkNotNull(replay.trace).name), replayDir.list()?.toList())
+        assertThrows(IllegalArgumentException::class.java) {
+            PositionTraceReplay.forOfflineTest(csv.replace(",-60,", ",invalid,"), replayDir) { dataset }
+        }
+        assertThrows(IllegalArgumentException::class.java) {
+            PositionTraceReplay.forOfflineTest("bssid,rssi_dbm\n${scan.first().bssid},-60", replayDir) { dataset }
+        }
+        Unit
     }
 }

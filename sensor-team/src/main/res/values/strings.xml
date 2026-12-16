@@ -1,6 +1,6 @@
 <resources>
     <string name="position_export">Export CSVs</string>
-    <string name="position_export_error">Could not export both CSVs. Any saved traces are still available in the app.</string>
+    <string name="position_export_error">Could not export the selected traces. Saved traces are still available in the app.</string>
     <string name="app_name">Sensor Team</string>
     <string name="locate">Locate</string>
     <string name="position_failed">Position unavailable</string>
@@ -14,4 +14,7 @@
     <string name="position_insufficient">Too few Wi-Fi signals matched the first-floor fingerprints.</string>
     <string name="map_loading">Loading first-floor map…</string>
     <string name="map_error">Unable to load the first-floor map.</string>
+    <string name="position_import">Replay CSV</string>
+    <string name="position_replay_export">Export Replay CSV</string>
+    <string name="position_import_error">Could not read the position CSV. Select a positioning trace with raw Wi-Fi observations.</string>
 </resources>
