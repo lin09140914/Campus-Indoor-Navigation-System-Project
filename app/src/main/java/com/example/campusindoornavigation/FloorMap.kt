@@ -26,6 +26,7 @@ import androidx.compose.ui.draw.clipToBounds
 import androidx.compose.ui.viewinterop.AndroidView
 import androidx.webkit.WebViewCompat
 import androidx.webkit.WebViewFeature
+import org.json.JSONArray
 import org.json.JSONObject
 import java.io.IOException
 import com.example.campusindoornavigation.routing.*
@@ -107,7 +108,7 @@ fun FloorMap(modifier: Modifier = Modifier, request: NavigationRequest? = null, 
                         plannedRoute.value to routing.value.graphJson
                     }
                     val route = planned.routeJson
-                    val display = view.showRoute(route, graph, floor)
+                    val display = view.showRoute(route, graph, floor, planned.pointsJson)
                     routeStatus = when {
                         planned.failure != null -> planned.failure
                         route == "null" && startFloor == 5 && request.destinationId in routing.value.roofDestinations ->
@@ -164,7 +165,13 @@ private class BuildingRouting(assets: AssetManager) {
         return try {
             val start = LocatedStart.toRouteStart(position, graph)
             when (val result = locatedPlanner.findRouteDetailed(graph, start, request.destinationId, request.mode)) {
-                is RouteSearchResult.Success -> PlannedRoute(RouteJson.encodeRoute(result.route), null)
+                is RouteSearchResult.Success -> {
+                    val points = JSONArray()
+                    result.approach?.points?.forEach { p ->
+                        points.put(JSONObject().put("x", p.x).put("z", p.z).put("floor", p.floor))
+                    }
+                    PlannedRoute(RouteJson.encodeRoute(result.route), null, points.toString())
+                }
                 is RouteSearchResult.PositionFailure ->
                     PlannedRoute("null", LocatedStart.positionMessage(result.reason))
                 RouteSearchResult.NoRoute ->
@@ -187,11 +194,47 @@ private class BuildingRouting(assets: AssetManager) {
 }
 
 // failure: a message shown instead of a route (located start only).
-private data class PlannedRoute(val routeJson: String, val failure: String?)
+private data class PlannedRoute(val routeJson: String, val failure: String?, val pointsJson: String = "[]")
 
-private suspend fun WebView.showRoute(route: String, graph: String, floor: Int): JSONObject {
-    val script = "window.renderRoute(JSON.parse(" + JSONObject.quote(route) + "), JSON.parse(" +
-        JSONObject.quote(graph) + "), window.floorScene, {active_floor:$floor})"
+// Only extend the freshly parsed WebView copies. The viewer checks every edge
+// and the total length, so a path-only prefix would fail validation.
+private const val DISPLAY_ROUTE = """
+(function(route, graph, points, floor) {
+    if (route && points.length > 1) {
+        const start = route.path[0];
+        const end = points[points.length - 1];
+        if (points.some(p => p.floor !== start.floor || !Number.isFinite(p.x) || !Number.isFinite(p.z))
+            || end.x !== start.x || end.z !== start.z) {
+            return {status:'error', error:{code:'INVALID_ROUTE'}};
+        }
+        const ids = new Set(graph.nodes.map(n => n.id));
+        let next = start;
+        const prefix = [];
+        for (let i = points.length - 2; i >= 0; --i) {
+            const p = points[i];
+            const w = Math.hypot(p.x - next.x, p.z - next.z);
+            if (w === 0) continue;
+            let id = '__approach_' + prefix.length;
+            while (ids.has(id)) id += '_';
+            ids.add(id);
+            const node = {id, type:'walk', floor:p.floor, x:p.x, z:p.z};
+            graph.nodes.push(node);
+            graph.edges.push({a:id, b:next.id, kind:'walk', w});
+            route.length += w;
+            prefix.push(node);
+            next = node;
+        }
+        route.path = prefix.reverse().concat(route.path);
+    }
+    return window.renderRoute(route, graph, window.floorScene, {active_floor:floor});
+})
+"""
+
+private suspend fun WebView.showRoute(
+    route: String, graph: String, floor: Int, points: String = "[]"
+): JSONObject {
+    val script = DISPLAY_ROUTE + "(JSON.parse(" + JSONObject.quote(route) + "), JSON.parse(" +
+        JSONObject.quote(graph) + "), JSON.parse(" + JSONObject.quote(points) + "), $floor)"
     val response = suspendCancellableCoroutine<String> { pending ->
         evaluateJavascript(script) { value -> if (pending.isActive) pending.resume(value ?: "null") }
     }
