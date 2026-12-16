@@ -74,7 +74,7 @@ data class RouteSvgTransform(val originX:Double,val originZ:Double,val scale:Dou
     init { require(listOf(originX,originZ,scale,rotationDeg).all { it.isFinite() } && scale>0) }
 }
 data class RouteFloorSvg(val floor:Int,val svg:String,val transform:RouteSvgTransform?=null)
-private data class RoomOpening(val roomId:String,val a:P,val b:P,val tolerance:Double) {
+private data class RoomOpening(val roomId:String,val a:P,val b:P,val tolerance:Double, val status:String) {
     fun contains(p:P):Boolean {
         val d=b-a; val length=d.norm()
         return length>0.0 && abs(d.cross(p-a))/length<=tolerance &&
@@ -82,7 +82,7 @@ private data class RoomOpening(val roomId:String,val a:P,val b:P,val tolerance:D
     }
 }
 private class FloorGeometry(val walls:List<Poly>,val regions:List<Poly>,
-    val rooms:Map<String,List<Poly>>,val openings:List<RoomOpening>) {
+    val rooms:Map<String,List<Poly>>,val openings:List<RoomOpening>,val restricted:List<Poly>) {
     fun clear(a:P,b:P)=walls.none { it.hits(a,b) }
     fun walkable(a:P,b:P)=clear(a,b) && covered(a,b,regions)
 }
@@ -110,24 +110,40 @@ class RouteGeometry private constructor(private val graph:RouteGraph,private val
         graph.mapVersion=="2026-12-11-eng5-building-site-draft1" &&
         graph.siteAccess?.profile=="conservative_public"
 
-    private fun surveyedSpur(e:RouteEdge, f:Int):Boolean {
-        // D1-4 is blocked at the SVG opening, not along the approach to it.
-        if (reviewed && f == 1 && e.kind == "walk" &&
-            ((e.a == "ENTRANCE-A-N" && e.b == "F1-C-004") ||
-             (e.b == "ENTRANCE-A-N" && e.a == "F1-C-004"))) {
-            val door = graphNodes.getValue("ENTRANCE-A-N")
-            val junction = graphNodes.getValue("F1-C-004")
-            return !door.publicNavigation && door.floor == 1 && junction.floor == 1 &&
-                door.x == 935.16 && door.z == 177.14684 && junction.x == 935.0 && junction.z == 202.5
+    private data class Restrictions(val fallback: List<RouteEdge>, val gates: List<RoomOpening>)
+
+    // Only replace a blocked link when its restricted endpoint maps to an
+    // opening or it crosses a surveyed gate. Unknown links stay conservative.
+    private val restrictions by lazy {
+        val closed = setOf("locked", "conditional", "not_reported", "non_public", "prohibited_alarm")
+        val access = graph.siteAccess
+        floors.mapValues { (level, floor) ->
+            val gates = floor.openings.filter { it.status in closed }.toMutableSet()
+            val fallback = access?.excludedEdges.orEmpty().filter { edge ->
+                val a = graphNodes.getValue(edge.a)
+                val b = graphNodes.getValue(edge.b)
+                if (a.floor != level) return@filter false
+                if (b.floor != level || edge.kind != "walk") return@filter true
+                val hits = floor.openings.filter { opening ->
+                    val restrictedDoor = listOf(a,b).any { node ->
+                        (!node.publicNavigation || node.id in access?.blockedNodeIds.orEmpty()) &&
+                            opening.contains(P(node.x,node.z)) &&
+                            (opening.status in closed || (opening.roomId.isNotBlank() &&
+                                graphNodes[opening.roomId]?.publicNavigation == false))
+                    }
+                    restrictedDoor || (opening.status == "conditional" &&
+                        intersects(P(a.x,a.z),P(b.x,b.z),opening.a,opening.b))
+                }
+                gates.addAll(hits)
+                hits.isEmpty()
+            }
+            Restrictions(fallback, gates.toList())
         }
-        if (!reviewed || f !in 2..3 || e.kind!="walk") return false
-        val junction="F$f-C-009"
-        val end="F$f-EXIT-B-S"
-        if (!(e.a==junction && e.b==end || e.b==junction && e.a==end)) return false
-        val a=graphNodes.getValue(junction)
-        val b=graphNodes.getValue(end)
-        return a.floor==f && b.floor==f && !b.publicNavigation &&
-            a.x==878.68 && b.x==878.68 && a.z==554.507 && b.z==646.267
+    }
+
+    // Cache only public-space bend pairs. Room-dependent visibility is never shared.
+    private val visibility by lazy {
+        floors.mapValues { java.util.concurrent.ConcurrentHashMap<Long,Boolean>() }
     }
 
     // Candidate bends only. Each entire leg is independently checked against the SVG.
@@ -147,33 +163,10 @@ class RouteGeometry private constructor(private val graph:RouteGraph,private val
         val f=floors[s.floor] ?: return null
         val start=P(s.x,s.z)
         if (!f.walkable(start,start)) return null
-        // An excluded link from a public room to a restricted inner room
-        // touches the public anchor. Block the actual opening instead.
-        val innerDoors = if (reviewed && s.floor == 1) f.openings.filter { opening ->
-            val room = opening.roomId
-            val door = graphNodes["$room#door"]
-            room in listOf("TEMP-A119-S", "B103") &&
-                graphNodes[room]?.publicNavigation == false &&
-                door != null && !door.publicNavigation && opening.contains(P(door.x, door.z))
-        } else emptyList()
-        fun innerLink(edge: RouteEdge) = edge.kind == "walk" && innerDoors.any { opening ->
-            val outer = if (opening.roomId == "B103") "B105" else "A120"
-            val door = "${opening.roomId}#door"
-            (edge.a == outer && edge.b == door) || (edge.b == outer && edge.a == door)
-        }
-        val barriers=graph.siteAccess?.excludedEdges.orEmpty().filter {
-            graphNodes.getValue(it.a).floor==s.floor && !surveyedSpur(it,s.floor) && !innerLink(it)
-        }
-        // Preserve all unreviewed exclusions; do not turn around an excluded line
-        // to reach a target on its other side. Also enforce actual closed gates.
-        val gates=innerDoors.map { it.a to it.b } + when(s.floor) {
-            1 -> listOf(P(926.32,177.14684) to P(944.0,177.14684),
-                        P(507.68,193.78667) to P(507.68,211.46667),
-                        P(118.48,193.78667) to P(118.48,211.46667))
-            5 -> listOf(P(866.64,257.387) to P(866.64,270.987))
-            else -> emptyList()
-        }
-        fun allowed(a:P,b:P)=accessClear(a,b,barriers) && gates.none { intersects(a,b,it.first,it.second) }
+        if (f.restricted.any { it.contains(start) }) return null
+        val limits = restrictions.getValue(s.floor)
+        fun allowed(a:P,b:P) = f.restricted.none { it.hits(a,b) } && accessClear(a,b,limits.fallback) &&
+            limits.gates.none { intersects(a,b,it.a,it.b) }
         val rooms=f.rooms.filterValues { polys -> polys.any { it.contains(start) } }.keys
         val forbidden=f.rooms.filterKeys { id -> graphNodes[id]?.publicNavigation==false ||
             id in graph.siteAccess?.blockedNodeIds.orEmpty() }.values.flatten()
@@ -191,6 +184,7 @@ class RouteGeometry private constructor(private val graph:RouteGraph,private val
         if (legal(start,q)) return RouteApproach(targets[closest],(q-start).norm(),
             listOf(s,RoutePosition(q.x,q.z,s.floor)))
         val goalOK=points.map { allowed(start,it) }
+        val cache = if (rooms.isEmpty()) visibility.getValue(s.floor) else null
         val candidates=listOf(start)+bends.getValue(s.floor)
         val cost=DoubleArray(candidates.size){Double.POSITIVE_INFINITY}
         val prev=IntArray(candidates.size){-1}
@@ -222,7 +216,11 @@ class RouteGeometry private constructor(private val graph:RouteGraph,private val
                 val total=d+(a-b).norm()
                 if (total>=best || total>=cost[j]) continue
                 if (points.indices.none { goalOK[it] && total+(points[it]-b).norm()<best }) continue
-                if (!legal(a,b)) continue
+                val visible = if (cache == null || i == 0) legal(a,b) else {
+                    val key = (min(i,j).toLong() shl 32) or max(i,j).toLong()
+                    cache[key] ?: legal(a,b).also { if (cache.size < 32768) cache.putIfAbsent(key,it) }
+                }
+                if (!visible) continue
                 prev[j]=i; cost[j]=total; queue.add(total to j)
             }
         }
@@ -289,15 +287,21 @@ class RouteGeometry private constructor(private val graph:RouteGraph,private val
                 val walls=mutableListOf<Poly>(); val regions=mutableListOf<Poly>()
                 val rooms=mutableMapOf<String,MutableList<Poly>>()
                 val openings=mutableListOf<RoomOpening>()
+                val restricted=mutableListOf<Poly>()
                 require(root.getAttribute("transform").isBlank())
                 for (name in listOf("walls","rooms","corridors","stairs","elevators")) {
                     val layers=children(root).filter { it.getAttribute("id")==name }
                     require(layers.size==1) { "Missing or duplicate SVG layer: $name" }
-                    fun visit(el:Element, inheritedRoom:String?=null) {
+                    fun visit(el:Element, inheritedRoom:String?=null, insideLockedFacility:Boolean=false) {
+                        val lockedFacility = insideLockedFacility ||
+                            ((name=="stairs" || name=="elevators") &&
+                             el.getAttribute("data-connector-status")=="site-access-restricted" &&
+                             el.getAttribute("data-site-status")=="locked" &&
+                             el.getAttribute("data-public-navigation")=="false")
                         val room=if(name=="rooms") el.getAttribute("data-room-id").ifBlank { inheritedRoom ?: "" }.ifBlank { null } else null
                         require(el.getAttribute("transform").isBlank()) { "Unapplied SVG transform" }
                         when (el.localName) {
-                            "g" -> children(el).forEach { visit(it,room) }
+                            "g" -> children(el).forEach { visit(it,room,lockedFacility) }
                             "title","desc","metadata" -> Unit
                             "rect","polygon","path" -> {
                                 val d=el.getAttribute("d")
@@ -318,6 +322,7 @@ class RouteGeometry private constructor(private val graph:RouteGraph,private val
                                 val poly=Poly(points)
                                 if (name=="walls") walls.add(poly) else {
                                     regions.add(poly)
+                                    if (lockedFacility) restricted.add(poly)
                                     if(room!=null) rooms.getOrPut(room){mutableListOf()}.add(poly)
                                 }
                             }
@@ -336,16 +341,16 @@ class RouteGeometry private constructor(private val graph:RouteGraph,private val
                     val fixed=el.getAttribute("data-opening-fixed").toDoubleOrNull()
                     val lo=el.getAttribute("data-opening-min").toDoubleOrNull()
                     val hi=el.getAttribute("data-opening-max").toDoubleOrNull()
-                    if(room in rooms && axis in listOf(0,1) && fixed!=null && lo!=null && hi!=null &&
+                    if(axis in listOf(0,1) && fixed!=null && lo!=null && hi!=null &&
                         fixed.isFinite() && lo.isFinite() && hi.isFinite() && lo<hi) {
                         val a=if(axis==0) P(lo,fixed) else P(fixed,lo)
                         val b=if(axis==0) P(hi,fixed) else P(fixed,hi)
-                        openings.add(RoomOpening(room,convert(a),convert(b),0.001*tr.scale))
+                        openings.add(RoomOpening(room,convert(a),convert(b),0.001*tr.scale,el.getAttribute("data-site-status")))
                     }
                     children(el).forEach { readOpenings(it) }
                 }
                 children(root).filter { it.getAttribute("id")=="doors" }.forEach { readOpenings(it) }
-                input.floor to FloorGeometry(walls,regions,rooms,openings)
+                input.floor to FloorGeometry(walls,regions,rooms,openings,restricted)
             }
             return RouteGeometry(graph,result,omitted,approximated)
         }
