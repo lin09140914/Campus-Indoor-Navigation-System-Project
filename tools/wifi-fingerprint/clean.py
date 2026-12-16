@@ -1,7 +1,7 @@
 """Remove infrequently observed BSSIDs from a Wi-Fi fingerprint dataset."""
 
 import argparse
-from collections import Counter
+from collections import Counter, defaultdict
 import hashlib
 import json
 from pathlib import Path
@@ -12,7 +12,7 @@ DATA_DIR = Path(__file__).resolve().parents[2] / "sensor-data" / "wifi-fingerpri
 OUTPUT_DIR = DATA_DIR / "raw"
 DEFAULT_INPUT = DATA_DIR / "eng5_floor1_wifi_fingerprints_org.json"
 DEFAULT_OUTPUT_NAME = "eng5_floor1_wifi_fingerprints.json"
-RULE_VERSION = "1.1.0"
+RULE_VERSION = "1.2.0"
 MAX_REMOVED_SCAN_COUNT = 2
 
 
@@ -20,10 +20,26 @@ def bssid_key(signal):
     return signal["bssid"].strip().casefold()
 
 
+def coordinate_key(scan):
+    position = scan.get("position")
+    if not isinstance(position, dict):
+        return None
+    floor = scan.get("floor")
+    x, z = position.get("x"), position.get("z")
+    if any(type(value) not in (int, float) for value in (floor, x, z)):
+        return None
+    building = scan.get("building_id")
+    coordinate_system = scan.get("coordinate_system_id")
+    if any(value is not None and not isinstance(value, str) for value in (building, coordinate_system)):
+        return None
+    return building, coordinate_system, floor, x, z
+
+
 def scan_counts(scans):
     if not isinstance(scans, list):
         raise ValueError("Expected a top-level array of scans")
     counts = Counter()
+    coordinate_counts = defaultdict(Counter)
     for scan_index, scan in enumerate(scans, 1):
         signals = scan.get("wifi_signals") if isinstance(scan, dict) else None
         if not isinstance(signals, list):
@@ -35,7 +51,32 @@ def scan_counts(scans):
                 raise ValueError(f"Scan {scan_index}, signal {signal_index} needs a nonempty BSSID")
             keys.add(bssid_key(signal))
         counts.update(keys)
-    return counts
+        coordinate = coordinate_key(scan)
+        if coordinate is not None:
+            coordinate_counts[coordinate].update(keys)
+    return counts, coordinate_counts
+
+
+def filter_scans(scans, counts, coordinate_counts):
+    processed = []
+    retained = set()
+    retained_by_coordinate = {coordinate: set() for coordinate in coordinate_counts}
+    for scan in scans:
+        coordinate = coordinate_key(scan)
+        local_counts = coordinate_counts.get(coordinate)
+        signals = []
+        for signal in scan["wifi_signals"]:
+            bssid = bssid_key(signal)
+            if counts[bssid] <= MAX_REMOVED_SCAN_COUNT:
+                continue
+            if local_counts is not None and local_counts[bssid] <= MAX_REMOVED_SCAN_COUNT:
+                continue
+            signals.append(signal)
+            retained.add(bssid)
+            if coordinate is not None:
+                retained_by_coordinate[coordinate].add(bssid)
+        processed.append({**scan, "wifi_signals": signals})
+    return processed, retained, retained_by_coordinate
 
 
 def summarize(scans, bssid_count):
@@ -76,16 +117,10 @@ def clean(input_path, output_dir):
 
     source_bytes = source.read_bytes()
     scans = json.loads(source_bytes)
-    counts = scan_counts(scans)
-    keep = {bssid for bssid, count in counts.items() if count > MAX_REMOVED_SCAN_COUNT}
-    processed = [
-        {**scan, "wifi_signals": [
-            signal for signal in scan["wifi_signals"] if bssid_key(signal) in keep
-        ]}
-        for scan in scans
-    ]
+    counts, coordinate_counts = scan_counts(scans)
+    processed, retained, retained_by_coordinate = filter_scans(scans, counts, coordinate_counts)
     processed_bytes = json_bytes(processed)
-    allowlist_bytes = json_bytes(sorted(keep))
+    allowlist_bytes = json_bytes(sorted(retained))
     manifest = json_bytes({
         "cleaning_rule_version": RULE_VERSION,
         "max_removed_scan_count": MAX_REMOVED_SCAN_COUNT,
@@ -96,12 +131,16 @@ def clean(input_path, output_dir):
         "allowlist_file": allowlist_path.name,
         "allowlist_sha256": hashlib.sha256(allowlist_bytes).hexdigest(),
         "before": summarize(scans, len(counts)),
-        "after": summarize(processed, len(keep)),
+        "after": summarize(processed, len(retained)),
     })
     output_dir.mkdir(parents=True, exist_ok=True)
     publish(output, processed_bytes)
     publish(allowlist_path, allowlist_bytes)
     publish(manifest_path, manifest)
+    print(f"Coordinate points: {len(retained_by_coordinate)}")
+    for (building, coordinate_system, floor, x, z), bssids in retained_by_coordinate.items():
+        print(f"Building {building}, coordinate system {coordinate_system}, "
+              f"floor {floor}, (x={x}, z={z}): {len(bssids)} APs")
 
 
 def main():

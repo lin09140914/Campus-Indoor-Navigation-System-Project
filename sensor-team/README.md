@@ -105,17 +105,19 @@ Run the cleaner from the repository root with Python 3.8 or later.
 python tools/wifi-fingerprint/clean.py
 ```
 
-The default input is `sensor-data/wifi-fingerprint/eng5_floor1_wifi_fingerprints_org.json`. It is a JSON array of scan records with a `wifi_signals` array per scan and a nonempty string `bssid` per observation. The script writes `eng5_floor1_wifi_fingerprints.json`, `allowlist.json`, and `eng5_floor1_wifi_fingerprints.manifest.json` to `sensor-data/wifi-fingerprint/raw/`. The shared localization library packages the cleaned JSON and allowlist for both Android apps.
+The default input is `sensor-data/wifi-fingerprint/eng5_floor1_wifi_fingerprints_org.json`. It is a JSON array of scan records with a `wifi_signals` array per scan and a nonempty string `bssid` per observation. The script writes `eng5_floor1_wifi_fingerprints.json`, `eng5_floor1_wifi_fingerprints.bssid-allowlist.json`, and `eng5_floor1_wifi_fingerprints.manifest.json` to `sensor-data/wifi-fingerprint/raw/`. The allowlist lists every distinct BSSID retained in the cleaned dataset. The shared localization library packages the cleaned JSON and allowlist for both Android apps.
 
 Use `--input PATH` and `--output-dir DIRECTORY` to process another dataset or write to a separate directory. Explicit relative paths are resolved from the working directory. Other input files keep their basenames in the output directory. Invalid input produces a nonzero exit code.
 
-The script counts each trimmed, case-folded BSSID once per scan record across the input. Scans at the same coordinate count separately. It removes every observation of BSSIDs found in one or two scans and keeps BSSIDs found in three or more. It preserves scan records, including those left with empty signal arrays, and retains the values and order of surviving observations.
+The script counts each trimmed, case-folded BSSID once per scan. It keeps an observation when its BSSID appears in at least three scans across the input and at least three scans at that coordinate. A coordinate is identified by building ID, coordinate system ID, floor, and exact `position.x` and `position.z` values. Legacy records without a usable coordinate use the dataset-wide filter. The cleaner preserves all scan records and the values and order of surviving observations.
 
-The manifest records `cleaning_rule_version`, the inclusive threshold `max_removed_scan_count`, source and output filenames and SHA-256 checksums, and before/after counts of scans, distinct BSSIDs, and observations. Bump `RULE_VERSION` from its current value of `1.1.0` when changing counting, filtering, or output behavior. Regenerate and commit the cleaned JSON, allowlist, and manifest together. Identical input bytes and rules produce identical output bytes.
+After writing the files, the terminal reports the number of distinct coordinates and the number of distinct retained APs at each point, including points with zero APs.
+
+The manifest records `cleaning_rule_version`, the inclusive threshold `max_removed_scan_count`, source and output filenames and SHA-256 checksums, and before/after counts of scans, distinct BSSIDs, and observations. Bump `RULE_VERSION` from its current value of `1.2.0` when changing counting, filtering, or output behavior. Regenerate and commit the cleaned JSON, generated BSSID allowlist, and manifest together. Identical input bytes and rules produce identical output bytes.
 
 ## Positioning algorithm
 
-Offline cleaning keeps BSSIDs observed in at least three scans. At runtime, the shared matcher filters the phone scan against that allowlist, keeps the strongest valid RSSI per BSSID, and computes z-scores within each scan. Weighted KNN compares shared BSSIDs, penalizes low overlap, and estimates the position from the three best references. Each candidate needs at least four shared BSSIDs.
+At runtime, the shared matcher filters the phone scan against the packaged allowlist, keeps the strongest valid RSSI per BSSID, and computes z-scores within each scan. Weighted KNN compares shared BSSIDs, penalizes low overlap, and estimates the position from the three best references. Each candidate needs at least four shared BSSIDs.
 
 The positioning CSV keeps every original observation in the `raw` rows, including duplicates and excluded BSSIDs. The final column, `in_bssid_allowlist`, is `true` or `false` on those rows and blank elsewhere. The `normalized` rows show the filtered input used for matching. App debug replay accepts traces with or without the final column.
 
