@@ -65,11 +65,18 @@ fun FloorMap(modifier: Modifier = Modifier, request: NavigationRequest? = null, 
     val assets = LocalContext.current.assets
     val routing = remember(assets) { lazy { BuildingRouting(assets) } }
     // Keep the route and its original start when only the displayed floor changes.
-    val plannedRoute = remember(routing, request) { lazy { request?.let { routing.value.route(it) } ?: "null" } }
+    val plannedRoute = remember(routing, request) { lazy { request?.let { routing.value.plan(it) } ?: PlannedRoute("null", null) } }
     var routeStatus by remember(request, floor, attempt) { mutableStateOf("") }
     val startFloor = request?.startFloor ?: floor
-    val startLabel = if (startFloor == 1) "1F 西側入口" else "${floorLabel(startFloor)} 西側對外門"
-    val mapHint = "示範起點：$startLabel。可在目的地選單選擇樓層。"
+    val isLocated = request?.startMode == NavigationStartMode.LOCATED
+    val startKind = if (isLocated) "起點" else "示範起點"
+    val startLabel = when {
+        isLocated -> "定位位置（匹配到最近路網節點）"
+        startFloor == 5 -> "RF 公開樓梯口"
+        else -> "${floorLabel(startFloor)} 公開走廊"
+    }
+    val mapHint = if (request == null) "請先定位並選擇目的地，或明確選擇示範導航。"
+        else "$startKind：$startLabel。可在目的地選單選擇樓層。"
 
     Column(modifier) {
         when (val current = state) {
@@ -96,11 +103,13 @@ fun FloorMap(modifier: Modifier = Modifier, request: NavigationRequest? = null, 
                 try {
                     view.showRoute("null", "null", floor)
                     if (request == null) return@LaunchedEffect
-                    val (route, graph) = withContext(Dispatchers.IO) {
+                    val (planned, graph) = withContext(Dispatchers.IO) {
                         plannedRoute.value to routing.value.graphJson
                     }
+                    val route = planned.routeJson
                     val display = view.showRoute(route, graph, floor)
                     routeStatus = when {
+                        planned.failure != null -> planned.failure
                         route == "null" && startFloor == 5 && request.destinationId in routing.value.roofDestinations ->
                             "RF 西側起點到此目的地無可達路線，屋頂東西區分開。"
                         route == "null" -> "沒有可達路線 No route（起點：$startLabel）"
@@ -114,7 +123,7 @@ fun FloorMap(modifier: Modifier = Modifier, request: NavigationRequest? = null, 
                                 val to = step.getInt("to_floor")
                                 if (from == floor) "$kind 前往 ${floorLabel(to)}" else "$kind 由 ${floorLabel(from)} 抵達"
                             }
-                            (listOf("示範起點：$startLabel") + steps).joinToString(" · ")
+                            (listOf("$startKind：$startLabel") + steps).joinToString(" · ")
                         }
                     }
                 } catch (cancelled: CancellationException) {
@@ -139,21 +148,46 @@ private class BuildingRouting(assets: AssetManager) {
     private val graph = RouteJson.decodeGraph(graphJson)
     private val destinations = assets.open("$directory/destinations.json").bufferedReader().use { RouteJson.decodeDestinations(it.readText()) }
     private val planner = RoutePlanner(destinations, allowDraftSvgUnits = true)
-    val roofDestinations = destinations.locations.filter { it.floor == 5 }.map { it.id }.toSet()
-
-    fun route(request: NavigationRequest): String {
-        val floor = request.startFloor
-        val startId = when (floor) {
-            1 -> "ENTRANCE-A-W"
-            5 -> "F5-RF-EXIT-A-W"
-            else -> "F${floor}-EXIT-A-W"
+    // Off-node starts need the same-version SVGs of all floors.
+    private val locatedPlanner by lazy {
+        val svgs = (1..5).map { floor ->
+            RouteFloorSvg(floor, assets.open("$directory/svg/floor-$floor.svg").bufferedReader().use { it.readText() })
         }
-        val entrance = graph.nodes.single { it.id == startId && it.floor == floor }
+        RoutePlanner(destinations, allowDraftSvgUnits = true, geometry = RouteGeometry.fromSvg(graph, svgs))
+    }
+    val roofDestinations = destinations.locations.filter { it.floor == 5 && it.publicNavigation }.map { it.id }.toSet()
+
+    // The request explicitly selects a located or demo start; no failure falls back to demo.
+    fun plan(request: NavigationRequest): PlannedRoute {
+        if (request.startMode == NavigationStartMode.DEMO) return PlannedRoute(route(request), null)
+        val position = requireNotNull(request.located)
+        return try {
+            val start = LocatedStart.toRouteStart(position, graph)
+            when (val result = locatedPlanner.findRouteDetailed(graph, start, request.destinationId, request.mode)) {
+                is RouteSearchResult.Success -> PlannedRoute(RouteJson.encodeRoute(result.route), null)
+                is RouteSearchResult.PositionFailure ->
+                    PlannedRoute("null", LocatedStart.positionMessage(result.reason))
+                RouteSearchResult.NoRoute ->
+                    PlannedRoute("null", "沒有可達路線 No route（起點：定位位置）")
+            }
+        } catch (error: IllegalArgumentException) {
+            Log.w("FloorMap", "Located start rejected: ${error.message}")
+            PlannedRoute("null", "定位結果與地圖資料版本不相容，無法規劃路線。\nThe location result does not match the map data. (LOCATION_DATA_MISMATCH)")
+        }
+    }
+
+    private fun route(request: NavigationRequest): String {
+        val floor = request.startFloor
+        val startId = if (floor == 5) "F5-STAIR-A-WEST" else "F${floor}-C-003"
+        val entrance = graph.nodes.single { it.id == startId && it.floor == floor && it.publicNavigation }
         val start = RouteStart(graph.buildingId, graph.mapVersion, graph.coordinateSystemId,
             RoutePosition(entrance.x, entrance.z, entrance.floor), 1.0, Instant.now().toString())
         return RouteJson.encodeRoute(planner.findRoute(graph, start, request.destinationId, request.mode))
     }
 }
+
+// failure: a message shown instead of a route (located start only).
+private data class PlannedRoute(val routeJson: String, val failure: String?)
 
 private suspend fun WebView.showRoute(route: String, graph: String, floor: Int): JSONObject {
     val script = "window.renderRoute(JSON.parse(" + JSONObject.quote(route) + "), JSON.parse(" +

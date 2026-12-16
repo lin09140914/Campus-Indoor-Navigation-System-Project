@@ -8,6 +8,8 @@ import { draftToSvg } from './map-coordinate-transform.mjs';
 const input = readAnnotations();
 const source = fs.readFileSync(new URL('../data/svg/floor-1.svg', import.meta.url), 'utf8');
 const graph = buildGraph(input, source);
+// Unrestricted geometry fixture proves the original drawn connectivity independently of access policy.
+const geometryGraph = buildGraph({ ...input, siteSurvey: null }, source);
 
 test('草稿可重現，未測量座標不冒用公尺', () => {
   assert.equal(graph.unit, 'svg-unit');
@@ -21,7 +23,8 @@ test('草稿可重現，未測量座標不冒用公尺', () => {
   assert.ok(graph.edges.every(e => e.kind === 'walk'));
 });
 
-test('全部目的地可從西入口到達，跨 A/B 區經由甲梯東側通道', () => {
+test('幾何原稿保留各目的地與甲梯東側通道；公開路網另依現勘封鎖', () => {
+  const graph = geometryGraph;
   for (const n of graph.nodes) assert.ok(findDraftRoute(graph, 'ENTRANCE-A-W', n.id), `漏接節點 ${n.id}`);
   const route = findDraftRoute(graph, 'A125', 'B101');
   const corridorX = 1765 / 2;
@@ -31,7 +34,8 @@ test('全部目的地可從西入口到達，跨 A/B 區經由甲梯東側通道
   assert.equal(route.via, null);
 });
 
-test('B103 與南側 A119 只能透過圖上內門相連的房間進入', () => {
+test('幾何原稿的 B103 與南側 A119 僅經內門，不因公開封鎖改畫捷徑', () => {
+  const graph = geometryGraph;
   for (const [room, through] of [['B103', 'B105'], ['TEMP-A119-S', 'A120']]) {
     const route = findDraftRoute(graph, 'ENTRANCE-A-N', room);
     assert.deepEqual(route.path.slice(-3).map(n => n.id), [through, `${room}#door`, room]);
@@ -61,7 +65,7 @@ test('邊長符合幾何距離，填入比例後節點與路線長度一起換�
   calibrated.svgTransform = { scale_m_per_svg_unit: 0.1, rotation_deg: 0, origin_x_m: 0, origin_z_m: 0 };
   const scaled = buildGraph(calibrated, source);
   assert.equal(scaled.unit, 'm');
-  const a = findDraftRoute(graph, 'A125', 'B103'), b = findDraftRoute(scaled, 'A125', 'B103');
+  const a = findDraftRoute(graph, 'A125', 'A123'), b = findDraftRoute(scaled, 'A125', 'A123');
   assert.ok(Math.abs(b.length - a.length * 0.1) < 1e-8);
   assert.deepEqual(b.path.map(n => n.id), a.path.map(n => n.id));
 });
@@ -81,7 +85,7 @@ test('新版 Node Mapping 與目的地逐一對應，跨資料版本相同', () 
   assert.ok(graph.nodes.every(n => ['walk', 'door', 'stair', 'elev'].includes(n.type)));
   assert.equal(mapping.entries.length, graph.nodes.length);
   assert.equal(new Set(mapping.entries.map(e => e.svg_anchor_id)).size, graph.nodes.length);
-  assert.equal(destinations.locations.length, 54);
+  assert.equal(destinations.locations.length, 55);
   for (const doc of [mapping, destinations, floors]) {
     assert.equal(doc.building_id, graph.building_id); assert.equal(doc.map_version, graph.map_version);
   }
@@ -100,16 +104,18 @@ test('1F 四處樓梯與兩座電梯均有本層候選節點、錨點及目的�
     const node = graph.nodes.find(n => n.id === facility.id);
     assert.equal(node.type, facility.type);
     assert.equal(node.floor, 1);
-    assert.equal(node.connector_status, 'same-shaft-and-site-access-unconfirmed');
+    assert.equal(node.connector_status, input.siteSurvey.node_rules.find(r => r.node_id === node.id)?.connector_status ?? 'same-shaft-and-site-access-unconfirmed');
     assert.ok(mapping.some(m => m.node_id === node.id && source.includes(`id="${m.svg_anchor_id}"`)));
     assert.ok(locations.some(l => l.node_id === node.id && l.category === facility.type));
-    assert.ok(findDraftRoute(graph, 'ENTRANCE-A-W', node.id));
+    assert.ok(findDraftRoute(geometryGraph, 'ENTRANCE-A-W', node.id));
   }
 });
 
-test('1F 附屬樓梯必須經西南側出口，乙梯候選點停在外側平台', () => {
+test('1F 附屬樓梯原幾何仍經西南出口；實際公開路網維持封鎖', () => {
+  assert.equal(findDraftRoute(graph, 'A125', 'F1-STAIR-WEST-ANNEX'), null);
+  const graphForGeometry = geometryGraph;
   const annex = 'F1-STAIR-WEST-ANNEX', gate = 'ENTRANCE-A-SW';
-  assert.ok(findDraftRoute(graph, 'A125', annex).path.some(n => n.id === gate));
+  assert.ok(findDraftRoute(graphForGeometry, 'A125', annex).path.some(n => n.id === gate));
   const closed = { ...graph, edges: graph.edges.filter(e => e.a !== gate && e.b !== gate) };
   assert.equal(findDraftRoute(closed, 'A125', annex), null);
   const west = graph.nodes.find(n => n.id === 'F1-STAIR-A-WEST');
@@ -139,5 +145,5 @@ test('SVG 轉世界座標同時套用 viewBox 原點、旋轉、比例與平移'
   const before = input.rooms.find(n => n.id === 'A125').at, after = world.nodes.find(n => n.id === 'A125');
   assert.ok(Math.abs(after.x - (100 - 0.2 * (before[1] - 20))) < 1e-8);
   assert.ok(Math.abs(after.z - (-20 + 0.2 * (before[0] - 10))) < 1e-8);
-  assert.ok(Math.abs(findDraftRoute(world, 'A125', 'B103').length - 0.2 * findDraftRoute(graph, 'A125', 'B103').length) < 1e-8);
+  assert.ok(Math.abs(findDraftRoute(world, 'A125', 'A123').length - 0.2 * findDraftRoute(graph, 'A125', 'A123').length) < 1e-8);
 });

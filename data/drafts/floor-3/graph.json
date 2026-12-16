@@ -1,6 +1,6 @@
 {
   "building_id": "eng5",
-  "map_version": "2026-12-05-eng5-node-dedup-draft1",
+  "map_version": "2026-12-11-eng5-site-confirmation-draft1",
   "coordinate_system_id": "eng5_LOCAL_PENDING",
   "building_id_status": "provisional",
   "unit": "svg-unit",
@@ -20,7 +20,7 @@
   },
   "source": {
     "path": "data/svg/floor-3.svg",
-    "sha256": "7d0b7f542e21fb1dcc40369a01446144ae2b662104c62d08ade3b0d31a0c371e",
+    "sha256": "d107da3c8b54423cb4bbde7b1758e77de5146c080d4447a45108b0fb3643f4e3",
     "layers": [
       "corridors",
       "rooms",
@@ -60,19 +60,14 @@
   "review": {
     "status": "needs-site-review",
     "issues": [
-      "本層為未實測草稿；圖上房號依 A/B 棟加前綴，房間用途尚未核實。",
-      "樓梯、電梯平台接入依圖面推定，需現場確認通行方式及與其他樓層同座關係。",
-      "西側、B棟東側與南側對外門不是地面出入口，開放狀態與用途待確認。",
-      "牆體寬度為原圖可視線寬草稿，不是實際牆厚。",
-      "A306／A306-1 原圖無明確隔牆，暫共用空間與節點，待確認是否另有隔間。",
-      "A304 的圖面路線經過機房前室，通行權限未確認。",
-      "A309 東北側小隔間未標房號，保留獨立空間，未加入目的地。",
-      "正式原點依 master PR #15 為 1F viewBox 左上角；A129 對應牆角只作圖面對齊參考，尚未校正公尺比例與上層高度。"
+      "現勘資料：data/site-surveys/eng5/2026-12-11/findings.json，由金昊於 12/4、12/11 回報；確認／有條件／上鎖／無法確認／未回報分開記錄。",
+      "尺寸、比例、牆厚、樓高及原點轉換維持原值；沒有從截圖估算座標。",
+      "本層 Graph 使用保守公開通行設定：上鎖、非一般通行、未回報入口及限時閘門無可通行邊；不表示實體門已被移除。",
+      "1F～4F 已確認的樓梯／東電梯由全棟 assembly 串接；西貨梯乘客權限、丙梯 3F→4F 待確認；RF 維持禁止跨層接入。"
     ],
     "omitted": [
-      "未建立跨樓層邊；未推定樓高。",
-      "未命名空間、廁所內部隔間及北側室外平台未納入目的地路網。",
-      "A302 保留 SVG 房間及門，因與主走廊的連接尚不明確，暫未建立導航節點。"
+      "未命名或無確認入口的空間仍保留 SVG，不臆造房號／座標。",
+      "跨層邊僅由全棟組裝流程產生；本層資料不自行加入跨層邊。"
     ]
   },
   "nodes": [
@@ -640,7 +635,12 @@
       "label": "A306",
       "source_label": "A306",
       "temporary_id": false,
-      "note": "原圖同一未分隔區域標有 A306 與 A306-1；暫共用實體空間與導航節點，不補造隔牆。"
+      "note": "原圖同一未分隔區域標有 A306 與 A306-1；暫共用實體空間與導航節點，不補造隔牆。",
+      "access_status": "confirmed",
+      "public_navigation": true,
+      "survey_evidence": [
+        "data/site-surveys/eng5/2026-12-11/findings.json#F3-R8"
+      ]
     },
     {
       "id": "A306#door",
@@ -758,10 +758,15 @@
       "floor": 3,
       "type": "walk",
       "role": "room",
-      "label": "A棟3F 機房前室（通行待確認）",
+      "label": "電腦機房前室（非一般通行）",
       "source_label": "機房",
       "temporary_id": true,
-      "note": "進入 A304 的圖面動線經過標示機房的空間，是否允許通行必須現場確認。"
+      "note": "進入 A304 的圖面動線經過標示機房的空間，是否允許通行必須現場確認。",
+      "access_status": "non_public",
+      "public_navigation": false,
+      "survey_evidence": [
+        "data/site-surveys/eng5/2026-12-11/findings.json#F3-R10"
+      ]
     },
     {
       "id": "F3-MACHINE-A304-ACCESS#door",
@@ -770,7 +775,12 @@
       "floor": 3,
       "type": "door",
       "role": "door",
-      "label": "A棟3F 機房前室（通行待確認） 門口"
+      "label": "電腦機房前室（非一般通行） 門口",
+      "access_status": "non_public",
+      "public_navigation": false,
+      "survey_evidence": [
+        "data/site-surveys/eng5/2026-12-11/findings.json#F3-R10"
+      ]
     },
     {
       "id": "A304",
@@ -779,9 +789,14 @@
       "floor": 3,
       "type": "walk",
       "role": "room",
-      "label": "A304",
+      "label": "A304 電腦機房（非一般通行）",
       "source_label": "A304",
-      "temporary_id": false
+      "temporary_id": false,
+      "access_status": "non_public",
+      "public_navigation": false,
+      "survey_evidence": [
+        "data/site-surveys/eng5/2026-12-11/findings.json#F3-R10"
+      ]
     },
     {
       "id": "A304#door",
@@ -790,7 +805,12 @@
       "floor": 3,
       "type": "door",
       "role": "door",
-      "label": "A304 門口"
+      "label": "A304 電腦機房（非一般通行） 門口",
+      "access_status": "non_public",
+      "public_navigation": false,
+      "survey_evidence": [
+        "data/site-surveys/eng5/2026-12-11/findings.json#F3-R10"
+      ]
     },
     {
       "id": "B315",
@@ -1120,7 +1140,12 @@
       "type": "door",
       "role": "entrance",
       "label": "3F A棟西側對外門（用途待確認）",
-      "note": "依圖面門扇判讀的出入口，開放狀態待現勘。"
+      "note": "依圖面門扇判讀的出入口，開放狀態待現勘。",
+      "access_status": "not_reported",
+      "public_navigation": false,
+      "survey_evidence": [
+        "data/site-surveys/eng5/2026-12-11/findings.json#F3-D3-1"
+      ]
     },
     {
       "id": "F3-EXIT-B-E",
@@ -1130,7 +1155,12 @@
       "type": "door",
       "role": "entrance",
       "label": "3F B棟東側對外門（用途待確認）",
-      "note": "依圖面門扇判讀的出入口，開放狀態待現勘。"
+      "note": "依圖面門扇判讀的出入口，開放狀態待現勘。",
+      "access_status": "not_reported",
+      "public_navigation": false,
+      "survey_evidence": [
+        "data/site-surveys/eng5/2026-12-11/findings.json#F3-D3-2"
+      ]
     },
     {
       "id": "F3-EXIT-B-S",
@@ -1140,7 +1170,12 @@
       "type": "door",
       "role": "entrance",
       "label": "3F B棟南側對外門（用途待確認）",
-      "note": "依圖面門扇判讀的出入口，開放狀態待現勘。"
+      "note": "依圖面門扇判讀的出入口，開放狀態待現勘。",
+      "access_status": "not_reported",
+      "public_navigation": false,
+      "survey_evidence": [
+        "data/site-surveys/eng5/2026-12-11/findings.json#F3-D3-3"
+      ]
     },
     {
       "id": "F3-STAIR-A-EAST",
@@ -1150,8 +1185,14 @@
       "type": "stair",
       "role": "stair",
       "label": "3F A棟東側樓梯（甲梯）",
-      "note": "依本層圖面建立的設施候選接點；平台進出動線及與其他樓層是否同座待確認，未建立跨層邊。",
-      "connector_status": "same-shaft-and-site-access-unconfirmed"
+      "note": "位置同圖面，各層同一座。",
+      "connector_status": "same-shaft-site-confirmed",
+      "access_status": "confirmed",
+      "public_navigation": true,
+      "survey_evidence": [
+        "data/site-surveys/eng5/2026-12-11/findings.json#F3-E1"
+      ],
+      "shaft_id": "ENG5-STAIR-A-EAST"
     },
     {
       "id": "F3-STAIR-A-WEST",
@@ -1160,9 +1201,15 @@
       "floor": 3,
       "type": "stair",
       "role": "stair",
-      "label": "3F A棟西側樓梯外側平台（乙梯，入口待確認）",
-      "note": "依本層圖面建立的設施候選接點；平台進出動線及與其他樓層是否同座待確認，未建立跨層邊。",
-      "connector_status": "same-shaft-and-site-access-unconfirmed"
+      "label": "3F A棟西側樓梯（乙梯，入口位置現勘確認）",
+      "note": "位置同圖面，各層同一座，入口各層同位置。",
+      "connector_status": "same-shaft-site-confirmed",
+      "access_status": "confirmed",
+      "public_navigation": true,
+      "survey_evidence": [
+        "data/site-surveys/eng5/2026-12-11/findings.json#F3-E2"
+      ],
+      "shaft_id": "ENG5-STAIR-A-WEST"
     },
     {
       "id": "F3-STAIR-B-WEST",
@@ -1172,8 +1219,14 @@
       "type": "stair",
       "role": "stair",
       "label": "3F B棟西側樓梯（丙梯）",
-      "note": "依本層圖面建立的設施候選接點；平台進出動線及與其他樓層是否同座待確認，未建立跨層邊。",
-      "connector_status": "same-shaft-and-site-access-unconfirmed"
+      "note": "位置同圖面，1F～3F 同座（12/4）。",
+      "connector_status": "same-shaft-site-confirmed",
+      "access_status": "confirmed",
+      "public_navigation": true,
+      "survey_evidence": [
+        "data/site-surveys/eng5/2026-12-11/findings.json#F3-E3"
+      ],
+      "shaft_id": "ENG5-STAIR-B-WEST"
     },
     {
       "id": "F3-ELEV-A-EAST",
@@ -1183,8 +1236,14 @@
       "type": "elev",
       "role": "elev",
       "label": "3F A棟東側電梯",
-      "note": "依本層圖面建立的設施候選接點；平台進出動線及與其他樓層是否同座待確認，未建立跨層邊。",
-      "connector_status": "same-shaft-and-site-access-unconfirmed"
+      "note": "停靠 1～4F，無 B、不到 RF。",
+      "connector_status": "same-shaft-site-confirmed",
+      "access_status": "confirmed",
+      "public_navigation": true,
+      "survey_evidence": [
+        "data/site-surveys/eng5/2026-12-11/findings.json#F3-E4"
+      ],
+      "shaft_id": "ENG5-ELEV-A-EAST"
     },
     {
       "id": "F3-ELEV-A-WEST",
@@ -1193,9 +1252,15 @@
       "floor": 3,
       "type": "elev",
       "role": "elev",
-      "label": "3F A棟西側電梯",
-      "note": "依本層圖面建立的設施候選接點；平台進出動線及與其他樓層是否同座待確認，未建立跨層邊。",
-      "connector_status": "same-shaft-and-site-access-unconfirmed"
+      "label": "3F A棟西側貨梯（一般乘客權限待確認）",
+      "note": "停靠 B、1～4F，不到 RF；標示貨梯，一般人能否搭乘待確認。B1 無圖資，不新增地下層節點。",
+      "connector_status": "public-access-unconfirmed",
+      "access_status": "conditional",
+      "public_navigation": false,
+      "survey_evidence": [
+        "data/site-surveys/eng5/2026-12-11/findings.json#F3-E5"
+      ],
+      "shaft_id": "ENG5-ELEV-A-WEST"
     }
   ],
   "edges": [
@@ -1458,18 +1523,6 @@
       "kind": "walk"
     },
     {
-      "a": "F3-C-031",
-      "b": "F3-EXIT-B-E",
-      "w": 11.599999999999909,
-      "kind": "walk"
-    },
-    {
-      "a": "F3-C-009",
-      "b": "F3-EXIT-B-S",
-      "w": 91.7600000000001,
-      "kind": "walk"
-    },
-    {
       "a": "A309",
       "b": "A309#door",
       "w": 65.45514501549897,
@@ -1545,18 +1598,6 @@
       "a": "A313",
       "b": "A313#door",
       "w": 17.995643917348442,
-      "kind": "walk"
-    },
-    {
-      "a": "F3-MACHINE-A304-ACCESS",
-      "b": "F3-MACHINE-A304-ACCESS#door",
-      "w": 41.843601290997874,
-      "kind": "walk"
-    },
-    {
-      "a": "A304",
-      "b": "A304#door",
-      "w": 23.59999999999991,
       "kind": "walk"
     },
     {
@@ -1734,18 +1775,6 @@
       "kind": "walk"
     },
     {
-      "a": "F3-MACHINE-A304-ACCESS#door",
-      "b": "F3-C-023",
-      "w": 25.187000000000012,
-      "kind": "walk"
-    },
-    {
-      "a": "A304#door",
-      "b": "F3-MACHINE-A304-ACCESS",
-      "w": 17.034708362634273,
-      "kind": "walk"
-    },
-    {
       "a": "B315#door",
       "b": "F3-C-024",
       "w": 14.239999999999895,
@@ -1842,18 +1871,6 @@
       "kind": "walk"
     },
     {
-      "a": "F3-EXIT-A-W",
-      "b": "F3-C-040",
-      "w": 40.24,
-      "kind": "walk"
-    },
-    {
-      "a": "F3-EXIT-B-E",
-      "b": "F3-C-041",
-      "w": 17.40000000000009,
-      "kind": "walk"
-    },
-    {
       "a": "F3-STAIR-A-EAST",
       "b": "F3-C-042",
       "w": 15,
@@ -1896,12 +1913,6 @@
       "kind": "walk"
     },
     {
-      "a": "F3-ELEV-A-WEST",
-      "b": "F3-C-048",
-      "w": 24,
-      "kind": "walk"
-    },
-    {
       "a": "F3-C-048",
       "b": "F3-C-049",
       "w": 10,
@@ -1913,5 +1924,451 @@
       "w": 33.986999999999995,
       "kind": "walk"
     }
-  ]
+  ],
+  "site_access": {
+    "profile": "conservative_public",
+    "reviewed_by": "金昊",
+    "reviewed_at": "2026-12-11",
+    "source_path": "data/site-surveys/eng5/2026-12-11/findings.json",
+    "evidence": [
+      "data/site-surveys/eng5/2026-12-11/findings.json#F3-R8",
+      "data/site-surveys/eng5/2026-12-11/findings.json#F3-R9",
+      "data/site-surveys/eng5/2026-12-11/findings.json#F3-R10",
+      "data/site-surveys/eng5/2026-12-11/findings.json#F3-R11",
+      "data/site-surveys/eng5/2026-12-11/findings.json#F3-E1",
+      "data/site-surveys/eng5/2026-12-11/findings.json#F3-E2",
+      "data/site-surveys/eng5/2026-12-11/findings.json#F3-E3",
+      "data/site-surveys/eng5/2026-12-11/findings.json#F3-E4",
+      "data/site-surveys/eng5/2026-12-11/findings.json#F3-E5",
+      "data/site-surveys/eng5/2026-12-11/findings.json#F3-D3-1",
+      "data/site-surveys/eng5/2026-12-11/findings.json#F3-D3-2",
+      "data/site-surveys/eng5/2026-12-11/findings.json#F3-D3-3"
+    ],
+    "node_rules": [
+      {
+        "node_id": "A306",
+        "status": "confirmed",
+        "public_navigation": true,
+        "reason": "確認為同一間；使用同一個節點及房間邊界。",
+        "evidence": [
+          "data/site-surveys/eng5/2026-12-11/findings.json#F3-R8"
+        ]
+      },
+      {
+        "node_id": "A304",
+        "status": "non_public",
+        "public_navigation": false,
+        "reason": "電腦機房，非一般通行。",
+        "evidence": [
+          "data/site-surveys/eng5/2026-12-11/findings.json#F3-R10"
+        ]
+      },
+      {
+        "node_id": "F3-MACHINE-A304-ACCESS",
+        "status": "non_public",
+        "public_navigation": false,
+        "reason": "電腦機房，非一般通行。",
+        "evidence": [
+          "data/site-surveys/eng5/2026-12-11/findings.json#F3-R10"
+        ]
+      },
+      {
+        "node_id": "F3-STAIR-A-EAST",
+        "status": "confirmed",
+        "public_navigation": true,
+        "reason": "位置同圖面，各層同一座。",
+        "evidence": [
+          "data/site-surveys/eng5/2026-12-11/findings.json#F3-E1"
+        ],
+        "shaft_id": "ENG5-STAIR-A-EAST",
+        "connector_status": "same-shaft-site-confirmed"
+      },
+      {
+        "node_id": "F3-STAIR-A-WEST",
+        "status": "confirmed",
+        "public_navigation": true,
+        "reason": "位置同圖面，各層同一座，入口各層同位置。",
+        "evidence": [
+          "data/site-surveys/eng5/2026-12-11/findings.json#F3-E2"
+        ],
+        "shaft_id": "ENG5-STAIR-A-WEST",
+        "connector_status": "same-shaft-site-confirmed"
+      },
+      {
+        "node_id": "F3-STAIR-B-WEST",
+        "status": "confirmed",
+        "public_navigation": true,
+        "reason": "位置同圖面，1F～3F 同座（12/4）。",
+        "evidence": [
+          "data/site-surveys/eng5/2026-12-11/findings.json#F3-E3"
+        ],
+        "shaft_id": "ENG5-STAIR-B-WEST",
+        "connector_status": "same-shaft-site-confirmed"
+      },
+      {
+        "node_id": "F3-ELEV-A-EAST",
+        "status": "confirmed",
+        "public_navigation": true,
+        "reason": "停靠 1～4F，無 B、不到 RF。",
+        "evidence": [
+          "data/site-surveys/eng5/2026-12-11/findings.json#F3-E4"
+        ],
+        "shaft_id": "ENG5-ELEV-A-EAST",
+        "connector_status": "same-shaft-site-confirmed"
+      },
+      {
+        "node_id": "F3-ELEV-A-WEST",
+        "status": "conditional",
+        "public_navigation": false,
+        "reason": "停靠 B、1～4F，不到 RF；標示貨梯，一般人能否搭乘待確認。B1 無圖資，不新增地下層節點。",
+        "evidence": [
+          "data/site-surveys/eng5/2026-12-11/findings.json#F3-E5"
+        ],
+        "shaft_id": "ENG5-ELEV-A-WEST",
+        "connector_status": "public-access-unconfirmed"
+      },
+      {
+        "node_id": "F3-EXIT-A-W",
+        "status": "not_reported",
+        "public_navigation": false,
+        "reason": "未回報。",
+        "evidence": [
+          "data/site-surveys/eng5/2026-12-11/findings.json#F3-D3-1"
+        ]
+      },
+      {
+        "node_id": "F3-EXIT-B-E",
+        "status": "not_reported",
+        "public_navigation": false,
+        "reason": "未回報。",
+        "evidence": [
+          "data/site-surveys/eng5/2026-12-11/findings.json#F3-D3-2"
+        ]
+      },
+      {
+        "node_id": "F3-EXIT-B-S",
+        "status": "not_reported",
+        "public_navigation": false,
+        "reason": "未回報。",
+        "evidence": [
+          "data/site-surveys/eng5/2026-12-11/findings.json#F3-D3-3"
+        ]
+      }
+    ],
+    "conditional_passages": [],
+    "excluded_edges": [
+      {
+        "a": "F3-C-031",
+        "b": "F3-EXIT-B-E",
+        "w": 11.599999999999909,
+        "kind": "walk",
+        "reason": "未回報。",
+        "evidence": [
+          "data/site-surveys/eng5/2026-12-11/findings.json#F3-D3-2"
+        ]
+      },
+      {
+        "a": "F3-C-009",
+        "b": "F3-EXIT-B-S",
+        "w": 91.7600000000001,
+        "kind": "walk",
+        "reason": "未回報。",
+        "evidence": [
+          "data/site-surveys/eng5/2026-12-11/findings.json#F3-D3-3"
+        ]
+      },
+      {
+        "a": "F3-MACHINE-A304-ACCESS",
+        "b": "F3-MACHINE-A304-ACCESS#door",
+        "w": 41.843601290997874,
+        "kind": "walk",
+        "reason": "電腦機房，非一般通行。",
+        "evidence": [
+          "data/site-surveys/eng5/2026-12-11/findings.json#F3-R10"
+        ]
+      },
+      {
+        "a": "A304",
+        "b": "A304#door",
+        "w": 23.59999999999991,
+        "kind": "walk",
+        "reason": "電腦機房，非一般通行。",
+        "evidence": [
+          "data/site-surveys/eng5/2026-12-11/findings.json#F3-R10"
+        ]
+      },
+      {
+        "a": "F3-MACHINE-A304-ACCESS#door",
+        "b": "F3-C-023",
+        "w": 25.187000000000012,
+        "kind": "walk",
+        "reason": "電腦機房，非一般通行。",
+        "evidence": [
+          "data/site-surveys/eng5/2026-12-11/findings.json#F3-R10"
+        ]
+      },
+      {
+        "a": "A304#door",
+        "b": "F3-MACHINE-A304-ACCESS",
+        "w": 17.034708362634273,
+        "kind": "walk",
+        "reason": "電腦機房，非一般通行。",
+        "evidence": [
+          "data/site-surveys/eng5/2026-12-11/findings.json#F3-R10"
+        ]
+      },
+      {
+        "a": "F3-EXIT-A-W",
+        "b": "F3-C-040",
+        "w": 40.24,
+        "kind": "walk",
+        "reason": "未回報。",
+        "evidence": [
+          "data/site-surveys/eng5/2026-12-11/findings.json#F3-D3-1"
+        ]
+      },
+      {
+        "a": "F3-EXIT-B-E",
+        "b": "F3-C-041",
+        "w": 17.40000000000009,
+        "kind": "walk",
+        "reason": "未回報。",
+        "evidence": [
+          "data/site-surveys/eng5/2026-12-11/findings.json#F3-D3-2"
+        ]
+      },
+      {
+        "a": "F3-ELEV-A-WEST",
+        "b": "F3-C-048",
+        "w": 24,
+        "kind": "walk",
+        "reason": "停靠 B、1～4F，不到 RF；標示貨梯，一般人能否搭乘待確認。B1 無圖資，不新增地下層節點。",
+        "evidence": [
+          "data/site-surveys/eng5/2026-12-11/findings.json#F3-E5"
+        ]
+      }
+    ]
+  },
+  "navigation_components": {
+    "status": "site-restricted-public-draft",
+    "reason": "依現勘採保守公開通行設定；上鎖、非一般通行、未回報及限時通道不作靜態可通行邊。",
+    "groups": [
+      {
+        "id": "F3-PUBLIC-1",
+        "node_ids": [
+          "A301",
+          "A301#door",
+          "A303",
+          "A303#door",
+          "A303-1",
+          "A303-1#door",
+          "A305",
+          "A305#door",
+          "A305-1",
+          "A305-1#door",
+          "A306",
+          "A306#door",
+          "A307",
+          "A307#door",
+          "A308",
+          "A308#door",
+          "A309",
+          "A309#door",
+          "A310",
+          "A310#door",
+          "A311",
+          "A311#door",
+          "A312",
+          "A312#door",
+          "A313",
+          "A313#door",
+          "B301",
+          "B301#door",
+          "B302",
+          "B302#door",
+          "B303",
+          "B303#door",
+          "B304",
+          "B304#door",
+          "B305",
+          "B305#door",
+          "B306",
+          "B306#door",
+          "B307",
+          "B307#door",
+          "B308",
+          "B308#door",
+          "B309",
+          "B309#door",
+          "B310",
+          "B310#door",
+          "B311",
+          "B311#door",
+          "B312",
+          "B312#door",
+          "B313",
+          "B313#door",
+          "B314",
+          "B314#door",
+          "B315",
+          "B315#door",
+          "B316",
+          "B316#door",
+          "F3-C-001",
+          "F3-C-002",
+          "F3-C-003",
+          "F3-C-005",
+          "F3-C-006",
+          "F3-C-007",
+          "F3-C-009",
+          "F3-C-011",
+          "F3-C-012",
+          "F3-C-013",
+          "F3-C-014",
+          "F3-C-015",
+          "F3-C-016",
+          "F3-C-017",
+          "F3-C-018",
+          "F3-C-019",
+          "F3-C-020",
+          "F3-C-021",
+          "F3-C-022",
+          "F3-C-023",
+          "F3-C-024",
+          "F3-C-025",
+          "F3-C-026",
+          "F3-C-027",
+          "F3-C-028",
+          "F3-C-029",
+          "F3-C-030",
+          "F3-C-031",
+          "F3-C-032",
+          "F3-C-033",
+          "F3-C-034",
+          "F3-C-035",
+          "F3-C-036",
+          "F3-C-037",
+          "F3-C-038",
+          "F3-C-039",
+          "F3-C-040",
+          "F3-C-041",
+          "F3-C-042",
+          "F3-C-043",
+          "F3-C-044",
+          "F3-C-045",
+          "F3-C-046",
+          "F3-C-047",
+          "F3-C-048",
+          "F3-C-049",
+          "F3-ELEV-A-EAST",
+          "F3-STAIR-A-EAST",
+          "F3-STAIR-A-WEST",
+          "F3-STAIR-B-WEST"
+        ],
+        "terminal_ids": [
+          "A301",
+          "A303",
+          "A303-1",
+          "A305",
+          "A305-1",
+          "A306",
+          "A307",
+          "A308",
+          "A309",
+          "A310",
+          "A311",
+          "A312",
+          "A313",
+          "B301",
+          "B302",
+          "B303",
+          "B304",
+          "B305",
+          "B306",
+          "B307",
+          "B308",
+          "B309",
+          "B310",
+          "B311",
+          "B312",
+          "B313",
+          "B314",
+          "B315",
+          "B316",
+          "F3-ELEV-A-EAST",
+          "F3-STAIR-A-EAST",
+          "F3-STAIR-A-WEST",
+          "F3-STAIR-B-WEST"
+        ]
+      },
+      {
+        "id": "F3-PUBLIC-2",
+        "node_ids": [
+          "F3-MACHINE-A304-ACCESS"
+        ],
+        "terminal_ids": [
+          "F3-MACHINE-A304-ACCESS"
+        ]
+      },
+      {
+        "id": "F3-PUBLIC-3",
+        "node_ids": [
+          "F3-MACHINE-A304-ACCESS#door"
+        ],
+        "terminal_ids": []
+      },
+      {
+        "id": "F3-PUBLIC-4",
+        "node_ids": [
+          "A304"
+        ],
+        "terminal_ids": [
+          "A304"
+        ]
+      },
+      {
+        "id": "F3-PUBLIC-5",
+        "node_ids": [
+          "A304#door"
+        ],
+        "terminal_ids": []
+      },
+      {
+        "id": "F3-PUBLIC-6",
+        "node_ids": [
+          "F3-EXIT-A-W"
+        ],
+        "terminal_ids": [
+          "F3-EXIT-A-W"
+        ]
+      },
+      {
+        "id": "F3-PUBLIC-7",
+        "node_ids": [
+          "F3-EXIT-B-E"
+        ],
+        "terminal_ids": [
+          "F3-EXIT-B-E"
+        ]
+      },
+      {
+        "id": "F3-PUBLIC-8",
+        "node_ids": [
+          "F3-EXIT-B-S"
+        ],
+        "terminal_ids": [
+          "F3-EXIT-B-S"
+        ]
+      },
+      {
+        "id": "F3-PUBLIC-9",
+        "node_ids": [
+          "F3-ELEV-A-WEST"
+        ],
+        "terminal_ids": [
+          "F3-ELEV-A-WEST"
+        ]
+      }
+    ]
+  }
 }

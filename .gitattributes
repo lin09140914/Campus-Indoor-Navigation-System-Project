@@ -1,1 +1,4 @@
 app/src/main/assets/navigation/** text eol=lf
+
+# Preserve supplied measurement documents, including original spacing, for their SHA256.
+data/measurements/**/source.md -text -whitespace

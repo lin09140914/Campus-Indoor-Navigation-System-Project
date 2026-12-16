@@ -63,6 +63,7 @@ export function validateBuildingDocuments({ graph, mapping, destinations, floors
   for (const edge of graph.edges) {
     const a = nodes.get(edge.a), b = nodes.get(edge.b), key = pair(edge.a, edge.b);
     require(a && b && a !== b && !edges.has(key), '全棟 Edge 端點不存在、自連線或重複。'); edges.add(key);
+    require(a.public_navigation!==false && b.public_navigation!==false, 'Edge 不可連到現勘封鎖／非公開通行節點。');
     require(finite(edge.w) && edge.w > 0 && edge.w + 1e-8 >= Math.hypot(a.x-b.x, a.z-b.z), 'Edge 權重須為有限正值，且不小於 XZ 直線距離。');
     require(['walk','stair','elev'].includes(edge.kind), 'Edge 類型無效。');
     if (a.floor !== b.floor) {
@@ -72,7 +73,7 @@ export function validateBuildingDocuments({ graph, mapping, destinations, floors
     } else require(edge.kind === 'walk', '單層來源連線應為 walk。');
   }
   const rf = floorMap.get(5);
-  require(rf?.vertical_access?.cross_floor_enabled === false && rf.vertical_access.elevator_reachability === 'unknown', '整合包必須保留 RF 待現勘限制。');
+  require(rf?.vertical_access?.cross_floor_enabled === false && ['unknown','not_served'].includes(rf.vertical_access.elevator_reachability), '整合包必須保留 RF 通行限制。');
   require(same(graph.vertical_access, rf.vertical_access), 'RF Graph／Floor 通行狀態不同。');
   require(!graph.nodes.some(n => n.floor === 5 && n.type === 'elev'), '不得補造 RF 電梯節點。');
   const mapped = new Set(), anchors = new Set();
@@ -149,7 +150,7 @@ export function assembleBuilding(config, sources) {
       require(text(connection.note),'未啟用配對須說明待確認／封鎖原因。');
       manifest[connection.status==='blocked'?'blocked_connections':'pending_connections'].push({id:connection.id,a:connection.a,b:connection.b,kind:connection.kind,reason:connection.note});continue;
     }
-    require(!blocked&&connection.same_shaft_confirmed===true&&connection.access_confirmed===true&&text(connection.shaft_id)&&text(connection.reviewed_by)&&text(connection.reviewed_at)&&!Number.isNaN(Date.parse(connection.reviewed_at))&&Array.isArray(connection.evidence)&&connection.evidence.some(text),'啟用跨層邊須有同座／通行確認、設施 ID、確認人、時間及證據。');
+    require(!blocked&&a.public_navigation!==false&&b.public_navigation!==false&&connection.same_shaft_confirmed===true&&connection.access_confirmed===true&&text(connection.shaft_id)&&text(connection.reviewed_by)&&text(connection.reviewed_at)&&!Number.isNaN(Date.parse(connection.reviewed_at))&&Array.isArray(connection.evidence)&&connection.evidence.some(text),'啟用跨層邊須有同座／通行確認、設施 ID、確認人、時間及證據，且不可連到非公開通行設施。');
     require(finite(connection.w)&&connection.w>0&&connection.w+1e-8>=Math.hypot(a.x-b.x,a.z-b.z)&&text(connection.weight_basis),'跨層測試成本須明確指定為有限正值、不低於 XZ 距離，並記錄依據。');
     require(!shaftKinds.has(connection.shaft_id)||shaftKinds.get(connection.shaft_id)===connection.kind,'同一設施 ID 不可混用樓梯與電梯。');shaftKinds.set(connection.shaft_id,connection.kind);
     for(const n of [a,b]){require(!nodeShafts.has(n.id)||nodeShafts.get(n.id)===connection.shaft_id,'同一節點被配到不同設施。');nodeShafts.set(n.id,connection.shaft_id);}
@@ -157,6 +158,7 @@ export function assembleBuilding(config, sources) {
     manifest.enabled_connections.push(structuredClone(connection));
   }
   if(manifest.enabled_connections.length)graph.integration_status='partially_connected_draft';
+  graph.site_access={profile:'conservative_public',floors:sources.filter(s=>s.graph.site_access).map(s=>({floor:s.graph.floor,...structuredClone(s.graph.site_access)}))};
   validateBuildingDocuments({graph,mapping,destinations,floors},svgs);
   return {graph,mapping,destinations,floors,manifest,svgs};
 }
@@ -177,7 +179,7 @@ export function buildingReport(bundle){
     rf_cross_floor_access:'blocked',unit:graph.unit,counts:{nodes:graph.nodes.length,edges:graph.edges.length,mapping:bundle.mapping.entries.length,destinations:destinations.locations.length,
       enabled_cross_floor_edges:manifest.enabled_connections.length,pending_pairs:manifest.pending_connections.length,blocked_pairs:manifest.blocked_connections.length},
     connected_components:components,representative_floor_reachability:routes,
-    notes:['結構通過不代表已完成跨層接線；未確認配對不產生邊。','尺寸、比例、牆厚及樓高維持來源設定，成本仍為圖面測試單位。','樓層矩陣只抽查每層代表節點；RF 西、東兩區仍分離，不能視為整層互通。']};
+    notes:['僅啟用現勘確認的公開通行配對；貨梯乘客權限、丙梯 3F→4F 待確認。','尺寸、比例、牆厚及樓高維持來源設定；每層 100 SVG 單位為使用者同意的暫定功能測試成本，非公尺。','靜態公開 Graph 封鎖限時閘門；未回報入口、上鎖及非一般通行區不可導航。','樓層矩陣只抽查每層代表節點；RF 仍禁止跨層接入，兩座電梯已確認不到 RF。']};
 }
 
 export function renderBuildingOutputs(bundle){

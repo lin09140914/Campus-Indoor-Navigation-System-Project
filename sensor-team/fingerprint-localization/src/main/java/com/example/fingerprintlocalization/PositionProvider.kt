@@ -50,6 +50,7 @@ class PositionProvider internal constructor(
     private val traceDirectory: File? = null,
     private val reportWriteError: (Exception) -> Unit = {},
     private val now: () -> Instant = Instant::now,
+    private val outputMapVersion: String = Floor1Map.MAP_VERSION,
     loadFingerprints: () -> List<Fingerprint>,
 ) {
     private val matcher by lazy {
@@ -102,7 +103,7 @@ class PositionProvider internal constructor(
     private fun toPosition(svg: SvgPosition, neighbors: List<FingerprintNeighbor>, scannedAt: Instant) =
         Position(
             buildingId = Floor1Map.BUILDING_ID,
-            mapVersion = Floor1Map.MAP_VERSION,
+            mapVersion = outputMapVersion,
             coordinateSystemId = Floor1Map.COORDINATE_SYSTEM_ID,
             // eng5_LOCAL_PENDING: origin at the 1F viewBox top-left, +x = SVG right, +z = SVG down.
             position = Position.Coordinates(svg.u, svg.v, Floor1Map.FLOOR),
@@ -112,6 +113,9 @@ class PositionProvider internal constructor(
         )
 
     companion object {
+        /** Source map accepted by the app after its 1F coordinate compatibility check. */
+        const val NAVIGATION_SOURCE_MAP_VERSION = "2026-12-11-eng5-site-confirmation-draft1"
+
         /** Runtime permissions to request before calling [getCurrentPosition]. */
         @JvmField
         val REQUIRED_PERMISSIONS = arrayOf(
@@ -125,6 +129,7 @@ class PositionProvider internal constructor(
          *
          * @param traceDirectory where to write one CSV diagnostic per request, or null for none.
          * @param onTraceWriteError called when a CSV cannot be written; the result is unaffected.
+         * @param outputMapVersion version of the checked navigation Graph that receives this result.
          */
         @JvmStatic
         @JvmOverloads
@@ -132,9 +137,12 @@ class PositionProvider internal constructor(
             context: Context,
             traceDirectory: File? = null,
             onTraceWriteError: (Exception) -> Unit = {},
+            outputMapVersion: String = Floor1Map.MAP_VERSION,
         ): PositionProvider {
+            require(outputMapVersion.isNotBlank())
             val appContext = context.applicationContext
-            return PositionProvider(WifiFingerprintScanner(appContext)::capture, traceDirectory, onTraceWriteError) {
+            return PositionProvider(WifiFingerprintScanner(appContext)::capture, traceDirectory, onTraceWriteError,
+                outputMapVersion = outputMapVersion) {
                 appContext.assets.open(FINGERPRINT_ASSET).bufferedReader().use { parseFingerprints(it.readText()) }
             }
         }

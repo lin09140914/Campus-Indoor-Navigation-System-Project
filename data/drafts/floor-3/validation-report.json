@@ -1,5 +1,5 @@
 {
-  "map_version": "2026-12-05-eng5-node-dedup-draft1",
+  "map_version": "2026-12-11-eng5-site-confirmation-draft1",
   "building_id": "eng5",
   "schema_version": "V1.1",
   "schema_git_commit": "89a6ae3fdbabdfc38f989d07330c1d40a63ad304",
@@ -23,7 +23,7 @@
     "closed_wall_objects": 155,
     "door_openings": 54,
     "nodes": 116,
-    "edges": 119,
+    "edges": 110,
     "anchors": 116
   },
   "checks": [
@@ -40,7 +40,10 @@
     "same_map_version",
     "source_hash",
     "shared_origin_registration",
-    "drawing_control_point_correspondence"
+    "drawing_control_point_correspondence",
+    "declared_navigation_components",
+    "site_blocked_nodes_have_no_edges",
+    "conditional_and_locked_gates_not_crossed"
   ],
   "pending": [
     "Graph x/z 與 Edge w 仍為 SVG 圖面單位，未符合第 3 節的世界座標／等效公尺。",
@@ -50,8 +53,109 @@
     "正式原點依 PR #15 已定案；實測比例、上層圖面現場對齊及 A129 控制點實體對應仍待確認。",
     "封閉牆體的寬度僅由原圖線寬展開，實際牆厚尚未確認。",
     "仍有待確認的地點暫名：F3-MACHINE-A304-ACCESS。",
-    "樓梯／電梯接點僅為本層候選位置；進出動線及跨層同座關係待確認。",
-    "同一未分隔區域的多個房號暫共用節點，空間分界尚待確認。",
-    "部分房間僅保留 SVG，與主走廊的連接未確認，尚未納入 Graph：A302。"
-  ]
+    "本層存在分離導航區域：依現勘採保守公開通行設定；上鎖、非一般通行、未回報及限時通道不作靜態可通行邊。",
+    "部分房間僅保留 SVG，不納入公開 Graph（現勘非一般通行或缺少入口座標）：A302。"
+  ],
+  "navigation_components": {
+    "status": "site-restricted-public-draft",
+    "reason": "依現勘採保守公開通行設定；上鎖、非一般通行、未回報及限時通道不作靜態可通行邊。",
+    "groups": [
+      {
+        "id": "F3-PUBLIC-1",
+        "node_count": 108,
+        "terminal_ids": [
+          "A301",
+          "A303",
+          "A303-1",
+          "A305",
+          "A305-1",
+          "A306",
+          "A307",
+          "A308",
+          "A309",
+          "A310",
+          "A311",
+          "A312",
+          "A313",
+          "B301",
+          "B302",
+          "B303",
+          "B304",
+          "B305",
+          "B306",
+          "B307",
+          "B308",
+          "B309",
+          "B310",
+          "B311",
+          "B312",
+          "B313",
+          "B314",
+          "B315",
+          "B316",
+          "F3-ELEV-A-EAST",
+          "F3-STAIR-A-EAST",
+          "F3-STAIR-A-WEST",
+          "F3-STAIR-B-WEST"
+        ]
+      },
+      {
+        "id": "F3-PUBLIC-2",
+        "node_count": 1,
+        "terminal_ids": [
+          "F3-MACHINE-A304-ACCESS"
+        ]
+      },
+      {
+        "id": "F3-PUBLIC-3",
+        "node_count": 1,
+        "terminal_ids": []
+      },
+      {
+        "id": "F3-PUBLIC-4",
+        "node_count": 1,
+        "terminal_ids": [
+          "A304"
+        ]
+      },
+      {
+        "id": "F3-PUBLIC-5",
+        "node_count": 1,
+        "terminal_ids": []
+      },
+      {
+        "id": "F3-PUBLIC-6",
+        "node_count": 1,
+        "terminal_ids": [
+          "F3-EXIT-A-W"
+        ]
+      },
+      {
+        "id": "F3-PUBLIC-7",
+        "node_count": 1,
+        "terminal_ids": [
+          "F3-EXIT-B-E"
+        ]
+      },
+      {
+        "id": "F3-PUBLIC-8",
+        "node_count": 1,
+        "terminal_ids": [
+          "F3-EXIT-B-S"
+        ]
+      },
+      {
+        "id": "F3-PUBLIC-9",
+        "node_count": 1,
+        "terminal_ids": [
+          "F3-ELEV-A-WEST"
+        ]
+      }
+    ]
+  },
+  "site_access": {
+    "profile": "conservative_public",
+    "source_path": "data/site-surveys/eng5/2026-12-11/findings.json",
+    "excluded_edges": 9
+  }
 }

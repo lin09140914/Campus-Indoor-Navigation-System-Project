@@ -26,6 +26,7 @@ import com.example.fingerprintlocalization.PositionProvider
 import com.example.fingerprintlocalization.PositionResult
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.launch
+import org.json.JSONObject
 
 private sealed interface LocateState {
     data object Idle : LocateState
@@ -47,25 +48,50 @@ private fun failureMessage(reason: PositionError): String = when (reason) {
 }
 
 // Calls the Localization team's PositionProvider.getCurrentPosition() and shows the result.
-// The route still starts from the labelled demo start point (see FloorMap.kt).
+// The result is passed to the route planner only after the packaged Graph provenance is checked.
 @Composable
-fun LocationPanel() {
+fun LocationPanel(onLocateStart: () -> Unit = {}, onLocated: (Position?) -> Unit = {}) {
     val context = LocalContext.current
     val scope = rememberCoroutineScope()
-    val provider = remember(context) { PositionProvider.create(context) }
+    val provider = remember(context) {
+        runCatching {
+            val graph = context.assets.open("navigation/graph.json").bufferedReader().use { JSONObject(it.readText()) }
+            val manifest = context.assets.open("navigation/manifest.json").bufferedReader().use { JSONObject(it.readText()) }
+            require(graph.getString("building_id") == manifest.getString("building_id") &&
+                graph.getString("map_version") == manifest.getString("map_version") &&
+                graph.getString("coordinate_system_id") == "eng5_LOCAL_PENDING")
+            val sources = manifest.getJSONArray("sources")
+            val first = (0 until sources.length()).map { sources.getJSONObject(it) }.single { it.getInt("floor") == 1 }
+            require(first.getString("source_map_version") == PositionProvider.NAVIGATION_SOURCE_MAP_VERSION)
+            PositionProvider.create(context, outputMapVersion = graph.getString("map_version"))
+        }
+    }
     var state by remember { mutableStateOf<LocateState>(LocateState.Idle) }
 
     fun locate() {
+        val ready = provider.getOrNull()
+        if (ready == null) {
+            onLocated(null)
+            state = LocateState.Failed(PositionError.DATASET)
+            return
+        }
         state = LocateState.Locating
         scope.launch {
             state = try {
-                when (val result = provider.getCurrentPosition()) {
-                    is PositionResult.Success -> LocateState.Found(result.position)
-                    is PositionResult.Failure -> LocateState.Failed(result.reason)
+                when (val result = ready.getCurrentPosition()) {
+                    is PositionResult.Success -> {
+                        onLocated(result.position)
+                        LocateState.Found(result.position)
+                    }
+                    is PositionResult.Failure -> {
+                        onLocated(null)
+                        LocateState.Failed(result.reason)
+                    }
                 }
             } catch (cancelled: CancellationException) {
                 throw cancelled
             } catch (error: Exception) {
+                onLocated(null)
                 LocateState.Failed(PositionError.SCAN_UNAVAILABLE)
             }
         }
@@ -77,6 +103,7 @@ fun LocationPanel() {
         if (granted[Manifest.permission.ACCESS_FINE_LOCATION] == true) {
             locate()
         } else {
+            onLocated(null)
             state = LocateState.Failed(PositionError.PERMISSION)
         }
     }
@@ -84,6 +111,7 @@ fun LocationPanel() {
     Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
         OutlinedButton(
             onClick = {
+                onLocateStart()
                 val granted = ContextCompat.checkSelfPermission(
                     context, Manifest.permission.ACCESS_FINE_LOCATION
                 ) == PackageManager.PERMISSION_GRANTED
@@ -106,7 +134,7 @@ fun LocationPanel() {
                     style = MaterialTheme.typography.bodySmall
                 )
                 Text(
-                    "目前路線仍從示範起點計算。\nRoutes still start from the demo start point.",
+                    "路線將從定位位置開始（僅 1F）。\nRoutes now start from your located position (1F only).",
                     style = MaterialTheme.typography.bodySmall
                 )
             }

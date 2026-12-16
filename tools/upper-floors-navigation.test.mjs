@@ -71,8 +71,8 @@ for (const [i, input] of inputs.entries()) {
         else { assert.equal(actual, null); separated++; }
       }
     }
-    assert.equal(reachable, input.floor === 4 ? 1849 : 34);
-    assert.equal(separated, input.floor === 4 ? 0 : 30);
+    assert.equal(reachable, input.floor === 4 ? 1525 : 8);
+    assert.equal(separated, input.floor === 4 ? 324 : 56);
   });
 }
 
