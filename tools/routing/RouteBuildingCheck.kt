@@ -4,13 +4,6 @@ import java.io.File
 import java.util.PriorityQueue
 import kotlin.math.abs
 
-private data class Fixture(val graph:RouteGraph,val places:RouteDestinations)
-private fun readFixture(file:File):Fixture {
-    val rows=file.readLines().map { it.split('\t') }
-    val m=rows.single{it[0]=="G"}; val d=rows.single{it[0]=="C"}
-    val graph=RouteGraph(m[1],m[2],m[3],rows.filter{it[0]=="N"}.map{RouteNode(it[1],it[2].toDouble(),it[3].toDouble(),it[4].toInt(),it[5])},rows.filter{it[0]=="E"}.map{RouteEdge(it[1],it[2],it[3].toDouble(),it[4])},m[4],m[5])
-    return Fixture(graph,RouteDestinations(d[1],d[2],rows.filter{it[0]=="D"}.map{RouteLocation(it[1],it[2],it[3].toInt(),it[4],it[5])}))
-}
 private fun start(g:RouteGraph,x:Double,z:Double,floor:Int)=RouteStart(g.buildingId,g.mapVersion,g.coordinateSystemId,RoutePosition(x,z,floor),0.9,"2026-12-09T00:00:00Z")
 private fun permits(mode:String,kind:String)=!(mode=="stair"&&kind=="elev"||mode=="elev"&&kind=="stair")
 private fun oracle(g:RouteGraph,source:String,mode:String,geom:RouteGeometry?):Map<String,Double>{
@@ -30,18 +23,22 @@ private fun oracle(g:RouteGraph,source:String,mode:String,geom:RouteGeometry?):M
     }
     return d
 }
-private fun building(dir:File,hypothetical:Boolean,withGeometry:Boolean){
-    val (g,d)=readFixture(File(dir,"fixture.tsv"))
+private fun building(dir:File,fixture:File,withGeometry:Boolean){
+    val (g,d)=readFixture(fixture)
+    val open=g.openIds()
+    check(g.edges.all { it.a in open && it.b in open })
+    val ids=listOf("L_B105","L_A211","L_A309","L_A417","L_F5-STAIR-A-EAST")
+    val goals=ids.map { id -> d.locations.single { it.id==id && it.publicNavigation && it.nodeId in open } }
     val geom=if(withGeometry) RouteGeometry.fromSvg(g,(1..5).map{RouteFloorSvg(it,File(dir,"svg/floor-$it.svg").readText())}) else null
     val planner=RoutePlanner(d,true,geom)
     val nodes=g.nodes.associateBy{it.id}
     var checked=0;var reachable=0;var unreachable=0
     for(mode in listOf("any","stair","elev"))for(from in 1..5){
-        val source=g.nodes.first{it.floor==from}
+        val source=nodes.getValue(if(from==1) "F1-C-003" else goals[from-1].nodeId)
         val cost=oracle(g,source.id,mode,geom)
         for(to in 1..5){
             if(from==to)continue
-            val target=d.locations.first{it.floor==to}
+            val target=goals[to-1]
             val result=planner.findRoute(g,start(g,source.x,source.z,source.floor),target.id,mode)
             val expected=cost[target.nodeId]
             if(expected==null){check(result==null){"Unexpected route: $from->$to $mode"};unreachable++}
@@ -53,8 +50,8 @@ private fun building(dir:File,hypothetical:Boolean,withGeometry:Boolean){
                 reachable++
             }
             if(from==5||to==5)check(result==null){"RF unexpectedly connected"}
-            if(!hypothetical)check(result==null){"Official bundle unexpectedly has a cross-floor route"}
-            if(hypothetical&&from<5&&to<5)check(result!=null){"Expected hypothetical route $from->$to ($mode)"}
+            else check(result!=null){"Expected public route $from->$to ($mode)"}
+            if(from==1 && to==4) println("$mode to A417: ${result?.length}, ${result?.transitions}")
             checked++
         }
     }
@@ -85,7 +82,6 @@ private fun matching(){
 fun main(args:Array<String>){
     matching()
     if(args.size==2){
-        for(i in args.indices)building(File(args[i]),i==1,false)
-        for(i in args.indices)building(File(args[i]),i==1,true)
+        for (geometry in listOf(false,true)) building(File(args[0]),File(args[1]),geometry)
     } else check(args.isEmpty())
 }

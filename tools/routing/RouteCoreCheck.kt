@@ -98,20 +98,13 @@ private fun synthetic() {
 fun main(args: Array<String>) {
     synthetic()
     if (args.isEmpty()) return
-    // Python runner exports only contract fields from the checked-out JSON files.
-    val rows = File(args.single()).readLines().map { it.split('\t') }
-    val meta = rows.single { it[0] == "G" }
-    val g = RouteGraph(meta[1], meta[2], meta[3], rows.filter { it[0] == "N" }.map {
-        RouteNode(it[1], it[2].toDouble(), it[3].toDouble(), it[4].toInt(), it[5])
-    }, rows.filter { it[0] == "E" }.map { RouteEdge(it[1], it[2], it[3].toDouble(), it[4]) }, meta[4], meta[5])
-    val dm = rows.single { it[0] == "C" }
-    val d = RouteDestinations(dm[1], dm[2], rows.filter { it[0] == "D" }.map {
-        RouteLocation(it[1], it[2], it[3].toInt(), it[4], it[5])
-    })
+    val (g, d) = readFixture(File(args.single()))
+    val open = g.openIds()
+    check(g.edges.all { it.a in open && it.b in open })
     val planner = RoutePlanner(d, allowDraftSvgUnits = true)
     invalid { RoutePlanner(d).findRoute(g, start(g, g.nodes.first()), d.locations.first().id, "any") }
-    val starts = g.nodes.filter { it.floor == 1 }
-    val goals = d.locations.filter { it.floor == 1 }
+    val starts = g.nodes.filter { it.floor == 1 && it.id in open }
+    val goals = d.locations.filter { it.floor == 1 && it.publicNavigation && it.nodeId in open }
     check(starts.isNotEmpty() && goals.isNotEmpty())
     var count = 0
     var reachable = 0
@@ -126,7 +119,11 @@ fun main(args: Array<String>) {
         }
     }
     println("1F regression on building bundle: ${starts.size} starts, ${goals.size} destinations (whole graph ${g.nodes.size} nodes, ${g.edges.size} edges); $count oracle comparisons, $reachable reachable PASS")
-    val source = g.nodes.first { it.id == "ENTRANCE-A-W" }
-    val sample = checkNotNull(planner.findRoute(g, start(g, source), "L_A118", "any"))
+    val locked = g.nodes.single { it.id == "ENTRANCE-A-W" }
+    check(locked.id !in open)
+    check(planner.findRouteDetailed(g, start(g, locked), "L_B105", "any") ==
+        RouteSearchResult.PositionFailure(RoutePositionError.NO_SAFE_MATCH))
+    val source = starts.single { it.id == "F1-C-003" }
+    val sample = checkNotNull(planner.findRoute(g, start(g, source), "L_B105", "any"))
     println("Sample: ${sample.path.joinToString(" -> ") { it.id }}; length=${sample.length} SVG units")
 }

@@ -1,6 +1,7 @@
 """Read-only local SVG/Kotlin matching lab. Run from the repository root."""
 import argparse, csv, json, math, shutil, subprocess, tempfile, webbrowser
 from pathlib import Path
+from route_fixture import READER, export_fixture
 from http.server import BaseHTTPRequestHandler, HTTPServer
 from urllib.parse import urlparse, parse_qs
 
@@ -9,10 +10,9 @@ ASSETS = 'app/src/main/assets/navigation'
 KOTLIN = r'''package com.example.campusindoornavigation.routing
 import java.io.File
 fun main(args:Array<String>) {
-    val dir=File(args[0]); val rows=File(args[1]).readLines().map{it.split('\t')}
-    val m=rows.single{it[0]=="G"}; val d=rows.single{it[0]=="C"}
-    val graph=RouteGraph(m[1],m[2],m[3],rows.filter{it[0]=="N"}.map{RouteNode(it[1],it[2].toDouble(),it[3].toDouble(),it[4].toInt(),it[5])},rows.filter{it[0]=="E"}.map{RouteEdge(it[1],it[2],it[3].toDouble(),it[4])},m[4],m[5])
-    val places=RouteDestinations(d[1],d[2],rows.filter{it[0]=="D"}.map{RouteLocation(it[1],it[2],it[3].toInt(),it[4],it[5])})
+    val dir=File(args[0])
+    val (graph,places)=readFixture(File(args[1]))
+    val open=graph.openIds()
     val geometry=RouteGeometry.fromSvg(graph,graph.nodes.map{it.floor}.distinct().map{RouteFloorSvg(it,File(dir,"svg/floor-$it.svg").readText())})
     val planner=RoutePlanner(places,true,geometry)
     println("READY"); System.out.flush()
@@ -23,7 +23,7 @@ fun main(args:Array<String>) {
             val start=RouteStart(graph.buildingId,graph.mapVersion,graph.coordinateSystemId,p,0.0,"2026-12-09T00:00:00Z")
             // Ask the actual planner. A self-contained same-floor target normally suffices;
             // if unreachable, try all same-floor targets to distinguish no route from no match.
-            val targets=places.locations.filter{it.floor==p.floor}
+            val targets=places.locations.filter{it.floor==p.floor && it.publicNavigation && it.nodeId in open}
             var result=planner.findRouteDetailed(graph,start,targets.first().id,"any")
             if(result is RouteSearchResult.NoRoute) for(goal in targets.drop(1)) {
                 result=planner.findRouteDetailed(graph,start,goal.id,"any")
@@ -32,12 +32,7 @@ fun main(args:Array<String>) {
             when(val r=result){
                 is RouteSearchResult.Success -> println("${r.matchKind}\t${r.route.path.first().id}")
                 is RouteSearchResult.PositionFailure -> println("${r.reason}\t")
-                is RouteSearchResult.NoRoute -> {
-                    // Expose geometry-only candidate if no destination can be reached.
-                    val direct=geometry.match(p,graph.nodes)
-                    val door=if(direct==null) geometry.matchRoomDoor(p,graph.nodes) else null
-                    println("NO_ROUTE\t${(direct?:door)?.id?:""}")
-                }
+                is RouteSearchResult.NoRoute -> println("NO_ROUTE\t")
             }
         } catch(e:Exception){println("ERROR\t"+(e.message?:e.javaClass.simpleName).replace('\t',' ').replace('\n',' '))}
         System.out.flush()
@@ -73,20 +68,16 @@ def main():
     if 'findRouteDetailed' not in (core/'RoutePlanner.kt').read_text(encoding='utf-8-sig'): raise SystemExit('Switch to the new position-matching branch first.')
     compiler=shutil.which('kotlinc') or shutil.which('kotlinc.bat');java=shutil.which('java')
     if not compiler or not java: raise SystemExit('Set kotlinc and Java on PATH first.')
-    g=json.loads((bundle/'graph.json').read_text(encoding='utf-8-sig'));d=json.loads((bundle/'destinations.json').read_text(encoding='utf-8-sig'));floors={n['floor'] for n in g['nodes']}
-    rows=[['G',g['building_id'],g['map_version'],g['coordinate_system_id'],g['unit'],g['status']],['C',d['building_id'],d['map_version']]]
-    rows += [['N',*(n[k] for k in ('id','x','z','floor','type'))] for n in g['nodes']]
-    rows += [['E',*(e[k] for k in ('a','b','w','kind'))] for e in g['edges']]
-    rows += [['D',*(p[k] for k in ('id','name','floor','node_id','category'))] for p in d['locations']]
+    g=json.loads((bundle/'graph.json').read_text(encoding='utf-8-sig'));floors={n['floor'] for n in g['nodes']}
     traces=[]
     for path in sorted((root/'sensor-data/position-traces/2026-12-08').glob('*.csv')):
         with path.open(encoding='utf-8-sig',newline='') as f:
             for r in csv.DictReader(f):
                 if r['row_type']=='result' and r['status']=='success': traces.append(dict(label=path.stem[9:17],x=float(r['u']),z=float(r['v'])))
     with tempfile.TemporaryDirectory(prefix='route-matching-lab-') as tmp:
-        temp=Path(tmp);src=temp/'RouteMatchingLab.kt';src.write_text(KOTLIN,encoding='utf-8');tsv=temp/'graph.tsv';tsv.write_text('\n'.join('\t'.join(map(str,r)) for r in rows)+'\n',encoding='utf-8');jar=temp/'lab.jar'
+        temp=Path(tmp);src=temp/'RouteMatchingLab.kt';src.write_text(KOTLIN,encoding='utf-8');tsv=temp/'graph.tsv';export_fixture(bundle,tsv);jar=temp/'lab.jar'
         print('Compiling your current Kotlin files (temporary directory only)...',flush=True)
-        subprocess.run([compiler,*[str(core/f) for f in ('RoutePlanner.kt','RouteGeometry.kt','RouteValidator.kt')],str(src),'-include-runtime','-d',str(jar)],check=True)
+        subprocess.run([compiler,str(READER),*[str(core/f) for f in ('RoutePlanner.kt','RouteGeometry.kt','RouteValidator.kt')],str(src),'-include-runtime','-d',str(jar)],check=True)
         proc=subprocess.Popen([java,'-Xmx768m','-jar',str(jar),str(bundle),str(tsv)],stdin=subprocess.PIPE,stdout=subprocess.PIPE,text=True,encoding='utf-8',bufsize=1)
         try:
             if proc.stdout.readline().strip()!='READY': raise SystemExit('Kotlin geometry initialization failed.')
