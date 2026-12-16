@@ -105,7 +105,7 @@ Run the cleaner from the repository root with Python 3.8 or later.
 python tools/wifi-fingerprint/clean.py
 ```
 
-The default input is `sensor-data/wifi-fingerprint/eng5_floor1_wifi_fingerprints_org.json`. It is a JSON array of scan records with a `wifi_signals` array per scan and a nonempty string `bssid` per observation. The script writes `eng5_floor1_wifi_fingerprints.json`, `eng5_floor1_wifi_fingerprints.bssid-allowlist.json`, and `eng5_floor1_wifi_fingerprints.manifest.json` to `sensor-data/wifi-fingerprint/raw/`. The shared localization library packages the cleaned JSON and allowlist for both Android apps.
+The default input is `sensor-data/wifi-fingerprint/eng5_floor1_wifi_fingerprints_org.json`. It is a JSON array of scan records with a `wifi_signals` array per scan and a nonempty string `bssid` per observation. The script writes `eng5_floor1_wifi_fingerprints.json`, `allowlist.json`, and `eng5_floor1_wifi_fingerprints.manifest.json` to `sensor-data/wifi-fingerprint/raw/`. The shared localization library packages the cleaned JSON and allowlist for both Android apps.
 
 Use `--input PATH` and `--output-dir DIRECTORY` to process another dataset or write to a separate directory. Explicit relative paths are resolved from the working directory. Other input files keep their basenames in the output directory. Invalid input produces a nonzero exit code.
 
