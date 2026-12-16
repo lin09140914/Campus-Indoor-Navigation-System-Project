@@ -105,7 +105,134 @@ class RouteGeometry private constructor(private val graph:RouteGraph,private val
             val from=graphNodes.getValue(edge.a); val to=graphNodes.getValue(edge.b)
             intersects(a,b,P(from.x,from.z),P(to.x,to.z))
         }
+    // Access rules below are specific to this surveyed revision.
+    internal val reviewed = graph.buildingId=="eng5" && graph.unit=="svg-unit" &&
+        graph.mapVersion=="2026-12-11-eng5-building-site-draft1" &&
+        graph.siteAccess?.profile=="conservative_public"
+
+    private fun surveyedSpur(e:RouteEdge, f:Int):Boolean {
+        // D1-4 is blocked at the SVG opening, not along the approach to it.
+        if (reviewed && f == 1 && e.kind == "walk" &&
+            ((e.a == "ENTRANCE-A-N" && e.b == "F1-C-004") ||
+             (e.b == "ENTRANCE-A-N" && e.a == "F1-C-004"))) {
+            val door = graphNodes.getValue("ENTRANCE-A-N")
+            val junction = graphNodes.getValue("F1-C-004")
+            return !door.publicNavigation && door.floor == 1 && junction.floor == 1 &&
+                door.x == 935.16 && door.z == 177.14684 && junction.x == 935.0 && junction.z == 202.5
+        }
+        if (!reviewed || f !in 2..3 || e.kind!="walk") return false
+        val junction="F$f-C-009"
+        val end="F$f-EXIT-B-S"
+        if (!(e.a==junction && e.b==end || e.b==junction && e.a==end)) return false
+        val a=graphNodes.getValue(junction)
+        val b=graphNodes.getValue(end)
+        return a.floor==f && b.floor==f && !b.publicNavigation &&
+            a.x==878.68 && b.x==878.68 && a.z==554.507 && b.z==646.267
+    }
+
+    // Candidate bends only. Each entire leg is independently checked against the SVG.
+    private val bends by lazy {
+        floors.mapValues { (_,f) ->
+            val corners=linkedSetOf<P>()
+            for (wall in f.walls) {
+                for (x in listOf(wall.minX-0.25,wall.maxX+0.25))
+                    for (z in listOf(wall.minZ-0.25,wall.maxZ+0.25)) corners.add(P(x,z))
+            }
+            for (r in f.regions) corners.addAll(r.points)
+            corners.filter { f.walkable(it,it) }
+        }
+    }
+
+    internal fun approach(s:RoutePosition,nodes:Collection<RouteNode>):RouteApproach? {
+        val f=floors[s.floor] ?: return null
+        val start=P(s.x,s.z)
+        if (!f.walkable(start,start)) return null
+        // An excluded link from a public room to a restricted inner room
+        // touches the public anchor. Block the actual opening instead.
+        val innerDoors = if (reviewed && s.floor == 1) f.openings.filter { opening ->
+            val room = opening.roomId
+            val door = graphNodes["$room#door"]
+            room in listOf("TEMP-A119-S", "B103") &&
+                graphNodes[room]?.publicNavigation == false &&
+                door != null && !door.publicNavigation && opening.contains(P(door.x, door.z))
+        } else emptyList()
+        fun innerLink(edge: RouteEdge) = edge.kind == "walk" && innerDoors.any { opening ->
+            val outer = if (opening.roomId == "B103") "B105" else "A120"
+            val door = "${opening.roomId}#door"
+            (edge.a == outer && edge.b == door) || (edge.b == outer && edge.a == door)
+        }
+        val barriers=graph.siteAccess?.excludedEdges.orEmpty().filter {
+            graphNodes.getValue(it.a).floor==s.floor && !surveyedSpur(it,s.floor) && !innerLink(it)
+        }
+        // Preserve all unreviewed exclusions; do not turn around an excluded line
+        // to reach a target on its other side. Also enforce actual closed gates.
+        val gates=innerDoors.map { it.a to it.b } + when(s.floor) {
+            1 -> listOf(P(926.32,177.14684) to P(944.0,177.14684),
+                        P(507.68,193.78667) to P(507.68,211.46667),
+                        P(118.48,193.78667) to P(118.48,211.46667))
+            5 -> listOf(P(866.64,257.387) to P(866.64,270.987))
+            else -> emptyList()
+        }
+        fun allowed(a:P,b:P)=accessClear(a,b,barriers) && gates.none { intersects(a,b,it.first,it.second) }
+        val rooms=f.rooms.filterValues { polys -> polys.any { it.contains(start) } }.keys
+        val forbidden=f.rooms.filterKeys { id -> graphNodes[id]?.publicNavigation==false ||
+            id in graph.siteAccess?.blockedNodeIds.orEmpty() }.values.flatten()
+        if (forbidden.any { it.contains(start) }) return null
+        val excludedRooms=f.rooms.filterKeys { it !in rooms }.values.flatten().toHashSet()
+        val regions=f.regions.filterNot { it in excludedRooms }
+        fun legal(a:P,b:P)=allowed(a,b) && f.clear(a,b) && covered(a,b,regions)
+        val targets=nodes.filter { it.floor==s.floor && it.publicNavigation &&
+            it.id !in graph.siteAccess?.blockedNodeIds.orEmpty() &&
+            (it.id !in f.rooms || it.id in rooms) }.sortedBy { it.id }
+        val points=targets.map { P(it.x,it.z) }
+        // A legal segment to the Euclidean nearest candidate attains the lower bound.
+        val closest=points.indices.minByOrNull { (points[it]-start).norm() } ?: return null
+        val q=points[closest]
+        if (legal(start,q)) return RouteApproach(targets[closest],(q-start).norm(),
+            listOf(s,RoutePosition(q.x,q.z,s.floor)))
+        val goalOK=points.map { allowed(start,it) }
+        val candidates=listOf(start)+bends.getValue(s.floor)
+        val cost=DoubleArray(candidates.size){Double.POSITIVE_INFINITY}
+        val prev=IntArray(candidates.size){-1}
+        val queue=java.util.PriorityQueue<Pair<Double,Int>>(compareBy<Pair<Double,Int>>({it.first},{it.second}))
+        cost[0]=0.0
+        queue.add(0.0 to 0)
+        var best=Double.POSITIVE_INFINITY
+        var last=-1
+        var goal=-1
+        while (queue.isNotEmpty()) {
+            val (d,i)=queue.remove()
+            if (d>best) break
+            if (d!=cost[i]) continue
+            val a=candidates[i]
+            var nearest=Double.POSITIVE_INFINITY
+            for (j in points.indices) {
+                if (!goalOK[j]) continue
+                val b=points[j]
+                val delta=(b-a).norm()
+                nearest=min(nearest,delta)
+                val total=d+delta
+                if ((total<best || total==best && j<goal) && legal(a,b)) {
+                    best=total; last=i; goal=j
+                }
+            }
+            if (!nearest.isFinite() || d+nearest>=best) continue
+            for (j in 1 until candidates.size) {
+                val b=candidates[j]
+                val total=d+(a-b).norm()
+                if (total>=best || total>=cost[j]) continue
+                if (points.indices.none { goalOK[it] && total+(points[it]-b).norm()<best }) continue
+                if (!legal(a,b)) continue
+                prev[j]=i; cost[j]=total; queue.add(total to j)
+            }
+        }
+        if (goal<0) return null
+        val path=mutableListOf(points[goal])
+        while (last>=0) { path.add(candidates[last]); last=prev[last] }
+        return RouteApproach(targets[goal],best,path.asReversed().map { RoutePosition(it.x,it.z,s.floor) })
+    }
     internal fun match(position:RoutePosition,nodes:Collection<RouteNode>,blocked:List<RouteEdge> = emptyList()):RouteNode? {
+        if (reviewed && blocked==graph.siteAccess?.excludedEdges) return approach(position,nodes)?.node
         val floor=floors[position.floor] ?: return null
         val p=P(position.x,position.z)
         val gates=blocked.filter { graphNodes.getValue(it.a).floor==position.floor }
@@ -123,6 +250,7 @@ class RouteGeometry private constructor(private val graph:RouteGraph,private val
      */
     internal fun matchRoomDoor(position:RoutePosition,nodes:Collection<RouteNode>,
                                blocked:List<RouteEdge> = emptyList()):RouteNode? {
+        if (reviewed && blocked==graph.siteAccess?.excludedEdges) return null
         val f=floors[position.floor] ?: return null
         val p=P(position.x,position.z)
         if (!f.walkable(p,p)) return null

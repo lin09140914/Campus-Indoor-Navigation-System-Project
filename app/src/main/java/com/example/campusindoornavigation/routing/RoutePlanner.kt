@@ -32,8 +32,9 @@ data class Route(
 /** Detailed outcome for UI callers; legacy findRoute still returns Route? . */
 enum class RouteMatchKind { EXACT, DIRECT, ROOM_DOOR }
 enum class RoutePositionError { INVALID_AREA, AMBIGUOUS_NODE, NO_SAFE_MATCH }
+data class RouteApproach(val node:RouteNode,val length:Double,val points:List<RoutePosition>)
 sealed interface RouteSearchResult {
-    data class Success(val route: Route, val matchKind: RouteMatchKind) : RouteSearchResult
+    data class Success(val route: Route, val matchKind: RouteMatchKind, val approach: RouteApproach? = null) : RouteSearchResult
     data class PositionFailure(val reason: RoutePositionError) : RouteSearchResult
     object NoRoute : RouteSearchResult
 }
@@ -86,12 +87,14 @@ class RoutePlanner(private val destinations: RouteDestinations, private val allo
         if (anchored != null && !index.isPublic(anchored.id))
             return RouteSearchResult.PositionFailure(RoutePositionError.NO_SAFE_MATCH)
         val eligible = index.nodes.values.filter { index.isPublic(it.id) }
-        val direct = if (anchored == null) geometry?.match(p,eligible,graph.siteAccess?.excludedEdges.orEmpty()) else null
+        val useAccess = anchored == null && geometry?.reviewed == true
+        val access = if (useAccess) geometry.approach(p, eligible) else null
+        val direct = if (useAccess) access?.node else if (anchored == null) geometry?.match(p,eligible,graph.siteAccess?.excludedEdges.orEmpty()) else null
         if (anchored != null && geometry != null && !geometry.clear(anchored,anchored))
             return RouteSearchResult.PositionFailure(RoutePositionError.INVALID_AREA)
         if (anchored == null && geometry != null && !geometry.validPosition(p))
             return RouteSearchResult.PositionFailure(RoutePositionError.INVALID_AREA)
-        val door = if (anchored == null && direct == null)
+        val door = if (!useAccess && anchored == null && direct == null)
             geometry?.matchRoomDoor(p,eligible,graph.siteAccess?.excludedEdges.orEmpty()) else null
         val source = anchored ?: direct ?: door
             ?: return RouteSearchResult.PositionFailure(RoutePositionError.NO_SAFE_MATCH)
@@ -103,7 +106,7 @@ class RoutePlanner(private val destinations: RouteDestinations, private val allo
         // A room-door match is a snap, not proof of a traversable straight line from the sensor point.
         val route = index.search(graph, source.id, goal.nodeId, mode) ?: return RouteSearchResult.NoRoute
         check(RouteValidator.isValid(graph,route,source.id,goal.nodeId,mode)) { "Invalid reconstructed Route" }
-        return RouteSearchResult.Success(route,matchKind)
+        return RouteSearchResult.Success(route,matchKind,access)
     }
 }
 
