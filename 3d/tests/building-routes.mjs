@@ -12,7 +12,9 @@ const json = name => JSON.parse(read(name));
 const graph = json('graph.json');
 const registry = json('floors.pending.json');
 const mapping = new Map(json('node_map.json').entries.map(entry => [entry.node_id, entry.svg_anchor_id]));
-const official = !process.argv[2];
+const publicNodes = new Set(graph.nodes.filter(node => node.public_navigation !== false).map(node => node.id));
+const publicGraph = {...graph, nodes: graph.nodes.filter(node => publicNodes.has(node.id)),
+  edges: graph.edges.filter(edge => publicNodes.has(edge.a) && publicNodes.has(edge.b))};
 const floors = registry.floors.map(record => {
   const anchors = new Map();
   for (const [tag] of read(record.svg).matchAll(/<circle\b[^>]*>/g)) {
@@ -45,6 +47,8 @@ function verify(route) {
         if (!here) continue;
         const mesh = overlay.children[index++];
         assert.equal(mesh.name, 'transfer-' + here.id);
+        const step = route.transitions.find(t => t.from === from.id && t.to === to.id);
+        assert.equal(mesh.geometry.parameters.thetaSegments, step.kind === 'stair' ? 3 : 32);
         checkPoint(mesh, 0, here, anchors);
       } else if (from.floor === floor.floor && (from.x !== to.x || from.z !== to.z)) {
         const mesh = overlay.children[index++];
@@ -60,31 +64,27 @@ function verify(route) {
   }
 }
 
-const starts = ['ENTRANCE-A-W','F2-EXIT-A-W','F3-EXIT-A-W','F4-EXIT-A-W','F5-RF-EXIT-A-W'];
+const destinations = json('destinations.json').locations.filter(d => d.public_navigation !== false);
 let reachable = 0, unreachable = 0;
-for (const destination of json('destinations.json').locations) {
-  const route = findBuildingDraftRoute(graph, starts[destination.floor-1], destination.node_id);
+for (const destination of destinations) {
+  const route = findBuildingDraftRoute(publicGraph, 'F1-C-003', destination.node_id);
   if (route) { verify(route); reachable++; }
-  else { assert.equal(destination.floor, 5); unreachable++; }
+  else unreachable++;
 }
-assert.equal(reachable, 178);
-assert.equal(unreachable, 5);
+assert.equal(reachable, 134);
+assert.equal(unreachable, 19);
 for (const mode of ['any', 'stair', 'elev']) {
-  for (const [from, to] of [['A125','A417'], ['A417','A125']]) {
-    const route = findBuildingDraftRoute(graph, from, to, mode);
-    if (official) {
-      assert.equal(route, null);
-    } else {
-      assert.equal(route.transitions.length, 3);
-      verify(route);
-      assert.equal(floors[0].layer.render({...route, transitions: []}, graph).error.code, 'INVALID_ROUTE');
-    }
+  for (const [from, to] of [['F1-C-003','A417'], ['A417','F1-C-003']]) {
+    const route = findBuildingDraftRoute(publicGraph, from, to, mode);
+    assert.equal(route.transitions.length, 3);
+    verify(route);
+    assert.equal(floors[0].layer.render({...route, transitions: []}, graph).error.code, 'INVALID_ROUTE');
   }
-  assert.equal(findBuildingDraftRoute(graph,'A125','F5-RF-MACHINE',mode), null);
+  assert.equal(findBuildingDraftRoute(publicGraph,'F1-C-003','F5-STAIR-A-EAST',mode), null);
 }
 for (const {layer, overlay} of floors) {
   assert.equal(layer.render(null, null).status, 'success');
   assert.equal(overlay.children.length, 0);
   layer.dispose();
 }
-console.log(graph.map_version, {reachable, unreachable, crossFloor: official ? 'unreachable' : '1F–4F both directions passed'});
+console.log(graph.map_version, {reachable, unreachable, crossFloor: '1F–4F both directions passed'});

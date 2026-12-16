@@ -11,11 +11,14 @@ object RouteValidator {
             route.path.isEmpty() || route.path.first().id!=sourceId || route.path.last().id!=goalId ||
             !route.length.isFinite() || route.length<0 || route.path.map{it.id}.distinct().size!=route.path.size) return false
         val nodes=graph.nodes.associateBy{it.id}
-        if(route.path.any{nodes[it.id]!=it}) return false
+        if(route.path.any{nodes[it.id]!=it || !it.publicNavigation ||
+                it.id in graph.siteAccess?.blockedNodeIds.orEmpty()}) return false
         val edges=graph.edges.associateBy{setOf(it.a,it.b)}
+        val excluded=graph.siteAccess?.excludedEdges.orEmpty().map { setOf(it.a,it.b) }.toSet()
         val transitions=mutableListOf<RouteTransition>(); var cost=0.0
         for((a,b) in route.path.zipWithNext()) {
             val e=edges[setOf(a.id,b.id)] ?: return false
+            if(setOf(a.id,b.id) in excluded) return false
             if(!e.w.isFinite() || e.w<=0 || e.kind !in setOf("walk","stair","elev") ||
                 (mode=="stair" && e.kind=="elev") || (mode=="elev" && e.kind=="stair")) return false
             if(a.floor!=b.floor) {

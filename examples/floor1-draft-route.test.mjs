@@ -21,6 +21,7 @@ test('1F preview A* agrees with Dijkstra for every destination pair', () => {
     }
     for (const to of destinations) {
       const route = findDraftRoute(graph, from.id, to.id);
+      if (!distances.has(to.id)) { assert.equal(route, null); continue; }
       assert.ok(route, `${from.id} -> ${to.id}`);
       assert.ok(Math.abs(route.length - distances.get(to.id)) < 1e-8);
       for (let i = 1; i < route.path.length; i++) assert.ok(adj.get(route.path[i - 1].id).some(([id]) => id === route.path[i].id));

@@ -1,6 +1,6 @@
 {
   "building_id": "eng5",
-  "map_version": "2026-12-05-eng5-building-integration-draft1",
+  "map_version": "2026-12-11-eng5-building-site-draft1",
   "coordinate_system_id": "eng5_LOCAL_PENDING",
   "status": "integration-test-draft",
   "floors": [
@@ -89,19 +89,21 @@
       },
       "vertical_access": {
         "floor": 5,
-        "status": "pending_site_confirmation",
-        "elevator_reachability": "unknown",
+        "status": "site_confirmed_restricted",
+        "elevator_reachability": "not_served",
         "cross_floor_enabled": false,
-        "reason": "RF 圖號 29-6 僅見虛線井道與電梯機房，無法判定實際停靠樓層；使用者於 2026-12-05 確認尚未現勘，暫停跨層接入 RF。",
+        "reason": "現勘確認東、西電梯皆不到 RF；甲梯僅到小段梯廳，乙梯入口同座；兩側屋頂門上鎖／警報門，維持禁止跨層接入。",
         "evidence": [
-          "原始 PDF 第 6 頁／圖號 29-6（RF）",
-          "2026-12-05 使用者回覆：尚未確認，先標記待現勘並禁止跨層接入 RF"
+          "data/site-surveys/eng5/2026-12-11/findings.json#F1-E4",
+          "data/site-surveys/eng5/2026-12-11/findings.json#F1-E5",
+          "data/site-surveys/eng5/2026-12-11/findings.json#F5-E1",
+          "data/site-surveys/eng5/2026-12-11/findings.json#F5-E2",
+          "data/site-surveys/eng5/2026-12-11/findings.json#F5-D5-1",
+          "data/site-surveys/eng5/2026-12-11/findings.json#F5-D5-2"
         ],
         "required_confirmation": [
-          "東／西側各座電梯實際可停靠樓層",
-          "RF 乘客門與候梯平台位置",
-          "可用入口及門禁狀態",
-          "各樓層是否為同一座電梯"
+          "RF 梯廳及目的地可供一般人使用的範圍",
+          "丙梯 RF 同座與通行狀態"
         ]
       },
       "draft_transform": {

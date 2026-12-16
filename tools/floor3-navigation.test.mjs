@@ -19,9 +19,10 @@ test('3F preserves uncertain access without inventing a corridor or a room parti
   assert.ok(source.includes('data-source-room-labels="A306 A306-1"'));
   assert.ok(!source.includes('id="room-A306-1-floor"'));
   assert.ok(source.includes('id="room-A302-floor"'));
-  assert.ok(graph.edges.some(e => [e.a, e.b].sort().join('|') === ['A304#door', 'F3-MACHINE-A304-ACCESS'].sort().join('|')));
-  const route = findDraftRoute(graph, 'A304', 'A309');
-  assert.ok(route.path.some(n => n.id === 'F3-MACHINE-A304-ACCESS'));
+  const geometry = buildGraph({ ...input, siteSurvey: null }, source);
+  assert.ok(geometry.edges.some(e => [e.a, e.b].sort().join('|') === ['A304#door', 'F3-MACHINE-A304-ACCESS'].sort().join('|')));
+  assert.equal(findDraftRoute(graph, 'A304', 'A309'), null);
+  assert.equal(graph.nodes.find(n => n.id === 'A304').public_navigation, false);
 });
 
 test('3F exports retain floor IDs and facility types without colliding with 1F/2F', () => {
@@ -45,7 +46,7 @@ test('3F anchor synchronization preserves labels and the explicit source hash', 
   assert.throws(() => buildGraph(input, source + '\n'), /SVG 已改變/);
 });
 
-test('all 3F destination pairs are reachable and A* agrees with Dijkstra', () => {
+test('all 3F destination pairs respect site restrictions and A* agrees with Dijkstra', () => {
   const dest = JSON.parse(read('data/drafts/floor-3/destinations.json')).locations;
   const adj = new Map(graph.nodes.map(n => [n.id, []]));
   for (const e of graph.edges) { adj.get(e.a).push([e.b, e.w]); adj.get(e.b).push([e.a, e.w]); }
@@ -58,6 +59,7 @@ test('all 3F destination pairs are reachable and A* agrees with Dijkstra', () =>
     }
     for (const to of dest) {
       const route = findDraftRoute(graph, from.node_id, to.node_id);
+      if (!Number.isFinite(dist.get(to.node_id))) { assert.equal(route, null); continue; }
       assert.ok(route, `${from.node_id} -> ${to.node_id}`);
       assert.ok(Math.abs(route.length - dist.get(to.node_id)) < 1e-7);
     }

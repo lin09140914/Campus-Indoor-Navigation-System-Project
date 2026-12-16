@@ -59,6 +59,7 @@ def validate_contract(graph, mapping, destinations, floors):
     for edge in graph['edges']:
         a, b = edge.get('a'), edge.get('b')
         require(a in nodes and b in nodes and a != b, 'Edge 端點不存在或自己連自己。')
+        require(nodes[a].get('public_navigation') is not False and nodes[b].get('public_navigation') is not False, 'Edge 不可連到現勘封鎖／非公開通行節點。')
         pair = tuple(sorted((a, b)))
         require(pair not in pairs, f'重複無向 Edge：{pair}')
         pairs.add(pair)
@@ -69,12 +70,14 @@ def validate_contract(graph, mapping, destinations, floors):
         require(nodes[a]['floor'] == nodes[b]['floor'] or edge['kind'] in ('stair', 'elev'), '跨層 Edge 不能是 walk。')
     if graph.get('vertical_access'):
         access = graph['vertical_access']
-        require(integer(access.get('floor')) and access['floor'] == 5 and access.get('status') == 'pending_site_confirmation' and access.get('elevator_reachability') == 'unknown' and access.get('cross_floor_enabled') is False and text(access.get('reason')), 'RF 待現勘通行狀態無效。')
+        valid_status = ((access.get('status') == 'pending_site_confirmation' and access.get('elevator_reachability') == 'unknown') or
+                        (access.get('status') == 'site_confirmed_restricted' and access.get('elevator_reachability') == 'not_served' and access.get('evidence')))
+        require(integer(access.get('floor')) and access['floor'] == 5 and valid_status and access.get('cross_floor_enabled') is False and text(access.get('reason')), 'RF 待現勘通行狀態無效。')
         require(not any(n['floor'] == access['floor'] and n['type'] == 'elev' for n in nodes.values()), 'RF 電梯停靠尚未確認，不得建立電梯導航節點。')
         require(not any(nodes[e['a']]['floor'] != nodes[e['b']]['floor'] and access['floor'] in (nodes[e['a']]['floor'], nodes[e['b']]['floor']) for e in graph['edges']), 'RF 待現勘，禁止跨層接入。')
     if graph.get('navigation_components'):
         declaration = graph['navigation_components']
-        require(graph.get('status') == 'draft' and declaration.get('status') == 'drawing-separated-access-unconfirmed' and text(declaration.get('reason')), '導航分區須明列草稿狀態與原因。')
+        require(graph.get('status') == 'draft' and declaration.get('status') in ('drawing-separated-access-unconfirmed', 'site-restricted-public-draft') and text(declaration.get('reason')), '導航分區須明列草稿狀態與原因。')
         groups = declaration.get('groups', [])
         require(len(groups) >= 2, '分離導航分區至少須有兩區。')
         declared, group_ids = set(), set()
@@ -152,7 +155,7 @@ def formal_pending(graph, floors, wall_width_pending=True):
         ids = ', '.join(n['id'] for n in graph['nodes'] if n.get('temporary_id'))
         pending.append('仍有待確認的地點暫名：' + ids + '。')
     if graph.get('navigation_components'):
-        pending.append('本層存在分離導航區域，兩區間通路尚未確認：' + graph['navigation_components']['reason'])
+        pending.append('本層存在分離導航區域：' + graph['navigation_components']['reason'])
     if graph.get('vertical_access'):
-        pending.append('RF 電梯是否停靠仍待現勘；目前禁止跨層接入 RF，不能將未確認解讀為無法抵達。')
+        pending.append('RF 電梯已確認不到 RF，屋頂門封鎖；維持禁止跨層接入。' if graph['vertical_access']['elevator_reachability'] == 'not_served' else 'RF 電梯是否停靠仍待現勘；目前禁止跨層接入 RF，不能將未確認解讀為無法抵達。')
     return pending
