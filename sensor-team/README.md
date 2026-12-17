@@ -117,7 +117,9 @@ The manifest records `cleaning_rule_version`, the inclusive threshold `max_remov
 
 ## Positioning algorithm
 
-At runtime, the shared matcher filters the phone scan against the packaged allowlist, keeps the strongest valid RSSI per BSSID, and computes z-scores within each scan. Weighted KNN compares shared BSSIDs, penalizes low overlap, and estimates the position from the three best references. Each candidate needs at least four shared BSSIDs.
+At runtime, the shared matcher filters the phone scan against the packaged allowlist, keeps the strongest valid RSSI per BSSID, and computes z-scores within each scan. Weighted KNN estimates the position from the three lowest-scoring references. Each candidate needs at least seven shared AP groups. A BSSID counts as its own group unless the reference data links it to a same-frequency BSSID with a matching campus MAC pattern and RSSI within 3 dB in at least three fingerprints. BSSIDs without enough evidence remain separate. Within a group, the matcher averages squared errors before computing RMSE across groups.
+
+The score adds z-score RMSE, 0.25 times RSSI RMSE per 10 dB, and twice the Jaccard distance of the AP groups. The CSV `shared_bssids` column still reports the count of exact BSSID matches.
 
 The positioning CSV keeps every original observation in the `raw` rows, including duplicates and excluded BSSIDs. The final column, `in_bssid_allowlist`, is `true` or `false` on those rows and blank elsewhere. The `normalized` rows show the filtered input used for matching. App debug replay accepts traces with or without the final column.
 

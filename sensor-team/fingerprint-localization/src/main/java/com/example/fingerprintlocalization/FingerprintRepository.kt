@@ -26,7 +26,7 @@ private data class ReferenceRecord(
 private data class ReferencePosition(val x: Double, val z: Double)
 
 @Serializable
-private data class ReferenceSignal(val bssid: String, val rssi: Int)
+private data class ReferenceSignal(val bssid: String, val rssi: Int, val frequency_mhz: Int? = null)
 
 private val fingerprintJson = Json { ignoreUnknownKeys = true }
 
@@ -53,6 +53,6 @@ private fun List<ReferenceRecord>.toFingerprints(): List<Fingerprint> =
     }.map { record ->
         Fingerprint(
             SvgPosition(record.position.x, record.position.z),
-            record.wifi_signals.map { WifiObservation(it.bssid, it.rssi) },
+            record.wifi_signals.map { WifiObservation(it.bssid, it.rssi, it.frequency_mhz) },
         )
     }

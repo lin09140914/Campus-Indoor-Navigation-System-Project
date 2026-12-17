@@ -11,7 +11,7 @@ import org.junit.rules.TemporaryFolder
 class PositionTraceReplayTest {
     @get:Rule val temporary = TemporaryFolder()
 
-    private val scan = listOf(-60, -70, -80, -90).mapIndexed { index, rssi ->
+    private val scan = listOf(-60, -65, -70, -75, -80, -85, -90).mapIndexed { index, rssi ->
         WifiObservation("aa:00:00:00:00:0$index", rssi)
     }
     private val dataset = FingerprintDataset(

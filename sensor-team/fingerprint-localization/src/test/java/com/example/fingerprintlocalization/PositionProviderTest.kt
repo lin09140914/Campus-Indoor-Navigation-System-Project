@@ -100,7 +100,7 @@ class PositionProviderTest {
         assertEquals(expected, provider.getCurrentPosition())
         assertTrue(reported)
     }
-    private val scan = listOf(-60, -70, -80, -90).mapIndexed { index, rssi ->
+    private val scan = listOf(-55, -60, -65, -70, -75, -80, -85).mapIndexed { index, rssi ->
         WifiObservation("aa:00:00:00:00:0$index", rssi)
     }
     private val references = listOf(10.0, 20.0, 30.0).map { u ->
@@ -138,8 +138,27 @@ class PositionProviderTest {
         }
         val matches = references.take(1) + references.drop(1).map { it.copy(observations = reversed) }
         val result = FingerprintMatcher(dataset.copy(fingerprints = matches)).estimate(scan)!!
-        assertEquals(11.304347826, result.u, 1e-8)
+        // Reversing this fixture gives a z-score RMSE of 2 and an RSSI RMSE of 20 dB.
+        val reversedWeight = 1.0 / (2.0 + 0.25 * 20.0 / 10.0 + 0.1)
+        assertEquals((100.0 + 50.0 * reversedWeight) / (10.0 + 2.0 * reversedWeight), result.u, 1e-8)
         assertEquals(2 * result.u, result.v, 1e-8)
+    }
+
+    @Test
+    fun correlatedAliasesDoNotCountAsTwoIndependentMatches() {
+        val aliases = listOf(
+            WifiObservation("70:a7:41:6b:e9:4a", -65, 5240),
+            WifiObservation("72:a7:41:1b:e9:4a", -66, 5240),
+        )
+        val observations = scan.take(6) + aliases
+        val matcher = FingerprintMatcher(FingerprintDataset(
+            references.map { it.copy(observations = observations) },
+            observations.map { it.bssid }.toSet(),
+        ))
+
+        assertTrue(matcher.hasEnoughReferences)
+        assertNull(matcher.estimate(scan.take(5) + aliases))
+        assertEquals(SvgPosition(20.0, 40.0), matcher.estimate(observations))
     }
 
     @Test
