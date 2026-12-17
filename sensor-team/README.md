@@ -13,7 +13,7 @@ Launch **Sensor Team** on an API 29 or newer device. In a debug build, tap **Loc
 
 This app packages `data/svg/floor-1.svg` from the repository root (`sensor-team/build.gradle.kts`). The library packages `sensor-data/wifi-fingerprint/raw/eng5_floor1_wifi_fingerprints.json` (`sensor-team/fingerprint-localization/build.gradle.kts`). Place the fingerprint JSON at the same repository-relative path before building on another checkout. An APK built without the file can still display the map and reports the missing dataset when you request a position.
 
-The APK is at `sensor-team/build/outputs/apk/debug/sensor-team-debug.apk`. The matcher standardizes each scan across all its valid APs, then uses shared BSSIDs for weighted KNN. Results follow the unified Localization Result format; `x` and `z` are SVG viewBox units in `eng5_LOCAL_PENDING`.
+The APK is at `sensor-team/build/outputs/apk/debug/sensor-team-debug.apk`. Live positioning and debug replay both use the shared [weighted KNN matcher](#positioning-algorithm). Results follow the unified Localization Result format, with `x` and `z` in SVG viewBox units in `eng5_LOCAL_PENDING`.
 
 ## PositionProvider.getCurrentPosition()
 
@@ -117,10 +117,27 @@ The manifest records `cleaning_rule_version`, the inclusive threshold `max_remov
 
 ## Positioning algorithm
 
-At runtime, the shared matcher filters the phone scan against the packaged allowlist, keeps the strongest valid RSSI per BSSID, and computes z-scores within each scan. Weighted KNN estimates the position from the three lowest-scoring references. Each candidate needs at least seven shared AP groups. A BSSID counts as its own group unless the reference data links it to a same-frequency BSSID with a matching campus MAC pattern and RSSI within 3 dB in at least three fingerprints. BSSIDs without enough evidence remain separate. Within a group, the matcher averages squared errors before computing RMSE across groups.
+The shared [Kotlin matcher](fingerprint-localization/src/main/java/com/example/fingerprintlocalization/FingerprintMatcher.kt) compares a single live or replayed scan against the packaged first-floor fingerprints.
 
-The score adds z-score RMSE, 0.25 times RSSI RMSE per 10 dB, and twice the Jaccard distance of the AP groups. The CSV `shared_bssids` column still reports the count of exact BSSID matches.
+1. **Prepare the signals.** Filter the phone scan against the packaged BSSID allowlist. For both the query and each reference scan, trim and lowercase BSSIDs, accept RSSI values from −126 to −1 dBm, and keep the strongest RSSI per BSSID. Compute z-scores separately within each scan using its mean and population standard deviation. An empty or constant-RSSI query cannot be normalized.
+2. **Infer AP groups from the reference data.** Two BSSIDs supply grouping evidence when they have the same frequency and campus MAC signature and their RSSI differs by at most 3 dB in at least three reference scans. The signature ignores the local-administration bit of the first MAC octet and the high nibble of the fourth octet. Each BSSID in a qualifying pair must have exactly one recorded valid frequency across the dataset. BSSIDs without sufficient evidence are counted individually. Grouping is inferred from scan records and can include multiple BSSIDs per radio.
+3. **Filter and score candidates.** Find the exact BSSIDs that appear in both scans, then count the distinct AP groups represented by those shared BSSIDs. A candidate needs at least **seven shared groups**. For each distance term, average the squared differences within each shared group first, then take the square root of the mean across groups. This gives each shared group equal influence even when it contains several matched BSSIDs.
+4. **Estimate the position.** Rank candidates by ascending score and take the three best fingerprint records. Each gets weight `1 / (score + 0.1)`. The output is the weighted mean of their SVG coordinates. Multiple records at the same coordinate can each contribute weight. A match with fewer than three qualifying candidates returns `INSUFFICIENT_SIGNALS`.
 
-The positioning CSV keeps every original observation in the `raw` rows, including duplicates and excluded BSSIDs. The final column, `in_bssid_allowlist`, is `true` or `false` on those rows and blank elsewhere. The `normalized` rows show the filtered input used for matching. App debug replay accepts traces with or without the final column.
+The candidate score combines three terms.
+
+| Term | Contribution |
+|---|---|
+| Normalized signal distance | Group-weighted z-score RMSE |
+| Absolute signal distance | `0.25 × (group-weighted RSSI RMSE in dB / 10)` |
+| Overlap penalty | `2 × (1 − shared group count / union group count)` |
+
+The union includes every AP group observed in either scan. The shared count is based on exact BSSID matches, so two different aliases from the same group do not create a match by themselves. The absolute RSSI term retains signal-level information that per-scan z-scoring removes.
+
+### Interpreting replay traces
+
+The `raw` rows retain duplicate and excluded observations and record their allowlist membership in `in_bssid_allowlist`. The `normalized` rows show the z-score for each retained BSSID. The `result` row reports `qualifying_count` after the shared-group filter. In `neighbor` rows, `shared_bssids` is the exact BSSID match count, which can exceed the shared AP group count used for scoring. Each row also records the composite score, interpolation weight, and reference coordinates. Debug replay accepts older traces that lack the allowlist column and recomputes the estimate from their raw observations using the current packaged dataset and matcher.
+
+In a same-location replay of two scans, the distance between the estimates fell from 108.86 to 0.46 SVG units after these changes. This measures repeatability for that scan pair. Measuring absolute positioning error requires the surveyed SVG coordinate of the scan location.
 
 If Sensor Team reports a dataset error after switching from an older branch, clean the Sensor Team module and rebuild so its generated assets use the current fingerprint pair.
