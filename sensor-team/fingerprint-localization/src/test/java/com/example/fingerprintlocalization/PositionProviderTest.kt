@@ -109,6 +109,21 @@ class PositionProviderTest {
     private val dataset = FingerprintDataset(references, scan.map { it.bssid }.toSet())
 
     @Test
+    fun usesCheckedNavigationGraphVersionForPositionResult() = runBlocking {
+        val provider = PositionProvider(
+            scan = { WifiScan.Success(scan) },
+            now = fixedClock,
+            outputMapVersion = "reviewed-graph-version",
+        ) { dataset }
+        val result = (provider.getCurrentPosition() as PositionResult.Success).position
+        assertEquals("reviewed-graph-version", result.mapVersion)
+        assertEquals(Floor1Map.BUILDING_ID, result.buildingId)
+        assertEquals(Floor1Map.COORDINATE_SYSTEM_ID, result.coordinateSystemId)
+        assertEquals(20.0, result.position.x, 1e-8)
+        assertEquals(40.0, result.position.z, 1e-8)
+    }
+
+    @Test
     fun rejectsMalformedOrMismatchedAllowlistBeforeScanning() = runBlocking {
         val source = File(repositoryRoot, "sensor-data/wifi-fingerprint/raw/$FINGERPRINT_ASSET")
         for (allowlist in listOf("{}", "[\"ff:ff:ff:ff:ff:ff\"]")) {
