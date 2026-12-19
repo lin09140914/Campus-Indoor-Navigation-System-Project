@@ -1,0 +1,117 @@
+{
+  "building_id": "eng5",
+  "map_version": "2026-12-11-eng5-building-site-draft1",
+  "coordinate_system_id": "eng5_LOCAL_PENDING",
+  "status": "integration-test-draft",
+  "floors": [
+    {
+      "floor": 1,
+      "label": "1F",
+      "elevation_m": 0,
+      "svg": "svg/floor-1.svg",
+      "svg_transform": {
+        "origin_x_m": 0,
+        "origin_z_m": 0,
+        "scale_m_per_svg_unit": null,
+        "rotation_deg": 0
+      },
+      "draft_transform": {
+        "origin_u_svg": 0,
+        "origin_v_svg": 0,
+        "rotation_deg": 0,
+        "unit": "svg-unit"
+      }
+    },
+    {
+      "floor": 2,
+      "label": "2F",
+      "elevation_m": null,
+      "svg": "svg/floor-2.svg",
+      "svg_transform": {
+        "origin_x_m": 0,
+        "origin_z_m": 0,
+        "scale_m_per_svg_unit": null,
+        "rotation_deg": 0
+      },
+      "draft_transform": {
+        "origin_u_svg": 0,
+        "origin_v_svg": 0,
+        "rotation_deg": 0,
+        "unit": "svg-unit"
+      }
+    },
+    {
+      "floor": 3,
+      "label": "3F",
+      "elevation_m": null,
+      "svg": "svg/floor-3.svg",
+      "svg_transform": {
+        "origin_x_m": 0,
+        "origin_z_m": 0,
+        "scale_m_per_svg_unit": null,
+        "rotation_deg": 0
+      },
+      "draft_transform": {
+        "origin_u_svg": 0,
+        "origin_v_svg": 0,
+        "rotation_deg": 0,
+        "unit": "svg-unit"
+      }
+    },
+    {
+      "floor": 4,
+      "label": "4F",
+      "elevation_m": null,
+      "svg": "svg/floor-4.svg",
+      "svg_transform": {
+        "origin_x_m": 0,
+        "origin_z_m": 0,
+        "scale_m_per_svg_unit": null,
+        "rotation_deg": 0
+      },
+      "draft_transform": {
+        "origin_u_svg": 0,
+        "origin_v_svg": 0,
+        "rotation_deg": 0,
+        "unit": "svg-unit"
+      }
+    },
+    {
+      "floor": 5,
+      "label": "RF（5F）",
+      "elevation_m": null,
+      "svg": "svg/floor-5.svg",
+      "svg_transform": {
+        "origin_x_m": null,
+        "origin_z_m": null,
+        "scale_m_per_svg_unit": null,
+        "rotation_deg": 0
+      },
+      "vertical_access": {
+        "floor": 5,
+        "status": "site_confirmed_restricted",
+        "elevator_reachability": "not_served",
+        "cross_floor_enabled": false,
+        "reason": "現勘確認東、西電梯皆不到 RF；甲梯僅到小段梯廳，乙梯入口同座；兩側屋頂門上鎖／警報門，維持禁止跨層接入。",
+        "evidence": [
+          "data/site-surveys/eng5/2026-12-11/findings.json#F1-E4",
+          "data/site-surveys/eng5/2026-12-11/findings.json#F1-E5",
+          "data/site-surveys/eng5/2026-12-11/findings.json#F5-E1",
+          "data/site-surveys/eng5/2026-12-11/findings.json#F5-E2",
+          "data/site-surveys/eng5/2026-12-11/findings.json#F5-D5-1",
+          "data/site-surveys/eng5/2026-12-11/findings.json#F5-D5-2"
+        ],
+        "required_confirmation": [
+          "RF 梯廳及目的地可供一般人使用的範圍",
+          "丙梯 RF 同座與通行狀態"
+        ]
+      },
+      "draft_transform": {
+        "origin_u_svg": 0.24,
+        "origin_v_svg": -0.24,
+        "rotation_deg": 0,
+        "unit": "svg-unit"
+      }
+    }
+  ]
+}

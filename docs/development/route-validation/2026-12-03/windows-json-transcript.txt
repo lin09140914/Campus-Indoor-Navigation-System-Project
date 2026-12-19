@@ -1,0 +1,17 @@
+Source: user-provided terminal transcript, 2026-12-03; local paths removed. Not an original log file.
+
+Command: .\gradlew.bat -p $tempProject --no-daemon --console=plain run
+To honour the JVM settings for this build a single-use Daemon process will be forked. For more on this, please refer to https://docs.gradle.org/9.5.0/userguide/gradle_daemon.html#sec:disabling_the_daemon in the Gradle documentation.
+Daemon will be stopped at the end of the build
+> Task :checkKotlinGradlePluginConfigurationErrors SKIPPED
+> Task :processResources NO-SOURCE
+> Task :compileKotlin
+> Task :compileJava NO-SOURCE
+> Task :classes UP-TO-DATE
+
+> Task :run
+JSON smoke test PASS: {"building_id":"eng5","map_version":"2026-12-02-eng5-origin-draft2","coordinate_system_id":"eng5_LOCAL_PENDING","mode":"any","path":[{"id":"ENTRANCE-A-W","x":49.76,"z":203.62667,"floor":1,"type":"door"},{"id":"F1-C-051","x":90.0,"z":203.0,"floor":1,"type":"walk"},{"id":"F1-C-001","x":90.0,"z":202.5,"floor":1,"type":"walk"},{"id":"F1-C-027","x":128.84,"z":202.5,"floor":1,"type":"walk"},{"id":"F1-C-028","x":156.96,"z":202.5,"floor":1,"type":"walk"},{"id":"F1-C-029","x":203.0,"z":202.5,"floor":1,"type":"walk"},{"id":"F1-C-011","x":205.68,"z":202.5,"floor":1,"type":"walk"},{"id":"F1-C-012","x":254.6,"z":202.5,"floor":1,"type":"walk"},{"id":"F1-C-013","x":284.76,"z":202.5,"floor":1,"type":"walk"},{"id":"F1-C-030","x":301.36,"z":202.5,"floor":1,"type":"walk"},{"id":"A118#door","x":301.36,"z":228.18684,"floor":1,"type":"door"},{"id":"A118","x":288.0,"z":245.0,"floor":1,"type":"walk"}],"length":299.2666337835625,"floors":[1],"transitions":[]}
+
+BUILD SUCCESSFUL in 32s
+2 actionable tasks: 2 executed
+Consider enabling configuration cache to speed up this build: https://docs.gradle.org/9.5.0/userguide/configuration_cache_enabling.html

@@ -1,0 +1,849 @@
+{
+  "building_id": "eng5",
+  "map_version": "2026-12-11-eng5-site-confirmation-draft1",
+  "coordinate_system_id": "eng5_LOCAL_PENDING",
+  "building_id_status": "provisional",
+  "unit": "svg-unit",
+  "status": "draft",
+  "floor": 5,
+  "measurement_policy": {
+    "status": "deferred_by_user",
+    "current_scope": "svg_graph_structure_and_correspondence",
+    "distance_unit": "svg-unit",
+    "deferred_items": [
+      "metric_scale",
+      "site_registration",
+      "floor_elevation",
+      "actual_wall_thickness"
+    ]
+  },
+  "source": {
+    "path": "data/svg/floor-5.svg",
+    "sha256": "b90168674d5ad16d8c3b8df5a6364149de9679d21e0e71df2b81c0c94c09f665",
+    "layers": [
+      "corridors",
+      "rooms",
+      "walls",
+      "stairs",
+      "elevators",
+      "doors",
+      "fixtures",
+      "nav-anchors",
+      "labels"
+    ],
+    "view_box": [
+      0,
+      0,
+      1122.6667,
+      793.62665
+    ]
+  },
+  "svg_transform": {
+    "origin_x_m": null,
+    "origin_z_m": null,
+    "scale_m_per_svg_unit": null,
+    "rotation_deg": 0
+  },
+  "draft_transform": {
+    "origin_u_svg": 0.24,
+    "origin_v_svg": -0.24,
+    "rotation_deg": 0,
+    "unit": "svg-unit"
+  },
+  "coordinate_reference": {
+    "reference_id": "ENG5_ORIGIN_F1_VIEWBOX_TOP_LEFT",
+    "status": "origin_defined_scale_pending",
+    "registry_path": "data/drafts/eng5-upper-floors-coordinate-reference.json",
+    "definition_path": "docs/maps/eng5-floors4-5-draft.md"
+  },
+  "vertical_access": {
+    "floor": 5,
+    "status": "site_confirmed_restricted",
+    "elevator_reachability": "not_served",
+    "cross_floor_enabled": false,
+    "reason": "現勘確認東、西電梯皆不到 RF；甲梯僅到小段梯廳，乙梯入口同座；兩側屋頂門上鎖／警報門，維持禁止跨層接入。",
+    "evidence": [
+      "data/site-surveys/eng5/2026-12-11/findings.json#F1-E4",
+      "data/site-surveys/eng5/2026-12-11/findings.json#F1-E5",
+      "data/site-surveys/eng5/2026-12-11/findings.json#F5-E1",
+      "data/site-surveys/eng5/2026-12-11/findings.json#F5-E2",
+      "data/site-surveys/eng5/2026-12-11/findings.json#F5-D5-1",
+      "data/site-surveys/eng5/2026-12-11/findings.json#F5-D5-2"
+    ],
+    "required_confirmation": [
+      "RF 梯廳及目的地可供一般人使用的範圍",
+      "丙梯 RF 同座與通行狀態"
+    ]
+  },
+  "review": {
+    "status": "needs-site-review",
+    "issues": [
+      "現勘資料：data/site-surveys/eng5/2026-12-11/findings.json，由金昊於 12/4、12/11 回報；確認／有條件／上鎖／無法確認／未回報分開記錄。",
+      "尺寸、比例、牆厚、樓高及原點轉換維持原值；沒有從截圖估算座標。",
+      "本層 Graph 使用保守公開通行設定：上鎖、非一般通行、未回報入口及限時閘門無可通行邊；不表示實體門已被移除。",
+      "1F～4F 已確認的樓梯／東電梯由全棟 assembly 串接；西貨梯乘客權限、丙梯 3F→4F 待確認；RF 維持禁止跨層接入。"
+    ],
+    "omitted": [
+      "未命名或無確認入口的空間仍保留 SVG，不臆造房號／座標。",
+      "跨層邊僅由全棟組裝流程產生；本層資料不自行加入跨層邊。"
+    ]
+  },
+  "nodes": [
+    {
+      "id": "F5-C-001",
+      "x": 111.76,
+      "z": 235.24,
+      "floor": 5,
+      "type": "walk",
+      "role": "corridor",
+      "label": "走廊轉折／投影點"
+    },
+    {
+      "id": "F5-C-002",
+      "x": 111.76,
+      "z": 304.907,
+      "floor": 5,
+      "type": "walk",
+      "role": "corridor",
+      "label": "走廊轉折／投影點"
+    },
+    {
+      "id": "F5-C-003",
+      "x": 892.48,
+      "z": 264.34700000000004,
+      "floor": 5,
+      "type": "walk",
+      "role": "corridor",
+      "label": "走廊轉折／投影點"
+    },
+    {
+      "id": "F5-C-004",
+      "x": 892.48,
+      "z": 322.427,
+      "floor": 5,
+      "type": "walk",
+      "role": "corridor",
+      "label": "走廊轉折／投影點"
+    },
+    {
+      "id": "F5-C-005",
+      "x": 892.48,
+      "z": 480.24,
+      "floor": 5,
+      "type": "walk",
+      "role": "corridor",
+      "label": "走廊轉折／投影點"
+    },
+    {
+      "id": "F5-C-006",
+      "x": 894.88,
+      "z": 480.24,
+      "floor": 5,
+      "type": "walk",
+      "role": "corridor",
+      "label": "走廊轉折／投影點"
+    },
+    {
+      "id": "F5-C-007",
+      "x": 894.88,
+      "z": 500.24,
+      "floor": 5,
+      "type": "walk",
+      "role": "corridor",
+      "label": "走廊轉折／投影點"
+    },
+    {
+      "id": "F5-C-008",
+      "x": 881.76,
+      "z": 500.24,
+      "floor": 5,
+      "type": "walk",
+      "role": "corridor",
+      "label": "走廊轉折／投影點"
+    },
+    {
+      "id": "F5-C-009",
+      "x": 881.76,
+      "z": 562.427,
+      "floor": 5,
+      "type": "walk",
+      "role": "corridor",
+      "label": "走廊轉折／投影點"
+    },
+    {
+      "id": "F5-C-010",
+      "x": 110.08,
+      "z": 235.24,
+      "floor": 5,
+      "type": "walk",
+      "role": "corridor",
+      "label": "走廊轉折／投影點"
+    },
+    {
+      "id": "F5-C-011",
+      "x": 832.76,
+      "z": 264.34700000000004,
+      "floor": 5,
+      "type": "walk",
+      "role": "corridor",
+      "label": "走廊轉折／投影點"
+    },
+    {
+      "id": "F5-C-012",
+      "x": 832.76,
+      "z": 555.147,
+      "floor": 5,
+      "type": "walk",
+      "role": "corridor",
+      "label": "走廊轉折／投影點"
+    },
+    {
+      "id": "F5-C-013",
+      "x": 866.4,
+      "z": 264.34700000000004,
+      "floor": 5,
+      "type": "walk",
+      "role": "corridor",
+      "label": "走廊轉折／投影點"
+    },
+    {
+      "id": "F5-C-014",
+      "x": 111.76,
+      "z": 282.24,
+      "floor": 5,
+      "type": "walk",
+      "role": "corridor",
+      "label": "走廊轉折／投影點"
+    },
+    {
+      "id": "F5-C-015",
+      "x": 111.76,
+      "z": 290.24,
+      "floor": 5,
+      "type": "walk",
+      "role": "corridor",
+      "label": "走廊轉折／投影點"
+    },
+    {
+      "id": "F5-C-016",
+      "x": 854.76,
+      "z": 555.147,
+      "floor": 5,
+      "type": "walk",
+      "role": "corridor",
+      "label": "走廊轉折／投影點"
+    },
+    {
+      "id": "F5-C-017",
+      "x": 854.76,
+      "z": 562.427,
+      "floor": 5,
+      "type": "walk",
+      "role": "corridor",
+      "label": "走廊轉折／投影點"
+    },
+    {
+      "id": "F5-C-018",
+      "x": 866.4,
+      "z": 562.427,
+      "floor": 5,
+      "type": "walk",
+      "role": "corridor",
+      "label": "走廊轉折／投影點"
+    },
+    {
+      "id": "F5-RF-A-WEST-ROOM",
+      "x": 85.60000000000001,
+      "z": 193.947,
+      "floor": 5,
+      "type": "walk",
+      "role": "room",
+      "label": "RF 智慧營建研究中心（通行權限待確認）",
+      "source_label": "未命名房間",
+      "temporary_id": true,
+      "note": "名稱已現勘確認；保留暫編 ID，未確認一般通行權限。",
+      "access_status": "confirmed",
+      "public_navigation": false,
+      "survey_evidence": [
+        "data/site-surveys/eng5/2026-12-11/findings.json#F5-R17"
+      ]
+    },
+    {
+      "id": "F5-RF-A-WEST-ROOM#door",
+      "x": 110.08,
+      "z": 222.267,
+      "floor": 5,
+      "type": "door",
+      "role": "door",
+      "label": "RF 智慧營建研究中心（通行權限待確認） 門口",
+      "access_status": "confirmed",
+      "public_navigation": false,
+      "survey_evidence": [
+        "data/site-surveys/eng5/2026-12-11/findings.json#F5-R17"
+      ]
+    },
+    {
+      "id": "F5-RF-MACHINE",
+      "x": 889.76,
+      "z": 210.24,
+      "floor": 5,
+      "type": "walk",
+      "role": "room",
+      "label": "RF 電梯機房（通行待確認）",
+      "source_label": "電梯機房",
+      "temporary_id": true,
+      "note": "現勘無法確認電梯機房；不納入公開通行。",
+      "access_status": "unconfirmed_on_site",
+      "public_navigation": false,
+      "survey_evidence": [
+        "data/site-surveys/eng5/2026-12-11/findings.json#F5-R19"
+      ]
+    },
+    {
+      "id": "F5-RF-MACHINE#door",
+      "x": 892.48,
+      "z": 257.627,
+      "floor": 5,
+      "type": "door",
+      "role": "door",
+      "label": "RF 電梯機房（通行待確認） 門口",
+      "access_status": "unconfirmed_on_site",
+      "public_navigation": false,
+      "survey_evidence": [
+        "data/site-surveys/eng5/2026-12-11/findings.json#F5-R19"
+      ]
+    },
+    {
+      "id": "F5-RF-EXIT-A-W",
+      "x": 121.44000000000001,
+      "z": 304.907,
+      "floor": 5,
+      "type": "door",
+      "role": "entrance",
+      "label": "RF 西側屋頂門（用途待確認）",
+      "note": "依圖面門扇判讀的出入口，開放狀態待現勘。",
+      "access_status": "locked",
+      "public_navigation": false,
+      "survey_evidence": [
+        "data/site-surveys/eng5/2026-12-11/findings.json#F5-D5-1"
+      ]
+    },
+    {
+      "id": "F5-RF-EXIT-A-E",
+      "x": 810.48,
+      "z": 264.34700000000004,
+      "floor": 5,
+      "type": "door",
+      "role": "entrance",
+      "label": "RF 東側樓梯旁屋頂門（用途待確認）",
+      "note": "依圖面門扇判讀的出入口，開放狀態待現勘。",
+      "access_status": "prohibited_alarm",
+      "public_navigation": false,
+      "survey_evidence": [
+        "data/site-surveys/eng5/2026-12-11/findings.json#F5-D5-2"
+      ]
+    },
+    {
+      "id": "F5-RF-EXIT-B-W",
+      "x": 810.48,
+      "z": 555.147,
+      "floor": 5,
+      "type": "door",
+      "role": "entrance",
+      "label": "RF B棟屋頂門（用途待確認）",
+      "note": "依圖面門扇判讀的出入口，開放狀態待現勘。",
+      "access_status": "not_reported",
+      "public_navigation": false,
+      "survey_evidence": [
+        "data/site-surveys/eng5/2026-12-11/findings.json#F5-D5-3"
+      ]
+    },
+    {
+      "id": "F5-STAIR-A-EAST",
+      "x": 832.76,
+      "z": 280.24,
+      "floor": 5,
+      "type": "stair",
+      "role": "stair",
+      "label": "RF A棟東側樓梯（候選）",
+      "note": "位置同圖面；上到 RF 只通往旁邊一小段梯廳。",
+      "connector_status": "same-shaft-site-confirmed",
+      "access_status": "confirmed",
+      "public_navigation": true,
+      "survey_evidence": [
+        "data/site-surveys/eng5/2026-12-11/findings.json#F5-E1"
+      ],
+      "shaft_id": "ENG5-STAIR-A-EAST"
+    },
+    {
+      "id": "F5-STAIR-A-WEST",
+      "x": 89.76,
+      "z": 282.24,
+      "floor": 5,
+      "type": "stair",
+      "role": "stair",
+      "label": "RF A棟西側樓梯（乙梯，入口位置現勘確認）",
+      "note": "位置同圖面，各層同一座，入口各層同位置。",
+      "connector_status": "same-shaft-site-confirmed",
+      "access_status": "confirmed",
+      "public_navigation": true,
+      "survey_evidence": [
+        "data/site-surveys/eng5/2026-12-11/findings.json#F5-E2"
+      ],
+      "shaft_id": "ENG5-STAIR-A-WEST"
+    },
+    {
+      "id": "F5-STAIR-B-WEST",
+      "x": 832.76,
+      "z": 532.24,
+      "floor": 5,
+      "type": "stair",
+      "role": "stair",
+      "label": "RF B棟西側樓梯（候選）",
+      "note": "RF 未回報，不由下層推定同座或通行。",
+      "connector_status": "same-shaft-and-site-access-unconfirmed",
+      "access_status": "not_reported",
+      "public_navigation": false,
+      "survey_evidence": [
+        "data/site-surveys/eng5/2026-12-11/findings.json#F5-E3"
+      ]
+    }
+  ],
+  "edges": [
+    {
+      "a": "F5-C-001",
+      "b": "F5-C-014",
+      "w": 47,
+      "kind": "walk"
+    },
+    {
+      "a": "F5-C-014",
+      "b": "F5-C-015",
+      "w": 8,
+      "kind": "walk"
+    },
+    {
+      "a": "F5-C-015",
+      "b": "F5-C-002",
+      "w": 14.666999999999973,
+      "kind": "walk"
+    },
+    {
+      "a": "F5-C-003",
+      "b": "F5-C-004",
+      "w": 58.079999999999984,
+      "kind": "walk"
+    },
+    {
+      "a": "F5-C-004",
+      "b": "F5-C-005",
+      "w": 157.813,
+      "kind": "walk"
+    },
+    {
+      "a": "F5-C-005",
+      "b": "F5-C-006",
+      "w": 2.3999999999999773,
+      "kind": "walk"
+    },
+    {
+      "a": "F5-C-006",
+      "b": "F5-C-007",
+      "w": 20,
+      "kind": "walk"
+    },
+    {
+      "a": "F5-C-007",
+      "b": "F5-C-008",
+      "w": 13.120000000000005,
+      "kind": "walk"
+    },
+    {
+      "a": "F5-C-008",
+      "b": "F5-C-009",
+      "w": 62.18700000000001,
+      "kind": "walk"
+    },
+    {
+      "a": "F5-C-010",
+      "b": "F5-C-001",
+      "w": 1.6800000000000068,
+      "kind": "walk"
+    },
+    {
+      "a": "F5-STAIR-A-EAST",
+      "b": "F5-C-011",
+      "w": 15.892999999999972,
+      "kind": "walk"
+    },
+    {
+      "a": "F5-STAIR-A-WEST",
+      "b": "F5-C-014",
+      "w": 22,
+      "kind": "walk"
+    },
+    {
+      "a": "F5-C-012",
+      "b": "F5-C-016",
+      "w": 22,
+      "kind": "walk"
+    },
+    {
+      "a": "F5-C-016",
+      "b": "F5-C-017",
+      "w": 7.279999999999973,
+      "kind": "walk"
+    },
+    {
+      "a": "F5-C-017",
+      "b": "F5-C-018",
+      "w": 11.639999999999986,
+      "kind": "walk"
+    },
+    {
+      "a": "F5-C-018",
+      "b": "F5-C-009",
+      "w": 15.360000000000014,
+      "kind": "walk"
+    }
+  ],
+  "navigation_components": {
+    "status": "site-restricted-public-draft",
+    "reason": "依現勘採保守公開通行設定；上鎖、非一般通行、未回報及限時通道不作靜態可通行邊。",
+    "groups": [
+      {
+        "id": "F5-PUBLIC-1",
+        "node_ids": [
+          "F5-C-001",
+          "F5-C-002",
+          "F5-C-010",
+          "F5-C-014",
+          "F5-C-015",
+          "F5-STAIR-A-WEST"
+        ],
+        "terminal_ids": [
+          "F5-STAIR-A-WEST"
+        ]
+      },
+      {
+        "id": "F5-PUBLIC-2",
+        "node_ids": [
+          "F5-C-003",
+          "F5-C-004",
+          "F5-C-005",
+          "F5-C-006",
+          "F5-C-007",
+          "F5-C-008",
+          "F5-C-009",
+          "F5-C-012",
+          "F5-C-016",
+          "F5-C-017",
+          "F5-C-018"
+        ],
+        "terminal_ids": []
+      },
+      {
+        "id": "F5-PUBLIC-3",
+        "node_ids": [
+          "F5-C-011",
+          "F5-STAIR-A-EAST"
+        ],
+        "terminal_ids": [
+          "F5-STAIR-A-EAST"
+        ]
+      },
+      {
+        "id": "F5-PUBLIC-4",
+        "node_ids": [
+          "F5-C-013"
+        ],
+        "terminal_ids": []
+      },
+      {
+        "id": "F5-PUBLIC-5",
+        "node_ids": [
+          "F5-RF-A-WEST-ROOM"
+        ],
+        "terminal_ids": [
+          "F5-RF-A-WEST-ROOM"
+        ]
+      },
+      {
+        "id": "F5-PUBLIC-6",
+        "node_ids": [
+          "F5-RF-A-WEST-ROOM#door"
+        ],
+        "terminal_ids": []
+      },
+      {
+        "id": "F5-PUBLIC-7",
+        "node_ids": [
+          "F5-RF-MACHINE"
+        ],
+        "terminal_ids": [
+          "F5-RF-MACHINE"
+        ]
+      },
+      {
+        "id": "F5-PUBLIC-8",
+        "node_ids": [
+          "F5-RF-MACHINE#door"
+        ],
+        "terminal_ids": []
+      },
+      {
+        "id": "F5-PUBLIC-9",
+        "node_ids": [
+          "F5-RF-EXIT-A-W"
+        ],
+        "terminal_ids": [
+          "F5-RF-EXIT-A-W"
+        ]
+      },
+      {
+        "id": "F5-PUBLIC-10",
+        "node_ids": [
+          "F5-RF-EXIT-A-E"
+        ],
+        "terminal_ids": [
+          "F5-RF-EXIT-A-E"
+        ]
+      },
+      {
+        "id": "F5-PUBLIC-11",
+        "node_ids": [
+          "F5-RF-EXIT-B-W"
+        ],
+        "terminal_ids": [
+          "F5-RF-EXIT-B-W"
+        ]
+      },
+      {
+        "id": "F5-PUBLIC-12",
+        "node_ids": [
+          "F5-STAIR-B-WEST"
+        ],
+        "terminal_ids": [
+          "F5-STAIR-B-WEST"
+        ]
+      }
+    ]
+  },
+  "site_access": {
+    "profile": "conservative_public",
+    "reviewed_by": "金昊",
+    "reviewed_at": "2026-12-11",
+    "source_path": "data/site-surveys/eng5/2026-12-11/findings.json",
+    "evidence": [
+      "data/site-surveys/eng5/2026-12-11/findings.json#F5-R17",
+      "data/site-surveys/eng5/2026-12-11/findings.json#F5-R18",
+      "data/site-surveys/eng5/2026-12-11/findings.json#F5-R19",
+      "data/site-surveys/eng5/2026-12-11/findings.json#F5-R20",
+      "data/site-surveys/eng5/2026-12-11/findings.json#F5-X1",
+      "data/site-surveys/eng5/2026-12-11/findings.json#F5-C1",
+      "data/site-surveys/eng5/2026-12-11/findings.json#F5-E1",
+      "data/site-surveys/eng5/2026-12-11/findings.json#F5-E2",
+      "data/site-surveys/eng5/2026-12-11/findings.json#F5-E3",
+      "data/site-surveys/eng5/2026-12-11/findings.json#F5-D5-1",
+      "data/site-surveys/eng5/2026-12-11/findings.json#F5-D5-2",
+      "data/site-surveys/eng5/2026-12-11/findings.json#F5-D5-3"
+    ],
+    "node_rules": [
+      {
+        "node_id": "F5-RF-A-WEST-ROOM",
+        "status": "confirmed",
+        "public_navigation": false,
+        "reason": "智慧營建研究中心；用途確認不代表已確認一般通行權限。",
+        "evidence": [
+          "data/site-surveys/eng5/2026-12-11/findings.json#F5-R17"
+        ]
+      },
+      {
+        "node_id": "F5-RF-MACHINE",
+        "status": "unconfirmed_on_site",
+        "public_navigation": false,
+        "reason": "無法確認。",
+        "evidence": [
+          "data/site-surveys/eng5/2026-12-11/findings.json#F5-R19"
+        ]
+      },
+      {
+        "node_id": "F5-STAIR-A-EAST",
+        "status": "confirmed",
+        "public_navigation": true,
+        "reason": "位置同圖面；上到 RF 只通往旁邊一小段梯廳。",
+        "evidence": [
+          "data/site-surveys/eng5/2026-12-11/findings.json#F5-E1"
+        ],
+        "shaft_id": "ENG5-STAIR-A-EAST",
+        "connector_status": "same-shaft-site-confirmed"
+      },
+      {
+        "node_id": "F5-STAIR-A-WEST",
+        "status": "confirmed",
+        "public_navigation": true,
+        "reason": "位置同圖面，各層同一座，入口各層同位置。",
+        "evidence": [
+          "data/site-surveys/eng5/2026-12-11/findings.json#F5-E2"
+        ],
+        "shaft_id": "ENG5-STAIR-A-WEST",
+        "connector_status": "same-shaft-site-confirmed"
+      },
+      {
+        "node_id": "F5-STAIR-B-WEST",
+        "status": "not_reported",
+        "public_navigation": false,
+        "reason": "RF 未回報，不由下層推定同座或通行。",
+        "evidence": [
+          "data/site-surveys/eng5/2026-12-11/findings.json#F5-E3"
+        ],
+        "connector_status": "same-shaft-and-site-access-unconfirmed"
+      },
+      {
+        "node_id": "F5-RF-EXIT-A-W",
+        "status": "locked",
+        "public_navigation": false,
+        "reason": "上鎖，西側屋頂無法進入。",
+        "evidence": [
+          "data/site-surveys/eng5/2026-12-11/findings.json#F5-D5-1"
+        ]
+      },
+      {
+        "node_id": "F5-RF-EXIT-A-E",
+        "status": "prohibited_alarm",
+        "public_navigation": false,
+        "reason": "標示禁止開啟，連動警報系統。",
+        "evidence": [
+          "data/site-surveys/eng5/2026-12-11/findings.json#F5-D5-2"
+        ]
+      },
+      {
+        "node_id": "F5-RF-EXIT-B-W",
+        "status": "not_reported",
+        "public_navigation": false,
+        "reason": "未回報。",
+        "evidence": [
+          "data/site-surveys/eng5/2026-12-11/findings.json#F5-D5-3"
+        ]
+      }
+    ],
+    "conditional_passages": [
+      {
+        "id": "X1",
+        "axis": 0,
+        "fixed": 866.64,
+        "min": 257.387,
+        "max": 270.987,
+        "status": "locked",
+        "reason": "東側梯廳另一側門打不開，不得從梯廳接入屋頂通道。",
+        "evidence": [
+          "data/site-surveys/eng5/2026-12-11/findings.json#F5-X1"
+        ],
+        "schedule_enforcement": "closed_in_static_graph",
+        "reported_open_window": null
+      }
+    ],
+    "excluded_edges": [
+      {
+        "a": "F5-RF-A-WEST-ROOM",
+        "b": "F5-RF-A-WEST-ROOM#door",
+        "w": 37.433845648022846,
+        "kind": "walk",
+        "reason": "智慧營建研究中心；用途確認不代表已確認一般通行權限。",
+        "evidence": [
+          "data/site-surveys/eng5/2026-12-11/findings.json#F5-R17"
+        ]
+      },
+      {
+        "a": "F5-RF-MACHINE",
+        "b": "F5-RF-MACHINE#door",
+        "w": 47.46499941009165,
+        "kind": "walk",
+        "reason": "無法確認。",
+        "evidence": [
+          "data/site-surveys/eng5/2026-12-11/findings.json#F5-R19"
+        ]
+      },
+      {
+        "a": "F5-RF-A-WEST-ROOM#door",
+        "b": "F5-C-010",
+        "w": 12.973000000000013,
+        "kind": "walk",
+        "reason": "智慧營建研究中心；用途確認不代表已確認一般通行權限。",
+        "evidence": [
+          "data/site-surveys/eng5/2026-12-11/findings.json#F5-R17"
+        ]
+      },
+      {
+        "a": "F5-RF-MACHINE#door",
+        "b": "F5-C-003",
+        "w": 6.720000000000027,
+        "kind": "walk",
+        "reason": "無法確認。",
+        "evidence": [
+          "data/site-surveys/eng5/2026-12-11/findings.json#F5-R19"
+        ]
+      },
+      {
+        "a": "F5-RF-EXIT-A-W",
+        "b": "F5-C-002",
+        "w": 9.680000000000007,
+        "kind": "walk",
+        "reason": "上鎖，西側屋頂無法進入。",
+        "evidence": [
+          "data/site-surveys/eng5/2026-12-11/findings.json#F5-D5-1"
+        ]
+      },
+      {
+        "a": "F5-RF-EXIT-A-E",
+        "b": "F5-C-011",
+        "w": 22.279999999999973,
+        "kind": "walk",
+        "reason": "標示禁止開啟，連動警報系統。",
+        "evidence": [
+          "data/site-surveys/eng5/2026-12-11/findings.json#F5-D5-2"
+        ]
+      },
+      {
+        "a": "F5-RF-EXIT-B-W",
+        "b": "F5-C-012",
+        "w": 22.279999999999973,
+        "kind": "walk",
+        "reason": "未回報。",
+        "evidence": [
+          "data/site-surveys/eng5/2026-12-11/findings.json#F5-D5-3"
+        ]
+      },
+      {
+        "a": "F5-C-011",
+        "b": "F5-C-013",
+        "w": 33.639999999999986,
+        "kind": "walk",
+        "reason": "東側梯廳另一側門打不開，不得從梯廳接入屋頂通道。",
+        "evidence": [
+          "data/site-surveys/eng5/2026-12-11/findings.json#F5-X1"
+        ]
+      },
+      {
+        "a": "F5-C-013",
+        "b": "F5-C-003",
+        "w": 26.08000000000004,
+        "kind": "walk",
+        "reason": "東側梯廳另一側門打不開，不得從梯廳接入屋頂通道。",
+        "evidence": [
+          "data/site-surveys/eng5/2026-12-11/findings.json#F5-X1"
+        ]
+      },
+      {
+        "a": "F5-STAIR-B-WEST",
+        "b": "F5-C-012",
+        "w": 22.90700000000004,
+        "kind": "walk",
+        "reason": "RF 未回報，不由下層推定同座或通行。",
+        "evidence": [
+          "data/site-surveys/eng5/2026-12-11/findings.json#F5-E3"
+        ]
+      }
+    ]
+  }
+}

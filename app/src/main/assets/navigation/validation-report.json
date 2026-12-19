@@ -1,0 +1,654 @@
+{
+  "building_id": "eng5",
+  "map_version": "2026-12-11-eng5-building-site-draft1",
+  "structure": "pass",
+  "cross_floor_readiness": "partial",
+  "rf_cross_floor_access": "blocked",
+  "unit": "svg-unit",
+  "counts": {
+    "nodes": 540,
+    "edges": 516,
+    "mapping": 540,
+    "destinations": 184,
+    "enabled_cross_floor_edges": 11,
+    "pending_pairs": 4,
+    "blocked_pairs": 3
+  },
+  "connected_components": [
+    {
+      "floors": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "node_count": 432
+    },
+    {
+      "floors": [
+        1
+      ],
+      "node_count": 49
+    },
+    {
+      "floors": [
+        1
+      ],
+      "node_count": 2
+    },
+    {
+      "floors": [
+        1
+      ],
+      "node_count": 1
+    },
+    {
+      "floors": [
+        1
+      ],
+      "node_count": 1
+    },
+    {
+      "floors": [
+        1
+      ],
+      "node_count": 1
+    },
+    {
+      "floors": [
+        1
+      ],
+      "node_count": 1
+    },
+    {
+      "floors": [
+        1
+      ],
+      "node_count": 1
+    },
+    {
+      "floors": [
+        1
+      ],
+      "node_count": 1
+    },
+    {
+      "floors": [
+        1
+      ],
+      "node_count": 1
+    },
+    {
+      "floors": [
+        1
+      ],
+      "node_count": 1
+    },
+    {
+      "floors": [
+        1
+      ],
+      "node_count": 1
+    },
+    {
+      "floors": [
+        1
+      ],
+      "node_count": 1
+    },
+    {
+      "floors": [
+        1
+      ],
+      "node_count": 1
+    },
+    {
+      "floors": [
+        1
+      ],
+      "node_count": 1
+    },
+    {
+      "floors": [
+        1
+      ],
+      "node_count": 1
+    },
+    {
+      "floors": [
+        2
+      ],
+      "node_count": 1
+    },
+    {
+      "floors": [
+        2
+      ],
+      "node_count": 1
+    },
+    {
+      "floors": [
+        2
+      ],
+      "node_count": 1
+    },
+    {
+      "floors": [
+        2
+      ],
+      "node_count": 1
+    },
+    {
+      "floors": [
+        3
+      ],
+      "node_count": 1
+    },
+    {
+      "floors": [
+        3
+      ],
+      "node_count": 1
+    },
+    {
+      "floors": [
+        3
+      ],
+      "node_count": 1
+    },
+    {
+      "floors": [
+        3
+      ],
+      "node_count": 1
+    },
+    {
+      "floors": [
+        3
+      ],
+      "node_count": 1
+    },
+    {
+      "floors": [
+        3
+      ],
+      "node_count": 1
+    },
+    {
+      "floors": [
+        3
+      ],
+      "node_count": 1
+    },
+    {
+      "floors": [
+        3
+      ],
+      "node_count": 1
+    },
+    {
+      "floors": [
+        4
+      ],
+      "node_count": 1
+    },
+    {
+      "floors": [
+        4
+      ],
+      "node_count": 1
+    },
+    {
+      "floors": [
+        4
+      ],
+      "node_count": 1
+    },
+    {
+      "floors": [
+        4
+      ],
+      "node_count": 1
+    },
+    {
+      "floors": [
+        5
+      ],
+      "node_count": 6
+    },
+    {
+      "floors": [
+        5
+      ],
+      "node_count": 11
+    },
+    {
+      "floors": [
+        5
+      ],
+      "node_count": 2
+    },
+    {
+      "floors": [
+        5
+      ],
+      "node_count": 1
+    },
+    {
+      "floors": [
+        5
+      ],
+      "node_count": 1
+    },
+    {
+      "floors": [
+        5
+      ],
+      "node_count": 1
+    },
+    {
+      "floors": [
+        5
+      ],
+      "node_count": 1
+    },
+    {
+      "floors": [
+        5
+      ],
+      "node_count": 1
+    },
+    {
+      "floors": [
+        5
+      ],
+      "node_count": 1
+    },
+    {
+      "floors": [
+        5
+      ],
+      "node_count": 1
+    },
+    {
+      "floors": [
+        5
+      ],
+      "node_count": 1
+    },
+    {
+      "floors": [
+        5
+      ],
+      "node_count": 1
+    }
+  ],
+  "representative_floor_reachability": [
+    {
+      "from_floor": 1,
+      "to_floor": 2,
+      "mode": "any",
+      "reachable": true
+    },
+    {
+      "from_floor": 1,
+      "to_floor": 3,
+      "mode": "any",
+      "reachable": true
+    },
+    {
+      "from_floor": 1,
+      "to_floor": 4,
+      "mode": "any",
+      "reachable": true
+    },
+    {
+      "from_floor": 1,
+      "to_floor": 5,
+      "mode": "any",
+      "reachable": false
+    },
+    {
+      "from_floor": 2,
+      "to_floor": 1,
+      "mode": "any",
+      "reachable": true
+    },
+    {
+      "from_floor": 2,
+      "to_floor": 3,
+      "mode": "any",
+      "reachable": true
+    },
+    {
+      "from_floor": 2,
+      "to_floor": 4,
+      "mode": "any",
+      "reachable": true
+    },
+    {
+      "from_floor": 2,
+      "to_floor": 5,
+      "mode": "any",
+      "reachable": false
+    },
+    {
+      "from_floor": 3,
+      "to_floor": 1,
+      "mode": "any",
+      "reachable": true
+    },
+    {
+      "from_floor": 3,
+      "to_floor": 2,
+      "mode": "any",
+      "reachable": true
+    },
+    {
+      "from_floor": 3,
+      "to_floor": 4,
+      "mode": "any",
+      "reachable": true
+    },
+    {
+      "from_floor": 3,
+      "to_floor": 5,
+      "mode": "any",
+      "reachable": false
+    },
+    {
+      "from_floor": 4,
+      "to_floor": 1,
+      "mode": "any",
+      "reachable": true
+    },
+    {
+      "from_floor": 4,
+      "to_floor": 2,
+      "mode": "any",
+      "reachable": true
+    },
+    {
+      "from_floor": 4,
+      "to_floor": 3,
+      "mode": "any",
+      "reachable": true
+    },
+    {
+      "from_floor": 4,
+      "to_floor": 5,
+      "mode": "any",
+      "reachable": false
+    },
+    {
+      "from_floor": 5,
+      "to_floor": 1,
+      "mode": "any",
+      "reachable": false
+    },
+    {
+      "from_floor": 5,
+      "to_floor": 2,
+      "mode": "any",
+      "reachable": false
+    },
+    {
+      "from_floor": 5,
+      "to_floor": 3,
+      "mode": "any",
+      "reachable": false
+    },
+    {
+      "from_floor": 5,
+      "to_floor": 4,
+      "mode": "any",
+      "reachable": false
+    },
+    {
+      "from_floor": 1,
+      "to_floor": 2,
+      "mode": "stair",
+      "reachable": true
+    },
+    {
+      "from_floor": 1,
+      "to_floor": 3,
+      "mode": "stair",
+      "reachable": true
+    },
+    {
+      "from_floor": 1,
+      "to_floor": 4,
+      "mode": "stair",
+      "reachable": true
+    },
+    {
+      "from_floor": 1,
+      "to_floor": 5,
+      "mode": "stair",
+      "reachable": false
+    },
+    {
+      "from_floor": 2,
+      "to_floor": 1,
+      "mode": "stair",
+      "reachable": true
+    },
+    {
+      "from_floor": 2,
+      "to_floor": 3,
+      "mode": "stair",
+      "reachable": true
+    },
+    {
+      "from_floor": 2,
+      "to_floor": 4,
+      "mode": "stair",
+      "reachable": true
+    },
+    {
+      "from_floor": 2,
+      "to_floor": 5,
+      "mode": "stair",
+      "reachable": false
+    },
+    {
+      "from_floor": 3,
+      "to_floor": 1,
+      "mode": "stair",
+      "reachable": true
+    },
+    {
+      "from_floor": 3,
+      "to_floor": 2,
+      "mode": "stair",
+      "reachable": true
+    },
+    {
+      "from_floor": 3,
+      "to_floor": 4,
+      "mode": "stair",
+      "reachable": true
+    },
+    {
+      "from_floor": 3,
+      "to_floor": 5,
+      "mode": "stair",
+      "reachable": false
+    },
+    {
+      "from_floor": 4,
+      "to_floor": 1,
+      "mode": "stair",
+      "reachable": true
+    },
+    {
+      "from_floor": 4,
+      "to_floor": 2,
+      "mode": "stair",
+      "reachable": true
+    },
+    {
+      "from_floor": 4,
+      "to_floor": 3,
+      "mode": "stair",
+      "reachable": true
+    },
+    {
+      "from_floor": 4,
+      "to_floor": 5,
+      "mode": "stair",
+      "reachable": false
+    },
+    {
+      "from_floor": 5,
+      "to_floor": 1,
+      "mode": "stair",
+      "reachable": false
+    },
+    {
+      "from_floor": 5,
+      "to_floor": 2,
+      "mode": "stair",
+      "reachable": false
+    },
+    {
+      "from_floor": 5,
+      "to_floor": 3,
+      "mode": "stair",
+      "reachable": false
+    },
+    {
+      "from_floor": 5,
+      "to_floor": 4,
+      "mode": "stair",
+      "reachable": false
+    },
+    {
+      "from_floor": 1,
+      "to_floor": 2,
+      "mode": "elev",
+      "reachable": false
+    },
+    {
+      "from_floor": 1,
+      "to_floor": 3,
+      "mode": "elev",
+      "reachable": false
+    },
+    {
+      "from_floor": 1,
+      "to_floor": 4,
+      "mode": "elev",
+      "reachable": false
+    },
+    {
+      "from_floor": 1,
+      "to_floor": 5,
+      "mode": "elev",
+      "reachable": false
+    },
+    {
+      "from_floor": 2,
+      "to_floor": 1,
+      "mode": "elev",
+      "reachable": false
+    },
+    {
+      "from_floor": 2,
+      "to_floor": 3,
+      "mode": "elev",
+      "reachable": true
+    },
+    {
+      "from_floor": 2,
+      "to_floor": 4,
+      "mode": "elev",
+      "reachable": true
+    },
+    {
+      "from_floor": 2,
+      "to_floor": 5,
+      "mode": "elev",
+      "reachable": false
+    },
+    {
+      "from_floor": 3,
+      "to_floor": 1,
+      "mode": "elev",
+      "reachable": false
+    },
+    {
+      "from_floor": 3,
+      "to_floor": 2,
+      "mode": "elev",
+      "reachable": true
+    },
+    {
+      "from_floor": 3,
+      "to_floor": 4,
+      "mode": "elev",
+      "reachable": true
+    },
+    {
+      "from_floor": 3,
+      "to_floor": 5,
+      "mode": "elev",
+      "reachable": false
+    },
+    {
+      "from_floor": 4,
+      "to_floor": 1,
+      "mode": "elev",
+      "reachable": false
+    },
+    {
+      "from_floor": 4,
+      "to_floor": 2,
+      "mode": "elev",
+      "reachable": true
+    },
+    {
+      "from_floor": 4,
+      "to_floor": 3,
+      "mode": "elev",
+      "reachable": true
+    },
+    {
+      "from_floor": 4,
+      "to_floor": 5,
+      "mode": "elev",
+      "reachable": false
+    },
+    {
+      "from_floor": 5,
+      "to_floor": 1,
+      "mode": "elev",
+      "reachable": false
+    },
+    {
+      "from_floor": 5,
+      "to_floor": 2,
+      "mode": "elev",
+      "reachable": false
+    },
+    {
+      "from_floor": 5,
+      "to_floor": 3,
+      "mode": "elev",
+      "reachable": false
+    },
+    {
+      "from_floor": 5,
+      "to_floor": 4,
+      "mode": "elev",
+      "reachable": false
+    }
+  ],
+  "notes": [
+    "僅啟用現勘確認的公開通行配對；貨梯乘客權限、丙梯 3F→4F 待確認。",
+    "尺寸、比例、牆厚及樓高維持來源設定；每層 100 SVG 單位為使用者同意的暫定功能測試成本，非公尺。",
+    "靜態公開 Graph 封鎖限時閘門；未回報入口、上鎖及非一般通行區不可導航。",
+    "樓層矩陣只抽查每層代表節點；RF 仍禁止跨層接入，兩座電梯已確認不到 RF。"
+  ]
+}

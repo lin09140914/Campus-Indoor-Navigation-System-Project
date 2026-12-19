@@ -1,90 +1,181 @@
-# 開工包（Kickoff Kit）v0.2
+# Campus Indoor Navigation System（校園室內導航系統）
 
-校園室內導航系統（先做工程五館 Engineering Building #5）的開工包。**裡面的資料全是樣板（假的）**，目的是讓每個組在拿到真實資料之前就能開工，真資料到了直接取代，程式不用改。樣板房號（`M101`…）只是示範，不代表工程五館的實際編碼。
+An offline Android app that helps a visitor find a room in **Engineering Building 5**. It estimates your position on the first floor from Wi-Fi signals, plans a route across floors (any / stairs only / elevator only), and draws the route on a 3D map. Group 1 (G01).
 
-> 規格全文：[docs/spec.md](docs/spec.md)。有疑問或要改規格，找整合者。
+一個完全離線的 Android App，幫助訪客在工程五館找到房間：用 Wi-Fi 指紋在 1F 定位、規劃跨樓層路線（不限／只走樓梯／只走電梯），並在 3D 地圖上顯示路線。
 
-## 先決條件
+- Demo video: https://youtu.be/9Fp4NE9GO30
+- Test APK (Android 10 or later): https://drive.google.com/file/d/1W3fSRy7xGQdAqZ14FDiaEB6-QmeV4uQV/view?usp=drive_link
 
-- 安裝 Node.js 18 以上（最新版也可以）。測試版本：Node 22。
-- 不需要 `npm install`，這個包沒有任何外部套件。
+## Features
 
-## 一分鐘上手
+- **Locate** (first floor only): one tap scans nearby Wi-Fi and matches it against 89 reference scans at 22 surveyed positions (weighted k-nearest neighbours, k = 3). On failure the app says why (no permission, Wi-Fi or location off, scan refused, too few known signals).
+- **Route planning** on a graph of five floors (540 nodes, 516 edges, 184 destinations, 11 links between floors): A\* search, no route through walls, locked or restricted passages left out, a clear message when no route exists.
+- **3D map** (Three.js in a WebView): floor models and the route; floor buttons show each part of a cross-floor route.
+- **Demonstration mode**: starts from a fixed public corridor point on the floor the screen shows, for use anywhere.
+- Everything is packaged in the APK. No server, no internet.
+
+## Requirements
+
+- JDK 21, Android SDK (compileSdk 37), an Android phone or emulator with Android 10 (API 29) or later.
+- Linux, macOS or Windows. Step-by-step setup: [docs/Environment_Setup.en.md](docs/Environment_Setup.en.md).
+- Node.js 26.13.1 and Python 3.13 are needed only to run the map-data checks and tests.
+
+## Build and run
 
 ```bash
-npm run validate     # 驗證 data/ 底下的資料（V1–V10）
-npm test             # 跑圖論組的測試
-npm run gen-sample   # 重新產生樣板資料（會覆蓋 data/）
-npm run serve        # 啟動本機伺服器（127.0.0.1:8080），看 3D 示範頁面
+git clone https://github.com/lin09140914/Campus-Indoor-Navigation-System-Project.git
+cd Campus-Indoor-Navigation-System-Project
+./gradlew :app:assembleDebug          # Windows: .\gradlew.bat :app:assembleDebug
+adb install -r app/build/outputs/apk/debug/app-debug.apk
 ```
 
-看 3D 示範：執行 `npm run serve`，瀏覽器開 <http://127.0.0.1:8080/examples/viewer3d-demo.html>。
-**不能直接雙擊 html 檔**，因為頁面要用 `fetch` 讀資料、載入 ES module。3D 的 Three.js 從網路載入，需要連網。
+Or download the test APK above and allow the installation when the phone asks.
 
-沒有 npm 的話，直接用 `node tools/validate-data.js data`、`node --test`、`node tools/serve.js . 8080`。
+Using the app:
 
-## 資料夾
+1. Open **校園室內導航**. Choose the floor with the top buttons.
+2. Press **定位我的位置 Locate me** (only works on the first floor of Engineering Building 5, with Wi-Fi and location on), or choose **示範導航** (demonstration start) to use the app anywhere.
+3. Open the destination menu, pick a floor with **到 xF**, choose a room, and choose **不限 / 樓梯 / 電梯** (any / stairs / elevator).
+4. The route is drawn in blue. Use the floor buttons to see each part of a cross-floor route.
 
-| 路徑 | 內容 | 誰用 |
+In demonstration mode the start is on the floor shown on the screen when you choose the destination, so keep the top buttons on **1F** to start from the first floor.
+
+## Tests
+
+```bash
+./gradlew :app:testDebugUnitTest :fingerprint-localization:testDebugUnitTest   # app and localization unit tests
+node --test tools/*.test.mjs examples/floor1-draft-route.test.mjs               # map data tests (Node.js)
+python3 -m unittest discover -s tools -p "test_floor1*.py"                      # map data tests (Python)
+python3 tools/validate-building-graph.py                                        # whole-building graph check
+```
+
+The exact checks that run on every pull request are in [.github/workflows/master-pr.yml](.github/workflows/master-pr.yml).
+
+## Project layout
+
+| Path | Content |
+|---|---|
+| `app/` | Android app (Kotlin, Jetpack Compose), route planning, packaged map data |
+| `sensor-team/fingerprint-localization/` | Wi-Fi fingerprint localization library |
+| `3d/` | Three.js viewer and floor models |
+| `data/` | floor plans (SVG), path graph drafts, site surveys and measurements |
+| `tools/` | map-data generators, validators and tests |
+| `docs/` | architecture, interface contracts, team guides, weekly reports, decision log |
+
+## Team
+
+Group 1 (G01), eleven members in five teams plus integration.
+
+| Member | Team | GitHub | Main work |
+|---|---|---|---|
+| 林蘇彥 | Integration | [lin09140914](https://github.com/lin09140914) | architecture and interface specifications, CI checks, contribution rules, fingerprint localization as an Android library in the app (#31), integration testing, demo and final report |
+| 王立勳 | Integration | [slps101023](https://github.com/slps101023) | development environment and schedules, data specification, pull-request review, three-floor integration and floor switching (#28), position trace replay (#35), integrated navigation across floors (#41) |
+| 陳泳銓 | Map data | [Billcyc](https://github.com/Billcyc) | layered SVG floor plans and path graphs for 1F to RF (#13, #24, #26), whole-building graph (#30), field measurement records (#39), site confirmations (#40) |
+| 陳柏叡 | Map data | — | map data team: floor plans and graph data |
+| 金昊 | Map data | — | map data team: site-visit drawings of stairs, elevators and access status (applied in #40) |
+| 蔡博硯 | Localization | [jackbest814](https://github.com/jackbest814) | sensor data collection and fingerprint data (#29, #33), localization accuracy work (#43, open) |
+| 呂翊銘 | Localization | — | localization team: Wi-Fi survey and fingerprint data |
+| 林育睿 | Route planning | [rayray951210-a11y](https://github.com/rayray951210-a11y) | A\* search (#17), map matching and multi-floor routing (#27, #37), geometric matching (#42, open) |
+| 蔡宇修 | 3D | [tsaimatthew2022-oss](https://github.com/tsaimatthew2022-oss) | Three.js map rendering and route display (#21, #25, #32) |
+| 德萬什 | User interface | [Devyansh630](https://github.com/Devyansh630) | destination and mode screen (#20, #22), 3D map in the main app (#23), Locate button (#36), start from the located position (#38) |
+| 古普塔 | User interface | — | user interface team |
+
+Pull requests are squash-merged, so each appears on `master` as one commit by its author, and the pull-request history shows who changed what. Work reaches `master` through reviewed pull requests ([CONTRIBUTING.md](CONTRIBUTING.md)).
+
+## Known limits
+
+Positioning works on the first floor only; there is no live tracking; the map is in drawing units, not metres; doors with opening hours are treated as closed; the roof is not connected. At six first-floor doors the median positioning error was about 2 m near the survey points and 10 to 23 m on the west side of building A, where there are no survey points (one phone, 17 December 2026).
+
+---
+
+## 開發者指南（Developer Guide）
+
+**繁體中文** | [English](README.en.md)
+
+所有參與本專案的開發者，在開始實作前，請先閱讀團隊規範、系統架構及所屬組別的開發規格。
+
+## 1. 團隊協作規範
+
+- [CONTRIBUTING.md](./CONTRIBUTING.md) — Git Branch、Pull Request、Code Review、測試及跨組協作規範。
+
+所有開發者都必須遵守此文件。
+
+## 2. 系統架構與技術棧
+
+- [System Architecture](./docs/architecture/System_Architecture.md) — 系統架構、五組模組關係與 Android／Three.js 整合方式。
+- [Technology Stack](./docs/architecture/Technology_Stack.md) — 開發語言、框架、依賴套件與版本規範。
+- [開發環境安裝與建置指南](./docs/Environment_Setup.md) — Linux、macOS、Windows 的 JDK／Android SDK 安裝與路徑設定，以及 Gradle 建置和依賴更新流程。
+
+請依照統一技術棧進行開發，不得自行變更影響其他組別的共用依賴。
+
+## 3. 各組開發規格
+
+請閱讀所屬組別的開發規格：
+
+| 組別 | 開發規格 | V0.1 進度表 |
 |---|---|---|
-| `data/svg/floor-1..3.svg` | 樣板平面圖（3 層，格式照 spec 4.1） | 地圖、UI、3D |
-| `data/graph.json` | 樣板圖（88 個節點、89 條邊，格式照 spec 4.2） | 圖論、UI |
-| `data/rooms.csv` | 房間資料表（spec 4.3） | UI |
-| `data/building.json` | 樓層與樓高（spec 4.4） | 全部 |
-| `src/route/findRoute.js` | **圖論組已有的雛形**：A* 已實作並通過 12 組手算測試 | 圖論、UI |
-| `src/route/findRoute.test.js` | 測試（手算期望值） | 圖論 |
-| `src/route/findRoute.stub.js` | 假函式（UI 組先用） | UI |
-| `src/viewer3d/createViewer3D.js` | **3D 組已有的雛形**：讀標準 SVG，實作 spec 4.6 全部函式 | 3D、UI |
-| `src/viewer3d/viewer3d.stub.js` | 3D 假元件（UI 組先用） | UI |
-| `src/position/position.stub.js` | 定位假模組（UI、3D 組先用） | UI、3D |
-| `tools/validate-data.js` | 資料驗證腳本 V1–V10 | 地圖組交件前必跑、整合組 |
-| `tools/gen-sample-data.js` | 樣板資料產生器 | 整合組 |
-| `tools/serve.js` | 本機靜態伺服器（只綁 127.0.0.1） | 3D、UI |
-| `sensor-data/runs.csv`、`marks.csv` | 感測器數據的空模板（spec 4.8） | 感測器組 |
-| `docs/spec.md` | 完整規格 | 全部 |
-| `docs/decisions.md` | 決策紀錄（只有整合者改） | 全部 |
-| `docs/templates/` | 手機清單、現場測量表、週報模板 | 各組 |
-| `examples/viewer3d-demo.html` | 3D 元件示範頁面（用真的 `findRoute`，可切 2D／3D，可測 `dispose`） | 3D、UI |
-| `examples/legacy-demo-simple-svg.html` | 最早的原型，用簡化版 SVG 格式，**只供參考，請勿使用** | — |
+| 地圖組 | [Map Team](./docs/development/Map_Team_Development.md) | [地圖組進度表](./docs/planning/v0.1/milestones/map-team.md) |
+| 定位組 | [Localization Team](./docs/development/Localization_Team_Development.md) | [定位組進度表](./docs/planning/v0.1/milestones/localization-team.md) |
+| 路徑組 | [Route Team](./docs/development/Route_Team_Development.md) | [路徑組進度表](./docs/planning/v0.1/milestones/route-team.md) |
+| 3D 組 | [3D Team](./docs/development/3D_Team_Development.md) | [3D 組進度表](./docs/planning/v0.1/milestones/3d-team.md) |
+| UI 組 | [UI Team](./docs/development/UI_Team_Development.md) | [UI 組進度表](./docs/planning/v0.1/milestones/ui-team.md) |
 
-## 各組怎麼開工
+各組可自行決定內部實作方式，但必須符合所屬開發規格及跨組介面契約。
 
-**地圖資料組**
-1. 讀 spec 第 3、4 章與 5.2。
-2. 看 `data/svg/floor-1.svg`、`data/graph.json`、`data/rooms.csv` 的寫法。
-3. 用 `docs/templates/measurement-sheet.md` 去現場量。
-4. 做完把檔案放進 `data/`，跑 `npm run validate`，**全部通過才開 PR**。
+## 4. 跨組共用規格
 
-**圖論路徑組**
-1. 讀 spec 4.2、4.5 與 5.3。
-2. `src/route/findRoute.js` 已經是可用的 A*。你的工作是：換成真資料後重新手算測試期望值、補更多測試、檢查效能、處理邊界情況。
-3. 注意：`findRoute.test.js` 的期望值是用**樣板資料**手算的，真資料到了要重算，不能直接沿用。
+涉及其他組別的資料或函式時，必須參考：
 
-**UI 組**
-1. 讀 spec 4.4–4.7 與 5.4。
-2. 先用 `findRoute.stub.js`、`viewer3d.stub.js`、`position.stub.js`，介面和真的一樣。
-3. 資料只從 `data/` 讀（SVG、`rooms.csv`、`graph.json`），不要把房號寫死在程式裡。
+- [Data Specification](./docs/interfaces/schemas/Data_Specification.md) — 八項統一資料格式。
+- [Function Interface](./docs/interfaces/functions/function.md) — 跨組 Function 的 Input、Output 及使用條件。
 
-**3D 組**
-1. 讀 spec 4.1、4.6 與 5.5。
-2. `src/viewer3d/createViewer3D.js` 已經能讀標準 SVG 並實作 4.6 的全部函式；用 `npm run serve` 開示範頁面看效果。
-3. 你的工作是：換成真實 SVG 後檢查外觀、處理不規則形狀和樓梯方向、在真實 iPhone 上測效能、補 `src/viewer3d/README.md`。
-4. 示範頁面上的「重建 10 次」按鈕可以檢查 `dispose()` 有沒有漏資源（canvas 數量應維持 1）。
+跨組介面不得由單一組別擅自修改。
 
-**感測器與定位組**
-1. 讀 spec 4.7、4.8 與 5.6。
-2. 用 `docs/templates/phone-inventory.md` 開始 E1。
-3. 數據檔放 `sensor-data/raw/`（自己建立），並登記 `runs.csv`、`marks.csv`。
-4. 定位模組用 `src/position/position.stub.js` 的介面當起點。
+## 5. 開發流程
 
-## 已知限制（請先看過）
+1. 閱讀本專案的團隊規範及技術棧。
+2. 閱讀所屬組別的開發規格。
+3. 確認需要使用的跨組資料與 Function。
+4. 從開發分支進行實作。
+5. 完成功能後執行基本測試。
+6. 建立 Pull Request 至 `master`。
+7. 通過必要檢查及至少一位非作者 Reviewer 批准後，才能合併。
 
-- `data/` 底下全是**假資料**，`building.json` 標有 `"sample": true`，驗證時會顯示警告。換成真資料時要把這個欄位移除。
-- 驗證腳本的 SVG 解析是簡單的文字解析：只認 `<polygon>` 和 `<line>`，不支援 `transform`、`<path>`、`<rect>`。從 Inkscape 匯出時，請把形狀轉成 polygon 並套用 transform。
-- `viewer3d.stub.js` 和 `createViewer3D.js` 需要瀏覽器環境；其他檔案都是純 Node 可跑。
-- **`createViewer3D.js` 只在桌面瀏覽器（內建瀏覽器）測過**：載入、樓層切換、爆炸圖、路徑、使用者位置、點房間、2D／3D 切換、`dispose` 重建 10 次、錯誤碼。**iPhone Safari 還沒有實測**，效能和手勢要在真機上確認。
-- 3D 檢視假設房間是走廊兩側的簡單形狀；樓梯階梯固定沿 x 方向；電梯與樓梯的外觀只是示意。
-- `docs/spec.md` 是文件快照。規格若有更新，整合者要同步這份。
-- 樓梯與電梯的跨層邊長度（樓梯 8、電梯 5）是預設值，不是實測。
-- 感測器數據的記錄、分析腳本、定位演算法**還沒有**，這份開工包只提供格式和模板。
+涉及統一資料規格、跨組 Function 或技術棧的修改，必須先與受影響組別協調。
+
+## 6. 1F 分層圖資與離線檢查草稿
+
+1F SVG 已依 V1.1 契約分類，牆體為封閉輪廓，門與文字獨立，並附上對應的導航草稿。
+目前有 41 個房間、7 個入口及 6 個樓梯／電梯候選接點，共 157 個節點與 159 條邊；實際尺寸依使用者安排延後量測，距離維持 SVG 圖面單位。設施進出動線與跨層同座關係仍待確認，未加入跨層邊。
+
+- [SVG 物件與圖層說明](data/svg/README.md)
+- [導航草稿、重建方式與待確認事項](data/drafts/floor-1/README.md)
+- [草稿／正式交付分開列出的檢查報告](data/drafts/floor-1/validation-report.json)
+
+離線預覽：在專案根目錄執行 `python -m http.server 8080 --bind 127.0.0.1`，
+開啟 <http://127.0.0.1:8080/examples/floor1-graph-draft.html>。
+此工具使用 Python／Node 標準函式庫與獨立的預覽用 A*，不新增 npm 套件，也不屬於 Android 路徑組的正式 API。
+
+草稿檢查通過不代表已完成正式世界座標整合、實測或 APK 驗收。
+
+## 7. 2F 分層圖資與導航草稿
+
+2F 已依原始向量圖建立分層 SVG，以及對應的 30 間房間、3 個對外門與 5 個設施候選接點，共 116 個節點、119 條邊。實際比例與共用原點仍待確認，未建立跨層連線。
+
+- [2F 資料、重建命令與限制](data/drafts/floor-2/README.md)
+- [2F 草稿檢查報告](data/drafts/floor-2/validation-report.json)
+- 離線服務啟動後，開啟 `examples/floor2-graph-draft.html` 預覽。
+
+## 8. 3F 分層圖資與導航草稿
+
+3F 已依圖號 29-4 建立分層 SVG 與 119 節點、121 條邊的導航草稿。A306-1 暫與 A306 共用節點；A302 入口未確認，保留圖面但未納入路網。A304 經機房前室的動線與設施接入仍待現場確認。
+
+- [3F 資料、重建命令與限制](data/drafts/floor-3/README.md)
+- [3F 草稿檢查報告](data/drafts/floor-3/validation-report.json)
+- 離線服務啟動後，開啟 `examples/floor3-graph-draft.html` 預覽。
+
+## 9. 工程五館共同原點與對齊控制點
+
+三層使用 `2026-12-02-eng5-origin-draft2` 批次。依 master PR #15，正式原點是 1F viewBox 左上角 O；A129 牆角保留為對齊控制點 R，不是世界原點。1F 地坪定義為高度 0，比例與 2F／3F 高度仍待測。詳見[座標登記說明](docs/maps/eng5-coordinate-reference.md)。
 

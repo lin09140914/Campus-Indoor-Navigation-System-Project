@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Engineering Building 5, first floor</title>
+    <style>
+        html, body { margin: 0; height: 100%; }
+        #map { display: block; width: 100%; height: 100%; }
+    </style>
+</head>
+<body>
+<script>
+    window.mapState = "loading";
+
+    async function loadMap() {
+        try {
+            const response = await fetch("floor-1.svg");
+            if (!response.ok) throw new Error("Map asset unavailable");
+
+            const svg = new DOMParser()
+                .parseFromString(await response.text(), "image/svg+xml").documentElement;
+            const svgNamespace = "http://www.w3.org/2000/svg";
+            if (svg.namespaceURI !== svgNamespace || svg.localName !== "svg" ||
+                !svg.hasAttribute("viewBox")) {
+                throw new Error("Invalid floor map SVG");
+            }
+            svg.id = "map";
+            const marker = document.createElementNS(svgNamespace, "circle");
+            marker.id = "position-marker";
+            marker.setAttribute("r", "13");
+            marker.setAttribute("fill", "#005bd6");
+            marker.setAttribute("stroke", "white");
+            marker.setAttribute("stroke-width", "3");
+            marker.setAttribute("visibility", "hidden");
+            svg.appendChild(marker);
+            document.body.appendChild(svg);
+
+            window.drawPosition = (u, v) => {
+                marker.setAttribute("cx", u);
+                marker.setAttribute("cy", v);
+                marker.removeAttribute("visibility");
+            };
+            window.mapState = "ready";
+        } catch (error) {
+            console.error(error);
+            window.mapState = "error";
+        }
+    }
+
+    loadMap();
+</script>
+</body>
+</html>

@@ -1,0 +1,403 @@
+{
+  "building_id": "eng5",
+  "map_version": "2026-12-11-eng5-building-site-draft1",
+  "status": "draft",
+  "assembly_sha256": "8592db94df4d9ff31f19a924540521a3438515a2e326cd9266842d6ba810dadd",
+  "input_hash_format": "canonical_json_utf8_lf_two_space_indent",
+  "sources": [
+    {
+      "floor": 1,
+      "source_map_version": "2026-12-11-eng5-site-confirmation-draft1",
+      "source_svg": "data/svg/floor-1.svg",
+      "source_svg_sha256": "f5556b304cc8db3caa79b4f13d35820091ed63654e9c49908887a828767d1969",
+      "input_sha256": [
+        {
+          "path": "data/drafts/floor-1/graph.json",
+          "sha256": "b939e0a2fc00d325cdcf4ea135801eb062b58a67d8df77c132dc2c9721006578"
+        },
+        {
+          "path": "data/drafts/floor-1/node_map.json",
+          "sha256": "778f296fd1d44643d48c4a953dc586761e5ad8eb3eab893e15f9e55acebfe522"
+        },
+        {
+          "path": "data/drafts/floor-1/destinations.json",
+          "sha256": "671a006586c98f7f6654132cf841ff533f07750a88a13ee0eb15fe6329cfd57a"
+        },
+        {
+          "path": "data/drafts/floor-1/floors.pending.json",
+          "sha256": "f8f2e9c1d4141c775715e5577a417e54c1b4183bd54880a9d557c83eaf5123d4"
+        }
+      ],
+      "bundle_svg": "svg/floor-1.svg",
+      "bundle_svg_sha256": "6da3b00a2071f2e54a0534bf72161d571e5ebc05a7433802f8b206be2d9405ec"
+    },
+    {
+      "floor": 2,
+      "source_map_version": "2026-12-11-eng5-site-confirmation-draft1",
+      "source_svg": "data/svg/floor-2.svg",
+      "source_svg_sha256": "8b42234167dab7186f57cfa6e75257bfaf8470d1eb5d011312729c85bb75d667",
+      "input_sha256": [
+        {
+          "path": "data/drafts/floor-2/graph.json",
+          "sha256": "39654d1e8c2164e7da5769b0b8d297126143ec15380683564f2b423e49b1b34e"
+        },
+        {
+          "path": "data/drafts/floor-2/node_map.json",
+          "sha256": "c678f5104128309204069371328ed5a22d569c43e065629fea84aec459aea446"
+        },
+        {
+          "path": "data/drafts/floor-2/destinations.json",
+          "sha256": "f492171684e743a03fafc86ad1e05a7ed9536918623c9fc7c313101bd36bb3da"
+        },
+        {
+          "path": "data/drafts/floor-2/floors.pending.json",
+          "sha256": "3488582325dec965203da85767860074c79c4ef2bd3654f0053290ee016fe064"
+        }
+      ],
+      "bundle_svg": "svg/floor-2.svg",
+      "bundle_svg_sha256": "172b5d274be89360b6dc03669bd977704ef07e139fc283ad697d2da39f77c438"
+    },
+    {
+      "floor": 3,
+      "source_map_version": "2026-12-11-eng5-site-confirmation-draft1",
+      "source_svg": "data/svg/floor-3.svg",
+      "source_svg_sha256": "d107da3c8b54423cb4bbde7b1758e77de5146c080d4447a45108b0fb3643f4e3",
+      "input_sha256": [
+        {
+          "path": "data/drafts/floor-3/graph.json",
+          "sha256": "123ec106ced8dac3cb2fd147a8fe4af6b852382c946f5ccce92944c3ac6126df"
+        },
+        {
+          "path": "data/drafts/floor-3/node_map.json",
+          "sha256": "caaffa0e4c096f5bc241342970e25e72b5401608d54be8594db5a6a34f2d9b37"
+        },
+        {
+          "path": "data/drafts/floor-3/destinations.json",
+          "sha256": "647084e004407127b9bb53ae316e18a6337d89d3b3de061d04868c99c44de14b"
+        },
+        {
+          "path": "data/drafts/floor-3/floors.pending.json",
+          "sha256": "4f74a2058a6491ef254d4886ea0e93b8c16a7d66cc2eabc81f35860847abc1d4"
+        }
+      ],
+      "bundle_svg": "svg/floor-3.svg",
+      "bundle_svg_sha256": "f45b050d5415028bae94fcf453fe8217d29796ec354a57406d9308646e32b7fe"
+    },
+    {
+      "floor": 4,
+      "source_map_version": "2026-12-11-eng5-site-confirmation-draft1",
+      "source_svg": "data/svg/floor-4.svg",
+      "source_svg_sha256": "a9478219812fd923b61fe4ce9e629aa9583bf13052be3f96fa2eaf3e28c373f3",
+      "input_sha256": [
+        {
+          "path": "data/drafts/floor-4/graph.json",
+          "sha256": "4fe733f7f0cb455f1749bc22c10a9657c7d3d902a4a50b96d8204c94703e8572"
+        },
+        {
+          "path": "data/drafts/floor-4/node_map.json",
+          "sha256": "6cc27f4cad0e000bbf6de8a4e31e8c1b2c1e8114ea85ed2178df83a1b5fdccd9"
+        },
+        {
+          "path": "data/drafts/floor-4/destinations.json",
+          "sha256": "46f4dab3559914de8cc2c2389c964e277ac1d5ab0d9cabb7b0f9187a7253ca07"
+        },
+        {
+          "path": "data/drafts/floor-4/floors.pending.json",
+          "sha256": "bf400abc0add0b7678d3fccdfc5e0752580450a7a027dcc9c21dd150321a088f"
+        }
+      ],
+      "bundle_svg": "svg/floor-4.svg",
+      "bundle_svg_sha256": "caf72c4596d35d2b2321892c5f8562eec8ad92d1f03f1eba0a9e8507fca9050a"
+    },
+    {
+      "floor": 5,
+      "source_map_version": "2026-12-11-eng5-site-confirmation-draft1",
+      "source_svg": "data/svg/floor-5.svg",
+      "source_svg_sha256": "b90168674d5ad16d8c3b8df5a6364149de9679d21e0e71df2b81c0c94c09f665",
+      "input_sha256": [
+        {
+          "path": "data/drafts/floor-5/graph.json",
+          "sha256": "560e9f09ddca47e6b9ae745dfccba83a5aa9af2bdaf5ef73157cdb128f7f0123"
+        },
+        {
+          "path": "data/drafts/floor-5/node_map.json",
+          "sha256": "50a032896741729262ae7961ce35c87731af82100191c2c5bbe443d8c51c9818"
+        },
+        {
+          "path": "data/drafts/floor-5/destinations.json",
+          "sha256": "9c5545e8c25bfd5585606f0b2768c6365c84e50e72e4aad3fdcd4c9ec29f1ad8"
+        },
+        {
+          "path": "data/drafts/floor-5/floors.pending.json",
+          "sha256": "890ef216c5a0653651599d6fbba8e5137358b3caee17f708aacb633e0059b75d"
+        }
+      ],
+      "bundle_svg": "svg/floor-5.svg",
+      "bundle_svg_sha256": "b568d7205699ed2ab2898cfef8e098ffcd3030538c3feb7f2db61d34b3f62810"
+    }
+  ],
+  "enabled_connections": [
+    {
+      "id": "PAIR-STAIR-A-EAST-F1-F2",
+      "a": "F1-STAIR-A-EAST",
+      "b": "F2-STAIR-A-EAST",
+      "kind": "stair",
+      "status": "confirmed",
+      "shaft_id": "ENG5-STAIR-A-EAST",
+      "same_shaft_confirmed": true,
+      "access_confirmed": true,
+      "w": 100,
+      "weight_basis": "user_authorized_provisional_100_svg_per_adjacent_floor_ge_xz_distance",
+      "reviewed_by": "金昊",
+      "reviewed_at": "2026-12-11",
+      "evidence": [
+        "data/site-surveys/eng5/2026-12-11/findings.json#F1-E1",
+        "data/site-surveys/eng5/2026-12-11/findings.json#F2-E1"
+      ],
+      "note": "金昊現勘確認同座及入口；使用者授權暫定功能測試成本，非實測距離。"
+    },
+    {
+      "id": "PAIR-STAIR-A-EAST-F2-F3",
+      "a": "F2-STAIR-A-EAST",
+      "b": "F3-STAIR-A-EAST",
+      "kind": "stair",
+      "status": "confirmed",
+      "shaft_id": "ENG5-STAIR-A-EAST",
+      "same_shaft_confirmed": true,
+      "access_confirmed": true,
+      "w": 100,
+      "weight_basis": "user_authorized_provisional_100_svg_per_adjacent_floor_ge_xz_distance",
+      "reviewed_by": "金昊",
+      "reviewed_at": "2026-12-11",
+      "evidence": [
+        "data/site-surveys/eng5/2026-12-11/findings.json#F2-E1",
+        "data/site-surveys/eng5/2026-12-11/findings.json#F3-E1"
+      ],
+      "note": "金昊現勘確認同座及入口；使用者授權暫定功能測試成本，非實測距離。"
+    },
+    {
+      "id": "PAIR-STAIR-A-EAST-F3-F4",
+      "a": "F3-STAIR-A-EAST",
+      "b": "F4-STAIR-A-EAST",
+      "kind": "stair",
+      "status": "confirmed",
+      "shaft_id": "ENG5-STAIR-A-EAST",
+      "same_shaft_confirmed": true,
+      "access_confirmed": true,
+      "w": 100,
+      "weight_basis": "user_authorized_provisional_100_svg_per_adjacent_floor_ge_xz_distance",
+      "reviewed_by": "金昊",
+      "reviewed_at": "2026-12-11",
+      "evidence": [
+        "data/site-surveys/eng5/2026-12-11/findings.json#F3-E1",
+        "data/site-surveys/eng5/2026-12-11/findings.json#F4-E1"
+      ],
+      "note": "金昊現勘確認同座及入口；使用者授權暫定功能測試成本，非實測距離。"
+    },
+    {
+      "id": "PAIR-STAIR-A-WEST-F1-F2",
+      "a": "F1-STAIR-A-WEST",
+      "b": "F2-STAIR-A-WEST",
+      "kind": "stair",
+      "status": "confirmed",
+      "shaft_id": "ENG5-STAIR-A-WEST",
+      "same_shaft_confirmed": true,
+      "access_confirmed": true,
+      "w": 100,
+      "weight_basis": "user_authorized_provisional_100_svg_per_adjacent_floor_ge_xz_distance",
+      "reviewed_by": "金昊",
+      "reviewed_at": "2026-12-11",
+      "evidence": [
+        "data/site-surveys/eng5/2026-12-11/findings.json#F1-E2",
+        "data/site-surveys/eng5/2026-12-11/findings.json#F2-E2"
+      ],
+      "note": "金昊現勘確認同座及入口；使用者授權暫定功能測試成本，非實測距離。"
+    },
+    {
+      "id": "PAIR-STAIR-A-WEST-F2-F3",
+      "a": "F2-STAIR-A-WEST",
+      "b": "F3-STAIR-A-WEST",
+      "kind": "stair",
+      "status": "confirmed",
+      "shaft_id": "ENG5-STAIR-A-WEST",
+      "same_shaft_confirmed": true,
+      "access_confirmed": true,
+      "w": 100,
+      "weight_basis": "user_authorized_provisional_100_svg_per_adjacent_floor_ge_xz_distance",
+      "reviewed_by": "金昊",
+      "reviewed_at": "2026-12-11",
+      "evidence": [
+        "data/site-surveys/eng5/2026-12-11/findings.json#F2-E2",
+        "data/site-surveys/eng5/2026-12-11/findings.json#F3-E2"
+      ],
+      "note": "金昊現勘確認同座及入口；使用者授權暫定功能測試成本，非實測距離。"
+    },
+    {
+      "id": "PAIR-STAIR-A-WEST-F3-F4",
+      "a": "F3-STAIR-A-WEST",
+      "b": "F4-STAIR-A-WEST",
+      "kind": "stair",
+      "status": "confirmed",
+      "shaft_id": "ENG5-STAIR-A-WEST",
+      "same_shaft_confirmed": true,
+      "access_confirmed": true,
+      "w": 100,
+      "weight_basis": "user_authorized_provisional_100_svg_per_adjacent_floor_ge_xz_distance",
+      "reviewed_by": "金昊",
+      "reviewed_at": "2026-12-11",
+      "evidence": [
+        "data/site-surveys/eng5/2026-12-11/findings.json#F3-E2",
+        "data/site-surveys/eng5/2026-12-11/findings.json#F4-E2"
+      ],
+      "note": "金昊現勘確認同座及入口；使用者授權暫定功能測試成本，非實測距離。"
+    },
+    {
+      "id": "PAIR-STAIR-B-WEST-F1-F2",
+      "a": "F1-STAIR-B-WEST",
+      "b": "F2-STAIR-B-WEST",
+      "kind": "stair",
+      "status": "confirmed",
+      "shaft_id": "ENG5-STAIR-B-WEST",
+      "same_shaft_confirmed": true,
+      "access_confirmed": true,
+      "w": 100,
+      "weight_basis": "user_authorized_provisional_100_svg_per_adjacent_floor_ge_xz_distance",
+      "reviewed_by": "金昊",
+      "reviewed_at": "2026-12-11",
+      "evidence": [
+        "data/site-surveys/eng5/2026-12-11/findings.json#F1-E3",
+        "data/site-surveys/eng5/2026-12-11/findings.json#F2-E3"
+      ],
+      "note": "金昊現勘確認同座及入口；使用者授權暫定功能測試成本，非實測距離。"
+    },
+    {
+      "id": "PAIR-STAIR-B-WEST-F2-F3",
+      "a": "F2-STAIR-B-WEST",
+      "b": "F3-STAIR-B-WEST",
+      "kind": "stair",
+      "status": "confirmed",
+      "shaft_id": "ENG5-STAIR-B-WEST",
+      "same_shaft_confirmed": true,
+      "access_confirmed": true,
+      "w": 100,
+      "weight_basis": "user_authorized_provisional_100_svg_per_adjacent_floor_ge_xz_distance",
+      "reviewed_by": "金昊",
+      "reviewed_at": "2026-12-11",
+      "evidence": [
+        "data/site-surveys/eng5/2026-12-11/findings.json#F2-E3",
+        "data/site-surveys/eng5/2026-12-11/findings.json#F3-E3"
+      ],
+      "note": "金昊現勘確認同座及入口；使用者授權暫定功能測試成本，非實測距離。"
+    },
+    {
+      "id": "PAIR-ELEV-A-EAST-F1-F2",
+      "a": "F1-ELEV-A-EAST",
+      "b": "F2-ELEV-A-EAST",
+      "kind": "elev",
+      "status": "confirmed",
+      "shaft_id": "ENG5-ELEV-A-EAST",
+      "same_shaft_confirmed": true,
+      "access_confirmed": true,
+      "w": 100,
+      "weight_basis": "user_authorized_provisional_100_svg_per_adjacent_floor_ge_xz_distance",
+      "reviewed_by": "金昊",
+      "reviewed_at": "2026-12-11",
+      "evidence": [
+        "data/site-surveys/eng5/2026-12-11/findings.json#F1-E4",
+        "data/site-surveys/eng5/2026-12-11/findings.json#F2-E4"
+      ],
+      "note": "金昊現勘確認同座及入口；使用者授權暫定功能測試成本，非實測距離。"
+    },
+    {
+      "id": "PAIR-ELEV-A-EAST-F2-F3",
+      "a": "F2-ELEV-A-EAST",
+      "b": "F3-ELEV-A-EAST",
+      "kind": "elev",
+      "status": "confirmed",
+      "shaft_id": "ENG5-ELEV-A-EAST",
+      "same_shaft_confirmed": true,
+      "access_confirmed": true,
+      "w": 100,
+      "weight_basis": "user_authorized_provisional_100_svg_per_adjacent_floor_ge_xz_distance",
+      "reviewed_by": "金昊",
+      "reviewed_at": "2026-12-11",
+      "evidence": [
+        "data/site-surveys/eng5/2026-12-11/findings.json#F2-E4",
+        "data/site-surveys/eng5/2026-12-11/findings.json#F3-E4"
+      ],
+      "note": "金昊現勘確認同座及入口；使用者授權暫定功能測試成本，非實測距離。"
+    },
+    {
+      "id": "PAIR-ELEV-A-EAST-F3-F4",
+      "a": "F3-ELEV-A-EAST",
+      "b": "F4-ELEV-A-EAST",
+      "kind": "elev",
+      "status": "confirmed",
+      "shaft_id": "ENG5-ELEV-A-EAST",
+      "same_shaft_confirmed": true,
+      "access_confirmed": true,
+      "w": 100,
+      "weight_basis": "user_authorized_provisional_100_svg_per_adjacent_floor_ge_xz_distance",
+      "reviewed_by": "金昊",
+      "reviewed_at": "2026-12-11",
+      "evidence": [
+        "data/site-surveys/eng5/2026-12-11/findings.json#F3-E4",
+        "data/site-surveys/eng5/2026-12-11/findings.json#F4-E4"
+      ],
+      "note": "金昊現勘確認同座及入口；使用者授權暫定功能測試成本，非實測距離。"
+    }
+  ],
+  "pending_connections": [
+    {
+      "id": "PAIR-STAIR-B-WEST-F3-F4",
+      "a": "F3-STAIR-B-WEST",
+      "b": "F4-STAIR-B-WEST",
+      "kind": "stair",
+      "reason": "丙梯只確認 1F～3F 同座，4F 未回報，不能推定 3F→4F。"
+    },
+    {
+      "id": "PAIR-ELEV-A-WEST-F1-F2",
+      "a": "F1-ELEV-A-WEST",
+      "b": "F2-ELEV-A-WEST",
+      "kind": "elev",
+      "reason": "同座及 B、1～4F 停靠已回報，但貨梯一般乘客權限未確認，暫不作公開通行連線。"
+    },
+    {
+      "id": "PAIR-ELEV-A-WEST-F2-F3",
+      "a": "F2-ELEV-A-WEST",
+      "b": "F3-ELEV-A-WEST",
+      "kind": "elev",
+      "reason": "同座及 B、1～4F 停靠已回報，但貨梯一般乘客權限未確認，暫不作公開通行連線。"
+    },
+    {
+      "id": "PAIR-ELEV-A-WEST-F3-F4",
+      "a": "F3-ELEV-A-WEST",
+      "b": "F4-ELEV-A-WEST",
+      "kind": "elev",
+      "reason": "同座及 B、1～4F 停靠已回報，但貨梯一般乘客權限未確認，暫不作公開通行連線。"
+    }
+  ],
+  "blocked_connections": [
+    {
+      "id": "BLOCKED-STAIR-A-EAST-F4-RF",
+      "a": "F4-STAIR-A-EAST",
+      "b": "F5-STAIR-A-EAST",
+      "kind": "stair",
+      "reason": "RF 維持禁止跨層接入；已確認電梯不到 RF，屋頂門上鎖／連動警報；丙梯 RF 未回報。"
+    },
+    {
+      "id": "BLOCKED-STAIR-A-WEST-F4-RF",
+      "a": "F4-STAIR-A-WEST",
+      "b": "F5-STAIR-A-WEST",
+      "kind": "stair",
+      "reason": "RF 維持禁止跨層接入；已確認電梯不到 RF，屋頂門上鎖／連動警報；丙梯 RF 未回報。"
+    },
+    {
+      "id": "BLOCKED-STAIR-B-WEST-F4-RF",
+      "a": "F4-STAIR-B-WEST",
+      "b": "F5-STAIR-B-WEST",
+      "kind": "stair",
+      "reason": "RF 維持禁止跨層接入；已確認電梯不到 RF，屋頂門上鎖／連動警報；丙梯 RF 未回報。"
+    }
+  ]
+}

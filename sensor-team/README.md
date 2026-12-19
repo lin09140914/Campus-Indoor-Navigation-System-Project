@@ -1,0 +1,92 @@
+# Sensor Team Wi-Fi localization
+
+Run the `sensor-team` configuration in Android Studio, or build and install the debug APK from the repository root. On Windows, use `.\gradlew.bat` in place of `./gradlew`.
+
+```sh
+./gradlew :sensor-team:assembleDebug :fingerprint-localization:testDebugUnitTest
+./gradlew :sensor-team:installDebug
+```
+
+The positioning code, fingerprint dataset and location permissions live in the shared Android library [`fingerprint-localization/`](fingerprint-localization/README.md) (Gradle module `:fingerprint-localization`). This standalone test app and the main app `:app` both depend on it. Change the algorithm there; this app keeps only its own map, dialogs and CSV export.
+
+Launch **Sensor Team** on an API 29 or newer device. Turn on Wi-Fi and device location, then allow precise location when prompted. The 1F map requests an initial fix, and **Locate** requests another scan. Wi-Fi association and internet access are optional. A failed scan or match displays a dialog and retains the last successful marker.
+
+This app packages `data/svg/floor-1.svg` from the repository root (`sensor-team/build.gradle.kts`). The library packages `sensor-data/wifi-fingerprint/raw/eng5_floor1_wifi_fingerprints.json` (`sensor-team/fingerprint-localization/build.gradle.kts`). Place the fingerprint JSON at the same repository-relative path before building on another checkout. An APK built without the file can still display the map and reports the missing dataset when you request a position.
+
+The APK is at `sensor-team/build/outputs/apk/debug/sensor-team-debug.apk`. The matcher standardizes each scan across all its valid APs, then uses shared BSSIDs for weighted KNN. Results follow the unified Localization Result format; `x` and `z` are SVG viewBox units in `eng5_LOCAL_PENDING`.
+
+## PositionProvider.getCurrentPosition()
+
+[`PositionProvider.getCurrentPosition()`](src/main/java/com/example/sensorteam/PositionProvider.kt) is a suspending Kotlin function with the following signature.
+
+```kotlin
+suspend fun getCurrentPosition(options: PositionOptions = PositionOptions()): PositionResult
+```
+
+`PositionOptions` has three optional string fields with defaults: `buildingId = "eng5"`, `mapVersion = "1.1"`, and `coordinateSystemId = "1.1"`. Supplied values are copied into the success payload as metadata. Positioning uses the Engineering Building 5 first-floor fingerprint dataset.
+
+| Result variant | Fields |
+|---|---|
+| `PositionResult.Success` | `localization: LocalizationResult` and `trace: File?` |
+| `PositionResult.Failure` | `reason: PositionError` and `trace: File?` |
+
+The serializable `LocalizationResult` is available at `result.localization` on success.
+
+| Kotlin property | JSON field | Type and meaning |
+|---|---|---|
+| `buildingId` | `building_id` | `String` from the resolved options |
+| `mapVersion` | `map_version` | `String` from the resolved options |
+| `coordinateSystemId` | `coordinate_system_id` | `String` from the resolved options |
+| `position` | `position` | `LocalizationPosition` containing `x: Double` (horizontal), `z: Double` (vertical), and `floor: Int` (fixed at `1`). The coordinates use SVG viewBox units. |
+| `confidence` | `confidence` | `Double` currently fixed at `0.0` |
+| `timestamp` | `timestamp` | `String` containing the estimate time in ISO 8601 UTC |
+
+On failure, `reason` contains an error such as `PERMISSION`, `SCAN_TIMEOUT`, `DATASET`, or `INSUFFICIENT_SIGNALS`. In both variants, `trace` holds the diagnostic CSV file if it was saved and is otherwise `null`. The trace is separate from the serialized localization payload.
+
+## Integration with other modules
+
+`:sensor-team` is an Android application and its positioning API is currently `internal`. To share it with `:app` or another consumer, extract the positioning code into an Android library such as `:fingerprint-localization`. Register that library in `settings.gradle.kts` and add `implementation(project(":fingerprint-localization"))` to each consuming module. In the library, expose a public provider factory and the API types used by callers, including `PositionOptions`, `PositionResult`, and its public payload types. Package the fingerprint JSON with the library or provide it from the host app.
+
+Keep one provider instance in the host screen or ViewModel. The host must declare the Wi-Fi scan and location permissions and obtain precise location permission before calling. With Wi-Fi and device location enabled, call the suspending function from a coroutine. For example, after the shared library exposes the API:
+
+```kotlin
+scope.launch {
+    val result = provider.getCurrentPosition()
+    when (result) {
+        is PositionResult.Success -> showPosition(result.localization.position)
+        is PositionResult.Failure -> showPositionError(result.reason)
+    }
+}
+```
+
+Here, `scope` is the host's coroutine scope, and `showPosition` and `showPositionError` are host callbacks. To override only the metadata you need, pass named arguments from inside the coroutine:
+
+```kotlin
+val result = provider.getCurrentPosition(
+    options = PositionOptions(mapVersion = "1.2"),
+)
+```
+
+This call uses `buildingId = "eng5"` and `coordinateSystemId = "1.1"` from the defaults. Kotlin callers use the camelCase property names shown above. The snake_case names in the table are the serialized JSON fields. Changing an option labels the result and does not select a different dataset or convert its coordinates.
+See how to connect the Wi-Fi positioning provider to the main Android app in the [中文整合指南](../docs/development/PositionProvider_Integration.md) or the [English integration guide](../docs/development/PositionProvider_Integration.en.md). Steps 1 (extract the library) and the `:app` dependency are done; the debug build of `:app` has a **定位測試** launcher entry that calls the library.
+
+## Existing files edited
+
+- `settings.gradle.kts` registers the independent `:sensor-team` module and `:fingerprint-localization` (in `sensor-team/fingerprint-localization/`).
+
+## Positioning CSV traces
+
+Each completed provider call writes a UTF-8 CSV to the app's private `files/position-traces/` directory. The `result` row records the final SVG coordinates or failure stage and reason. The `raw`, `normalized`, and `neighbor` rows contain the live RSSI readings, the Z-scores used for matching, and the ranked references with scores and weights.
+
+After a manual **Locate** request, choose **Export CSV** to save a copy using the Android document picker. Failed requests with saved traces offer export after the positioning error dialog closes. Declining or cancelling leaves the internal CSV in place.
+
+For a debug build, list the private traces and copy a selected file to your computer:
+
+```sh
+adb shell run-as com.example.sensorteam ls files/position-traces
+adb exec-out run-as com.example.sensorteam cat files/position-traces/position-REQUEST_ID.csv > position.csv
+```
+
+## Verification
+
+The debug APK builds and the library's JVM tests pass. The packaged SVG and fingerprint JSON match their source files. The Windows verification used a writable Gradle cache and the locally installed SDK AAPT2 executable. Device checks are pending for live scanning, permission and stale-result errors, and marker updates on site.

@@ -1,0 +1,2336 @@
+{
+  "version": 1,
+  "measurementPolicy": {
+    "status": "deferred_by_user",
+    "current_scope": "svg_graph_structure_and_correspondence",
+    "distance_unit": "svg-unit",
+    "deferred_items": [
+      "實際長度與公尺比例",
+      "實際牆厚與樓層高度",
+      "正式世界座標轉換所需的量測與整合確認"
+    ]
+  },
+  "source": {
+    "path": "data/svg/floor-1.svg",
+    "sha256": "f5556b304cc8db3caa79b4f13d35820091ed63654e9c49908887a828767d1969",
+    "viewBox": [
+      0,
+      0,
+      1122.6667,
+      793.62665
+    ],
+    "layers": [
+      "corridors",
+      "rooms",
+      "walls",
+      "stairs",
+      "elevators",
+      "doors",
+      "fixtures",
+      "nav-anchors",
+      "labels"
+    ]
+  },
+  "issues": [
+    "現勘資料：data/site-surveys/eng5/2026-12-11/findings.json，由金昊於 12/4、12/11 回報；確認／有條件／上鎖／無法確認／未回報分開記錄。",
+    "尺寸、比例、牆厚、樓高及原點轉換維持原值；沒有從截圖估算座標。",
+    "本層 Graph 使用保守公開通行設定：上鎖、非一般通行、未回報入口及限時閘門無可通行邊；不表示實體門已被移除。",
+    "1F～4F 已確認的樓梯／東電梯由全棟 assembly 串接；西貨梯乘客權限、丙梯 3F→4F 待確認；RF 維持禁止跨層接入。",
+    "A119、A114 的不同空間仍使用 TEMP-* ID；現勘未提供唯一正式編碼。A119 南側只由外面推定須經 A120，先不開放公開路線。"
+  ],
+  "omitted": [
+    "未命名或無確認入口的空間仍保留 SVG，不臆造房號／座標。",
+    "跨層邊僅由全棟組裝流程產生；本層資料不自行加入跨層邊。"
+  ],
+  "corridors": [
+    {
+      "name": "A 區水平主走廊（中段穿過圖上門口）",
+      "points": [
+        [
+          90,
+          202.5
+        ],
+        [
+          507.5,
+          202.5
+        ],
+        [
+          882.5,
+          202.5
+        ],
+        [
+          935,
+          202.5
+        ]
+      ]
+    },
+    {
+      "name": "A 區西側通道",
+      "points": [
+        [
+          90,
+          176
+        ],
+        [
+          90,
+          202.5
+        ],
+        [
+          90,
+          312.5
+        ]
+      ]
+    },
+    {
+      "name": "A/B 連接走廊（從甲梯及電梯東側繞行）",
+      "points": [
+        [
+          882.5,
+          202.5
+        ],
+        [
+          882.5,
+          554
+        ],
+        [
+          882.5,
+          632.5
+        ]
+      ]
+    },
+    {
+      "name": "B 區水平走廊",
+      "points": [
+        [
+          637.5,
+          554
+        ],
+        [
+          882.5,
+          554
+        ],
+        [
+          1074,
+          554
+        ]
+      ]
+    }
+  ],
+  "rooms": [
+    {
+      "id": "A129",
+      "label": "A129 氣體室",
+      "at": [
+        52,
+        172.5
+      ],
+      "door": [
+        71.36,
+        176.26684
+      ],
+      "type": "storage",
+      "via": [
+        [
+          90,
+          176
+        ]
+      ],
+      "doorOpeningSources": [
+        "path672-9"
+      ],
+      "boundary": [
+        [
+          36.08,
+          160.42667
+        ],
+        [
+          71.36,
+          160.42667
+        ],
+        [
+          71.36,
+          184.98667
+        ],
+        [
+          36.08,
+          184.98667
+        ]
+      ]
+    },
+    {
+      "id": "A125",
+      "label": "A125 氣體吸附儀室",
+      "at": [
+        189,
+        135
+      ],
+      "door": [
+        205.68,
+        177.14684
+      ],
+      "type": "lab",
+      "via": [
+        [
+          205.68,
+          202.5
+        ]
+      ],
+      "doorOpeningSources": [
+        "path679-4",
+        "path680-8"
+      ],
+      "boundary": [
+        [
+          163.68,
+          96.66667
+        ],
+        [
+          216.64,
+          96.66667
+        ],
+        [
+          216.64,
+          177.14667
+        ],
+        [
+          163.68,
+          177.14667
+        ]
+      ]
+    },
+    {
+      "id": "A123",
+      "label": "A123 光電子能譜儀室",
+      "at": [
+        240,
+        135
+      ],
+      "door": [
+        254.6,
+        177.14684
+      ],
+      "type": "lab",
+      "via": [
+        [
+          254.6,
+          202.5
+        ]
+      ],
+      "doorOpeningSources": [
+        "path683-8",
+        "path684-3"
+      ],
+      "boundary": [
+        [
+          216.64,
+          96.66667
+        ],
+        [
+          269.68,
+          96.66667
+        ],
+        [
+          269.68,
+          177.14667
+        ],
+        [
+          216.64,
+          177.14667
+        ]
+      ]
+    },
+    {
+      "id": "A121",
+      "label": "A121 掃描式電子顯微鏡室（二）",
+      "at": [
+        295,
+        160
+      ],
+      "door": [
+        284.76,
+        177.14684
+      ],
+      "type": "lab",
+      "via": [
+        [
+          284.76,
+          202.5
+        ]
+      ],
+      "doorOpeningSources": [
+        "path687-1",
+        "path688-8"
+      ],
+      "boundary": [
+        [
+          269.68,
+          141.54667
+        ],
+        [
+          323.6,
+          141.54667
+        ],
+        [
+          323.6,
+          177.14667
+        ],
+        [
+          269.68,
+          177.14667
+        ]
+      ]
+    },
+    {
+      "id": "TEMP-A119-N",
+      "label": "A119 北側（離子濺鍍機室）",
+      "at": [
+        364.5,
+        150
+      ],
+      "door": [
+        378.96,
+        177.14684
+      ],
+      "type": "lab",
+      "via": [
+        [
+          378.96,
+          202.5
+        ]
+      ],
+      "temporaryId": true,
+      "note": "同圖面；保留與南側 A119 不同的空間 ID。",
+      "sourceLabel": "A119",
+      "doorOpeningSources": [
+        "path693-0"
+      ],
+      "boundary": [
+        [
+          346.24,
+          124.18667
+        ],
+        [
+          385.44,
+          124.18667
+        ],
+        [
+          385.44,
+          177.14667
+        ],
+        [
+          346.24,
+          177.14667
+        ]
+      ]
+    },
+    {
+      "id": "A117",
+      "label": "A117 掃描式電子顯微鏡室（一）",
+      "at": [
+        405,
+        135
+      ],
+      "door": [
+        392,
+        177.14684
+      ],
+      "type": "lab",
+      "via": [
+        [
+          392,
+          202.5
+        ]
+      ],
+      "doorOpeningSources": [
+        "path695-4"
+      ],
+      "boundary": [
+        [
+          385.44,
+          96.66667
+        ],
+        [
+          424.72,
+          96.66667
+        ],
+        [
+          424.72,
+          177.14667
+        ],
+        [
+          385.44,
+          177.14667
+        ]
+      ]
+    },
+    {
+      "id": "A115-1",
+      "label": "A115-1 精儀中心主任辦公室",
+      "at": [
+        443,
+        135
+      ],
+      "door": [
+        433.28,
+        177.14684
+      ],
+      "type": "office",
+      "via": [
+        [
+          433.28,
+          202.5
+        ]
+      ],
+      "doorOpeningSources": [
+        "path697-7"
+      ],
+      "boundary": [
+        [
+          424.72,
+          96.66667
+        ],
+        [
+          462.56,
+          96.66667
+        ],
+        [
+          462.56,
+          177.14667
+        ],
+        [
+          424.72,
+          177.14667
+        ]
+      ]
+    },
+    {
+      "id": "A115",
+      "label": "A115 工學院副院長室",
+      "at": [
+        479,
+        135
+      ],
+      "door": [
+        491.84,
+        177.14684
+      ],
+      "type": "office",
+      "via": [
+        [
+          491.84,
+          202.5
+        ]
+      ],
+      "doorOpeningSources": [
+        "path699-3"
+      ],
+      "boundary": [
+        [
+          462.56,
+          96.66667
+        ],
+        [
+          498.32,
+          96.66667
+        ],
+        [
+          498.32,
+          177.14667
+        ],
+        [
+          462.56,
+          177.14667
+        ]
+      ]
+    },
+    {
+      "id": "A111",
+      "label": "A111 工學院會議室",
+      "at": [
+        535,
+        135
+      ],
+      "door": [
+        524.24,
+        177.14684
+      ],
+      "type": "other",
+      "via": [
+        [
+          524.24,
+          202.5
+        ]
+      ],
+      "doorOpeningSources": [
+        "path701-8"
+      ],
+      "boundary": [
+        [
+          498.32,
+          96.66667
+        ],
+        [
+          576.88,
+          96.66667
+        ],
+        [
+          576.88,
+          177.14667
+        ],
+        [
+          498.32,
+          177.14667
+        ]
+      ]
+    },
+    {
+      "id": "A107",
+      "label": "A107 工學院院長室",
+      "at": [
+        680,
+        112.5
+      ],
+      "door": [
+        703.84,
+        151.62683
+      ],
+      "type": "office",
+      "via": [
+        [
+          703,
+          164
+        ],
+        [
+          727.5,
+          164
+        ],
+        [
+          727.5,
+          202.5
+        ]
+      ],
+      "doorOpeningSources": [
+        "path767-6"
+      ],
+      "boundary": [
+        [
+          659.36,
+          82.90667
+        ],
+        [
+          710.4,
+          82.90667
+        ],
+        [
+          710.4,
+          151.62667
+        ],
+        [
+          659.36,
+          151.62667
+        ]
+      ]
+    },
+    {
+      "id": "A103",
+      "label": "A103 工學院辦公室",
+      "at": [
+        760,
+        112.5
+      ],
+      "door": [
+        752.88,
+        151.62683
+      ],
+      "type": "office",
+      "via": [
+        [
+          752.5,
+          164
+        ],
+        [
+          727.5,
+          164
+        ],
+        [
+          727.5,
+          202.5
+        ]
+      ],
+      "doorOpeningSources": [
+        "path771-9"
+      ],
+      "boundary": [
+        [
+          710.4,
+          82.90667
+        ],
+        [
+          810.48,
+          82.90667
+        ],
+        [
+          810.48,
+          151.62667
+        ],
+        [
+          710.4,
+          151.62667
+        ]
+      ]
+    },
+    {
+      "id": "A109",
+      "label": "A109 茶水間",
+      "at": [
+        675,
+        164
+      ],
+      "door": [
+        697.92,
+        170.42683
+      ],
+      "type": "other",
+      "via": [
+        [
+          717.5,
+          171
+        ],
+        [
+          717.5,
+          202.5
+        ]
+      ],
+      "doorOpeningSources": [
+        "path773-1"
+      ],
+      "boundary": [
+        [
+          659.36,
+          151.62667
+        ],
+        [
+          697.76,
+          151.62667
+        ],
+        [
+          697.76,
+          177.14667
+        ],
+        [
+          659.36,
+          177.14667
+        ]
+      ]
+    },
+    {
+      "id": "A101",
+      "label": "A101 檔案室",
+      "at": [
+        790,
+        164
+      ],
+      "door": [
+        771.92,
+        170.42683
+      ],
+      "type": "storage",
+      "via": [
+        [
+          755,
+          171
+        ],
+        [
+          755,
+          202.5
+        ]
+      ],
+      "doorOpeningSources": [
+        "path774-8"
+      ],
+      "boundary": [
+        [
+          772.24,
+          151.62667
+        ],
+        [
+          810.48,
+          151.62667
+        ],
+        [
+          810.48,
+          177.14667
+        ],
+        [
+          772.24,
+          177.14667
+        ]
+      ]
+    },
+    {
+      "id": "A124",
+      "label": "A124／A124-1（同室，使用北門）",
+      "at": [
+        131,
+        255
+      ],
+      "door": [
+        128.84,
+        228.18684
+      ],
+      "type": "other",
+      "via": [
+        [
+          128.84,
+          202.5
+        ]
+      ],
+      "note": "同一間、兩個入口；A124-1 的門上鎖，保留 A124 北門。",
+      "doorOpeningSources": [
+        "path750-5",
+        "path751-0"
+      ],
+      "boundary": [
+        [
+          110.64,
+          228.18667
+        ],
+        [
+          150.4,
+          228.18667
+        ],
+        [
+          150.4,
+          308.66667
+        ],
+        [
+          110.64,
+          308.66667
+        ]
+      ]
+    },
+    {
+      "id": "A122",
+      "label": "A122 熱分析儀室",
+      "at": [
+        170,
+        245
+      ],
+      "door": [
+        156.96,
+        228.18684
+      ],
+      "type": "lab",
+      "via": [
+        [
+          156.96,
+          202.5
+        ]
+      ],
+      "doorOpeningSources": [
+        "path748-5"
+      ],
+      "boundary": [
+        [
+          150.4,
+          228.18667
+        ],
+        [
+          190.16,
+          228.18667
+        ],
+        [
+          190.16,
+          268.42667
+        ],
+        [
+          150.4,
+          268.42667
+        ]
+      ]
+    },
+    {
+      "id": "A120",
+      "label": "A120 材料所辦公室",
+      "at": [
+        209,
+        245
+      ],
+      "door": [
+        203,
+        228.18684
+      ],
+      "type": "office",
+      "via": [
+        [
+          203,
+          202.5
+        ]
+      ],
+      "doorOpeningSources": [
+        "path746-6",
+        "path747-4"
+      ],
+      "boundary": [
+        [
+          190.16,
+          228.18667
+        ],
+        [
+          229.92,
+          228.18667
+        ],
+        [
+          229.92,
+          268.42667
+        ],
+        [
+          190.16,
+          268.42667
+        ]
+      ]
+    },
+    {
+      "id": "TEMP-A119-S",
+      "label": "A119 南側（材料所所長室，經 A120；未進入確認）",
+      "at": [
+        248.5,
+        245
+      ],
+      "door": [
+        229.92,
+        234.66683
+      ],
+      "type": "office",
+      "viaRoom": "A120",
+      "temporaryId": true,
+      "note": "外面看不到 A119 門牌（A120 之後直接 A118）；回報者推定只能經 A120 進入，不能視為已進入確認。",
+      "sourceLabel": "A119",
+      "doorOpeningSources": [
+        "path744-1"
+      ],
+      "boundary": [
+        [
+          229.92,
+          228.18667
+        ],
+        [
+          269.68,
+          228.18667
+        ],
+        [
+          269.68,
+          268.42667
+        ],
+        [
+          229.92,
+          268.42667
+        ]
+      ]
+    },
+    {
+      "id": "A118",
+      "label": "A118 鍍金室",
+      "at": [
+        288,
+        245
+      ],
+      "door": [
+        301.36,
+        228.18684
+      ],
+      "type": "lab",
+      "via": [
+        [
+          301.36,
+          202.5
+        ]
+      ],
+      "doorOpeningSources": [
+        "path739-8"
+      ],
+      "boundary": [
+        [
+          269.68,
+          228.18667
+        ],
+        [
+          307.92,
+          228.18667
+        ],
+        [
+          307.92,
+          268.42667
+        ],
+        [
+          269.68,
+          268.42667
+        ]
+      ]
+    },
+    {
+      "id": "A116",
+      "label": "A116 穿透式電子顯微鏡室（二）",
+      "at": [
+        327,
+        265
+      ],
+      "door": [
+        314.48,
+        228.18684
+      ],
+      "type": "lab",
+      "via": [
+        [
+          314.48,
+          202.5
+        ]
+      ],
+      "doorOpeningSources": [
+        "path740-0"
+      ],
+      "boundary": [
+        [
+          307.92,
+          228.18667
+        ],
+        [
+          346.24,
+          228.18667
+        ],
+        [
+          346.24,
+          308.66667
+        ],
+        [
+          307.92,
+          308.66667
+        ]
+      ]
+    },
+    {
+      "id": "TEMP-A114-W",
+      "label": "A114 西側（穿透式電顯室一）",
+      "at": [
+        365,
+        252.5
+      ],
+      "door": [
+        356.4,
+        228.18684
+      ],
+      "type": "lab",
+      "via": [
+        [
+          356.4,
+          202.5
+        ]
+      ],
+      "temporaryId": true,
+      "note": "同圖面；保留獨立空間 ID。",
+      "sourceLabel": "A114",
+      "doorOpeningSources": [
+        "path734-5"
+      ],
+      "boundary": [
+        [
+          346.24,
+          228.18667
+        ],
+        [
+          385.44,
+          228.18667
+        ],
+        [
+          385.44,
+          281.14667
+        ],
+        [
+          346.24,
+          281.14667
+        ]
+      ]
+    },
+    {
+      "id": "A112",
+      "label": "A112",
+      "at": [
+        404.5,
+        246.5
+      ],
+      "door": [
+        396.12,
+        228.18684
+      ],
+      "type": "other",
+      "via": [
+        [
+          396.12,
+          202.5
+        ]
+      ],
+      "doorOpeningSources": [
+        "path732-5",
+        "path733-1"
+      ],
+      "boundary": [
+        [
+          385.44,
+          228.18667
+        ],
+        [
+          424.72,
+          228.18667
+        ],
+        [
+          424.72,
+          268.42667
+        ],
+        [
+          385.44,
+          268.42667
+        ]
+      ]
+    },
+    {
+      "id": "TEMP-A114-E",
+      "label": "A114 東側（X光粉末繞射室）",
+      "at": [
+        447,
+        265
+      ],
+      "door": [
+        440.92,
+        228.18684
+      ],
+      "type": "lab",
+      "via": [
+        [
+          440.92,
+          202.5
+        ]
+      ],
+      "temporaryId": true,
+      "note": "同圖面；保留獨立空間 ID。",
+      "sourceLabel": "A114",
+      "doorOpeningSources": [
+        "path729-8",
+        "path730-7"
+      ],
+      "boundary": [
+        [
+          424.72,
+          228.18667
+        ],
+        [
+          471.84,
+          228.18667
+        ],
+        [
+          471.84,
+          308.66667
+        ],
+        [
+          424.72,
+          308.66667
+        ]
+      ]
+    },
+    {
+      "id": "A108",
+      "label": "A108 資料室",
+      "at": [
+        485,
+        265
+      ],
+      "door": [
+        482.44,
+        228.18684
+      ],
+      "type": "other",
+      "via": [
+        [
+          482.44,
+          202.5
+        ]
+      ],
+      "doorOpeningSources": [
+        "path726-1",
+        "path727-3"
+      ],
+      "boundary": [
+        [
+          471.84,
+          228.18667
+        ],
+        [
+          498.32,
+          228.18667
+        ],
+        [
+          498.32,
+          308.66667
+        ],
+        [
+          471.84,
+          308.66667
+        ]
+      ]
+    },
+    {
+      "id": "A106",
+      "label": "A106 環境與能源研究中心主任辦公室",
+      "at": [
+        514.5,
+        265
+      ],
+      "door": [
+        524.24,
+        228.18684
+      ],
+      "type": "office",
+      "via": [
+        [
+          524.24,
+          202.5
+        ]
+      ],
+      "doorOpeningSources": [
+        "path722-8"
+      ],
+      "boundary": [
+        [
+          498.32,
+          228.18667
+        ],
+        [
+          530.72,
+          228.18667
+        ],
+        [
+          530.72,
+          308.66667
+        ],
+        [
+          498.32,
+          308.66667
+        ]
+      ]
+    },
+    {
+      "id": "A104",
+      "label": "A104 環境與能源研究中心管理辦公室",
+      "at": [
+        553.5,
+        265
+      ],
+      "door": [
+        565.2,
+        228.18684
+      ],
+      "type": "office",
+      "via": [
+        [
+          565.2,
+          202.5
+        ]
+      ],
+      "doorOpeningSources": [
+        "path724-2"
+      ],
+      "boundary": [
+        [
+          530.72,
+          228.18667
+        ],
+        [
+          576.88,
+          228.18667
+        ],
+        [
+          576.88,
+          308.66667
+        ],
+        [
+          530.72,
+          308.66667
+        ]
+      ]
+    },
+    {
+      "id": "A102",
+      "label": "A102 綜合教室",
+      "at": [
+        725,
+        272.5
+      ],
+      "door": [
+        669.96,
+        228.18684
+      ],
+      "type": "classroom",
+      "via": [
+        [
+          669.96,
+          202.5
+        ]
+      ],
+      "doorOpeningSources": [
+        "path764-1",
+        "path765-7"
+      ],
+      "boundary": [
+        [
+          659.36,
+          228.18667
+        ],
+        [
+          810.48,
+          228.18667
+        ],
+        [
+          810.48,
+          322.34667
+        ],
+        [
+          659.36,
+          322.34667
+        ]
+      ]
+    },
+    {
+      "id": "B113",
+      "label": "B113 研究室",
+      "at": [
+        654,
+        512.5
+      ],
+      "door": [
+        641.68,
+        540.26684
+      ],
+      "type": "lab",
+      "via": [
+        [
+          641.68,
+          554
+        ]
+      ],
+      "doorOpeningSources": [
+        "path785-5"
+      ],
+      "boundary": [
+        [
+          630.88,
+          489.22667
+        ],
+        [
+          678,
+          489.22667
+        ],
+        [
+          678,
+          540.26667
+        ],
+        [
+          630.88,
+          540.26667
+        ]
+      ]
+    },
+    {
+      "id": "B111",
+      "label": "B111 實驗室",
+      "at": [
+        701,
+        512.5
+      ],
+      "door": [
+        688.8,
+        540.26684
+      ],
+      "type": "lab",
+      "via": [
+        [
+          688.8,
+          554
+        ]
+      ],
+      "doorOpeningSources": [
+        "path787-4"
+      ],
+      "boundary": [
+        [
+          678,
+          489.22667
+        ],
+        [
+          725.12,
+          489.22667
+        ],
+        [
+          725.12,
+          540.26667
+        ],
+        [
+          678,
+          540.26667
+        ]
+      ]
+    },
+    {
+      "id": "B109",
+      "label": "B109 實驗室",
+      "at": [
+        748.5,
+        512.5
+      ],
+      "door": [
+        735.92,
+        540.26684
+      ],
+      "type": "lab",
+      "via": [
+        [
+          735.92,
+          554
+        ]
+      ],
+      "doorOpeningSources": [
+        "path789-1"
+      ],
+      "boundary": [
+        [
+          725.12,
+          489.22667
+        ],
+        [
+          772.24,
+          489.22667
+        ],
+        [
+          772.24,
+          540.26667
+        ],
+        [
+          725.12,
+          540.26667
+        ]
+      ]
+    },
+    {
+      "id": "B107",
+      "label": "B107 實驗室",
+      "at": [
+        795,
+        512.5
+      ],
+      "door": [
+        783.04,
+        540.26684
+      ],
+      "type": "lab",
+      "via": [
+        [
+          783.04,
+          554
+        ]
+      ],
+      "doorOpeningSources": [
+        "path791-3"
+      ],
+      "boundary": [
+        [
+          772.24,
+          489.22667
+        ],
+        [
+          819.36,
+          489.22667
+        ],
+        [
+          819.36,
+          540.26667
+        ],
+        [
+          772.24,
+          540.26667
+        ]
+      ]
+    },
+    {
+      "id": "B105",
+      "label": "B105 資訊電機學院",
+      "at": [
+        950,
+        512.5
+      ],
+      "door": [
+        916.56,
+        540.26684
+      ],
+      "type": "office",
+      "via": [
+        [
+          916.56,
+          554
+        ]
+      ],
+      "doorOpeningSources": [
+        "path793-0"
+      ],
+      "boundary": [
+        [
+          905.68,
+          489.22667
+        ],
+        [
+          994,
+          489.22667
+        ],
+        [
+          994,
+          540.26667
+        ],
+        [
+          905.68,
+          540.26667
+        ]
+      ]
+    },
+    {
+      "id": "B103",
+      "label": "B103 教職員室（非一般通行，經 B105）",
+      "at": [
+        1015,
+        512.5
+      ],
+      "door": [
+        994,
+        526.50683
+      ],
+      "type": "other",
+      "viaRoom": "B105",
+      "note": "同圖面、須經 B105；教職員室，未進入。",
+      "doorOpeningSources": [
+        "path797-3"
+      ],
+      "boundary": [
+        [
+          994,
+          489.22667
+        ],
+        [
+          1038.24,
+          489.22667
+        ],
+        [
+          1038.24,
+          540.26667
+        ],
+        [
+          994,
+          540.26667
+        ]
+      ]
+    },
+    {
+      "id": "B101",
+      "label": "B101 實驗室",
+      "at": [
+        1060,
+        512.5
+      ],
+      "door": [
+        1070.8,
+        540.26684
+      ],
+      "type": "lab",
+      "via": [
+        [
+          1070.8,
+          554
+        ]
+      ],
+      "doorOpeningSources": [
+        "path799-2"
+      ],
+      "boundary": [
+        [
+          1038.24,
+          489.22667
+        ],
+        [
+          1082.4,
+          489.22667
+        ],
+        [
+          1082.4,
+          540.26667
+        ],
+        [
+          1038.24,
+          540.26667
+        ]
+      ]
+    },
+    {
+      "id": "B116",
+      "label": "B116 研究室",
+      "at": [
+        654,
+        593.5
+      ],
+      "door": [
+        667.12,
+        568.74683
+      ],
+      "type": "lab",
+      "via": [
+        [
+          667.12,
+          554
+        ]
+      ],
+      "doorOpeningSources": [
+        "path777-7"
+      ],
+      "boundary": [
+        [
+          630.88,
+          568.74667
+        ],
+        [
+          678,
+          568.74667
+        ],
+        [
+          678,
+          619.78667
+        ],
+        [
+          630.88,
+          619.78667
+        ]
+      ]
+    },
+    {
+      "id": "B114",
+      "label": "B114 實驗室",
+      "at": [
+        701,
+        593.5
+      ],
+      "door": [
+        714.24,
+        568.74683
+      ],
+      "type": "lab",
+      "via": [
+        [
+          714.24,
+          554
+        ]
+      ],
+      "doorOpeningSources": [
+        "path779-7"
+      ],
+      "boundary": [
+        [
+          678,
+          568.74667
+        ],
+        [
+          725.12,
+          568.74667
+        ],
+        [
+          725.12,
+          619.78667
+        ],
+        [
+          678,
+          619.78667
+        ]
+      ]
+    },
+    {
+      "id": "B112",
+      "label": "B112 實驗室",
+      "at": [
+        748.5,
+        593.5
+      ],
+      "door": [
+        761.36,
+        568.74683
+      ],
+      "type": "lab",
+      "via": [
+        [
+          761.36,
+          554
+        ]
+      ],
+      "doorOpeningSources": [
+        "path781-5"
+      ],
+      "boundary": [
+        [
+          725.12,
+          568.74667
+        ],
+        [
+          772.24,
+          568.74667
+        ],
+        [
+          772.24,
+          619.78667
+        ],
+        [
+          725.12,
+          619.78667
+        ]
+      ]
+    },
+    {
+      "id": "B110",
+      "label": "B110 實驗室",
+      "at": [
+        795,
+        593.5
+      ],
+      "door": [
+        808.48,
+        568.74683
+      ],
+      "type": "lab",
+      "via": [
+        [
+          808.48,
+          554
+        ]
+      ],
+      "doorOpeningSources": [
+        "path783-4"
+      ],
+      "boundary": [
+        [
+          772.24,
+          568.74667
+        ],
+        [
+          819.36,
+          568.74667
+        ],
+        [
+          819.36,
+          619.78667
+        ],
+        [
+          772.24,
+          619.78667
+        ]
+      ]
+    },
+    {
+      "id": "B108",
+      "label": "B108 實驗室",
+      "at": [
+        927,
+        593.5
+      ],
+      "door": [
+        916.56,
+        568.74683
+      ],
+      "type": "lab",
+      "via": [
+        [
+          916.56,
+          554
+        ]
+      ],
+      "doorOpeningSources": [
+        "path801-7"
+      ],
+      "boundary": [
+        [
+          905.68,
+          568.74667
+        ],
+        [
+          949.84,
+          568.74667
+        ],
+        [
+          949.84,
+          619.78667
+        ],
+        [
+          905.68,
+          619.78667
+        ]
+      ]
+    },
+    {
+      "id": "B106",
+      "label": "B106 實驗室",
+      "at": [
+        971,
+        593.5
+      ],
+      "door": [
+        960.72,
+        568.74683
+      ],
+      "type": "lab",
+      "via": [
+        [
+          960.72,
+          554
+        ]
+      ],
+      "doorOpeningSources": [
+        "path803-9"
+      ],
+      "boundary": [
+        [
+          949.8399999999999,
+          568.74667
+        ],
+        [
+          994,
+          568.74667
+        ],
+        [
+          994,
+          619.78667
+        ],
+        [
+          949.8399999999999,
+          619.78667
+        ]
+      ]
+    },
+    {
+      "id": "B104",
+      "label": "B104 實驗室",
+      "at": [
+        1015.5,
+        593.5
+      ],
+      "door": [
+        1004.88,
+        568.74683
+      ],
+      "type": "lab",
+      "via": [
+        [
+          1004.88,
+          554
+        ]
+      ],
+      "doorOpeningSources": [
+        "path805-7"
+      ],
+      "boundary": [
+        [
+          994,
+          568.74667
+        ],
+        [
+          1038.16,
+          568.74667
+        ],
+        [
+          1038.16,
+          619.78667
+        ],
+        [
+          994,
+          619.78667
+        ]
+      ]
+    },
+    {
+      "id": "B102",
+      "label": "B102 實驗室",
+      "at": [
+        1060,
+        593.5
+      ],
+      "door": [
+        1049.04,
+        568.74683
+      ],
+      "type": "lab",
+      "via": [
+        [
+          1049.04,
+          554
+        ]
+      ],
+      "doorOpeningSources": [
+        "path807-3"
+      ],
+      "boundary": [
+        [
+          1038.1599999999999,
+          568.74667
+        ],
+        [
+          1082.32,
+          568.74667
+        ],
+        [
+          1082.32,
+          619.78667
+        ],
+        [
+          1038.1599999999999,
+          619.78667
+        ]
+      ]
+    }
+  ],
+  "entrances": [
+    {
+      "id": "ENTRANCE-A-W",
+      "label": "A 區西側入口",
+      "at": [
+        49.76,
+        203.62667
+      ],
+      "connectAt": [
+        90,
+        203
+      ],
+      "doorOpeningSources": [
+        "path581-5",
+        "path582-1"
+      ]
+    },
+    {
+      "id": "ENTRANCE-A-NW",
+      "label": "A 區西北側入口",
+      "at": [
+        91,
+        164.34683
+      ],
+      "connectAt": [
+        90,
+        176
+      ],
+      "doorOpeningSources": [
+        "path577-2",
+        "path578-2"
+      ]
+    },
+    {
+      "id": "ENTRANCE-A-SW",
+      "label": "A 區西南側入口",
+      "at": [
+        91,
+        321.38684
+      ],
+      "connectAt": [
+        90,
+        312.5
+      ],
+      "doorOpeningSources": [
+        "path588-5",
+        "path589-5"
+      ]
+    },
+    {
+      "id": "ENTRANCE-A-N",
+      "label": "A 區大廳北側入口",
+      "at": [
+        935.16,
+        177.14684
+      ],
+      "connectAt": [
+        935,
+        202.5
+      ],
+      "doorOpeningSources": [
+        "path431-8",
+        "path432-2"
+      ]
+    },
+    {
+      "id": "ENTRANCE-LINK-E",
+      "label": "連接走廊東側入口",
+      "at": [
+        905.68,
+        395.70684
+      ],
+      "connectAt": [
+        882.5,
+        395.70684
+      ],
+      "doorOpeningSources": [
+        "path466-6"
+      ]
+    },
+    {
+      "id": "ENTRANCE-B-E",
+      "label": "B 區東側入口",
+      "at": [
+        1082.4,
+        554.50667
+      ],
+      "connectAt": [
+        1074,
+        554
+      ],
+      "doorOpeningSources": [
+        "path810-3"
+      ]
+    },
+    {
+      "id": "ENTRANCE-B-S",
+      "label": "B 區南側入口",
+      "at": [
+        878.68,
+        646.26684
+      ],
+      "connectAt": [
+        882.5,
+        632.5
+      ],
+      "doorOpeningSources": [
+        "path813-4",
+        "path815-8"
+      ]
+    }
+  ],
+  "coordinateRevision": "svg-page-no-browser-margin-v1",
+  "buildingId": "eng5",
+  "mapVersion": "2026-12-11-eng5-site-confirmation-draft1",
+  "coordinateSystemId": "eng5_LOCAL_PENDING",
+  "svgTransform": {
+    "origin_x_m": 0,
+    "origin_z_m": 0,
+    "scale_m_per_svg_unit": null,
+    "rotation_deg": 0
+  },
+  "floor": 1,
+  "facilities": [
+    {
+      "id": "F1-STAIR-A-EAST",
+      "type": "stair",
+      "label": "1F A棟東側樓梯（甲梯）",
+      "svgGroupId": "stair-STAIR-A",
+      "at": [
+        842,
+        280
+      ],
+      "via": [
+        [
+          842,
+          265
+        ],
+        [
+          882.5,
+          265
+        ],
+        [
+          882.5,
+          202.5
+        ]
+      ],
+      "note": "位置同圖面，各層同一座。"
+    },
+    {
+      "id": "F1-STAIR-A-WEST",
+      "type": "stair",
+      "label": "1F A棟西側樓梯（乙梯，入口位置現勘確認）",
+      "svgGroupId": "stair-STAIR-B",
+      "at": [
+        90,
+        282
+      ],
+      "via": [
+        [
+          90,
+          275
+        ],
+        [
+          90,
+          202.5
+        ]
+      ],
+      "note": "位置同圖面，各層同一座，入口各層同位置。"
+    },
+    {
+      "id": "F1-STAIR-B-WEST",
+      "type": "stair",
+      "label": "1F B棟西側樓梯（丙梯）",
+      "svgGroupId": "stair-STAIR-C",
+      "at": [
+        833,
+        532
+      ],
+      "via": [
+        [
+          833,
+          554
+        ]
+      ],
+      "note": "位置同圖面，1F～3F 同座（12/4）。"
+    },
+    {
+      "id": "F1-STAIR-WEST-ANNEX",
+      "type": "stair",
+      "label": "1F 西南側附屬樓梯（通行待確認）",
+      "svgGroupId": "stair-STAIR-WEST-ANNEX",
+      "at": [
+        115,
+        347
+      ],
+      "via": [
+        [
+          91,
+          347
+        ],
+        [
+          91,
+          332
+        ]
+      ],
+      "viaNode": "ENTRANCE-A-SW",
+      "note": "戶外樓梯，門打不開、無法出去（12/4）。"
+    },
+    {
+      "id": "F1-ELEV-A-EAST",
+      "type": "elev",
+      "label": "1F A棟東側電梯",
+      "svgGroupId": "elevator-ELEV-A",
+      "at": [
+        846.6,
+        242.90667
+      ],
+      "via": [
+        [
+          867,
+          242.90667
+        ],
+        [
+          882.5,
+          242.90667
+        ],
+        [
+          882.5,
+          202.5
+        ]
+      ],
+      "note": "停靠 1～4F，無 B、不到 RF。"
+    },
+    {
+      "id": "F1-ELEV-A-WEST",
+      "type": "elev",
+      "label": "1F A棟西側貨梯（一般乘客權限待確認）",
+      "svgGroupId": "elevator-ELEV-B",
+      "at": [
+        56,
+        236.98667
+      ],
+      "via": [
+        [
+          80,
+          236.98667
+        ],
+        [
+          90,
+          236.98667
+        ],
+        [
+          90,
+          202.5
+        ]
+      ],
+      "note": "停靠 B、1～4F，不到 RF；標示貨梯，一般人能否搭乘待確認。B1 無圖資，不新增地下層節點。"
+    }
+  ],
+  "coordinateReference": {
+    "reference_id": "ENG5_ORIGIN_F1_VIEWBOX_TOP_LEFT",
+    "status": "origin_defined_scale_pending",
+    "registry_path": "data/drafts/eng5-coordinate-reference.json",
+    "definition_path": "docs/maps/eng5-coordinate-reference.md"
+  },
+  "draftTransform": {
+    "origin_u_svg": 0,
+    "origin_v_svg": 0,
+    "rotation_deg": 0,
+    "unit": "svg-unit"
+  },
+  "elevationDatumM": 0,
+  "siteSurvey": {
+    "profile": "conservative_public",
+    "reviewed_by": "金昊",
+    "reviewed_at": "2026-12-11",
+    "source_path": "data/site-surveys/eng5/2026-12-11/findings.json",
+    "evidence": [
+      "data/site-surveys/eng5/2026-12-11/findings.json#F1-R1",
+      "data/site-surveys/eng5/2026-12-11/findings.json#F1-R2",
+      "data/site-surveys/eng5/2026-12-11/findings.json#F1-R3",
+      "data/site-surveys/eng5/2026-12-11/findings.json#F1-R4",
+      "data/site-surveys/eng5/2026-12-11/findings.json#F1-R5",
+      "data/site-surveys/eng5/2026-12-11/findings.json#F1-R6",
+      "data/site-surveys/eng5/2026-12-11/findings.json#F1-R7",
+      "data/site-surveys/eng5/2026-12-11/findings.json#F1-G1",
+      "data/site-surveys/eng5/2026-12-11/findings.json#F1-G2",
+      "data/site-surveys/eng5/2026-12-11/findings.json#F1-S1",
+      "data/site-surveys/eng5/2026-12-11/findings.json#F1-E1",
+      "data/site-surveys/eng5/2026-12-11/findings.json#F1-E2",
+      "data/site-surveys/eng5/2026-12-11/findings.json#F1-E3",
+      "data/site-surveys/eng5/2026-12-11/findings.json#F1-E4",
+      "data/site-surveys/eng5/2026-12-11/findings.json#F1-E5",
+      "data/site-surveys/eng5/2026-12-11/findings.json#F1-D1-1",
+      "data/site-surveys/eng5/2026-12-11/findings.json#F1-D1-2",
+      "data/site-surveys/eng5/2026-12-11/findings.json#F1-D1-3",
+      "data/site-surveys/eng5/2026-12-11/findings.json#F1-D1-4",
+      "data/site-surveys/eng5/2026-12-11/findings.json#F1-D1-5",
+      "data/site-surveys/eng5/2026-12-11/findings.json#F1-D1-6",
+      "data/site-surveys/eng5/2026-12-11/findings.json#F1-D1-7"
+    ],
+    "node_rules": [
+      {
+        "node_id": "TEMP-A119-N",
+        "status": "confirmed",
+        "public_navigation": true,
+        "reason": "同圖面；保留與南側 A119 不同的空間 ID。",
+        "evidence": [
+          "data/site-surveys/eng5/2026-12-11/findings.json#F1-R1"
+        ]
+      },
+      {
+        "node_id": "TEMP-A119-S",
+        "status": "confirmed_with_inference",
+        "public_navigation": false,
+        "reason": "外面看不到 A119 門牌（A120 之後直接 A118）；回報者推定只能經 A120 進入，不能視為已進入確認。",
+        "evidence": [
+          "data/site-surveys/eng5/2026-12-11/findings.json#F1-R2"
+        ]
+      },
+      {
+        "node_id": "A120",
+        "status": "confirmed",
+        "public_navigation": true,
+        "reason": "須經 A120 才能進 A119，同圖面。",
+        "evidence": [
+          "data/site-surveys/eng5/2026-12-11/findings.json#F1-R3"
+        ]
+      },
+      {
+        "node_id": "TEMP-A114-W",
+        "status": "confirmed",
+        "public_navigation": true,
+        "reason": "同圖面；保留獨立空間 ID。",
+        "evidence": [
+          "data/site-surveys/eng5/2026-12-11/findings.json#F1-R4"
+        ]
+      },
+      {
+        "node_id": "TEMP-A114-E",
+        "status": "confirmed",
+        "public_navigation": true,
+        "reason": "同圖面；保留獨立空間 ID。",
+        "evidence": [
+          "data/site-surveys/eng5/2026-12-11/findings.json#F1-R5"
+        ]
+      },
+      {
+        "node_id": "A124",
+        "status": "conditional",
+        "public_navigation": true,
+        "reason": "同一間、兩個入口；A124-1 的門上鎖，保留 A124 北門。",
+        "evidence": [
+          "data/site-surveys/eng5/2026-12-11/findings.json#F1-R6"
+        ]
+      },
+      {
+        "node_id": "B103",
+        "status": "non_public",
+        "public_navigation": false,
+        "reason": "同圖面、須經 B105；教職員室，未進入。",
+        "evidence": [
+          "data/site-surveys/eng5/2026-12-11/findings.json#F1-R7"
+        ]
+      },
+      {
+        "node_id": "F1-STAIR-WEST-ANNEX",
+        "status": "locked",
+        "public_navigation": false,
+        "reason": "戶外樓梯，門打不開、無法出去（12/4）。",
+        "evidence": [
+          "data/site-surveys/eng5/2026-12-11/findings.json#F1-S1"
+        ],
+        "connector_status": "site-access-restricted"
+      },
+      {
+        "node_id": "F1-STAIR-A-EAST",
+        "status": "confirmed",
+        "public_navigation": true,
+        "reason": "位置同圖面，各層同一座。",
+        "evidence": [
+          "data/site-surveys/eng5/2026-12-11/findings.json#F1-E1"
+        ],
+        "shaft_id": "ENG5-STAIR-A-EAST",
+        "connector_status": "same-shaft-site-confirmed"
+      },
+      {
+        "node_id": "F1-STAIR-A-WEST",
+        "status": "confirmed",
+        "public_navigation": true,
+        "reason": "位置同圖面，各層同一座，入口各層同位置。",
+        "evidence": [
+          "data/site-surveys/eng5/2026-12-11/findings.json#F1-E2"
+        ],
+        "shaft_id": "ENG5-STAIR-A-WEST",
+        "connector_status": "same-shaft-site-confirmed"
+      },
+      {
+        "node_id": "F1-STAIR-B-WEST",
+        "status": "confirmed",
+        "public_navigation": true,
+        "reason": "位置同圖面，1F～3F 同座（12/4）。",
+        "evidence": [
+          "data/site-surveys/eng5/2026-12-11/findings.json#F1-E3"
+        ],
+        "shaft_id": "ENG5-STAIR-B-WEST",
+        "connector_status": "same-shaft-site-confirmed"
+      },
+      {
+        "node_id": "F1-ELEV-A-EAST",
+        "status": "confirmed",
+        "public_navigation": true,
+        "reason": "停靠 1～4F，無 B、不到 RF。",
+        "evidence": [
+          "data/site-surveys/eng5/2026-12-11/findings.json#F1-E4"
+        ],
+        "shaft_id": "ENG5-ELEV-A-EAST",
+        "connector_status": "same-shaft-site-confirmed"
+      },
+      {
+        "node_id": "F1-ELEV-A-WEST",
+        "status": "conditional",
+        "public_navigation": false,
+        "reason": "停靠 B、1～4F，不到 RF；標示貨梯，一般人能否搭乘待確認。B1 無圖資，不新增地下層節點。",
+        "evidence": [
+          "data/site-surveys/eng5/2026-12-11/findings.json#F1-E5"
+        ],
+        "shaft_id": "ENG5-ELEV-A-WEST",
+        "connector_status": "public-access-unconfirmed"
+      },
+      {
+        "node_id": "ENTRANCE-A-W",
+        "status": "locked",
+        "public_navigation": false,
+        "reason": "關閉上鎖，位於夜間禁止進出區。",
+        "evidence": [
+          "data/site-surveys/eng5/2026-12-11/findings.json#F1-D1-1"
+        ]
+      },
+      {
+        "node_id": "ENTRANCE-A-NW",
+        "status": "conditional",
+        "public_navigation": false,
+        "reason": "白天可開啟，位於夜間禁止進出區；未提供精確時段。",
+        "evidence": [
+          "data/site-surveys/eng5/2026-12-11/findings.json#F1-D1-2"
+        ]
+      },
+      {
+        "node_id": "ENTRANCE-A-SW",
+        "status": "locked",
+        "public_navigation": false,
+        "reason": "關閉上鎖，位於夜間禁止進出區。",
+        "evidence": [
+          "data/site-surveys/eng5/2026-12-11/findings.json#F1-D1-3"
+        ]
+      },
+      {
+        "node_id": "ENTRANCE-A-N",
+        "status": "not_reported",
+        "public_navigation": false,
+        "reason": "未回報。",
+        "evidence": [
+          "data/site-surveys/eng5/2026-12-11/findings.json#F1-D1-4"
+        ]
+      },
+      {
+        "node_id": "ENTRANCE-LINK-E",
+        "status": "not_reported",
+        "public_navigation": false,
+        "reason": "未回報。",
+        "evidence": [
+          "data/site-surveys/eng5/2026-12-11/findings.json#F1-D1-5"
+        ]
+      },
+      {
+        "node_id": "ENTRANCE-B-E",
+        "status": "not_reported",
+        "public_navigation": false,
+        "reason": "未回報。",
+        "evidence": [
+          "data/site-surveys/eng5/2026-12-11/findings.json#F1-D1-6"
+        ]
+      },
+      {
+        "node_id": "ENTRANCE-B-S",
+        "status": "not_reported",
+        "public_navigation": false,
+        "reason": "未回報。",
+        "evidence": [
+          "data/site-surveys/eng5/2026-12-11/findings.json#F1-D1-7"
+        ]
+      }
+    ],
+    "conditional_passages": [
+      {
+        "id": "G1",
+        "axis": 0,
+        "fixed": 507.68,
+        "min": 193.78667,
+        "max": 211.46667,
+        "status": "conditional",
+        "reason": "G1～G2 之間 08:00～17:00 開放，其他時段管制；有實體閘門及標示，未上鎖。",
+        "evidence": [
+          "data/site-surveys/eng5/2026-12-11/findings.json#F1-G1"
+        ],
+        "schedule_enforcement": "closed_in_static_graph",
+        "reported_open_window": {
+          "start_local": "08:00",
+          "end_local": "17:00",
+          "timezone": "Asia/Taipei",
+          "days_confirmed": null
+        }
+      },
+      {
+        "id": "G2",
+        "axis": 0,
+        "fixed": 118.48,
+        "min": 193.78667,
+        "max": 211.46667,
+        "status": "conditional",
+        "reason": "G2 以西為夜間禁止進出區；標示未寫夜間時段，不推定精確時間。",
+        "evidence": [
+          "data/site-surveys/eng5/2026-12-11/findings.json#F1-G2"
+        ],
+        "schedule_enforcement": "closed_in_static_graph",
+        "reported_open_window": null
+      }
+    ]
+  },
+  "roomAliases": [
+    {
+      "id": "A124-1",
+      "label": "A124-1（與 A124 同室，南門上鎖）",
+      "nodeId": "A124"
+    }
+  ]
+}
