@@ -1,4 +1,95 @@
-# 開發者指南（Developer Guide）
+# Campus Indoor Navigation System（校園室內導航系統）
+
+An offline Android app that helps a visitor find a room in **Engineering Building 5**. It estimates your position on the first floor from Wi-Fi signals, plans a route across floors (any / stairs only / elevator only), and draws the route on a 3D map. Group 1 (G01).
+
+一個完全離線的 Android App，幫助訪客在工程五館找到房間：用 Wi-Fi 指紋在 1F 定位、規劃跨樓層路線（不限／只走樓梯／只走電梯），並在 3D 地圖上顯示路線。
+
+- Demo video: https://youtu.be/9Fp4NE9GO30
+- Test APK (Android 10 or later): https://drive.google.com/file/d/1W3fSRy7xGQdAqZ14FDiaEB6-QmeV4uQV/view?usp=drive_link
+
+## Features
+
+- **Locate** (first floor only): one tap scans nearby Wi-Fi and matches it against 89 reference scans at 22 surveyed positions (weighted k-nearest neighbours, k = 3). On failure the app says why (no permission, Wi-Fi or location off, scan refused, too few known signals).
+- **Route planning** on a graph of five floors (540 nodes, 516 edges, 184 destinations, 11 links between floors): A\* search, no route through walls, locked or restricted passages left out, a clear message when no route exists.
+- **3D map** (Three.js in a WebView): floor models and the route; floor buttons show each part of a cross-floor route.
+- **Demonstration mode**: starts from a fixed public corridor point on the floor the screen shows, for use anywhere.
+- Everything is packaged in the APK. No server, no internet.
+
+## Requirements
+
+- JDK 21, Android SDK (compileSdk 37), an Android phone or emulator with Android 10 (API 29) or later.
+- Linux, macOS or Windows. Step-by-step setup: [docs/Environment_Setup.en.md](docs/Environment_Setup.en.md).
+- Node.js 26.13.1 and Python 3.13 are needed only to run the map-data checks and tests.
+
+## Build and run
+
+```bash
+git clone https://github.com/lin09140914/Campus-Indoor-Navigation-System-Project.git
+cd Campus-Indoor-Navigation-System-Project
+./gradlew :app:assembleDebug          # Windows: .\gradlew.bat :app:assembleDebug
+adb install -r app/build/outputs/apk/debug/app-debug.apk
+```
+
+Or download the test APK above and allow the installation when the phone asks.
+
+Using the app:
+
+1. Open **校園室內導航**. Choose the floor with the top buttons.
+2. Press **定位我的位置 Locate me** (only works on the first floor of Engineering Building 5, with Wi-Fi and location on), or choose **示範導航** (demonstration start) to use the app anywhere.
+3. Open the destination menu, pick a floor with **到 xF**, choose a room, and choose **不限 / 樓梯 / 電梯** (any / stairs / elevator).
+4. The route is drawn in blue. Use the floor buttons to see each part of a cross-floor route.
+
+In demonstration mode the start is on the floor shown on the screen when you choose the destination, so keep the top buttons on **1F** to start from the first floor.
+
+## Tests
+
+```bash
+./gradlew :app:testDebugUnitTest :fingerprint-localization:testDebugUnitTest   # app and localization unit tests
+node --test tools/*.test.mjs examples/floor1-draft-route.test.mjs               # map data tests (Node.js)
+python3 -m unittest discover -s tools -p "test_floor1*.py"                      # map data tests (Python)
+python3 tools/validate-building-graph.py                                        # whole-building graph check
+```
+
+The exact checks that run on every pull request are in [.github/workflows/master-pr.yml](.github/workflows/master-pr.yml).
+
+## Project layout
+
+| Path | Content |
+|---|---|
+| `app/` | Android app (Kotlin, Jetpack Compose), route planning, packaged map data |
+| `sensor-team/fingerprint-localization/` | Wi-Fi fingerprint localization library |
+| `3d/` | Three.js viewer and floor models |
+| `data/` | floor plans (SVG), path graph drafts, site surveys and measurements |
+| `tools/` | map-data generators, validators and tests |
+| `docs/` | architecture, interface contracts, team guides, weekly reports, decision log |
+
+## Team
+
+Group 1 (G01), eleven members in five teams plus integration.
+
+| Member | Team | GitHub | Main work |
+|---|---|---|---|
+| 林蘇彥 | Integration | [lin09140914](https://github.com/lin09140914) | architecture and interface specifications, CI checks, contribution rules, fingerprint localization as an Android library in the app (#31), integration testing, demo and final report |
+| 王立勳 | Integration | [slps101023](https://github.com/slps101023) | development environment and schedules, data specification, pull-request review, three-floor integration and floor switching (#28), position trace replay (#35), integrated navigation across floors (#41) |
+| 陳泳銓 | Map data | [Billcyc](https://github.com/Billcyc) | layered SVG floor plans and path graphs for 1F to RF (#13, #24, #26), whole-building graph (#30), field measurement records (#39), site confirmations (#40) |
+| 陳柏叡 | Map data | — | map data team: floor plans and graph data |
+| 金昊 | Map data | — | map data team: site-visit drawings of stairs, elevators and access status (applied in #40) |
+| 蔡博硯 | Localization | [jackbest814](https://github.com/jackbest814) | sensor data collection and fingerprint data (#29, #33), localization accuracy work (#43, open) |
+| 呂翊銘 | Localization | — | localization team: Wi-Fi survey and fingerprint data |
+| 林育睿 | Route planning | [rayray951210-a11y](https://github.com/rayray951210-a11y) | A\* search (#17), map matching and multi-floor routing (#27, #37), geometric matching (#42, open) |
+| 蔡宇修 | 3D | [tsaimatthew2022-oss](https://github.com/tsaimatthew2022-oss) | Three.js map rendering and route display (#21, #25, #32) |
+| 德萬什 | User interface | [Devyansh630](https://github.com/Devyansh630) | destination and mode screen (#20, #22), 3D map in the main app (#23), Locate button (#36), start from the located position (#38) |
+| 古普塔 | User interface | — | user interface team |
+
+Pull requests are squash-merged, so each appears on `master` as one commit by its author, and the pull-request history shows who changed what. Work reaches `master` through reviewed pull requests ([CONTRIBUTING.md](CONTRIBUTING.md)).
+
+## Known limits
+
+Positioning works on the first floor only; there is no live tracking; the map is in drawing units, not metres; doors with opening hours are treated as closed; the roof is not connected. At six first-floor doors the median positioning error was about 2 m near the survey points and 10 to 23 m on the west side of building A, where there are no survey points (one phone, 17 December 2026).
+
+---
+
+## 開發者指南（Developer Guide）
 
 **繁體中文** | [English](README.en.md)
 
